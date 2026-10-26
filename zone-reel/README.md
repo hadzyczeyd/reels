@@ -1,0 +1,25 @@
+# z-one.dev reel: "…and then what?"
+
+1080×1920 motion-graphics reel (about 65 s) built with Remotion, in the style of the
+"So you… BUT…" reference reel: magenta on near-black, light scenes in between,
+headline captions at the top, a red BUT stamp on every problem.
+
+- Script / pacing: `src/timeline.ts` (`BEATS`). `voiceover.txt` is the same script, spelled for AI voices.
+- Scenes: `src/scenes/Act1.tsx` (the trap), `src/scenes/Act2.tsx` (z-one.dev + Z-One platform + end card).
+- Mock UIs (client website, Z-One dashboard): `src/scenes/Mocks.tsx`.
+- Colours / fonts: `src/theme.ts`. Fonts are bundled in `public/fonts`.
+
+## Render
+
+```
+npm install
+export REMOTION_BROWSER=/path/to/chrome-headless-shell   # optional, if Remotion can't download its own
+npx remotion render src/index.ts Explainer out/zone-reel.mp4      # 30 fps
+npx remotion render src/index.ts Explainer60 out/zone-reel60.mp4  # 60 fps
+node stills.mjs check 5 20 40 && ./sheet.sh check               # quick preview stills
+```
+
+## Voiceover
+
+Put the voiceover at `public/vo/vo.mp3`, transcribe it with word timestamps and write
+`src/voTiming.ts`. Every beat and every caption word then re-times itself to the voice.
