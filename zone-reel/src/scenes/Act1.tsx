@@ -132,7 +132,7 @@ const Google: React.FC = () => {
   const {tin, tout} = span('google');
   const tGreat = wordAt('great', T.google) - 0.05;
   const tBut = wordAt('but', T.google) - 0.02;
-  const tG = wordAt('google', T.google) + 0.05;
+  const tG = wordAt('find', T.google) - 0.1;
   const tAI = wordAt('chatgpt', T.google) - 0.05;
   const tHeard = wordAt('heard', T.google);
   const results = [
@@ -144,7 +144,7 @@ const Google: React.FC = () => {
   const ans = 'Top picks near you: 1. SteelWorx  2. MetalPro  3. Forge Bros.';
   return (
     <Scene tin={tin} tout={tout} shakeAt={[tBut]}>
-      <Pop tin={tin} tout={tG - 0.3} x={110} y={560}>
+      <Pop tin={tin} tout={tG - 0.35} x={110} y={560}>
         <Win P={P} title="ironclad-metal.com" x={0} y={0} w={860} h={58 + 500} pad={0}>
           <SiteMock P={P} />
         </Win>

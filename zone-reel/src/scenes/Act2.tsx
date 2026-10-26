@@ -206,7 +206,7 @@ const Inbox2: React.FC = () => {
   const P = LIGHT;
   const {tin, tout} = span('inbox2');
   const tOne = tin + 0.25;
-  const tDraft = wordAt('drafts', T.inbox2) - 0.35;
+  const tDraft = wordAt('ai', T.inbox2) - 0.3;
   const tSend = wordAt('send', T.inbox2) - 0.05;
   const rows = [
     {Icon: MailIcon, n: 'Mark Miller', m: 'Quote for a 12 m railing?'},
@@ -250,7 +250,7 @@ const Inbox2: React.FC = () => {
               <div style={txt(22, 800, C.magDeep)}>AI draft · reply to Mark</div>
             </div>
             <div style={txt(24, 500, P.ink2, {whiteSpace: 'normal', lineHeight: 1.45, marginTop: 14, minHeight: 140})}>
-              {typed(draft, t, tDraft + 0.3, 70)}
+              {typed(draft, t, tDraft + 0.25, 100)}
               {t < tSend ? <span style={{display: 'inline-block', width: 3, height: 26, marginLeft: 2, background: C.mag, opacity: blink(t), verticalAlign: 'middle'}} /> : null}
             </div>
             <div style={{display: 'flex', justifyContent: 'flex-end', marginTop: 10}}>
@@ -282,7 +282,7 @@ const Assistant: React.FC = () => {
   const tQ = tin + 0.15;
   const tAns = wordAt('grow', T.assistant) + 0.1;
   const tips = ['Follow up on every quote after 3 days.', 'Offer past gate buyers a railing deal.', 'Reply to new inquiries within 2 hours.'];
-  let budget = Math.max(0, Math.floor((t - tAns - 0.35) * 75));
+  let budget = Math.max(0, Math.floor((t - tAns - 0.15) * 110));
   return (
     <Scene tin={tin} tout={tout} dir={-1}>
       <Win P={P} title="Z-One · Assistant" x={90} y={540} w={900} h={640} pad="30px 34px" glow={0.4} icon={<ZMark size={22} />}>

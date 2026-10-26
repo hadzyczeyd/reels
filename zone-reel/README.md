@@ -23,3 +23,16 @@ node stills.mjs check 5 20 40 && ./sheet.sh check               # quick preview 
 
 Put the voiceover at `public/vo/vo.mp3`, transcribe it with word timestamps and write
 `src/voTiming.ts`. Every beat and every caption word then re-times itself to the voice.
+
+### How the voiceover was synced
+
+```
+ffmpeg -i <voiceover video> -vn -ac 1 -ar 44100 public/vo/vo.mp3
+ffmpeg -i public/vo/vo.mp3 -ar 16000 -ac 1 vo16.wav
+pip install sherpa-onnx    # model: sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8 (k2-fsa GitHub releases)
+python3 tools/asr.py <model dir> vo16.wav tools/vo_words.json
+python3 tools/sync_vo.py 64.28          # writes src/voTiming.ts
+ffmpeg -i out/raw.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5 out/zone-reel.mp4
+```
+`sync_vo.py` maps spoken phrases onto the shorter captions ("search engine optimization" → SEO,
+"z one dot dev" → z-one.dev) and stops if the voice and the script drift apart.

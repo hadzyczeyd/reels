@@ -29,7 +29,7 @@ export const BEATS: Beat[] = [
   {id: 'close', d: 4.8, dark: true, text: 'One website. | One platform. | Your whole business, | finally in *one place.*'},
 ];
 
-export const TAIL = 1.6;
+export const TAIL = 2.2;
 
 /** minimum on-screen time per beat when a voiceover drives the pacing (animations need room) */
 const FLOOR: Record<string, number> = {or: 2.4, customers: 2.6, tasks: 2.6};
@@ -90,7 +90,7 @@ export const CHUNKS: Chunk[] = (() => {
     const slice = VO ? VO_SLICES[bi] : null;
     const words: Word[] = flat.map((x, k) => {
       let wt = t0 + (acc / (0.052 * chars + 0.1 * flat.length)) * speech;
-      if (voWords && slice && voWords[k]) wt = Math.max(T[b.id], T[b.id] + (voWords[k].start - slice.from) - 0.15);  // v4 alignment runs ~0.1-0.2 s late
+      if (voWords && slice && voWords[k]) wt = Math.max(T[b.id], T[b.id] + (voWords[k].start - slice.from) - 0.05);  // show each word just before it is spoken
       acc += 0.052 * x.w.length + 0.1;
       return {w: x.w, hi: x.hi, t: wt, chunk: x.c};
     });
