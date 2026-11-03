@@ -4,6 +4,7 @@ import {DURATION, VO_SLICES} from './timeline';
 import {Background} from './components/primitives';
 import {Captions} from './components/Captions';
 import {Reel} from './scenes/Reel';
+import {Thumbnail} from './Thumbnail';
 
 export const Explainer: React.FC<{captions: boolean}> = ({captions}) => (
   <AbsoluteFill>
@@ -29,6 +30,7 @@ const VoiceOver: React.FC = () => {
 
 export const RemotionRoot: React.FC = () => (
   <>
+    <Composition id="Thumbnail" component={Thumbnail} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="Explainer" component={Explainer} durationInFrames={Math.round(DURATION * 30)} fps={30} width={1080} height={1920} defaultProps={{captions: true}} />
     <Composition id="Explainer60" component={Explainer} durationInFrames={Math.round(DURATION * 60)} fps={60} width={1080} height={1920} defaultProps={{captions: true}} />
   </>
