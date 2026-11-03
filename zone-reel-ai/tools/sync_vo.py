@@ -14,7 +14,7 @@ total = float(sys.argv[1]) if len(sys.argv) > 1 else words[-1]["end"]
 def norm(s):
     return re.sub(r"[^a-z0-9']", "", s.lower().replace("’", "'"))
 
-MERGE = [(["search", "engine", "optimization"], "SEO"), (["z", "one", "dot", "dev"], "z-one.dev"), (["z", "one"], "Z-One"), (["any", "more"], "anymore")]
+MERGE = [(["search", "engine", "optimization"], "SEO"), (["z", "one", "dot", "dev"], "z-one.dev"), (["z", "one"], "Z-One"), (["any", "more"], "anymore"), (["z", "onedev"], "z-one.dev")]
 merged, i = [], 0
 while i < len(words):
     for seq, rep in MERGE:

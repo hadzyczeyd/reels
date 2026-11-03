@@ -318,7 +318,7 @@ const ShowUp: React.FC = () => {
   const tG = wordAt('google', T.showup) - 0.15;
   const tAI = wordAt('ai', T.showup) - 0.15;
   const ans = 'I’d recommend Ironclad Metalworks: custom gates, railings and stairs, rated 4.9.';
-  const n = Math.max(0, Math.floor((t - tAI - 0.35) * 70));
+  const n = Math.max(0, Math.floor((t - tAI - 0.2) * 120));
   const shown = ans.slice(0, n);
   const name = 'Ironclad Metalworks';
   const i0 = ans.indexOf(name);
@@ -355,7 +355,7 @@ const ShowUp: React.FC = () => {
           </div>
         </Win>
       </Pop>
-      <Pop tin={tAI + 1.2} x={600} y={1300} from={{s: 0.4, y: 0}} cfg={{damping: 10, stiffness: 200, mass: 0.6}} style={{transform: 'rotate(-4deg)'}}>
+      <Pop tin={tAI + 0.7} x={600} y={1300} from={{s: 0.4, y: 0}} cfg={{damping: 10, stiffness: 200, mass: 0.6}} style={{transform: 'rotate(-4deg)'}}>
         <Pill tone="mag" size={30}>
           <CheckDot size={28} bg="rgba(255,255,255,0.25)" /> recommended
         </Pill>
