@@ -1,0 +1,467 @@
+Kur'an riječ po riječ
+Sve sure
+86 / 114
+Sure
+Džuzevi
+1
+7 ajeta
+El-Fatiha
+الفاتحة
+2
+286 ajeta
+El-Bekara
+البقرة
+3
+200 ajeta
+Alu Imran
+آل عمران
+4
+176 ajeta
+En-Nisa
+النساء
+5
+120 ajeta
+El-Maida
+المائدة
+6
+165 ajeta
+El-En'am
+الأنعام
+7
+206 ajeta
+El-A'raf
+الأعراف
+8
+75 ajeta
+El-Enfal
+الأنفال
+9
+129 ajeta
+Et-Tevba
+التوبة
+10
+109 ajeta
+Junus
+يونس
+11
+123 ajeta
+Hud
+هود
+12
+111 ajeta
+Jusuf
+يوسف
+13
+43 ajeta
+Er-Ra'd
+الرعد
+14
+52 ajeta
+Ibrahim
+ابراهيم
+15
+99 ajeta
+El-Hidžr
+الحجر
+16
+128 ajeta
+En-Nahl
+النحل
+17
+111 ajeta
+El-Isra
+الإسراء
+18
+110 ajeta
+El-Kehf
+الكهف
+19
+98 ajeta
+Merjem
+مريم
+20
+135 ajeta
+Ta-ha
+طه
+21
+112 ajeta
+El-Enbija
+الأنبياء
+22
+78 ajeta
+El-Hadždž
+الحج
+23
+118 ajeta
+El-Mu'minun
+المؤمنون
+24
+64 ajeta
+En-Nur
+النور
+25
+77 ajeta
+El-Furkan
+الفرقان
+26
+227 ajeta
+Eš-Šu'ara
+الشعراء
+27
+93 ajeta
+En-Neml
+النمل
+28
+88 ajeta
+El-Kasas
+القصص
+29
+69 ajeta
+El-Ankebut
+العنكبوت
+30
+60 ajeta
+Er-Rum
+الروم
+31
+34 ajeta
+Lukman
+لقمان
+32
+30 ajeta
+Es-Sedžda
+السجدة
+33
+73 ajeta
+El-Ahzab
+الأحزاب
+34
+54 ajeta
+Sebe'
+سبإ
+35
+45 ajeta
+Fatir
+فاطر
+36
+83 ajeta
+Ja-sin
+يس
+37
+182 ajeta
+Es-Saffat
+الصافات
+38
+88 ajeta
+Sad
+ص
+39
+75 ajeta
+Ez-Zumer
+الزمر
+40
+85 ajeta
+Gafir
+غافر
+41
+54 ajeta
+Fussilet
+فصلت
+42
+53 ajeta
+Eš-Šura
+الشورى
+43
+89 ajeta
+Ez-Zuhruf
+الزخرف
+44
+59 ajeta
+Ed-Duhan
+الدخان
+45
+37 ajeta
+El-Džasija
+الجاثية
+46
+35 ajeta
+El-Ahkaf
+الأحقاف
+47
+38 ajeta
+Muhammed
+محمد
+48
+29 ajeta
+El-Feth
+الفتح
+49
+18 ajeta
+El-Hudžurat
+الحجرات
+50
+45 ajeta
+Kaf
+ق
+51
+60 ajeta
+Ez-Zarijat
+الذاريات
+52
+49 ajeta
+Et-Tur
+الطور
+53
+62 ajeta
+En-Nedžm
+النجم
+54
+55 ajeta
+El-Kamer
+القمر
+55
+78 ajeta
+Er-Rahman
+الرحمن
+56
+96 ajeta
+El-Vakia
+الواقعة
+57
+29 ajeta
+El-Hadid
+الحديد
+58
+22 ajeta
+El-Mudžadela
+المجادلة
+59
+24 ajeta
+El-Hašr
+الحشر
+60
+13 ajeta
+El-Mumtehina
+الممتحنة
+61
+14 ajeta
+Es-Saff
+الصف
+62
+11 ajeta
+El-Džumu'a
+الجمعة
+63
+11 ajeta
+El-Munafikun
+المنافقون
+64
+18 ajeta
+Et-Tegabun
+التغابن
+65
+12 ajeta
+Et-Talak
+الطلاق
+66
+12 ajeta
+Et-Tahrim
+التحريم
+67
+30 ajeta
+El-Mulk
+الملك
+68
+52 ajeta
+El-Kalem
+القلم
+69
+52 ajeta
+El-Hakka
+الحاقة
+70
+44 ajeta
+El-Mearidž
+المعارج
+71
+28 ajeta
+Nuh
+نوح
+72
+28 ajeta
+El-Džinn
+الجن
+73
+20 ajeta
+El-Muzzemmil
+المزمل
+74
+56 ajeta
+El-Muddessir
+المدثر
+75
+40 ajeta
+El-Kijama
+القيامة
+76
+31 ajeta
+El-Insan
+الانسان
+77
+50 ajeta
+El-Murselat
+المرسلات
+78
+40 ajeta
+En-Nebe
+النبإ
+79
+46 ajeta
+En-Nazi'at
+النازعات
+80
+42 ajeta
+Abese
+عبس
+81
+29 ajeta
+Et-Tekvir
+التكوير
+82
+19 ajeta
+El-Infitar
+الإنفطار
+83
+36 ajeta
+El-Mutaffifin
+المطففين
+84
+25 ajeta
+El-Inšikak
+الإنشقاق
+85
+22 ajeta
+El-Burudž
+البروج
+86
+17 ajeta
+Et-Tarik
+الطارق
+87
+19 ajeta
+El-A'la
+الأعلى
+88
+26 ajeta
+El-Gašija
+الغاشية
+89
+30 ajeta
+El-Fedžr
+الفجر
+90
+20 ajeta
+El-Beled
+البلد
+91
+15 ajeta
+Eš-Šems
+الشمس
+92
+21 ajeta
+El-Lejl
+الليل
+93
+11 ajeta
+Ed-Duha
+الضحى
+94
+8 ajeta
+Eš-Šerh
+الشرح
+95
+8 ajeta
+Et-Tin
+التين
+96
+19 ajeta
+El-Alek
+العلق
+97
+5 ajeta
+El-Kadr
+القدر
+98
+8 ajeta
+El-Bejjina
+البينة
+99
+8 ajeta
+Ez-Zilzal
+الزلزلة
+100
+11 ajeta
+El-Adijat
+العاديات
+101
+11 ajeta
+El-Karia
+القارعة
+102
+8 ajeta
+Et-Tekasur
+التكاثر
+103
+3 ajeta
+El-Asr
+العصر
+104
+9 ajeta
+El-Humeza
+الهمزة
+105
+5 ajeta
+El-Fil
+الفيل
+106
+4 ajeta
+Kurejš
+قريش
+107
+7 ajeta
+El-Maun
+الماعون
+108
+3 ajeta
+El-Kevser
+الكوثر
+109
+6 ajeta
+El-Kafirun
+الكافرون
+110
+3 ajeta
+En-Nasr
+النصر
+111
+5 ajeta
+El-Leheb
+المسد
+112
+4 ajeta
+El-Ihlas
+الإخلاص
+113
+5 ajeta
+El-Felek
+الفلق
+114
+6 ajeta
+En-Nas
+الناس
+
+Smatrate li ovu stranicu korisnom? Podržite naš rad pomažući projekte poput ovoga.
+
+Podrži na zagazu.ba
+
+© 2026 Zejd Hadžić. Sva prava zadržana.
