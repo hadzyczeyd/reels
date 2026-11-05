@@ -192,7 +192,7 @@ const Hook: React.FC = () => {
 type Part = {t: string; c: string};
 const AYAH: {ar: Part[]; bs: Part[]; dots?: string[]; role: string; x: number}[] = [
   {ar: [{t: 'ٱلْ', c: G.clan}, {t: 'حَمْدُ', c: G.imenica}], bs: [{t: 'Svaka', c: G.clan}, {t: 'hvala', c: G.imenica}], role: 'član + imenica', x: 868},
-  {ar: [{t: 'لِلَّهِ', c: G.vlastita}], bs: [{t: 'Allahu', c: G.vlastita}], dots: [G.prijedlog, G.vlastita], role: 'prijedlog + vl. imenica', x: 650},
+  {ar: [{t: 'لِلَّهِ', c: G.vlastita}], bs: [{t: 'Allahu', c: C.ink}], dots: [G.prijedlog, G.vlastita], role: 'prijedlog + vl. imenica', x: 650},
   {ar: [{t: 'رَبِّ', c: G.imenica}], bs: [{t: 'Gospodaru', c: G.imenica}], role: 'imenica', x: 438},
   {ar: [{t: 'ٱلْ', c: G.clan}, {t: 'عَٰلَمِينَ', c: G.imenica}], bs: [{t: 'svjetova', c: G.imenica}], role: 'član + imenica', x: 205},
 ];
@@ -264,7 +264,7 @@ const AyahWords: React.FC = () => {
           <span style={{color: G.clan}}>Svaka </span>
           <span style={{color: G.imenica}}>hvala </span>
           <span style={{color: '#000'}}>neka je </span>
-          <Bs parts={[{t: 'Allahu,', c: G.vlastita}]} dots={[G.prijedlog, G.vlastita]} size={48} />
+          <Bs parts={[{t: 'Allahu,', c: C.ink}]} dots={[G.prijedlog, G.vlastita]} size={48} />
           <br />
           <span style={{color: G.imenica}}>Gospodaru svjetova.</span>
         </div>
@@ -289,7 +289,7 @@ const Colors: React.FC = () => {
     {
       sample: (
         <span style={{fontFamily: F.sans, fontSize: 40, fontWeight: 700}}>
-          <Bs parts={[{t: 'Allahu', c: G.vlastita}]} dots={[G.prijedlog, G.vlastita]} size={40} />
+          <Bs parts={[{t: 'Allahu', c: C.ink}]} dots={[G.prijedlog, G.vlastita]} size={40} />
         </span>
       ),
       title: 'Tačkice',

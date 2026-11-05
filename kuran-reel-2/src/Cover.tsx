@@ -32,7 +32,7 @@ export const Cover: React.FC = () => (
         <span style={{color: G.clan}}>Svaka </span>
         <span style={{color: G.imenica}}>hvala </span>
         <span style={{color: '#000'}}>neka je </span>
-        <Bs parts={[{t: 'Allahu,', c: G.vlastita}]} dots={[G.prijedlog, G.vlastita]} size={46} />
+        <Bs parts={[{t: 'Allahu,', c: C.ink}]} dots={[G.prijedlog, G.vlastita]} size={46} />
         <br />
         <span style={{color: G.imenica}}>Gospodaru svjetova.</span>
       </div>
