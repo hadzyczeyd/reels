@@ -29,9 +29,9 @@ const S = {
 export const Fade: React.FC<{tin: number; tout?: number; x?: number; y?: number; w?: number; rise?: number; dur?: number; children: React.ReactNode; style?: React.CSSProperties; center?: boolean}> = ({
   tin,
   tout,
-  x = 0,
+  x = 90,
   y,
-  w = 1080,
+  w = 900,
   rise = 30,
   dur = 0.9,
   children,
@@ -202,13 +202,13 @@ const Hook: React.FC = () => {
   return (
     <Scene tin={-0.6} tout={out}>
       <Fade tin={-0.6} y={640}>
-        <Words text="Želiš ozbiljno izučavati vjeru…" tin={-0.6} size={66} italic weight={500} color={C.creamMuted} />
+        <Words text="Želiš ozbiljno izučavati vjeru…" tin={-0.6} size={56} italic weight={500} color={C.creamMuted} />
       </Fade>
       <Fade tin={1.0} y={770}>
-        <Words text="ali ne znaš" tin={1.0} size={96} />
+        <Words text="ali ne znaš" tin={1.0} size={86} />
       </Fade>
       <Fade tin={1.6} y={890}>
-        <Words text="*odakle početi?*" tin={1.6} size={132} weight={700} />
+        <Words text="*odakle početi?*" tin={1.6} size={112} weight={700} />
       </Fade>
       <Fade tin={2.4} y={1120}>
         <Rule w={360} />
@@ -262,7 +262,7 @@ const Books: React.FC = () => {
   return (
     <Scene tin={tin} tout={out}>
       <Fade tin={tin} y={300}>
-        <Words text="Djela šejha Ibn Usejmina, / *knjigu po knjigu.*" tin={tin} size={74} />
+        <Words text="Djela šejha Ibn Usejmina, / *knjigu po knjigu.*" tin={tin} size={66} />
       </Fade>
       <Fade tin={tin + 0.4} y={500}>
         <div style={{fontFamily: F.serif, fontStyle: 'italic', fontSize: 30, color: C.creamMuted}}>Allah mu se smilovao</div>
@@ -280,7 +280,7 @@ const Books: React.FC = () => {
       <div style={{position: 'absolute', left: 240, top: 1180, width: 600, height: 80, borderRadius: 999, background: 'radial-gradient(ellipse, rgba(230,204,138,0.25) 0%, rgba(230,204,138,0) 70%)'}} />
       <div style={{position: 'absolute', left: 0, right: 0, top: 1320, display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: 14, padding: '0 90px'}}>
         {FIELDS.map((f, i) => (
-          <Fade key={f} tin={tin + 1.2 + i * 0.2} x={undefined as any} w={undefined as any} style={{position: 'relative', display: 'inline-block', width: 'auto'}} rise={16} dur={0.6}>
+          <Fade key={f} tin={tin + 1.2 + i * 0.2} x={0} w={undefined as any} style={{position: 'relative', display: 'inline-block', width: 'auto'}} rise={16} dur={0.6}>
             <Pill size={28}>{f}</Pill>
           </Fade>
         ))}
@@ -297,7 +297,7 @@ const Program: React.FC = () => {
   return (
     <Scene tin={tin} tout={out}>
       <Fade tin={tin} y={330}>
-        <Words text="3 godine · *6 semestara*" tin={tin} size={88} />
+        <Words text="3 godine · *6 semestara*" tin={tin} size={76} />
       </Fade>
       <Stage persp={1400} origin="50% 40%">
         <div style={{position: 'absolute', left: 90, top: 760, width: 900, height: 360, transformStyle: 'preserve-3d', transform: 'rotateX(52deg)'}}>
@@ -341,10 +341,10 @@ const DayIntro: React.FC = () => {
   return (
     <Scene tin={tin} tout={out}>
       <Fade tin={tin} y={740}>
-        <Words text="Kako izgleda" tin={tin} size={92} />
+        <Words text="Kako izgleda" tin={tin} size={80} />
       </Fade>
       <Fade tin={tin + 0.4} y={860}>
-        <Words text="*jedan dan* na Akademiji?" tin={tin + 0.4} size={92} />
+        <Words text="*jedan dan* na Akademiji?" tin={tin + 0.4} size={76} />
       </Fade>
     </Scene>
   );
@@ -383,7 +383,7 @@ const Day: React.FC = () => {
   return (
     <Scene tin={tin} tout={out}>
       <Fade tin={tin} y={300}>
-        <Words text="Svaki dan, / *korak po korak*" tin={tin} size={78} />
+        <Words text="Svaki dan, / *korak po korak*" tin={tin} size={72} />
       </Fade>
       <Stage persp={1700} origin="30% 50%">
         <Phone3D w={PH_W} h={924} style={{left: 90, top: 520, transform: `translateZ(${mix(-400, 0, a)}px) rotateY(${ry}deg) rotateX(4deg)`, opacity: clamp(a * 2)}}>
@@ -405,7 +405,7 @@ const Day: React.FC = () => {
           const s = sp(t, tin + 0.8 + i * 1.3, fps, {damping: 16, stiffness: 110, mass: 0.8});
           const done = t > tin + 1.6 + i * 1.3;
           return (
-            <div key={title} style={{position: 'absolute', left: 560, top: 600 + i * 190, width: 440, transform: `translateZ(${mix(-500, 60, s)}px) rotateY(${mix(-40, -12, s)}deg)`, opacity: clamp(s * 2)}}>
+            <div key={title} style={{position: 'absolute', left: 545, top: 600 + i * 190, width: 410, transform: `translateZ(${mix(-500, 60, s)}px) rotateY(${mix(-40, -12, s)}deg)`, opacity: clamp(s * 2)}}>
               <div style={{display: 'flex', alignItems: 'center', gap: 22, padding: '26px 28px', borderRadius: 26, background: 'linear-gradient(160deg, rgba(255,248,241,0.98), rgba(251,240,230,0.92))', boxShadow: C.shadow, border: `1.5px solid ${C.line}`}}>
                 <div style={{width: 66, height: 66, borderRadius: 33, flexShrink: 0, background: done ? `linear-gradient(135deg, ${C.goldLight}, ${C.gold})` : '#F1E3D2', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
                   <svg width={34} height={34} viewBox="0 0 24 24" fill="none" stroke={C.night} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
@@ -447,7 +447,7 @@ const Stairs: React.FC = () => {
   return (
     <Scene tin={tin} tout={out}>
       <Fade tin={tin} y={300}>
-        <Words text="Stepenicu po *stepenicu*" tin={tin} size={84} />
+        <Words text="Stepenicu po *stepenicu*" tin={tin} size={72} />
       </Fade>
       <Stage persp={2200} origin="50% 40%">
         <div style={{position: 'absolute', left: 270, top: 1120, width: 0, height: 0, transformStyle: 'preserve-3d', transform: `rotateX(58deg) rotateZ(${-38 + turn}deg)`}}>
@@ -485,14 +485,14 @@ const Progress: React.FC = () => {
   return (
     <Scene tin={tin} tout={out}>
       <Fade tin={tin} y={300}>
-        <Words text="Prati svoj *napredak*" tin={tin} size={84} />
+        <Words text="Prati svoj *napredak*" tin={tin} size={76} />
       </Fade>
       <Stage persp={1700} origin="40% 50%">
         <Phone3D w={PH_W} h={924} style={{left: 110, top: 470, transform: `translateZ(${mix(-400, 0, a)}px) rotateY(${mix(-35, -14, a)}deg) rotateX(4deg)`, opacity: clamp(a * 2)}}>
           <Shot src="shots/dashboard_full.png" w={PH_W - 26} top={scroll} />
         </Phone3D>
         {/* test history card (illustrative) */}
-        <div style={{position: 'absolute', left: 500, top: 900, width: 500, transform: `translateZ(${mix(-500, 120, c)}px) rotateY(${mix(30, 10, c)}deg)`, opacity: clamp(c * 2)}}>
+        <div style={{position: 'absolute', left: 490, top: 900, width: 460, transform: `translateZ(${mix(-500, 120, c)}px) rotateY(${mix(30, 10, c)}deg)`, opacity: clamp(c * 2)}}>
           <div style={{borderRadius: 26, background: C.paper, boxShadow: C.shadow, border: `1.5px solid ${C.line}`, padding: '26px 28px'}}>
             <div style={{fontFamily: F.serif, fontSize: 32, fontWeight: 700, color: C.ink}}>Historija testova</div>
             <div style={{fontFamily: F.sans, fontSize: 20, color: C.muted, marginTop: 4}}>Dnevni test · Pitanje 3</div>
@@ -547,11 +547,11 @@ const Diploma: React.FC = () => {
   return (
     <Scene tin={tin} tout={out}>
       <div style={{position: 'absolute', left: 0, right: 0, top: 300, textAlign: 'center', opacity: 1 - clamp(Math.abs(flip - 0.5) < 0.5 ? 1 - Math.abs(flip - 0.5) * 2 : 0) * 0}}>
-        <div style={{opacity: second ? 0 : 1, position: 'absolute', left: 0, right: 0}}>
-          <Words text="*Diploma* za svaki semestar" tin={tin} size={76} />
+        <div style={{opacity: second ? 0 : 1, position: 'absolute', left: 90, right: 90}}>
+          <Words text="*Diploma* za svaki semestar" tin={tin} size={64} />
         </div>
-        <div style={{opacity: second ? 1 : 0, position: 'absolute', left: 0, right: 0}}>
-          <Words text="*Idžaza* za svaku izučenu knjigu" tin={tin + 2.3} size={72} />
+        <div style={{opacity: second ? 1 : 0, position: 'absolute', left: 90, right: 90}}>
+          <Words text="*Diploma ili idžaza* / za završene knjige" tin={tin + 2.3} size={64} />
         </div>
       </div>
       <Stage persp={1800}>
@@ -600,7 +600,7 @@ const Devices: React.FC = () => {
   return (
     <Scene tin={tin} tout={out}>
       <Fade tin={tin} y={300}>
-        <Words text="Telefon, tablet ili računar. / *Bez instaliranja aplikacije.*" tin={tin} size={60} />
+        <Words text="Telefon, tablet ili računar. / *Bez instaliranja aplikacije.*" tin={tin} size={56} />
       </Fade>
       <Stage persp={2000} origin="50% 45%">
         <div style={{position: 'absolute', left: 540, top: 900, transformStyle: 'preserve-3d', transform: `translateZ(${mix(-600, -120, a)}px) rotateX(8deg) rotateY(${turn}deg)`, opacity: clamp(a * 2)}}>
@@ -665,7 +665,7 @@ export const EndCard: React.FC<{tin: number}> = ({tin}) => {
         <Img src={staticFile('brand/logo-gold.png')} style={{width: 560}} />
       </Fade>
       <Fade tin={tin + 1.0} y={860}>
-        <Words text="Besplatno. Na bosanskom. / *Knjigu po knjigu.*" tin={tin + 1.0} size={64} />
+        <Words text="Besplatno. Na bosanskom. / *Knjigu po knjigu.*" tin={tin + 1.0} size={62} />
       </Fade>
       <Fade tin={tin + 1.8} y={1080}>
         <Rule w={380} />
