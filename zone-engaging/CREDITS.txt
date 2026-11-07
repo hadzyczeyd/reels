@@ -1,0 +1,15 @@
+Z-One · engaging explainer (zone-engaging.mp4) — sound credits
+Voiceover: ElevenLabs (supplied by the client). No music.
+
+Sound effects (all CC0 1.0, bundled with the sound-effects skill; credit optional):
+- "POP SFX Neutral" by ethernel0 — https://freesound.org/people/ethernel0/sounds/776016/
+- "Click / Tick" by Squirrel_404 — https://freesound.org/people/Squirrel_404/sounds/683048/
+- "Classic Click" by adh.dreaming — https://freesound.org/people/adh.dreaming/sounds/671105/
+- "Cinematic Riser #3 subtle" by BeaconStudio — https://freesound.org/people/BeaconStudio/sounds/859482/
+- "soft_impact3" by peoplearehappy — https://freesound.org/people/peoplearehappy/sounds/841274/
+- Keyboard typing — https://freesound.org/people/ (fs 447909, fs 79388), data reveal (fs 511418)
+- Quick woosh (fs 683101), whooshes (fs 830856, fs 810485), swoosh v2 (fs 786514) — Freesound, CC0
+- Soft notification bell (fs 571513), Soft UI button click (fs 528561) — Freesound, CC0
+- Kenney Interface Sounds (glass, confirmation, pluck, drop, digital twotone) — https://kenney.nl, CC0
+
+Mix (measured on the exported MP4): -16.3 LUFS integrated, true peak -5.3 dBFS; mono fold-down shows no cancellation.
