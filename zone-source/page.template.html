@@ -1,0 +1,309 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Track your sources</title>
+<style>
+/*FONTS*/
+html, body { margin: 0; background: #0B0B10; overflow: hidden; }
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0B0B10; transform-origin: 0 0; font-family: Geist, sans-serif; color: #fff; }
+.layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+.wrap { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 960px; }
+.t { position: absolute; white-space: nowrap; }
+.slam { font-weight: 700; letter-spacing: -0.045em; line-height: 0.95; text-transform: uppercase; }
+.mono { font-family: 'Geist Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; }
+.card { position: absolute; background: #16161C; border: 1.5px solid rgba(255,255,255,0.10); border-radius: 30px; box-shadow: 0 40px 90px rgba(0,0,0,0.5); box-sizing: border-box; }
+.box { position: absolute; background: #0E0E13; border: 1.5px solid rgba(255,255,255,0.10); border-radius: 16px; box-sizing: border-box; }
+.pill { position: absolute; white-space: nowrap; border-radius: 999px; padding: 8px 22px; font-size: 26px; font-weight: 600; box-sizing: border-box; }
+#hud { position: absolute; inset: 0; pointer-events: none; color: rgba(255,255,255,0.55); font-family: 'Geist Mono', monospace; font-size: 22px; letter-spacing: 0.1em; mix-blend-mode: difference; }
+.br { position: absolute; width: 56px; height: 56px; border-color: rgba(255,255,255,0.6); border-style: solid; border-width: 0; }
+#grain { position: absolute; inset: 0; pointer-events: none; opacity: 0.07; mix-blend-mode: overlay; }
+#vign { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.45) 100%); }
+#ctrl { position: fixed; left: 10px; bottom: 10px; display: flex; gap: 8px; align-items: center; font: 13px sans-serif; color: #ccc; z-index: 9; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="grain"></div><div id="vign"></div><div id="hud"></div></div>
+<div id="ctrl"><button id="pp">play</button><input id="scrub" type="range" min="0" max="1000" value="0" style="width:400px"><span id="tc"></span></div>
+<script>
+/* "Find out where your customers really come from" · high-energy value explainer · 9:16 · VO-led, SFX only.
+ * scene  time         VO                                              on screen                                   sound
+ *  01    0.00–3.30    "You're paying for Instagram, Google, flyers."   word slams, hard background swaps          hits ×3
+ *  02    3.30–6.25    "Do you actually know which one…"               stacked kinetic lines, CUSTOMERS? in pink   ticks
+ *  03    6.25–9.30    "…in 10 minutes, for free."                     timer spins to 10:00, FOR FREE stamp       tick run · impact
+ *  04    9.30–16.95   "Step 1. Add one field…"                        01 slam; form card, dropdown opens          hit · click · pops
+ *  05    16.95–29.50  "Step 2. Use a different link everywhere…"      02 slam; 3 links, tags type, visits bars    hit · pops · typing
+ *  06    29.50–35.95  "Step 3. Write down where it came from."        03 slam; rows fill one by one               hit · ticks
+ *  07    35.95–41.90  "After a month, you stop guessing…"             30 DAYS; bars, KEEP, flyers switched off   whoosh · ding · toggle
+ *  08    41.90–49.50  "Comment SOURCE…"                               pink flood, SOURCE slam, sheet preview      impact · pops · chime
+ */
+function spring(t, w = 14, z = 0.82) { if (t <= 0) return 0; if (z >= 1) return 1 - Math.exp(-w * t) * (1 + w * t); const wd = w * Math.sqrt(1 - z * z); return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t)); }
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => (x = clamp(x), x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const easeOut = x => 1 - Math.pow(1 - clamp(x), 3);
+const lerp = (a, b, k) => a + (b - a) * k;
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const rng = s => () => (s = (s + 0x6D2B79F5) | 0, s = Math.imul(s ^ (s >>> 15), 1 | s), s ^= s + Math.imul(s ^ (s >>> 7), 61 | s), ((s ^ (s >>> 14)) >>> 0) / 4294967296);
+const PINK = '#FF4FA3', DEEP = '#7A1250', INK = '#0B0B10', CREAM = '#EDEBE4', MUTED = '#8A8A94';
+const DUR = 49.5;
+const stage = document.getElementById('stage');
+function el(parent, cls, css, html = '') { const d = document.createElement('div'); if (cls) d.className = cls; Object.assign(d.style, css); d.innerHTML = html; parent.appendChild(d); return d; }
+const px = v => v + 'px';
+const sp = (t, t0, w = 18, z = 0.62) => spring(t - t0, w, z);
+// slam: scale down from big with overshoot
+const slam = (e, t, t0, from = 1.6, dy = 0) => { const k = sp(t, t0); e.style.opacity = t < t0 ? 0 : clamp(seg(t, t0, t0 + 0.06)).toFixed(3); e.style.transform = `translateY(${((1 - k) * dy).toFixed(1)}px) scale(${lerp(from, 1, k).toFixed(4)})`; };
+const rise = (e, t, t0, d = 50) => { const k = sp(t, t0, 16, 0.8); e.style.opacity = clamp(k * 1.5).toFixed(3); e.style.transform = `translateY(${((1 - k) * d).toFixed(1)}px)`; };
+const popIn = (e, t, t0) => { const k = sp(t, t0, 18, 0.65); e.style.opacity = clamp(k * 1.5).toFixed(3); e.style.transform = `scale(${(0.6 + 0.4 * k).toFixed(3)})`; };
+const centre = e => { e.style.left = px(540 - e.offsetWidth / 2); };
+
+/* ---------- scenes ---------- */
+const scenes = [], layouts = [];
+function scene(a, b, bg, label) { const layer = el(stage, 'layer', {background: bg}); const wrap = el(layer, 'wrap'); const s = {a, b, layer, wrap, upd: [], label, zoom: 0.04}; scenes.push(s); stage.insertBefore(layer, document.getElementById('grain')); return s; }
+
+/* 01 · hook */
+{
+  const s = scene(0, 3.3, INK, 'HOOK');
+  const bgs = [[0.72, INK], [1.44, PINK], [2.32, CREAM]];
+  const pat = el(s.wrap, 't', {left: '-40px', top: '-20px', width: '2600px', whiteSpace: 'nowrap', fontWeight: 700, fontSize: '170px', lineHeight: 0.92, letterSpacing: '-0.05em', color: 'transparent', WebkitTextStroke: '2px ' + DEEP, opacity: 0}, Array(14).fill('GOOGLE GOOGLE GOOGLE').join('<br>'));
+  const k0 = el(s.wrap, 't mono', {left: '80px', top: '640px', fontSize: '30px', color: MUTED}, 'You\'re paying for');
+  const w0 = el(s.wrap, 't slam', {left: '80px', top: '700px', fontSize: '150px'}, 'You\'re<br>paying<br>for —');
+  const W = [['Instagram', 0.72, PINK], ['Google', 1.44, INK], ['Flyers', 2.32, INK]].map(([w, t0, c]) => ({e: el(s.wrap, 't slam', {top: '860px', fontSize: w === 'Instagram' ? '172px' : '230px', color: c, opacity: 0}, w), t0}));
+  const euro = el(s.wrap, 't slam', {top: '1180px', fontSize: '64px', color: INK, opacity: 0}, '€ € €');
+  layouts.push(() => { W.forEach(o => centre(o.e)); centre(euro); });
+  s.upd.push(t => {
+    let bg = INK; bgs.forEach(([tk, c]) => { if (t >= tk) bg = c; }); s.layer.style.background = bg;
+    const pre = t < 0.72; w0.style.opacity = pre ? 1 : 0; k0.style.opacity = 0;
+    w0.style.transform = `scale(${lerp(1.08, 1, sp(t, 0, 14, 0.8)).toFixed(3)})`;
+    W.forEach((o, i) => { const next = W[i + 1]; const vis = t >= o.t0 && (!next || t < next.t0); o.e.style.display = vis ? 'block' : 'none'; if (vis) slam(o.e, t, o.t0, 1.7); });
+    pat.style.opacity = t >= 1.44 && t < 2.32 ? 1 : 0; pat.style.transform = `translateX(${(-(t - 1.44) * 140).toFixed(1)}px)`;
+    euro.style.display = t >= 2.32 ? 'block' : 'none'; if (t >= 2.32) slam(euro, t, 2.55, 1.4);
+  });
+}
+
+/* 02 · the question */
+{
+  const s = scene(3.3, 6.25, INK, 'QUESTION');
+  const L = [['Do you', 3.36], ['actually know', 3.76], ['which one', 4.4], ['brings in', 4.88], ['customers?', 5.36]];
+  const ls = L.map(([w, t0], i) => ({e: el(s.wrap, 't slam', {left: '80px', top: px(470 + i * 196), fontSize: i === 4 ? '136px' : '124px', color: i === 4 ? PINK : '#fff', opacity: 0}, w), t0}));
+  s.upd.push(t => ls.forEach(o => { const k = sp(t, o.t0, 20, 0.7); o.e.style.opacity = t < o.t0 ? 0 : 1; o.e.style.transform = `translateX(${((1 - k) * -120).toFixed(1)}px)`; o.e.style.clipPath = `inset(0 ${((1 - easeOut(seg(t, o.t0, o.t0 + 0.18))) * 100).toFixed(1)}% 0 0)`; }));
+}
+
+/* 03 · ten minutes, free */
+{
+  const s = scene(6.25, 9.3, CREAM, 'THE FIX');
+  const kick = el(s.wrap, 't mono', {top: '560px', fontSize: '34px', color: INK}, 'Find out in');
+  const timer = el(s.wrap, 't slam', {top: '640px', fontSize: '300px', color: INK, fontVariantNumeric: 'tabular-nums'}, '00:00');
+  const mins = el(s.wrap, 't mono', {top: '960px', fontSize: '34px', color: INK}, 'minutes');
+  const stamp = el(s.wrap, 't slam', {top: '1120px', fontSize: '150px', color: '#fff', background: PINK, padding: '18px 40px 10px', borderRadius: '24px', opacity: 0}, 'For free');
+  layouts.push(() => { [kick, timer, mins, stamp].forEach(centre); });
+  s.upd.push(t => {
+    const m = Math.floor(10 * easeOut(seg(t, 6.35, 7.6))); timer.textContent = String(m).padStart(2, '0') + ':00';
+    slam(stamp, t, 8.48, 2.0); stamp.style.transform += ' rotate(-5deg)';
+  });
+}
+
+/* step slam helper */
+function stepSlam(s, n, t0, title) {
+  const big = el(s.wrap, 't slam', {top: '560px', fontSize: '560px', color: PINK, letterSpacing: '-0.07em', opacity: 0}, n);
+  const lab = el(s.wrap, 't mono', {top: '520px', fontSize: '36px', color: '#fff', opacity: 0}, 'Step');
+  layouts.push(() => { centre(big); centre(lab); });
+  const tOut = t0 + 0.95;
+  s.upd.push(t => {
+    const vis = t < tOut + 0.25;
+    big.style.display = lab.style.display = vis ? 'block' : 'none';
+    if (!vis) return;
+    slam(big, t, t0, 1.5); lab.style.opacity = t >= t0 ? 1 : 0;
+    const o = ease(seg(t, tOut, tOut + 0.25)); big.style.transform += ` translateY(${(-o * 1400).toFixed(1)}px)`; lab.style.transform = `translateY(${(-o * 1400).toFixed(1)}px)`;
+  });
+  return tOut;
+}
+const heading = (s, txt, t0, top = 250) => { const h = el(s.wrap, 't', {left: '80px', top: px(top), fontSize: '64px', fontWeight: 700, letterSpacing: '-0.035em', opacity: 0}, txt); s.upd.push(t => rise(h, t, t0, 40)); return h; };
+const kicker = (s, txt, t0, top = 200) => { const h = el(s.wrap, 't mono', {left: '82px', top: px(top), fontSize: '26px', color: PINK, opacity: 0}, txt); s.upd.push(t => rise(h, t, t0, 20)); return h; };
+
+/* 04 · step 1: one field */
+{
+  const s = scene(9.3, 16.95, INK, 'STEP 01');
+  const tIn = stepSlam(s, '01', 9.36);
+  kicker(s, 'Step 01', tIn + 0.1); heading(s, 'Add one field<br>to your form.', tIn + 0.15);
+  const ghost1 = el(s.wrap, 'card', {left: '150px', top: '600px', width: '800px', height: '900px', opacity: 0, background: '#111116'});
+  const ghost2 = el(s.wrap, 'card', {left: '170px', top: '630px', width: '760px', height: '900px', opacity: 0, background: '#0F0F14'});
+  const c = el(s.wrap, 'card', {left: '110px', top: '560px', width: '860px', height: '900px', opacity: 0});
+  el(c, 't mono', {left: '44px', top: '40px', fontSize: '22px', color: MUTED}, 'Contact form');
+  const lbl = (txt, y) => el(c, 't', {left: '44px', top: px(y), fontSize: '26px', color: MUTED, fontWeight: 500}, txt);
+  lbl('Name', 100); el(c, 'box', {left: '40px', top: '140px', width: '780px', height: '84px'});
+  lbl('Phone or email', 250); el(c, 'box', {left: '40px', top: '290px', width: '780px', height: '84px'});
+  const q = lbl('How did you hear about us?', 410);
+  const dd = el(c, 'box', {left: '40px', top: '450px', width: '780px', height: '90px', display: 'flex', alignItems: 'center', padding: '0 28px', fontSize: '32px', color: '#fff', justifyContent: 'space-between'}, '<span id="ddv">Choose one</span><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FF4FA3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>');
+  const list = el(c, 'box', {left: '40px', top: '552px', width: '780px', height: '0px', overflow: 'hidden', background: '#1C1C23'});
+  const OPT = ['Instagram', 'Google', 'Flyer', 'A friend'];
+  const opts = OPT.map((o, i) => el(list, 't', {left: '28px', top: px(20 + i * 76), fontSize: '32px', color: '#fff'}, o));
+  const textBox = el(s.wrap, 'card', {left: '110px', top: '1500px', width: '860px', height: '130px', opacity: 0, display: 'flex', alignItems: 'center', gap: '24px', padding: '0 36px', fontSize: '32px', color: MUTED}, '<span style="color:#FF4FA3;font-weight:700;font-size:40px">✕</span><span style="text-decoration:line-through">Free text box: "insta i think"</span>');
+  const ddv = dd.querySelector('#ddv');
+  s.upd.push(t => {
+    [ghost1, ghost2, c].forEach((e, i) => { const k = sp(t, tIn + 0.25 + (2 - i) * 0.05, 14, 0.8); e.style.opacity = clamp(k * 1.4).toFixed(3); e.style.transform = `perspective(1800px) rotateX(${(7 * (1 - k) + 4).toFixed(2)}deg) rotateY(${(-6 + (t - 10) * 0.3).toFixed(2)}deg) translateY(${((1 - k) * 160 + i * -18).toFixed(1)}px)`; });
+    const hk = t >= 12.8; q.style.color = hk ? PINK : MUTED; dd.style.borderColor = hk ? PINK : 'rgba(255,255,255,0.10)';
+    const open = ease(seg(t, 14.5, 14.85)); list.style.height = px(open * 320);
+    opts.forEach((o, i) => { o.style.opacity = clamp(seg(t, 14.6 + i * 0.07, 14.8 + i * 0.07)).toFixed(3); });
+    ddv.textContent = 'Choose one';
+    rise(textBox, t, 15.6, 40);
+  });
+  s.zoom = 0.06;
+}
+
+/* 05 · step 2: one link per channel */
+{
+  const s = scene(16.95, 29.5, INK, 'STEP 02');
+  const tIn = stepSlam(s, '02', 17.065);
+  kicker(s, 'Step 02', tIn + 0.1); heading(s, 'A different link<br>everywhere.', 18.1);
+  const CH = [['Instagram bio', 'instagram', 20.185, 24.9], ['Google profile', 'google', 21.785, 25.35], ['Flyers (QR code)', 'flyer', 23.305, 25.8]];
+  const rows = CH.map(([n, src, t0, tTag], i) => {
+    const r = el(s.wrap, 'card', {left: '80px', top: px(480 + i * 196), width: '920px', height: '170px', borderRadius: '26px', opacity: 0});
+    el(r, 't', {left: '36px', top: '28px', fontSize: '34px', fontWeight: 600}, n);
+    const u = el(r, 't mono', {left: '36px', top: '92px', fontSize: '28px', color: '#C9C9D1', textTransform: 'none', letterSpacing: '0.01em'}, 'yoursite.com');
+    return {r, u, src, t0, tTag};
+  });
+  const panel = el(s.wrap, 'card', {left: '80px', top: '1110px', width: '920px', height: '520px', opacity: 0});
+  el(panel, 't mono', {left: '40px', top: '38px', fontSize: '24px', color: MUTED}, 'Analytics · visits by source');
+  const V = [['instagram', 0.62], ['google', 1.0], ['flyer', 0.34]];
+  const vb = V.map(([n, v], i) => {
+    el(panel, 't mono', {left: '40px', top: px(128 + i * 120), fontSize: '26px', color: '#fff', textTransform: 'none'}, n);
+    el(panel, 't', {left: '260px', top: px(118 + i * 120), width: '600px', height: '56px', borderRadius: '14px', background: '#22222A'});
+    return el(panel, 't', {left: '260px', top: px(118 + i * 120), width: '0px', height: '56px', borderRadius: '14px', background: i === 1 ? PINK : '#5A5A66'});
+  });
+  s.upd.push(t => {
+    rows.forEach(o => {
+      slam(o.r, t, o.t0, 1.25, 30);
+      const tag = '?utm_source=' + o.src, n = Math.floor(tag.length * seg(t, o.tTag, o.tTag + 0.55));
+      o.u.innerHTML = 'yoursite.com<span style="color:#FF4FA3">' + tag.slice(0, n) + '</span>';
+    });
+    rise(panel, t, 26.7, 80);
+    vb.forEach((b, i) => { b.style.width = px(600 * V[i][1] * ease(seg(t, 27.3 + i * 0.25, 28.3 + i * 0.25))); });
+  });
+}
+
+/* 06 · step 3: one row, one inquiry */
+{
+  const s = scene(29.5, 35.95, INK, 'STEP 03');
+  const tIn = stepSlam(s, '03', 29.625);
+  kicker(s, 'Step 03', tIn + 0.1); heading(s, 'Write down where<br>every inquiry came from.', tIn + 0.15);
+  const tb = el(s.wrap, 'card', {left: '80px', top: '500px', width: '920px', height: '1000px', opacity: 0});
+  const COLS = [['Date', 40], ['Name', 260], ['Source', 600]];
+  COLS.forEach(([c, x]) => el(tb, 't mono', {left: px(x), top: '44px', fontSize: '24px', color: MUTED}, c));
+  el(tb, 't', {left: '30px', top: '100px', width: '860px', height: '1.5px', background: 'rgba(255,255,255,0.12)'});
+  const R = [['02 Nov', 'Amra K.', 'Google', 31.3], ['03 Nov', 'Emir D.', 'Instagram', 32.43], ['05 Nov', 'Lejla H.', 'Google', 33.39], ['06 Nov', 'Sara M.', 'Flyer', 34.25], ['08 Nov', 'Marko P.', 'Google', 35.13]];
+  const rows = R.map(([d, n, src, t0], i) => {
+    const r = el(tb, 't', {left: '20px', top: px(124 + i * 150), width: '880px', height: '130px', borderRadius: '18px', opacity: 0});
+    el(r, 't', {left: '20px', top: '42px', fontSize: '32px', color: '#C9C9D1'}, d);
+    el(r, 't', {left: '240px', top: '42px', fontSize: '34px', fontWeight: 600}, n);
+    el(r, 'pill', {left: '578px', top: '34px', background: src === 'Google' ? PINK : '#2A2A33', color: src === 'Google' ? INK : '#fff', fontSize: '28px'}, src);
+    return {r, t0};
+  });
+  s.upd.push(t => {
+    rise(tb, t, tIn + 0.2, 120);
+    rows.forEach(o => { const k = sp(t, o.t0, 20, 0.7); o.r.style.opacity = t < o.t0 ? 0 : 1; o.r.style.transform = `translateX(${((1 - k) * 60).toFixed(1)}px)`; o.r.style.background = `rgba(255,79,163,${(0.18 * Math.exp(-Math.max(0, t - o.t0) * 3)).toFixed(3)})`; });
+  });
+}
+
+/* 07 · after a month */
+{
+  const s = scene(35.95, 41.9, CREAM, 'RESULT');
+  const d30 = el(s.wrap, 't slam', {top: '230px', fontSize: '210px', color: INK}, '30 days');
+  const sub = el(s.wrap, 't mono', {top: '470px', fontSize: '32px', color: INK}, 'later: no more guessing');
+  layouts.push(() => { centre(d30); centre(sub); });
+  const BARS = [['Google', 1.0], ['Instagram', 0.58], ['Flyers', 0.18]];
+  const bars = BARS.map(([n, v], i) => {
+    const x = 120 + i * 300;
+    const track = el(s.wrap, 't', {left: px(x), top: '640px', width: '240px', height: '820px'});
+    const b = el(track, 't', {left: '0px', bottom: '0px', width: '240px', height: '0px', borderRadius: '22px 22px 6px 6px', background: INK});
+    const lab = el(s.wrap, 't', {left: px(x), top: '1490px', width: '240px', textAlign: 'center', fontSize: '36px', fontWeight: 600, color: INK}, n);
+    return {b, v, lab};
+  });
+  const keep = el(s.wrap, 'pill', {left: '120px', top: '580px', width: '240px', textAlign: 'center', background: PINK, color: INK, fontSize: '32px', fontWeight: 700, opacity: 0}, 'KEEP');
+  const tog = el(s.wrap, 't', {left: '650px', top: '1580px', width: '140px', height: '76px', borderRadius: '38px', background: PINK});
+  const knob = el(tog, 't', {left: '70px', top: '6px', width: '64px', height: '64px', borderRadius: '50%', background: '#fff'});
+  const off = el(s.wrap, 't mono', {left: '810px', top: '1598px', fontSize: '32px', color: INK, opacity: 0}, 'Off');
+  s.upd.push(t => {
+    slam(d30, t, 36.17, 1.6); rise(sub, t, 37.29, 20);
+    bars.forEach((o, i) => { o.b.style.height = px(820 * o.v * ease(seg(t, 37.5 + i * 0.15, 38.5 + i * 0.15))); });
+    const kk = t >= 39.0; bars[0].b.style.background = kk ? PINK : INK; popIn(keep, t, 39.0);
+    const sw = ease(seg(t, 41.0, 41.18)); knob.style.left = px(lerp(70, 6, sw)); tog.style.background = sw > 0.5 ? '#B9B6AE' : PINK;
+    tog.style.opacity = clamp(seg(t, 40.3, 40.5)).toFixed(3);
+    bars[2].b.style.background = sw > 0.5 ? '#B9B6AE' : INK; bars[2].lab.style.color = sw > 0.5 ? '#9A978F' : INK;
+    off.style.opacity = sw.toFixed(3);
+  });
+}
+
+/* 08 · CTA */
+{
+  const s = scene(41.9, DUR, PINK, 'FREE SHEET');
+  const l1 = el(s.wrap, 't slam', {top: '300px', fontSize: '170px', color: INK}, 'Comment');
+  const l2 = el(s.wrap, 't slam', {top: '470px', fontSize: '200px', color: PINK, background: INK, padding: '22px 46px 6px', borderRadius: '32px'}, 'Source');
+  const l3 = el(s.wrap, 't', {top: '760px', fontSize: '46px', fontWeight: 600, color: INK, letterSpacing: '-0.02em'}, 'and I\'ll send you the free tracking sheet.');
+  layouts.push(() => [l1, l2, l3].forEach(centre));
+  const sh = el(s.wrap, 'card', {left: '110px', top: '880px', width: '860px', height: '720px', background: '#fff', border: 'none', color: INK, overflow: 'hidden', opacity: 0});
+  const TABS = ['Inquiries', 'Summary', 'Link builder'];
+  const tabs = TABS.map((n, i) => el(sh, 't', {left: px(30 + i * 230), top: '28px', padding: '12px 22px', borderRadius: '14px', fontSize: '26px', fontWeight: 600, background: i === 0 ? '#F1F1F4' : 'transparent', color: '#4A4A52'}, n));
+  const grid = el(sh, 't', {left: '30px', top: '110px', width: '800px', height: '580px', backgroundImage: 'linear-gradient(#E7E7EC 1.5px, transparent 1.5px), linear-gradient(90deg, #E7E7EC 1.5px, transparent 1.5px)', backgroundSize: '200px 72px', border: '1.5px solid #E7E7EC'});
+  const HEAD = ['Date', 'Name', 'Source', 'Value'];
+  HEAD.forEach((h, i) => el(grid, 't', {left: px(16 + i * 200), top: '22px', fontSize: '24px', fontWeight: 700, color: INK}, h));
+  const ROWS = [['02 Nov', 'Amra K.', 'Google'], ['03 Nov', 'Emir D.', 'Instagram'], ['05 Nov', 'Lejla H.', 'Google'], ['06 Nov', 'Sara M.', 'Flyer']];
+  const cells = ROWS.map((r, j) => r.map((v, i) => el(grid, 't', {left: px(16 + i * 200), top: px(94 + j * 72), fontSize: '24px', color: i === 2 ? '#C21F6E' : '#4A4A52', fontWeight: i === 2 ? 600 : 400, opacity: 0}, v)));
+  const brand = el(s.wrap, 't', {top: '1690px', display: 'flex', alignItems: 'center', gap: '14px', opacity: 0},
+    '<svg width="46" height="44" viewBox="175 188 649 622"><polygon fill="#0B0B10" points="192,188 824,188 824,445 700,578 483,578 735,326 432,326"/><polygon fill="#0B0B10" points="298,421 516,421 264,673 567,673 808,810 175,810 175,553"/></svg><span style="font:600 42px Geist;letter-spacing:-.03em;color:#0B0B10">z-one.dev</span>');
+  layouts.push(() => centre(brand));
+  s.upd.push(t => {
+    slam(l1, t, 41.93, 1.8); slam(l2, t, 42.49, 2.2); rise(l3, t, 43.05, 30);
+    const k = sp(t, 43.9, 12, 0.8); sh.style.opacity = clamp(k * 1.4).toFixed(3); sh.style.transform = `perspective(1800px) rotateX(${(10 * (1 - k) + 3).toFixed(2)}deg) translateY(${((1 - k) * 200).toFixed(1)}px)`;
+    cells.forEach((r, j) => r.forEach(c => { c.style.opacity = clamp(seg(t, 44.3 + j * 0.15, 44.5 + j * 0.15)).toFixed(3); }));
+    const lb = t >= 45.13; tabs[2].style.background = lb ? INK : 'transparent'; tabs[2].style.color = lb ? PINK : '#4A4A52'; tabs[2].style.transform = `scale(${(1 + 0.12 * Math.exp(-Math.max(0, t - 45.13) * 8) * (lb ? 1 : 0)).toFixed(3)})`;
+    brand.style.opacity = ease(seg(t, 46.4, 46.9)).toFixed(3);
+  });
+  s.zoom = 0.02;
+}
+
+/* ---------- HUD + grain ---------- */
+const hud = document.getElementById('hud');
+[['left', 'top'], ['right', 'top'], ['left', 'bottom'], ['right', 'bottom']].forEach(([h, v]) => el(hud, 'br', {[h]: '40px', [v]: '40px', ['border' + h[0].toUpperCase() + h.slice(1) + 'Width']: '3px', ['border' + v[0].toUpperCase() + v.slice(1) + 'Width']: '3px'}));
+const hScene = el(hud, 't', {right: '64px', top: '62px'}), hLabel = el(hud, 't', {left: '64px', bottom: '62px'}), hTc = el(hud, 't', {right: '64px', bottom: '62px'});
+el(hud, 't', {left: '64px', top: '62px'}, 'SOURCE TRACKING · 10 MIN');
+const grainEl = document.getElementById('grain'), GR = [];
+for (let g = 0; g < 4; g++) { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'), im = x.createImageData(256, 256), r = rng(100 + g); for (let i = 0; i < im.data.length; i += 4) { const v = r() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } x.putImageData(im, 0, 0); GR.push(`url(${c.toDataURL()})`); }
+
+function seek(T) {
+  const t = clamp(T, 0, DUR);
+  let cur = 0;
+  scenes.forEach((s, i) => {
+    const on = t >= s.a && t < (i === scenes.length - 1 ? DUR + 1 : s.b + 0.001);
+    s.layer.style.display = on ? 'block' : 'none';
+    if (!on) return; cur = i;
+    // entry: wipe up from the bottom (first scene excluded)
+    const w = i === 0 ? 1 : easeOut(seg(t, s.a, s.a + 0.22));
+    s.layer.style.clipPath = w < 1 ? `inset(${((1 - w) * 100).toFixed(2)}% 0 0 0)` : 'none';
+    s.wrap.style.transform = `scale(${(1 + s.zoom * seg(t, s.a, s.b)).toFixed(4)})`;
+    s.upd.forEach(f => f(t));
+  });
+  // keep the previous scene underneath during the wipe
+  scenes.forEach((s, i) => { if (i === cur - 1 && t < scenes[cur].a + 0.22) { s.layer.style.display = 'block'; s.layer.style.clipPath = 'none'; s.upd.forEach(f => f(Math.min(t, s.b))); } });
+  hScene.textContent = `SCENE ${String(cur + 1).padStart(2, '0')} / ${String(scenes.length).padStart(2, '0')}`;
+  hLabel.textContent = scenes[cur].label;
+  const f = Math.floor(t * 30); hTc.innerHTML = `<span style="color:#FF4FA3">●</span> ${String(Math.floor(t / 60)).padStart(2, '0')}:${String(Math.floor(t) % 60).padStart(2, '0')}:${String(f % 30).padStart(2, '0')}`;
+  grainEl.style.backgroundImage = GR[Math.floor(t * 24) % 4];
+}
+
+document.fonts.ready.then(async () => {
+  await Promise.all(['700 150px Geist', '600 40px Geist', '400 30px Geist', "400 30px 'Geist Mono'"].map(f => document.fonts.load(f)));
+  scenes.forEach(s => s.layer.style.display = 'block');
+  layouts.forEach(f => f());
+  window.VIDEO = {w: 1080, h: 1920, duration: DUR};
+  window.seek = seek; seek(0);
+  const $ = id => document.getElementById(id);
+  if (location.search.includes('render')) { $('ctrl').style.display = 'none'; return; }
+  const fit = () => { const k = Math.min(innerWidth / 1080, (innerHeight - 50) / 1920); stage.style.transform = `scale(${k})`; }; fit(); addEventListener('resize', fit);
+  let playing = false, t0 = 0, off = 0; const audio = new Audio('vo.mp3');
+  $('pp').onclick = () => { playing = !playing; if (playing) { t0 = performance.now(); audio.currentTime = off; audio.play(); } else { off += (performance.now() - t0) / 1000; audio.pause(); } };
+  $('scrub').oninput = e => { off = e.target.value / 1000 * DUR; t0 = performance.now(); audio.currentTime = off; };
+  (function loop() { const now = playing ? off + (performance.now() - t0) / 1000 : off; if (now >= DUR) { playing = false; off = 0; audio.pause(); } seek(now); $('tc').textContent = now.toFixed(2); $('scrub').value = (now / DUR) * 1000; requestAnimationFrame(loop); })();
+});
+</script>
+</body>
+</html>

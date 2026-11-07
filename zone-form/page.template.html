@@ -1,0 +1,420 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Contact form fixes</title>
+<style>
+/*FONTS*/
+html, body { margin: 0; background: #0B0C0D; overflow: hidden; }
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0B0C0D; transform-origin: 0 0; font-family: Geist, sans-serif; }
+#persp { position: absolute; inset: 0; perspective: 2200px; perspective-origin: 50% 50%; }
+#tilt { position: absolute; inset: 0; transform-style: preserve-3d; }
+#cam { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+#grid { position: absolute; left: -3000px; top: -3000px; width: 9000px; height: 13500px;
+  background-image: radial-gradient(circle, #24262A 2.2px, transparent 2.6px); background-size: 48px 48px; }
+.card { position: absolute; border-radius: 28px; background: linear-gradient(180deg, #17191C, #121416); border: 1.5px solid rgba(255,255,255,0.09);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.55); color: #EDEDEB; box-sizing: border-box; }
+.mono { font-family: 'Geist Mono', monospace; letter-spacing: 0.06em; color: #7D8186; white-space: nowrap; }
+.t { position: absolute; white-space: nowrap; }
+.box { position: absolute; border-radius: 16px; background: #0E1012; border: 1.5px solid rgba(255,255,255,0.10); box-sizing: border-box; }
+.btn { position: absolute; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 34px; box-sizing: border-box; }
+.chip { position: absolute; border-radius: 999px; padding: 10px 24px; font-size: 28px; font-weight: 500; white-space: nowrap; box-sizing: border-box; }
+#hero { position: absolute; left: 0; top: 0; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #FFFFFF 55%, #FFD3EA 100%);
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.6), 0 0 26px rgba(255,79,163,0.85), 0 0 70px rgba(255,79,163,0.45); }
+#halo { position: absolute; left: 0; top: 0; width: 240px; height: 240px; margin: -120px 0 0 -120px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,79,163,0.35) 0%, rgba(255,79,163,0.12) 35%, rgba(255,79,163,0) 70%); }
+#shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(11,12,13,0.86) 0%, rgba(11,12,13,0.95) 70%); opacity: 0; }
+#cta { position: absolute; inset: 0; opacity: 0; color: #EDEDEB; }
+#vign { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%); }
+#controls { position: fixed; left: 10px; bottom: 10px; display: flex; gap: 8px; align-items: center; font: 13px sans-serif; color: #ccc; z-index: 9; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="persp"><div id="tilt"><div id="cam"><div id="grid"></div><svg id="trail" style="position:absolute;left:0;top:0;overflow:visible" width="1" height="1"><polyline id="trailLine" fill="none" stroke="#FF4FA3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 16" opacity="0.55"/></svg><div id="world"></div><div id="halo"></div><div id="hero"></div></div></div></div>
+  <div id="shade"></div>
+  <div id="cta"></div>
+  <div id="sHalo" style="position:absolute;left:0;top:0;width:220px;height:220px;margin:-110px 0 0 -110px;border-radius:50%;background:radial-gradient(circle, rgba(255,79,163,0.45) 0%, rgba(255,79,163,0) 70%);opacity:0"></div>
+  <div id="sHero" style="position:absolute;left:0;top:0;border-radius:50%;background:#fff;opacity:0"></div>
+  <div id="vign"></div>
+</div>
+<div id="controls"><button id="pp">play</button><input id="scrub" type="range" min="0" max="1000" value="0" style="width:400px"><span id="tc"></span></div>
+<script>
+/* "Your contact form is losing you customers" · one-take value explainer · 9:16 · VO-led, SFX only.
+ * time    VO                                         on screen                                        sound
+ *  0.00   "Most contact forms lose people…"          ball rolls toward Send, stops short             roll ticks
+ *  3.30   "…before they ever hit send."              ball drops away from the button                 whoosh
+ *  4.24   "five reasons"                             ball hops 1–5, each lights                      rising ticks ×5
+ *  7.50   "One. Too many fields."                    lands on a 9-field form, hops down, slower      thuds, falling pitch
+ * 10.96   "…a reason to quit."                       "Closed the tab" chip                           soft impact
+ * 11.00   "Name, contact, message."                  extra fields vanish, 3 left, ball taps each     pops ×3
+ * 14.60   "That's enough to start."                  ball presses Send, fills                        click
+ * 15.60   "Two. No confirmation."                    hops to form 2; 18.35 presses Send…             whoosh · click
+ * 19.10   "…nothing happens. Did it work?"           button resets, "?" chip                         blip
+ * 22.80   "…call someone else."                      "Other garage · Calling" card, ball goes there   whoosh · ring
+ * 24.10   "Three. An inbox nobody checks."           ball drops into Gmail / shared / spam           taps ×3
+ * 30.80   "The lead is gone…"                        ball greys out in spam                          low thud
+ * 33.40   "Four. Only one way to reach you."         ball relights, lands on "Message"              whoosh
+ * 37.67   "…call… WhatsApp"                          Call and WhatsApp buttons appear, ball taps     plucks ×2
+ * 41.67   "Five. No reply the same day."             two lanes; ball races "You" lane               whoosh · roll
+ * 45.19   "…beats price"                             "€10 cheaper" on the other lane                 tick
+ * 49.03   "…the one they book."                      ball lands on "Booked"                          ding
+ * 49.90   "Fix those five…"                          launch + pull-out: the whole course, ✓ FIXED ×5 riser · pops
+ * 54.30   "Comment FORM…"                            ball flies into the FORM pill; checklist card   impact · pops
+ */
+function spring(t, w = 14, z = 0.82) { if (t <= 0) return 0; if (z >= 1) return 1 - Math.exp(-w * t) * (1 + w * t); const wd = w * Math.sqrt(1 - z * z); return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t)); }
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => (x = clamp(x), x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const lerp = (a, b, k) => a + (b - a) * k;
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const PINK = '#FF4FA3', INK = '#EDEDEB', MUTED = '#7D8186', GREEN = '#3FBF86', LINEC = 'rgba(255,255,255,0.10)';
+const DUR = 61.0;
+const sp = (t, t0, w = 16, z = 0.75) => spring(t - t0, w, z);
+const pop = (e, k, d = 0) => { e.style.opacity = clamp(k * 1.6).toFixed(3); e.style.transform = `translateY(${((1 - k) * d).toFixed(1)}px) scale(${(0.7 + 0.3 * k).toFixed(3)})`; };
+
+// ---------- world layout ----------
+const H = {x: 150, y: 200, w: 900, h: 640};      // hook form
+const N = {x: 1300, y: 1050, w: 900, h: 330};    // five reasons
+const S1 = {x: 150, y: 1550, w: 900, h: 1160};   // 01 too many fields
+const S2 = {x: 1300, y: 2850, w: 900, h: 760};   // 02 no confirmation
+const CP = {x: 330, y: 3260, w: 640, h: 240};    // competitor call
+const S3 = {x: 150, y: 3850, w: 900, h: 860};    // 03 inbox nobody checks
+const S4 = {x: 1300, y: 4950, w: 900, h: 720};   // 04 one way to reach you
+const S5 = {x: 150, y: 5950, w: 900, h: 820};    // 05 same-day reply
+const world = document.getElementById('world');
+function el(parent, cls, css, html = '') { const d = document.createElement('div'); if (cls) d.className = cls; Object.assign(d.style, css); d.innerHTML = html; parent.appendChild(d); return d; }
+const px = v => v + 'px';
+function card(S, kicker, title) {
+  const c = el(world, 'card', {left: px(S.x), top: px(S.y), width: px(S.w), height: px(S.h)});
+  el(c, 'mono t', {left: '44px', top: '38px', fontSize: '24px', color: kicker.startsWith('0') ? PINK : MUTED}, kicker);
+  el(c, 't', {left: '44px', top: '76px', fontSize: '46px', fontWeight: 600, letterSpacing: '-0.02em'}, title);
+  return c;
+}
+const fixedChip = c => el(c, 'chip', {right: '36px', top: '34px', background: GREEN, color: '#0B0C0D', fontWeight: 700, fontSize: '30px', opacity: 0}, '✓ FIXED');
+const field = (c, label, top, h = 76, val = '') => {
+  const b = el(c, 'box', {left: '40px', top: px(top), width: '820px', height: px(h)});
+  const l = el(b, 't', {left: '26px', top: px(h > 90 ? 22 : 20), fontSize: '32px', color: val ? INK : '#5A5E63'}, val || label);
+  return {b, l};
+};
+const ICON = {
+  msg: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+  call: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+  chat: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg>',
+  mail: '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+};
+
+// ---------- H: hook ----------
+const cH = card(H, 'WEBSITE · CONTACT FORM', 'Contact us');
+field(cH, 'Name', 170); field(cH, 'Email', 266); field(cH, 'Message', 362, 100);
+const floorH = el(cH, 't', {left: '40px', top: '574px', width: '540px', height: '4px', borderRadius: '2px', background: '#24272B'});
+const sendH = el(cH, 'btn', {left: '620px', top: '500px', width: '240px', height: '90px', border: '2px solid ' + PINK, color: PINK}, 'Send');
+const neverH = el(cH, 'mono t', {left: '620px', top: '602px', fontSize: '20px', opacity: 0}, 'NEVER PRESSED');
+
+// ---------- N: five reasons ----------
+const cN = card(N, 'WHY FORMS LOSE PEOPLE', '5 reasons');
+const nDots = [0, 1, 2, 3, 4].map(i => el(cN, 'btn', {left: px(60 + i * 160), top: px(190), width: '100px', height: '100px', borderRadius: '50%', border: '2px solid #2A2D31', color: MUTED, fontSize: '38px'}, String(i + 1)));
+const N_T = [4.24, 4.56, 5.12, 5.44, 5.84];
+
+// ---------- S1: too many fields ----------
+const c1 = card(S1, '01 · TOO MANY FIELDS', 'Request a quote');
+const FIELDS = ['Name', 'Surname', 'Email', 'Phone', 'Company', 'Street address', 'City', 'How did you find us?', 'Message'];
+const KEEP = {0: 0, 2: 1, 8: 2}, KEEP_T = {0: 11.68, 2: 12.4, 8: 13.28};
+const f1 = FIELDS.map((f, i) => field(c1, f, 170 + i * 98));
+const send1 = el(c1, 'btn', {left: '620px', top: '1052px', width: '240px', height: '84px', border: '2px solid ' + PINK, color: PINK}, 'Send');
+const quit1 = el(c1, 'chip', {left: '420px', top: px(170 + 5 * 98 + 6), background: '#2A1620', color: PINK, border: '1.5px solid ' + PINK, opacity: 0}, '✕ Closed the tab');
+const fix1 = fixedChip(c1);
+const F1_Y = (i, t) => { const k = ease(seg(t, 11.25, 12.05)); return i in KEEP ? lerp(170 + i * 98, 170 + KEEP[i] * 98, k) : 170 + i * 98; };
+const SEND1_Y = t => lerp(1052, 560, ease(seg(t, 11.3, 12.1)));
+
+// ---------- S2: no confirmation ----------
+const c2 = card(S2, '02 · NO CONFIRMATION', 'Contact us');
+field(c2, '', 170, 76, 'Amra Kovač'); field(c2, '', 266, 120, 'Winter tyres this Saturday?');
+const send2 = el(c2, 'btn', {left: '620px', top: '470px', width: '240px', height: '90px', border: '2px solid ' + PINK, color: PINK}, 'Send');
+const q2 = el(c2, 'chip', {left: '40px', top: '612px', border: '1.5px solid #3A3D42', color: INK, fontSize: '32px', opacity: 0}, '?&nbsp; Did it work?');
+const ok2 = el(c2, 'chip', {left: '40px', top: '612px', background: 'rgba(63,191,134,0.16)', border: '1.5px solid ' + GREEN, color: INK, fontSize: '30px', opacity: 0}, '✓ Got it. We\'ll reply today.');
+const fix2 = fixedChip(c2);
+const cCP = el(world, 'card', {left: px(CP.x), top: px(CP.y), width: px(CP.w), height: px(CP.h), opacity: 0});
+el(cCP, 'btn', {left: '36px', top: '60px', width: '120px', height: '120px', borderRadius: '50%', background: 'rgba(63,191,134,0.14)', color: GREEN}, ICON.call);
+el(cCP, 't', {left: '186px', top: '66px', fontSize: '42px', fontWeight: 600}, 'Other garage');
+const cpTime = el(cCP, 'mono t', {left: '188px', top: '128px', fontSize: '26px', color: GREEN}, 'CALLING…');
+
+// ---------- S3: inbox nobody checks ----------
+const c3 = card(S3, '03 · INBOX NOBODY CHECKS', 'Where the form sends it');
+const TILES = [['info.cityauto@gmail.com', 'Last opened 3 weeks ago'], ['office@ (shared)', 'Everyone thinks someone else replied'], ['Spam', 'Filtered automatically']];
+const tiles = TILES.map(([a, b], i) => {
+  const tb = el(c3, 'box', {left: '40px', top: px(170 + i * 220), width: '820px', height: '190px'});
+  el(tb, 'btn', {left: '26px', top: '50px', width: '90px', height: '90px', borderRadius: '20px', background: '#191B1E', color: MUTED}, ICON.mail);
+  el(tb, 't', {left: '146px', top: '46px', fontSize: '34px', fontWeight: 600, color: INK}, a);
+  el(tb, 't', {left: '146px', top: '98px', fontSize: '26px', color: MUTED}, b);
+  return tb;
+});
+const unread3 = el(c3, 'chip', {right: '140px', top: px(170 + 440 + 70), background: PINK, color: '#0B0C0D', fontWeight: 700, opacity: 0}, '1 unread');
+const fix3 = fixedChip(c3);
+const T3 = [27.8, 28.75, 29.8];
+
+// ---------- S4: one way to reach you ----------
+const c4 = card(S4, '04 · ONLY ONE WAY TO REACH YOU', 'Get in touch');
+const OPTS = [['msg', 'Send a message', 34.0], ['call', 'Call us', 37.7], ['chat', 'WhatsApp', 38.85]];
+const opts = OPTS.map(([ic, s, tk], i) => {
+  const b = el(c4, 'btn', {left: '40px', top: px(180 + i * 160), width: '820px', height: '130px', border: '2px solid #2A2D31', color: INK, justifyContent: 'flex-start', gap: '26px', padding: '0 34px', fontSize: '38px'}, `<span style="color:${PINK};display:flex">${ICON[ic]}</span>${s}`);
+  return {b, tk};
+});
+const fix4 = fixedChip(c4);
+
+// ---------- S5: same-day reply ----------
+const c5 = card(S5, '05 · NO REPLY THE SAME DAY', 'One inquiry, two garages');
+const LANE_A = 300, LANE_B = 600, TX0 = 60, TX1 = 840;
+el(c5, 't', {left: '60px', top: px(LANE_A - 82), fontSize: '32px', fontWeight: 600}, 'You');
+el(c5, 't', {left: '60px', top: px(LANE_B - 82), fontSize: '32px', fontWeight: 600, color: MUTED}, 'Other garage');
+const price5 = el(c5, 'chip', {left: '290px', top: px(LANE_B - 92), border: '1.5px solid #3A3D42', color: INK, opacity: 0}, '€10 cheaper');
+[LANE_A, LANE_B].forEach(y => el(c5, 't', {left: px(TX0), top: px(y - 5), width: px(TX1 - TX0), height: '10px', borderRadius: '5px', background: '#24272B'}));
+const fillA = el(c5, 't', {left: px(TX0), top: px(LANE_A - 5), width: '0px', height: '10px', borderRadius: '5px', background: PINK});
+const fillB = el(c5, 't', {left: px(TX0), top: px(LANE_B - 5), width: '0px', height: '10px', borderRadius: '5px', background: '#4A4E54'});
+el(c5, 'mono t', {left: px(TX0), top: px(LANE_A + 26), fontSize: '22px'}, 'INQUIRY 09:12');
+el(c5, 'mono t', {left: px(TX0), top: px(LANE_B + 26), fontSize: '22px'}, 'INQUIRY 09:12');
+const repA = el(c5, 'mono t', {right: '60px', top: px(LANE_A - 70), fontSize: '24px', color: PINK, opacity: 0}, 'REPLIED 09:31');
+const repB = el(c5, 'mono t', {right: '60px', top: px(LANE_B + 26), fontSize: '22px'}, 'REPLIES TOMORROW');
+const booked5 = el(c5, 'chip', {left: '600px', top: px(LANE_A + 70), border: '2px solid ' + PINK, color: PINK, fontWeight: 700, fontSize: '32px', opacity: 0}, 'Booked ✓');
+const late5 = el(c5, 'chip', {left: '600px', top: px(LANE_B + 70), border: '1.5px solid #3A3D42', color: MUTED, opacity: 0}, 'Too late');
+const fix5 = fixedChip(c5);
+
+// ---------- hero path ----------
+const G = 5200;
+const segs = [], contacts = [];
+let cur = null;
+function at(t, x, y) { cur = {t, x, y}; }
+function hold(t1) { const c = cur; segs.push({t0: c.t, t1, f: () => ({x: c.x, y: c.y})}); cur = {...c, t: t1}; }
+function hop(t1, x1, y1, contact = true) {
+  const c = cur, T = t1 - c.t, vy = (y1 - c.y - 0.5 * G * T * T) / T;
+  segs.push({t0: c.t, t1, f: t => { const k = t - c.t; return {x: lerp(c.x, x1, k / T), y: c.y + vy * k + 0.5 * G * k * k}; }});
+  cur = {t: t1, x: x1, y: y1}; if (contact) contacts.push(t1);
+}
+function roll(t1, x1, y1 = cur.y, e = ease) { const c = cur; segs.push({t0: c.t, t1, f: t => ({x: lerp(c.x, x1, e(seg(t, c.t, t1))), y: lerp(c.y, y1, e(seg(t, c.t, t1)))})}); cur = {t: t1, x: x1, y: y1}; }
+function fn(t1, f) { const c = cur; segs.push({t0: c.t, t1, f}); const e = f(t1); cur = {t: t1, x: e.x, y: e.y}; }
+
+const H_FLOOR = H.y + 574 - 30;
+at(0, H.x + 80, H_FLOOR);
+hold(0.25);
+roll(2.7, H.x + 545, H_FLOOR, x => 1 - Math.pow(1 - clamp(x), 2.4));   // rolls toward Send, slows, stops short
+hold(3.25);
+hop(3.95, N.x + 110, N.y + 190 - 30, false);                               // drops away
+N_T.forEach((tn, i) => { if (i === 0) { hold(tn - 0.02); } hop(tn, N.x + 110 + i * 160, N.y + 190 - 30); });
+hold(6.75);
+const F1X = S1.x + 790;
+hop(7.5, F1X, S1.y + 170 + 38);
+[8.1, 8.68, 9.3, 9.98, 10.75].forEach((tk, i) => hop(tk, F1X, S1.y + 170 + (i + 1) * 98 + 38));   // heavier with every box
+hold(11.2);
+hop(11.68, F1X, S1.y + 170 + 38);
+hop(12.4, F1X, S1.y + 268 + 38);
+hop(13.28, F1X, S1.y + 366 + 60);
+hold(14.2);
+hop(14.62, S1.x + 740, S1.y + 560 - 30);                                   // presses the new Send
+hold(15.75);
+hop(16.75, S2.x + 740, S2.y + 470 - 30);                                   // to form 2
+hold(18.05);
+hop(18.35, S2.x + 740, S2.y + 470 - 30);                                   // presses Send
+hold(19.2);
+hop(19.55, S2.x + 740, S2.y + 470 - 30);                                   // presses again… nothing
+hold(22.75);
+hop(23.35, CP.x + CP.w - 90, CP.y - 30);                                   // leaves for the other garage
+hold(24.3);
+hop(25.25, S3.x + 790, S3.y + 170 - 30);
+hold(27.4);
+hop(T3[0], S3.x + 790, S3.y + 170 + 95);
+T3.slice(1).forEach((tk, i) => hop(tk, S3.x + 790, S3.y + 170 + (i + 1) * 220 + 95));
+hold(33.45);
+hop(34.45, S4.x + 790, S4.y + 180 - 30);
+hold(36.85);
+hop(37.11, S4.x + 790, S4.y + 180 - 30);
+hop(38.31, S4.x + 790, S4.y + 340 - 30);
+hop(39.19, S4.x + 790, S4.y + 500 - 30);
+hold(41.85);
+hop(42.7, S5.x + TX0 + 30, S5.y + LANE_A - 35);
+hold(44.4);
+roll(46.4, S5.x + TX1 - 20, S5.y + LANE_A - 35);
+hold(48.65);
+hop(49.03, S5.x + 720, S5.y + LANE_A + 70 - 30);
+hold(49.9);
+const L0 = {x: cur.x, y: cur.y}, LC = {x: 2900, y: 2600}, L1 = {x: 760, y: 900};
+const WARP = (() => { const n = 400, a = [0]; for (let i = 1; i <= n; i++) { const u = i / n; a.push(a[i - 1] + 1 / (1 - 0.8 * Math.pow(Math.sin(Math.PI * u), 0.6))); } return a.map(v => v / a[n]); })();
+const warp = k => { const n = WARP.length - 1; let lo = 0, hi = n; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (WARP[m] < k) lo = m; else hi = m; } const f = (k - WARP[lo]) / (WARP[hi] - WARP[lo] || 1); return (lo + f) / n; };
+const LAUNCH_T0 = 49.9, LAUNCH_T1 = 54.3;
+fn(LAUNCH_T1, t => { const u = warp(seg(t, LAUNCH_T0, LAUNCH_T1)); const a = (1 - u) * (1 - u), b = 2 * u * (1 - u), c = u * u; return {x: a * L0.x + b * LC.x + c * L1.x, y: a * L0.y + b * LC.y + c * L1.y}; });
+function heroAt(t) { for (const s of segs) if (t <= s.t1) return s.f(Math.max(t, s.t0)); return segs[segs.length - 1].f(segs[segs.length - 1].t1); }
+
+// ---------- camera (baked) ----------
+const ctr = (S, dy = 0) => ({x: S.x + S.w / 2, y: S.y + S.h / 2 + dy});
+const PH = [
+  [0, 3.3, ctr(H, 60), 1.0, 0.85], [3.3, 4.2, ctr(N), 0.85, 0.2], [4.2, 6.7, ctr(N, -40), 1.08, 0.8],
+  [6.7, 7.5, {x: S1.x + 450, y: S1.y + 400}, 0.85, 0.2], [7.5, 11.2, ctr(S1, 20), 0.98, 0.75], [11.2, 15.7, {x: S1.x + 450, y: S1.y + 400}, 1.05, 0.8],
+  [15.7, 16.75, ctr(S2), 0.82, 0.2], [16.75, 22.6, ctr(S2, 40), 1.05, 0.85], [22.6, 23.4, {x: 1100, y: 3330}, 0.8, 0.4], [23.4, 24.3, ctr(CP, -40), 1.0, 0.6],
+  [24.3, 25.25, ctr(S3), 0.85, 0.2], [25.25, 33.45, ctr(S3, 20), 1.0, 0.8], [33.45, 34.45, ctr(S4), 0.85, 0.2], [34.45, 41.85, ctr(S4, 40), 1.05, 0.85],
+  [41.85, 42.7, ctr(S5), 0.85, 0.2], [42.7, 99, ctr(S5, 40), 1.05, 0.85],
+];
+const phase = t => PH.find(p => t >= p[0] && t < p[1]) || PH[PH.length - 1];
+const CAM = (() => {
+  const dt = 1 / 240, n = Math.ceil(DUR / dt) + 2, out = new Float32Array(n * 3);
+  const tgt = t => { const p = phase(t), h = heroAt(t + 0.15), w = p[4]; return [lerp(h.x, p[2].x, w), lerp(h.y, p[2].y, w), p[3]]; };
+  let [x, y, z] = [ctr(H, 60).x, ctr(H, 60).y, 1.0], vx = 0, vy = 0, vz = 0; const W = 6;
+  for (let i = 0; i < n; i++) {
+    const t = i * dt, [tx, ty, tz] = tgt(t);
+    vx += (W * W * (tx - x) - 2 * W * vx) * dt; x += vx * dt;
+    vy += (W * W * (ty - y) - 2 * W * vy) * dt; y += vy * dt;
+    vz += (W * W * (tz - z) - 2 * W * vz) * dt; z += vz * dt;
+    out[i * 3] = x; out[i * 3 + 1] = y; out[i * 3 + 2] = z;
+  }
+  return t => { const f = clamp(t, 0, DUR) / dt, i = Math.floor(f), k = f - i, j = Math.min(i + 1, n - 1); return [lerp(out[i * 3], out[j * 3], k), lerp(out[i * 3 + 1], out[j * 3 + 1], k), lerp(out[i * 3 + 2], out[j * 3 + 2], k)]; };
+})();
+const REVEAL = {x: 1180, y: 3480, z: 0.265};
+const revealK = t => ease(seg(t, 49.95, 51.3));
+const tiltDeg = t => 20 * ease(seg(t, 49.95, 50.9)) * (1 - ease(seg(t, 53.6, 54.3)));
+function camAt(t) { const [x, y, z] = CAM(t), r = revealK(t); return {x: lerp(x, REVEAL.x, r), y: lerp(y, REVEAL.y, r), z: Math.exp(lerp(Math.log(z), Math.log(REVEAL.z), r))}; }
+const toScreen = (p, c) => ({x: 540 + (p.x - c.x) * c.z, y: 960 + (p.y - c.y) * c.z});
+
+// ---------- trail ----------
+const TRAIL = []; for (let t = 0.3; t <= LAUNCH_T1; t += 1 / 30) { const p = heroAt(t); TRAIL.push([t, p.x, p.y]); }
+const trailLine = document.getElementById('trailLine');
+
+// ---------- CTA (screen space) ----------
+const cta = document.getElementById('cta');
+const ctaL1 = el(cta, 't', {top: '430px', fontSize: '104px', fontWeight: 600, letterSpacing: '-0.04em'}, 'Comment ');
+const formPill = el(cta, 't', {top: '424px', fontSize: '104px', fontWeight: 700, letterSpacing: '-0.03em', padding: '0 34px', borderRadius: '30px', border: '4px solid ' + PINK, color: PINK, boxSizing: 'border-box', lineHeight: '1.18'}, 'FORM');
+const ctaL2 = el(cta, 't', {top: '600px', fontSize: '40px', color: MUTED, width: '1080px', textAlign: 'center', left: '0px'}, 'and I\'ll send you my');
+const ctaL3 = el(cta, 't', {top: '652px', fontSize: '46px', fontWeight: 600, width: '1080px', textAlign: 'center', left: '0px'}, '12-point contact form checklist.');
+const chk = el(cta, 'card', {left: '120px', top: '790px', width: '840px', height: '800px'});
+el(chk, 'mono t', {left: '44px', top: '40px', fontSize: '22px'}, 'PDF · 12 POINTS');
+el(chk, 't', {left: '44px', top: '76px', fontSize: '44px', fontWeight: 600, letterSpacing: '-0.02em'}, 'Contact form checklist');
+const POINTS = ['3 fields to start', 'Clear confirmation', 'Copy to the customer', 'An inbox you check', 'Not in spam', 'Call + WhatsApp too', 'Reply the same day', 'Works on a phone', 'A clear button', 'No captcha walls', '"How did you find us?"', 'Test it monthly'];
+const pts = POINTS.map((s, i) => el(chk, 't', {left: px(44 + (i % 2) * 400), top: px(170 + Math.floor(i / 2) * 96), fontSize: '28px', color: INK, display: 'flex', alignItems: 'center', gap: '16px', opacity: 0},
+  `<span style="width:40px;height:40px;border-radius:12px;background:rgba(255,79,163,0.16);display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF4FA3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>${s}`));
+const brand = el(cta, 't', {top: '1660px', display: 'flex', alignItems: 'center', gap: '14px', opacity: 0},
+  '<svg width="46" height="44" viewBox="175 188 649 622"><polygon fill="#FF4FA3" points="192,188 824,188 824,445 700,578 483,578 735,326 432,326"/><polygon fill="#FF4FA3" points="298,421 516,421 264,673 567,673 808,810 175,810 175,553"/></svg><span style="font:600 42px Geist;letter-spacing:-.03em;color:#EDEDEB">z-one<span style="color:#FF4FA3">.</span>dev</span>');
+let PILL = {x: 700, y: 490, r: 26};
+function layoutCTA() {
+  const w1 = ctaL1.offsetWidth, w2 = formPill.offsetWidth, l = 540 - (w1 + w2) / 2;
+  ctaL1.style.left = px(l); formPill.style.left = px(l + w1);
+  PILL = {x: l + w1 + w2 / 2, y: 424 + formPill.offsetHeight / 2, r: 26};
+  brand.style.left = px(540 - brand.offsetWidth / 2);
+}
+
+// ---------- seek ----------
+const $ = id => document.getElementById(id);
+const cam = $('cam'), tilt = $('tilt'), hero = $('hero'), halo = $('halo'), shade = $('shade'), sHero = $('sHero'), sHalo = $('sHalo');
+function squash(t) { let d = 0; for (const c of contacts) { const k = t - c; if (k >= 0 && k < 0.45) d += Math.exp(-k * 14) * Math.cos(k * 34); } return d; }
+const press = (b, t, tp, keep = true, until = 99) => {
+  const on = t >= tp && t < until, dip = t >= tp ? Math.exp(-(t - tp) * 12) : 0;
+  b.style.background = on ? PINK : 'transparent'; b.style.color = on ? '#0B0C0D' : PINK;
+  b.style.transform = `translateY(${(dip * 10).toFixed(1)}px) scale(${(1 - dip * 0.05).toFixed(3)})`;
+};
+const near = (t, tk, d = 0.35) => t >= tk && t < tk + d ? Math.exp(-(t - tk) * 8) : 0;
+function seek(T) {
+  const t = clamp(T, 0, DUR);
+  const c = camAt(t);
+  cam.style.transform = `translate(540px, 960px) scale(${c.z}) translate(${-c.x}px, ${-c.y}px)`;
+  tilt.style.transform = `rotateX(${tiltDeg(t)}deg)`;
+  // hero
+  const appear = spring(t - 0.05, 16, 0.6);
+  const p = heroAt(t), p2 = heroAt(t + 1 / 120), vx = (p2.x - p.x) * 120, vy = (p2.y - p.y) * 120, spd = Math.hypot(vx, vy);
+  const sq = squash(t), st = Math.min(0.15, spd / 9000) * (sq > 0.05 ? 0 : 1), ang = Math.atan2(vy, vx);
+  const big = lerp(1, 3.0, ease(seg(t, 49.95, 50.7)));
+  const dead = ease(seg(t, 30.9, 31.9)) * (1 - ease(seg(t, 33.2, 33.5)));   // the lost lead greys out
+  const worldHero = t < LAUNCH_T1;
+  hero.style.opacity = worldHero ? (1 - 0.65 * dead).toFixed(3) : 0;
+  hero.style.filter = dead > 0.01 ? `grayscale(${dead.toFixed(2)})` : 'none';
+  halo.style.opacity = worldHero ? ((0.6 + 0.4 * ease(seg(t, 49.95, 50.7))) * (1 - dead)).toFixed(3) : 0;
+  const s0 = appear * big * (1 - 0.3 * dead);
+  hero.style.transform = `translate(${p.x}px, ${p.y}px) rotate(${ang}rad) scale(${(1 + st) * s0 * (1 + 0.22 * sq)}, ${(1 - st * 0.6) * s0 * (1 - 0.22 * sq)}) rotate(${-ang}rad)`;
+  halo.style.transform = `translate(${p.x}px, ${p.y}px) scale(${appear * big})`;
+  let ptsS = ''; for (const [tt, x, y] of TRAIL) { if (tt > t) break; ptsS += x.toFixed(0) + ',' + y.toFixed(0) + ' '; }
+  trailLine.setAttribute('points', ptsS); trailLine.style.opacity = (0.22 + 0.6 * revealK(t)).toFixed(3);
+
+  // H
+  neverH.style.opacity = ease(seg(t, 2.9, 3.3)).toFixed(3);
+  sendH.style.borderStyle = t > 2.9 ? 'dashed' : 'solid';
+  // N
+  nDots.forEach((d, i) => { const on = t >= N_T[i]; d.style.background = on ? PINK : 'transparent'; d.style.color = on ? '#0B0C0D' : MUTED; d.style.borderColor = on ? PINK : '#2A2D31'; d.style.transform = `translateY(${(near(t, N_T[i]) * 10).toFixed(1)}px)`; });
+  // S1
+  const gone = ease(seg(t, 10.95, 11.45));
+  f1.forEach((f, i) => {
+    const y = F1_Y(i, t), keep = i in KEEP;
+    f.b.style.top = px(y);
+    if (!keep) { f.b.style.opacity = (1 - gone).toFixed(3); f.b.style.transform = `translateX(${(gone * 60).toFixed(1)}px)`; }
+    else {
+      if (i === 8) f.b.style.height = px(lerp(76, 150, ease(seg(t, 11.3, 12.1))));
+      if (i === 2) f.l.textContent = t > 11.5 ? 'Phone or email' : 'Email';
+      const hit = t >= KEEP_T[i] && t < 15.5; f.b.style.borderColor = hit ? PINK : LINEC; f.b.style.background = hit ? 'rgba(255,79,163,0.08)' : '#0E1012';
+    }
+  });
+  const tOn = [8.1, 8.68, 9.3, 9.98, 10.75];
+  tOn.forEach((tk, j) => { const f = f1[j + 1]; f.b.style.marginTop = px(near(t, tk) * 8); });
+  send1.style.top = px(SEND1_Y(t));
+  press(send1, t, 14.62);
+  c1.style.height = px(lerp(1160, 690, ease(seg(t, 11.3, 12.1))));
+  pop(quit1, sp(t, 10.9, 16, 0.7)); quit1.style.opacity = (clamp(sp(t, 10.9, 16, 0.7) * 1.6) * (1 - ease(seg(t, 11.3, 11.7)))).toFixed(3);
+  // S2
+  press(send2, t, 18.35, true, 18.85);
+  if (t >= 19.55 && t < 19.9) press(send2, t, 19.55, true, 19.85);
+  pop(q2, sp(t, 20.55) * (1 - ease(seg(t, 50.3, 50.6))));
+  pop(ok2, sp(t, 50.6, 16, 0.8));
+  const cp = sp(t, 22.45, 14, 0.85); cCP.style.opacity = clamp(cp * 1.4).toFixed(3); cCP.style.transform = `translateX(${((1 - cp) * -50).toFixed(1)}px)`;
+  cpTime.textContent = t < 23.4 ? 'CALLING…' : 'CONNECTED · 00:0' + Math.min(9, Math.floor((t - 23.4) * 1.6));
+  // S3
+  tiles.forEach((tb, i) => { const hit = t >= T3[i] && t < T3[i] + 0.9; tb.style.borderColor = hit ? PINK : LINEC; tb.style.opacity = t > 30.9 && i < 2 ? (1 - 0.5 * ease(seg(t, 30.9, 31.6))).toFixed(3) : 1; tb.style.marginTop = px(near(t, T3[i]) * 8); });
+  pop(unread3, sp(t, 31.4));
+  // S4
+  opts.forEach((o, i) => {
+    const k = i === 0 ? 1 : sp(t, o.tk, 15, 0.7); o.b.style.opacity = clamp(k * 1.5).toFixed(3);
+    const tap = [37.11, 38.31, 39.19][i]; const glow = t >= 40.6;
+    o.b.style.transform = `scale(${(i === 0 ? 1 : 0.8 + 0.2 * k).toFixed(3)}) translateY(${(near(t, tap) * 8).toFixed(1)}px)`;
+    o.b.style.borderColor = glow || (t >= tap && t < tap + 0.6) ? PINK : '#2A2D31';
+    o.b.style.background = glow ? 'rgba(255,79,163,0.08)' : 'transparent';
+  });
+  // S5
+  const hx = t >= 44.4 ? clamp(heroAt(Math.min(t, 46.4)).x - (S5.x + TX0), 0, TX1 - TX0) : 0;
+  fillA.style.width = px(t >= 46.4 ? TX1 - TX0 : hx);
+  fillB.style.width = px((TX1 - TX0) * 0.42 * ease(seg(t, 44.4, 49.6)));
+  repA.style.opacity = ease(seg(t, 46.4, 46.7)).toFixed(3);
+  pop(price5, sp(t, 45.15));
+  const bk = t >= 49.03; booked5.style.background = bk ? PINK : 'transparent'; booked5.style.color = bk ? '#0B0C0D' : PINK; pop(booked5, sp(t, 47.4, 16, 0.8));
+  booked5.style.transform += ` translateY(${(near(t, 49.03) * 8).toFixed(1)}px)`;
+  pop(late5, sp(t, 49.4));
+  // fixed ×5 during the reveal
+  [fix1, fix2, fix3, fix4, fix5].forEach((f, i) => pop(f, sp(t, 50.45 + i * 0.32, 15, 0.7)));
+  // end: shade + CTA
+  shade.style.opacity = ease(seg(t, 53.9, 54.5)).toFixed(3);
+  const ck = ease(seg(t, 54.2, 54.7)); cta.style.opacity = ck.toFixed(3); cta.style.transform = `translateY(${((1 - ck) * 30).toFixed(1)}px)`;
+  const landed = t >= 55.6; formPill.style.background = landed ? PINK : 'transparent'; formPill.style.color = landed ? '#0B0C0D' : PINK;
+  const pk = t >= 55.6 ? Math.exp(-(t - 55.6) * 10) * Math.cos((t - 55.6) * 30) : 0; formPill.style.transform = `scale(${(1 + 0.06 * pk).toFixed(3)})`;
+  ctaL2.style.opacity = ease(seg(t, 55.9, 56.3)).toFixed(3); ctaL3.style.opacity = ease(seg(t, 56.4, 56.8)).toFixed(3);
+  const cc = sp(t, 57.0, 12, 0.9); chk.style.opacity = clamp(cc * 1.4).toFixed(3); chk.style.transform = `translateY(${((1 - cc) * 60).toFixed(1)}px)`;
+  pts.forEach((e, i) => { const k = sp(t, 57.4 + i * 0.09, 18, 0.85); e.style.opacity = clamp(k * 1.5).toFixed(3); e.style.transform = `translateX(${((1 - k) * 20).toFixed(1)}px)`; });
+  brand.style.opacity = ease(seg(t, 58.4, 58.9)).toFixed(3);
+  // hero, screen phase: into the FORM pill
+  if (!worldHero) {
+    const c0 = camAt(LAUNCH_T1), s0p = toScreen(heroAt(LAUNCH_T1), c0), r0 = 30 * c0.z * 3.0, T1 = 55.6, k = seg(t, LAUNCH_T1, T1);
+    const x = lerp(s0p.x, PILL.x, ease(k)), yL = lerp(s0p.y, PILL.y, ease(k)), arc = -260 * 4 * k * (1 - k), r = lerp(Math.max(r0, 14), PILL.r, ease(k));
+    const vis = t < T1 ? 1 : 1 - ease(seg(t, T1, T1 + 0.12));
+    sHero.style.opacity = vis.toFixed(3); sHero.style.width = sHero.style.height = px(2 * r);
+    sHero.style.transform = `translate(${(x - r).toFixed(1)}px, ${(yL + arc - r).toFixed(1)}px)`;
+    sHero.style.boxShadow = '0 0 30px rgba(255,79,163,0.9)';
+    sHalo.style.opacity = (t < T1 ? 1 : 1 - ease(seg(t, T1, T1 + 0.8))).toFixed(3); sHalo.style.transform = `translate(${x.toFixed(1)}px, ${(yL + arc).toFixed(1)}px) scale(${(1 + (t > T1 ? 2 * ease(seg(t, T1, T1 + 0.8)) : 0)).toFixed(3)})`;
+  } else { sHero.style.opacity = 0; sHalo.style.opacity = 0; }
+}
+// ---------- boot ----------
+document.fonts.ready.then(async () => {
+  await Promise.all(['600 104px Geist', '400 38px Geist', "400 24px 'Geist Mono'"].map(f => document.fonts.load(f)));
+  layoutCTA();
+  window.VIDEO = {w: 1080, h: 1920, duration: DUR};
+  window.seek = seek;
+  seek(0);
+  if (location.search.includes('render')) { $('controls').style.display = 'none'; return; }
+  const s = $('stage'), fit = () => { const k = Math.min(innerWidth / 1080, (innerHeight - 50) / 1920); s.style.transform = `scale(${k})`; }; fit(); addEventListener('resize', fit);
+  let playing = false, t0 = 0, off = 0; const audio = new Audio('vo.mp3');
+  $('pp').onclick = () => { playing = !playing; if (playing) { t0 = performance.now(); audio.currentTime = off; audio.play(); } else { off += (performance.now() - t0) / 1000; audio.pause(); } };
+  $('scrub').oninput = e => { off = e.target.value / 1000 * DUR; t0 = performance.now(); audio.currentTime = off; };
+  (function loop() { const now = playing ? off + (performance.now() - t0) / 1000 : off; if (now >= DUR) { playing = false; off = 0; audio.pause(); } seek(now); $('tc').textContent = now.toFixed(2); $('scrub').value = (now / DUR) * 1000; requestAnimationFrame(loop); })();
+});
+</script>
+</body>
+</html>
