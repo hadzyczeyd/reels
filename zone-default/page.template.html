@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Z-One explainer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/*FONTS*/
+html, body { margin: 0; background: #E4E4E8; overflow: hidden; }
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #F7F7F8; overflow: hidden; transform-origin: 0 0;
+  font-family: Geist, sans-serif; color: #111114; -webkit-font-smoothing: antialiased; }
+.layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+.abs { position: absolute; white-space: nowrap; }
+.card { position: absolute; background: #fff; border: 1.5px solid #E7E7EC; border-radius: 26px; box-shadow: 0 12px 34px rgba(17,17,20,0.06); box-sizing: border-box; }
+.mono { font-family: 'Geist Mono', monospace; letter-spacing: 0.08em; color: #8A8A94; }
+.pill { position: absolute; white-space: nowrap; display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 18px; border-radius: 999px;
+  border: 1.5px solid #E7E7EC; background: #F7F7F8; font-size: 20px; font-weight: 500; color: #4A4A52; box-sizing: border-box; }
+#ctrl { position: fixed; left: 12px; bottom: 12px; display: flex; gap: 8px; align-items: center; font: 13px system-ui; z-index: 9; }
+#ctrl button { padding: 6px 12px; }
+#ctrl input { width: 320px; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="ctrl"><button id="pb">Play</button><input id="scrub" type="range" min="0" max="49" step="0.01" value="0"><span id="tl">0.00</span></div>
+<script>
+/* Z-One · default explainer · 1080×1920 · 49.0 s · VO-led (vo.mp3), SFX only, no music.
+ * time   on screen                                                   sound
+ *  0.00  "Introducing" fades up                                      —
+ *  1.15  silk brand gradient, Z mark + z-one                         soft whoosh
+ *  2.56  "The system behind your website." · highlight 3.9          —
+ *  4.45  "Still answering inquiries across five different apps?"    soft whoosh · highlight 7.0
+ *  7.70  "Every inquiry, one inbox."  highlight 8.9                  soft whoosh
+ *  9.70  Inbox UI · Website row 10.16, Booking page 10.8, Email 11.84  pop ×3
+ * 12.90  pull back, "3 new"; 14.3 source chips light one by one     tick ×3
+ * 15.60  "Need to reply?"                                            soft whoosh
+ * 17.10  German customer message · assistant drafts in German        typing 17.5–20.6
+ * 18.85  chip "Your tone" · 20.10 chip "German"                      pop ×2
+ * 22.25  cursor clicks Send                                          click
+ * 22.70  "Customers book online, day or night."                      soft whoosh
+ * 25.55  booking widget, 09:00 tapped at 23:47                      click
+ * 26.00  "Confirmation sent" · 26.85 "Reminder scheduled"           ding · pop
+ * 28.35  "Every Monday."                                             soft whoosh
+ * 30.17  post ideas ×3 · 31.6 "What brought in business" bars grow   tick ×3 · data reveal
+ * 34.10  Task 34.47 · roles 35.19 · team chat 35.95/36.7 · tick 37.7 pop · pops · tick
+ * 38.20  "Analytics without cookies."                                soft whoosh
+ * 40.30  visitors chart draws · 42.07 "Nothing estimated"            data reveal · ding
+ * 42.90  silk gradient · "Your website, and everything after the click."
+ * 46.00  end card: Z mark + z-one.dev                                chime
+ */
+const W = 1080, H = 1920, DUR = 49.0;
+const PINK = '#FF4FA3', INK = '#111114', MUTED = '#8A8A94', LINE = '#E7E7EC', HL = 'rgba(255,79,163,0.22)', PINKSOFT = 'rgba(255,79,163,0.12)';
+const RENDER = location.search.includes('render');
+
+function spring(t, w = 14, z = 0.82) {
+  if (t <= 0) return 0;
+  if (z >= 1) return 1 - Math.exp(-w * t) * (1 + w * t);
+  const wd = w * Math.sqrt(1 - z * z);
+  return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t));
+}
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => (x = clamp(x), x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const easeOut = x => 1 - Math.pow(1 - clamp(x), 3);
+const lerp = (a, b, k) => a + (b - a) * k;
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const kf = keys => t => { if (t <= keys[0][0]) return keys[0][1]; for (let i = 1; i < keys.length; i++) { const [a, va] = keys[i - 1], [b, vb, e = ease] = keys[i]; if (t <= b) return lerp(va, vb, e((t - a) / (b - a))); } return keys[keys.length - 1][1]; };
+const rng = s => () => (s = (s + 0x6D2B79F5) | 0, s = Math.imul(s ^ (s >>> 15), 1 | s), s ^= s + Math.imul(s ^ (s >>> 7), 61 | s), ((s ^ (s >>> 14)) >>> 0) / 4294967296);
+const sp = (t, t0, w = 16, z = 0.95) => spring(t - t0, w, z);
+
+const stage = document.getElementById('stage');
+function el(parent, cls, style = {}, html = '') {
+  const d = document.createElement('div'); if (cls) d.className = cls; Object.assign(d.style, style); if (html) d.innerHTML = html; parent.appendChild(d); return d;
+}
+const px = v => v + 'px';
+const measureCtx = document.createElement('canvas').getContext('2d');
+const measure = (s, font) => (measureCtx.font = font, measureCtx.measureText(s).width);
+
+const ZMARK = (size, color = PINK) => `<svg width="${size}" height="${size * 622 / 649}" viewBox="175 188 649 622"><polygon fill="${color}" points="192,188 824,188 824,445 700,578 483,578 735,326 432,326"/><polygon fill="${color}" points="298,421 516,421 264,673 567,673 808,810 175,810 175,553"/></svg>`;
+
+/* ---------- silk brand gradient: drawn once, then drifted ---------- */
+const silkLayer = el(stage, 'layer');
+const silk = document.createElement('canvas'); silk.width = 1500; silk.height = 2500;
+Object.assign(silk.style, {position: 'absolute', left: '0px', top: '0px'}); silkLayer.appendChild(silk);
+(function drawSilk() {
+  const c = silk.getContext('2d');
+  const g = c.createLinearGradient(0, 0, 1500, 2500); g.addColorStop(0, '#FFFFFF'); g.addColorStop(0.55, '#FFF1F7'); g.addColorStop(1, '#FFD3E7');
+  c.fillStyle = g; c.fillRect(0, 0, 1500, 2500);
+  const r = rng(7);
+  c.filter = 'blur(46px)';
+  for (let k = 0; k < 7; k++) {
+    const y0 = 300 + k * 330 + r() * 80, amp = 160 + r() * 140, wdt = 120 + r() * 200;
+    c.beginPath(); c.moveTo(-300, y0 + 500);
+    c.bezierCurveTo(300, y0 + amp, 900, y0 - 2 * amp, 1800, y0 - 700);
+    c.lineWidth = wdt; c.strokeStyle = `rgba(255,79,163,${(0.10 + r() * 0.16).toFixed(3)})`; c.stroke();
+    c.beginPath(); c.moveTo(-300, y0 + 560);
+    c.bezierCurveTo(300, y0 + amp + 50, 900, y0 - 2 * amp + 60, 1800, y0 - 640);
+    c.lineWidth = wdt * 0.35; c.strokeStyle = 'rgba(255,255,255,0.75)'; c.stroke();
+  }
+  c.filter = 'none';
+})();
+const silkVis = t => Math.max(Math.min(ease(seg(t, 1.15, 1.6)), 1 - ease(seg(t, 4.35, 4.75))), ease(seg(t, 42.9, 43.4)));
+
+/* ---------- scenes ---------- */
+const scenes = [], layouts = [];
+function makeScene(a, b) { const layer = el(stage, 'layer'); const cam = el(layer, 'cam'); const sc = {a, b, layer, cam, upd: [], camF: () => ({x: 540, y: 960, s: 1})}; scenes.push(sc); return sc; }
+function seekScene(sc, t) {
+  if (t < sc.a || t > sc.b) { sc.layer.style.display = 'none'; return; }
+  sc.layer.style.display = 'block';
+  const D = 0.4, vin = sc.a <= 0 ? 1 : ease(seg(t, sc.a, sc.a + D)), vout = sc.b >= DUR ? 1 : 1 - ease(seg(t, sc.b - D, sc.b));
+  const v = Math.min(vin, vout);
+  sc.layer.style.opacity = v.toFixed(4);
+  sc.layer.style.filter = v < 0.995 ? `blur(${((1 - v) * 14).toFixed(2)}px)` : 'none';
+  const c = sc.camF(t);
+  sc.cam.style.transform = `translate(540px,960px) scale(${c.s.toFixed(5)}) translate(${(-c.x).toFixed(2)}px,${(-c.y).toFixed(2)}px)`;
+  sc.upd.forEach(f => f(t));
+}
+
+/* A centred title line: words appear on their VO times, one phrase gets a sweeping highlight. */
+function title(sc, text, hl, times, tHl, o = {}) {
+  const size = o.size || 30, cy = o.y || 960;
+  const rowsTxt = text.split(' / '), words = rowsTxt.join(' ').split(' ');
+  const nRows = rowsTxt.length, LHm = 1.22;
+  const top0 = cy - (nRows * size * LHm) / 2;
+  const box = el(sc.cam, 'abs', {background: HL, borderRadius: '7px', height: px(size * 1.3), top: '0px', width: '0px'});
+  const line = el(sc.cam, 'abs', {font: `${o.weight || 500} ${size}px Geist`, letterSpacing: '-0.012em', color: o.color || INK, top: px(top0), left: '0px', lineHeight: LHm, textAlign: 'center'});
+  const spans = [];
+  rowsTxt.forEach(rt => {
+    const row = document.createElement('div'); line.appendChild(row);
+    rt.split(' ').forEach((w, i, arr) => { const s = document.createElement('span'); s.textContent = w; s.style.display = 'inline-block'; row.appendChild(s); spans.push(s); if (i < arr.length - 1) row.appendChild(document.createTextNode(' ')); });
+  });
+  const T = {w: 400, hx: 0, hw: 0, cx: 540};
+  layouts.push(() => {
+    T.w = line.offsetWidth; const left = 540 - T.w / 2; line.style.left = px(left);
+    if (hl) {
+      const hw = hl.split(' '), i0 = words.findIndex((_, i) => hw.every((h, j) => words[i + j] === h));
+      const s0 = spans[i0], s1 = spans[i0 + hw.length - 1];
+      T.hx = left + s0.offsetLeft - 7; T.hw = s1.offsetLeft + s1.offsetWidth - s0.offsetLeft + 14; T.cx = T.hx + T.hw / 2;
+      box.style.left = px(T.hx); box.style.top = px(top0 + s0.offsetTop + s0.offsetHeight / 2 - size * 0.65);
+    }
+  });
+  const tt = Array.isArray(times) ? times : words.map((_, i) => times + i * 0.11);
+  sc.upd.push(t => {
+    spans.forEach((s, i) => { const k = easeOut(seg(t, tt[i] - 0.05, tt[i] + 0.25)); s.style.opacity = k.toFixed(3); s.style.transform = `translateY(${((1 - k) * 12).toFixed(2)}px)`; });
+    if (hl) box.style.width = px(T.hw * ease(seg(t, tHl, tHl + 0.5)));
+  });
+  T.cam = (t, t0, t1, sMax = 3.2) => {
+    const S = Math.min(sMax, 0.8 * W / T.w), k = ease(seg(t, t0, t1));
+    return {x: lerp(540, 540 + (T.cx - 540) * 0.3, k), y: cy, s: lerp(Math.min(S * 0.62, 1.4), S, k)};
+  };
+  return T;
+}
+
+/* ---------- 0 · Introducing ---------- */
+{
+  const sc = makeScene(0, 1.55);
+  const T = title(sc, 'Introducing', null, [0.05], 0, {size: 30, color: '#4A4A52'});
+  sc.camF = t => ({x: 540, y: 960, s: lerp(1.5, 1.85, seg(t, 0, 1.55))});
+}
+
+/* ---------- 1 · brand ---------- */
+{
+  const sc = makeScene(1.15, 4.75);
+  const grp = el(sc.cam, 'abs', {left: '0px', top: '0px', width: '1080px', height: '1px'});
+  const mark = el(grp, 'abs', {top: px(860)}, ZMARK(92));
+  const name = el(grp, 'abs', {top: px(858), font: '600 80px Geist', letterSpacing: '-0.03em', color: INK}, 'z-one');
+  layouts.push(() => { const w = 92 + 22 + name.offsetWidth, l = 540 - w / 2; mark.style.left = px(l); name.style.left = px(l + 114); });
+  const T = title(sc, 'The system behind your website.', 'behind your website.', [2.56, 2.8, 3.2, 3.6, 3.76], 3.95, {size: 30, y: 1030, color: '#33333A'});
+  sc.upd.push(t => { const k = sp(t, 1.35, 9, 1); grp.style.opacity = clamp(k * 1.3).toFixed(3); grp.style.transform = `translateY(${((1 - k) * 26).toFixed(2)}px)`; });
+  sc.camF = t => ({x: 540, y: 955, s: lerp(1.0, 1.14, ease(seg(t, 1.15, 4.75)))});
+}
+
+/* ---------- 2 · the problem ---------- */
+{
+  const sc = makeScene(4.45, 8.05);
+  const T = title(sc, 'Still answering inquiries / across five different apps?', 'five different apps?', [4.8, 5.12, 5.6, 6.08, 6.48, 6.88, 7.12], 7.05, {size: 30});
+  sc.camF = t => T.cam(t, 4.6, 7.6);
+}
+
+/* ---------- 3 · title: inbox ---------- */
+{
+  const sc = makeScene(7.7, 10.05);
+  const T = title(sc, 'Every inquiry, one inbox.', 'one inbox.', [8.0, 8.24, 8.75, 8.95], 9.05, {size: 30});
+  sc.camF = t => T.cam(t, 7.8, 9.6);
+}
+
+/* ---------- 4 · inbox UI ---------- */
+const avatar = (parent, letter, l, tp, size = 58) => el(parent, 'abs', {left: px(l), top: px(tp), width: px(size), height: px(size), borderRadius: '50%', background: '#F1F1F4', border: '1.5px solid ' + LINE, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', font: `600 ${Math.round(size * 0.4)}px Geist`, color: '#4A4A52'}, letter);
+{
+  const sc = makeScene(9.7, 15.9);
+  const P = {x: 90, y: 600, w: 900, h: 760};
+  const card = el(sc.cam, 'card', {left: px(P.x), top: px(P.y), width: px(P.w), height: px(P.h)});
+  el(card, 'abs mono', {left: '36px', top: '34px', fontSize: '18px'}, 'CITY AUTO CARE');
+  el(card, 'abs', {left: '36px', top: '62px', font: '600 40px Geist', letterSpacing: '-0.02em'}, 'Inbox');
+  const newPill = el(card, 'pill', {right: '32px', top: '58px', borderColor: PINK, background: PINKSOFT, color: '#C21F6E', fontWeight: 600}, '3 new');
+  const ROWS = [
+    ['Amra Kovač', 'Winter tyres this Saturday?', 'Website', 10.16],
+    ['Emir Delić', 'Booked: brake check, Thu 14:00', 'Booking page', 10.8],
+    ['Lejla Hodžić', 'Could I get a quote for a timing belt?', 'Email', 11.84],
+    ['Marko Perić', 'Thanks, see you on Monday!', 'Email', -1],
+    ['Sara Mujić', 'Do you also do AC service?', 'Website', -1],
+  ];
+  const rows = ROWS.map(([n, m, src, t0], i) => {
+    const r = el(card, 'abs', {left: '20px', top: px(130 + i * 124), width: px(P.w - 40), height: '108px', borderRadius: '18px'});
+    avatar(r, n[0], 18, 25);
+    el(r, 'abs', {left: '96px', top: '22px', font: '600 27px Geist', color: INK}, n);
+    el(r, 'abs', {left: '96px', top: '60px', font: '400 22px Geist', color: MUTED}, m);
+    const chip = el(r, 'pill', {right: '16px', top: '33px'}, src);
+    return {r, chip, t0};
+  });
+  sc.upd.push(t => {
+    rows.forEach((o, i) => {
+      if (o.t0 < 0) { o.r.style.opacity = 0.5; return; }
+      const k = sp(t, o.t0 - 0.05, 15, 0.95);
+      o.r.style.opacity = clamp(k * 1.4).toFixed(3); o.r.style.transform = `translateY(${((1 - k) * 40).toFixed(2)}px)`;
+      const hk = 1 - ease(seg(t, o.t0 + 0.5, o.t0 + 1.6));
+      o.r.style.background = `rgba(255,79,163,${(0.07 * hk * clamp(k)).toFixed(3)})`;
+      const c = ease(seg(t, 14.3 + i * 0.2, 14.55 + i * 0.2));
+      o.chip.style.borderColor = c > 0.5 ? PINK : LINE;
+      o.chip.style.background = `rgba(255,79,163,${(0.13 * c).toFixed(3)})`;
+      o.chip.style.color = c > 0.5 ? '#C21F6E' : '#4A4A52';
+      o.chip.style.transform = `scale(${(1 + 0.08 * Math.sin(Math.PI * c)).toFixed(3)})`;
+    });
+    const nk = sp(t, 12.9, 18, 0.7); newPill.style.opacity = clamp(nk * 1.5).toFixed(3); newPill.style.transform = `scale(${(0.6 + 0.4 * nk).toFixed(3)})`;
+  });
+  const cx = kf([[9.7, 540], [13.0, 540], [14.0, 540], [14.9, 610]]);
+  const cy = kf([[9.7, 790], [10.6, 800], [11.3, 860], [12.1, 930], [13.0, 960], [14.9, 960]]);
+  const cs = kf([[9.7, 1.17], [12.2, 1.15], [13.1, 1.0], [13.9, 1.0], [14.9, 1.3]]);
+  sc.camF = t => ({x: cx(t), y: cy(t), s: cs(t)});
+}
+
+/* ---------- 5 · title: reply ---------- */
+{
+  const sc = makeScene(15.6, 17.4);
+  const T = title(sc, 'Need to reply?', 'reply?', [15.92, 16.16, 16.32], 16.5, {size: 30});
+  sc.camF = t => T.cam(t, 15.7, 17.2);
+}
+
+/* ---------- 6 · assistant UI ---------- */
+const cursor = (parent) => el(parent, 'abs', {width: '40px', height: '52px', left: '0px', top: '0px', zIndex: 5},
+  '<svg width="40" height="52" viewBox="0 0 20 26"><path d="M1.5 1.5 L1.5 20.5 L6.4 15.9 L9.6 23.2 L12.6 21.9 L9.5 14.8 L16.2 14.8 Z" fill="#111114" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>');
+{
+  const sc = makeScene(17.1, 23.0);
+  const P = {x: 90, y: 470, w: 900, h: 940};
+  const card = el(sc.cam, 'card', {left: px(P.x), top: px(P.y), width: px(P.w), height: px(P.h)});
+  avatar(card, 'J', 36, 34, 62);
+  el(card, 'abs', {left: '116px', top: '36px', font: '600 30px Geist'}, 'Jonas Weber');
+  el(card, 'abs', {left: '116px', top: '74px', font: '400 21px Geist', color: MUTED}, 'via Website · just now');
+  el(card, 'abs', {left: '36px', top: '128px', background: '#F1F1F4', borderRadius: '22px 22px 22px 6px', padding: '22px 26px', font: '400 26px Geist', lineHeight: '1.45', color: INK},
+    'Hallo! Haben Sie am Samstag<br>Zeit für einen Reifenwechsel?');
+  el(card, 'abs', {left: '36px', top: '298px', width: px(P.w - 72), height: '1.5px', background: LINE});
+  el(card, 'abs mono', {left: '36px', top: '330px', fontSize: '18px'}, 'ASSISTANT · REPLY DRAFT');
+  const chipTone = el(card, 'pill', {right: '186px', top: '318px'}, 'Your tone');
+  const chipLang = el(card, 'pill', {right: '36px', top: '318px'}, 'German');
+  const draft = el(card, 'abs', {left: '36px', top: '384px', width: px(P.w - 72), height: '330px', borderRadius: '20px', background: '#FAFAFB', border: '1.5px solid ' + LINE, boxSizing: 'border-box'});
+  const LINES = ['Hallo Herr Weber,', 'ja, Samstag um 09:00 ist noch frei.', 'Passt Ihnen das?', 'Viele Grüße, City Auto Care'];
+  const LF = '400 27px Geist', LH = 62;
+  const lineEls = LINES.map((_, i) => el(draft, 'abs', {left: '28px', top: px(30 + i * LH), font: LF, color: INK}));
+  const caret = el(draft, 'abs', {width: '3px', height: '34px', background: PINK, borderRadius: '2px'});
+  const TOTAL = LINES.reduce((a, s) => a + s.length, 0), T0 = 17.5, T1 = 20.6;
+  const send = el(card, 'abs', {right: '36px', top: '752px', width: '190px', height: '72px', borderRadius: '999px', background: PINK, color: '#fff', font: '600 27px Geist', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 8px 20px rgba(255,79,163,0.28)'}, 'Send');
+  const ripple = el(card, 'abs', {width: '20px', height: '20px', borderRadius: '50%', border: '3px solid ' + PINK, left: '0px', top: '0px', opacity: 0});
+  const sent = el(card, 'abs', {left: '36px', top: '774px', font: '500 24px Geist', color: '#C21F6E', opacity: 0}, '✓ Sent to Jonas');
+  const cur = cursor(sc.cam);
+  const SEND_X = P.x + P.w - 36 - 95, SEND_Y = P.y + 752 + 36;
+  const caretPos = t => {
+    let n = Math.floor(TOTAL * seg(t, T0, T1)), li = 0;
+    while (li < LINES.length - 1 && n > LINES[li].length) { n -= LINES[li].length; li++; }
+    n = Math.min(n, LINES[li].length);
+    return {li, n, x: 28 + measure(LINES[li].slice(0, n), LF), y: 30 + li * LH};
+  };
+  sc.upd.push(t => {
+    let n = Math.floor(TOTAL * seg(t, T0, T1));
+    lineEls.forEach((e, i) => { const k = Math.min(n, LINES[i].length); e.textContent = LINES[i].slice(0, Math.max(0, k)); n -= LINES[i].length; });
+    const c = caretPos(t);
+    caret.style.left = px(c.x + 3); caret.style.top = px(c.y + 1);
+    caret.style.opacity = (t < T1 + 0.2 || Math.floor((t - T1) * 2.4) % 2 === 0) && t < 21.0 ? 1 : 0;
+    [[chipTone, 18.85], [chipLang, 20.1]].forEach(([ch, tk]) => {
+      const k = sp(t, tk, 18, 0.7);
+      ch.style.opacity = clamp(k * 1.5).toFixed(3); ch.style.transform = `scale(${(0.7 + 0.3 * k).toFixed(3)})`;
+      const on = ease(seg(t, tk + 0.1, tk + 0.4));
+      ch.style.borderColor = on > 0.5 ? PINK : LINE; ch.style.background = `rgba(255,79,163,${(0.13 * on).toFixed(3)})`; ch.style.color = on > 0.5 ? '#C21F6E' : '#4A4A52';
+    });
+    // cursor: arrives a beat early on a gentle curve, presses at 22.25
+    const m = ease(seg(t, 21.05, 22.0));
+    const x0 = 880, y0 = 1560, x1 = SEND_X + 10, y1 = SEND_Y + 6;
+    const cxp = lerp(lerp(x0, 760, m), lerp(760, x1, m), m), cyp = lerp(lerp(y0, 1300, m), lerp(1300, y1, m), m);
+    cur.style.opacity = clamp(seg(t, 21.0, 21.25)).toFixed(3);
+    const press = Math.sin(Math.PI * seg(t, 22.18, 22.4));
+    cur.style.transform = `translate(${cxp.toFixed(1)}px,${cyp.toFixed(1)}px) scale(${(1 - 0.12 * press).toFixed(3)})`;
+    send.style.transform = `scale(${(1 - 0.06 * press).toFixed(3)})`;
+    const rk = seg(t, 22.25, 22.75);
+    ripple.style.opacity = t > 22.25 ? (0.6 * (1 - rk)).toFixed(3) : 0;
+    const rs = 20 + rk * 140; ripple.style.width = ripple.style.height = px(rs);
+    ripple.style.left = px(P.w - 36 - 95 - rs / 2); ripple.style.top = px(752 + 36 - rs / 2);
+    const sk = sp(t, 22.4, 16, 0.9); sent.style.opacity = clamp(sk).toFixed(3); sent.style.transform = `translateX(${((1 - sk) * -16).toFixed(1)}px)`;
+  });
+  const ride = t => { const c = caretPos(t); return {x: P.x + 36 + c.x, y: P.y + 384 + c.y + 17}; };
+  sc.camF = t => {
+    const r = ride(t);
+    const follow = ease(seg(t, 17.35, 17.9)) * (1 - ease(seg(t, 20.75, 21.5)));
+    const xr = 540, yr = r.y;
+    const base = {x: 540, y: lerp(lerp(700, 960, ease(seg(t, 20.75, 21.5))), 1070, ease(seg(t, 21.5, 22.6))), s: kf([[17.1, 1.12], [17.9, 1.17], [20.75, 1.17], [21.5, 1.0], [22.6, 1.1]])(t)};
+    return {x: lerp(base.x, xr, follow), y: lerp(base.y, yr, follow), s: base.s};
+  };
+}
+
+/* ---------- 7 · title: booking ---------- */
+{
+  const sc = makeScene(22.7, 25.9);
+  const T = title(sc, 'Customers book online, / day or night.', 'day or night.', [23.045, 23.685, 24.005, 24.645, 24.965, 25.205], 25.0, {size: 30});
+  sc.camF = t => T.cam(t, 22.8, 25.6);
+}
+
+/* ---------- 8 · booking UI ---------- */
+{
+  const sc = makeScene(25.5, 28.65);
+  const P = {x: 140, y: 420, w: 800, h: 620};
+  const card = el(sc.cam, 'card', {left: px(P.x), top: px(P.y), width: px(P.w), height: px(P.h)});
+  el(card, 'abs mono', {left: '36px', top: '34px', fontSize: '18px'}, 'CITY AUTO CARE · BOOK ONLINE');
+  el(card, 'abs', {left: '36px', top: '64px', font: '600 36px Geist', letterSpacing: '-0.02em'}, 'Saturday, 14 Nov');
+  el(card, 'pill', {right: '32px', top: '60px'}, '<svg width="20" height="20" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="#4A4A52"/></svg>23:47');
+  const SL = ['08:00', '09:00', '10:00', '11:30', '13:00', '14:30'];
+  const slots = SL.map((s, i) => el(card, 'abs', {left: px(36 + (i % 3) * 248), top: px(160 + Math.floor(i / 3) * 112), width: '232px', height: '92px', borderRadius: '18px', border: '1.5px solid ' + LINE, background: '#FAFAFB', display: 'flex', alignItems: 'center', justifyContent: 'center', font: '500 28px Geist', color: INK, boxSizing: 'border-box'}, s));
+  const booked = el(card, 'abs', {left: '36px', top: '420px', width: px(P.w - 72), height: '120px', borderRadius: '20px', background: '#FAFAFB', border: '1.5px solid ' + LINE, boxSizing: 'border-box'});
+  el(booked, 'abs', {left: '28px', top: '24px', font: '600 27px Geist'}, 'Tyre change · Sat 09:00');
+  el(booked, 'abs', {left: '28px', top: '64px', font: '400 22px Geist', color: MUTED}, 'Jonas Weber · booked');
+  const tap = el(card, 'abs', {borderRadius: '50%', background: 'rgba(255,79,163,0.25)', width: '10px', height: '10px', opacity: 0});
+  const notif = (y, icon, a, b) => {
+    const n = el(sc.cam, 'card', {left: px(P.x), top: px(y), width: px(P.w), height: '124px', borderRadius: '22px'});
+    el(n, 'abs', {left: '26px', top: '30px', width: '64px', height: '64px', borderRadius: '18px', background: PINKSOFT, display: 'flex', alignItems: 'center', justifyContent: 'center'}, icon);
+    el(n, 'abs', {left: '112px', top: '26px', font: '600 27px Geist'}, a);
+    el(n, 'abs', {left: '112px', top: '66px', font: '400 22px Geist', color: MUTED}, b);
+    el(n, 'abs mono', {right: '28px', top: '30px', fontSize: '17px'}, 'AUTO');
+    return n;
+  };
+  const n1 = notif(1080, '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FF4FA3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', 'Confirmation sent', 'To Jonas Weber · Sat 09:00');
+  const n2 = notif(1228, '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FF4FA3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>', 'Reminder scheduled', 'Goes out on Friday, on its own');
+  sc.upd.push(t => {
+    const k = ease(seg(t, 25.55, 25.75));
+    const s = slots[1]; s.style.background = k > 0.5 ? PINK : '#FAFAFB'; s.style.color = k > 0.5 ? '#fff' : INK; s.style.borderColor = k > 0.5 ? PINK : LINE;
+    s.style.transform = `scale(${(1 - 0.05 * Math.sin(Math.PI * seg(t, 25.5, 25.75))).toFixed(3)})`;
+    const rk = seg(t, 25.55, 26.05), rs = 10 + 170 * easeOut(rk);
+    tap.style.opacity = t > 25.55 ? (0.8 * (1 - rk)).toFixed(3) : 0; tap.style.width = tap.style.height = px(rs);
+    tap.style.left = px(36 + 248 + 116 - rs / 2); tap.style.top = px(160 + 46 - rs / 2);
+    const bk = sp(t, 25.85, 15, 0.95); booked.style.opacity = clamp(bk * 1.3).toFixed(3); booked.style.transform = `translateY(${((1 - bk) * 20).toFixed(1)}px)`;
+    [[n1, 26.0], [n2, 26.85]].forEach(([n, tk]) => { const q = sp(t, tk, 14, 0.95); n.style.opacity = clamp(q * 1.4).toFixed(3); n.style.transform = `translateY(${((1 - q) * 50).toFixed(1)}px)`; });
+  });
+  const cx = kf([[25.5, 600], [26.2, 560], [27.0, 540]]);
+  const cy = kf([[25.5, 680], [25.9, 700], [26.9, 1080], [28.65, 1000]]);
+  const cs = kf([[25.5, 1.45], [26.0, 1.4], [26.9, 1.25], [28.65, 1.08]]);
+  sc.camF = t => ({x: cx(t), y: cy(t), s: cs(t)});
+}
+
+/* ---------- 9 · title: Monday ---------- */
+{
+  const sc = makeScene(28.35, 30.15);
+  const T = title(sc, 'Every Monday.', 'Monday.', [28.645, 28.965], 29.25, {size: 30});
+  sc.camF = t => T.cam(t, 28.45, 29.9, 3.0);
+}
+
+/* ---------- 10 · Monday briefing UI ---------- */
+{
+  const sc = makeScene(29.8, 34.45);
+  const P = {x: 110, y: 330, w: 860, h: 1240};
+  const card = el(sc.cam, 'card', {left: px(P.x), top: px(P.y), width: px(P.w), height: px(P.h)});
+  el(card, 'abs mono', {left: '40px', top: '38px', fontSize: '18px'}, 'MONDAY BRIEFING · 9 NOV');
+  el(card, 'abs', {left: '40px', top: '68px', font: '600 38px Geist', letterSpacing: '-0.02em'}, 'Your week at a glance');
+  el(card, 'abs', {left: '40px', top: '160px', font: '600 26px Geist'}, 'Post ideas for this week');
+  const IDEAS = ['Before & after: a winter tyre swap', 'Three signs your brakes need a check', 'Behind the scenes: our Saturday shift'];
+  const ideas = IDEAS.map((s, i) => {
+    const r = el(card, 'abs', {left: '40px', top: px(214 + i * 100), width: px(P.w - 80), height: '84px', borderRadius: '18px', background: '#FAFAFB', border: '1.5px solid ' + LINE, boxSizing: 'border-box'});
+    el(r, 'abs', {left: '18px', top: '18px', width: '46px', height: '46px', borderRadius: '13px', background: PINKSOFT, color: '#C21F6E', font: '600 22px Geist', display: 'flex', alignItems: 'center', justifyContent: 'center'}, String(i + 1));
+    el(r, 'abs', {left: '84px', top: '26px', font: '500 25px Geist'}, s);
+    return r;
+  });
+  el(card, 'abs', {left: '40px', top: '560px', width: px(P.w - 80), height: '1.5px', background: LINE});
+  el(card, 'abs', {left: '40px', top: '600px', font: '600 26px Geist'}, 'What brought in business');
+  el(card, 'abs', {left: '40px', top: '640px', font: '400 21px Geist', color: MUTED}, 'Inquiries by source, last week');
+  const SRC = [['Website', 1.0], ['Booking page', 0.72], ['Email', 0.46], ['Instagram', 0.3]];
+  const bars = SRC.map(([n, v], i) => {
+    const y = 712 + i * 96;
+    const lab = el(card, 'abs', {left: '40px', top: px(y + 10), font: '500 24px Geist', color: i === 0 ? INK : '#4A4A52'}, n);
+    el(card, 'abs', {left: '250px', top: px(y), width: '560px', height: '52px', borderRadius: '14px', background: '#F1F1F4'});
+    const f = el(card, 'abs', {left: '250px', top: px(y), width: '0px', height: '52px', borderRadius: '14px', background: i === 0 ? PINK : '#C9C9D1'});
+    return {f, v, i};
+  });
+  const ring = el(card, 'abs', {left: '24px', top: px(712 - 16), width: px(P.w - 48), height: '84px', borderRadius: '20px', border: '2.5px solid ' + PINK, boxSizing: 'border-box', opacity: 0});
+  const top = el(card, 'pill', {right: '40px', top: '602px', borderColor: PINK, background: PINKSOFT, color: '#C21F6E', fontWeight: 600, opacity: 0}, 'Top source: Website');
+  sc.upd.push(t => {
+    ideas.forEach((r, i) => { const k = sp(t, 30.17 + i * 0.32, 15, 0.95); r.style.opacity = clamp(k * 1.4).toFixed(3); r.style.transform = `translateX(${((1 - k) * 30).toFixed(1)}px)`; });
+    bars.forEach(b => { b.f.style.width = px(560 * b.v * ease(seg(t, 31.6 + b.i * 0.13, 32.45 + b.i * 0.13))); });
+    const rk = ease(seg(t, 32.85, 33.2)); ring.style.opacity = rk.toFixed(3);
+    const tk = sp(t, 33.0, 18, 0.7); top.style.opacity = clamp(tk * 1.5).toFixed(3); top.style.transform = `scale(${(0.7 + 0.3 * tk).toFixed(3)})`;
+  });
+  const cy = kf([[29.8, 640], [30.9, 680], [31.7, 1110], [33.3, 1120], [34.45, 960]]);
+  const cs = kf([[29.8, 1.2], [30.9, 1.18], [31.7, 1.2], [33.3, 1.18], [34.45, 0.98]]);
+  sc.camF = t => ({x: 540, y: cy(t), s: cs(t)});
+}
+
+/* ---------- 11 · team UI ---------- */
+{
+  const sc = makeScene(34.1, 38.45);
+  const X = 90, Wc = 900;
+  const task = el(sc.cam, 'card', {left: px(X), top: '420px', width: px(Wc), height: '230px'});
+  el(task, 'abs mono', {left: '36px', top: '32px', fontSize: '18px'}, 'TASKS');
+  const box = el(task, 'abs', {left: '36px', top: '96px', width: '48px', height: '48px', borderRadius: '14px', border: '2.5px solid #C9C9D1', boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center'});
+  const tick = el(box, 'abs', {left: '6px', top: '6px', opacity: 0}, '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>');
+  el(task, 'abs', {left: '108px', top: '92px', font: '600 28px Geist'}, 'Call Lejla back about the quote');
+  el(task, 'abs', {left: '108px', top: '134px', font: '400 22px Geist', color: MUTED}, 'Assigned to Haris · Today');
+  const roles = el(sc.cam, 'card', {left: px(X), top: '690px', width: px(Wc), height: '220px'});
+  el(roles, 'abs mono', {left: '36px', top: '32px', fontSize: '18px'}, 'ROLES');
+  const PEOPLE = [['Amar', 'Owner'], ['Nina', 'Front desk'], ['Haris', 'Mechanic']];
+  const ppl = PEOPLE.map(([n, r], i) => {
+    const p = el(roles, 'abs', {left: px(36 + i * 280), top: '86px', width: '260px', height: '96px', borderRadius: '18px', background: '#FAFAFB', border: '1.5px solid ' + LINE, boxSizing: 'border-box'});
+    avatar(p, n[0], 16, 19, 56);
+    el(p, 'abs', {left: '86px', top: '18px', font: '600 24px Geist'}, n);
+    el(p, 'abs', {left: '86px', top: '52px', font: '400 20px Geist', color: MUTED}, r);
+    return p;
+  });
+  const chat = el(sc.cam, 'card', {left: px(X), top: '950px', width: px(Wc), height: '360px'});
+  el(chat, 'abs mono', {left: '36px', top: '32px', fontSize: '18px'}, 'TEAM CHAT');
+  const b1 = el(chat, 'abs', {left: '36px', top: '86px', background: '#F1F1F4', borderRadius: '22px 22px 22px 6px', padding: '18px 24px', font: '400 25px Geist', lineHeight: 1.4},
+    '<span style="font-weight:600">Nina</span><br>Lejla wants a quote for a timing belt.');
+  const b2 = el(chat, 'abs', {right: '36px', top: '222px', background: PINK, color: '#fff', borderRadius: '22px 22px 6px 22px', padding: '18px 24px', font: '400 25px Geist', lineHeight: 1.4},
+    'On it, calling her now.');
+  sc.upd.push(t => {
+    const pop = (e, tk, d = 26) => { const k = sp(t, tk, 15, 0.92); e.style.opacity = clamp(k * 1.4).toFixed(3); e.style.transform = `translateY(${((1 - k) * d).toFixed(1)}px)`; };
+    pop(task, 34.3, 40); pop(roles, 34.95, 40); pop(chat, 35.6, 40);
+    ppl.forEach((p, i) => { const k = sp(t, 35.19 + i * 0.16, 18, 0.75); p.style.opacity = clamp(k * 1.5).toFixed(3); p.style.transform = `scale(${(0.8 + 0.2 * k).toFixed(3)})`; });
+    pop(b1, 35.95); pop(b2, 36.7);
+    const ck = ease(seg(t, 37.65, 37.85));
+    box.style.background = ck > 0.4 ? PINK : '#fff'; box.style.borderColor = ck > 0.4 ? PINK : '#C9C9D1';
+    tick.style.opacity = ck.toFixed(3); tick.style.transform = `scale(${(0.6 + 0.4 * ck).toFixed(3)})`;
+  });
+  const cy = kf([[34.1, 535], [34.9, 545], [35.5, 800], [35.95, 820], [36.5, 1120], [37.1, 1130], [37.9, 865]]);
+  const cs = kf([[34.1, 1.18], [34.9, 1.16], [35.5, 1.16], [36.5, 1.15], [37.1, 1.15], [37.9, 1.02], [38.45, 1.0]]);
+  sc.camF = t => ({x: 540, y: cy(t), s: cs(t)});
+}
+
+/* ---------- 12 · title: analytics ---------- */
+{
+  const sc = makeScene(38.2, 40.65);
+  const T = title(sc, 'Analytics without cookies.', 'without cookies.', [38.95, 39.59, 39.91], 40.0, {size: 30});
+  sc.camF = t => T.cam(t, 38.3, 40.3);
+}
+
+/* ---------- 13 · analytics UI ---------- */
+{
+  const sc = makeScene(40.3, 43.3);
+  const P = {x: 90, y: 520, w: 900, h: 880};
+  const card = el(sc.cam, 'card', {left: px(P.x), top: px(P.y), width: px(P.w), height: px(P.h)});
+  el(card, 'abs mono', {left: '40px', top: '38px', fontSize: '18px'}, 'ANALYTICS · LAST 30 DAYS');
+  el(card, 'abs', {left: '40px', top: '68px', font: '600 38px Geist', letterSpacing: '-0.02em'}, 'Visitors');
+  const ck = el(card, 'pill', {right: '36px', top: '62px', borderColor: PINK, background: PINKSOFT, color: '#C21F6E', fontWeight: 600}, 'Cookieless');
+  const r = rng(11), N = 30, pts = [];
+  for (let i = 0; i < N; i++) pts.push(0.32 + 0.4 * (i / N) + 0.13 * Math.sin(i * 0.9) * r() + 0.06 * r());
+  const CW = 820, CH = 360;
+  const path = pts.map((v, i) => `${i ? 'L' : 'M'}${(i / (N - 1) * CW).toFixed(1)} ${(CH - v * CH).toFixed(1)}`).join(' ');
+  const svgWrap = el(card, 'abs', {left: '40px', top: '160px'},
+    `<svg width="${CW}" height="${CH + 4}" viewBox="0 -2 ${CW} ${CH + 4}" style="overflow:visible">
+      ${[0.25, 0.5, 0.75, 1].map(g => `<line x1="0" x2="${CW}" y1="${CH - g * CH}" y2="${CH - g * CH}" stroke="#EEEEF2" stroke-width="1.5"/>`).join('')}
+      <defs><clipPath id="clip"><rect id="cr" x="0" y="-10" width="0" height="${CH + 20}"/></clipPath>
+      <linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF4FA3" stop-opacity="0.18"/><stop offset="1" stop-color="#FF4FA3" stop-opacity="0"/></linearGradient></defs>
+      <g clip-path="url(#clip)"><path d="${path} L${CW} ${CH} L0 ${CH} Z" fill="url(#ag)"/><path d="${path}" fill="none" stroke="#FF4FA3" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g>
+      <circle id="hd" r="9" fill="#fff" stroke="#FF4FA3" stroke-width="4" cx="0" cy="0"/>
+    </svg>`);
+  const cr = svgWrap.querySelector('#cr'), hd = svgWrap.querySelector('#hd');
+  el(card, 'abs', {left: '40px', top: '580px', font: '600 26px Geist'}, 'Top pages');
+  const PG = [['/booking', 0.9], ['/services/tyres', 0.62], ['/contact', 0.44]];
+  const pg = PG.map(([n, v], i) => {
+    const y = 630 + i * 70;
+    el(card, 'abs', {left: '40px', top: px(y + 8), font: '500 23px Geist Mono', color: '#4A4A52'}, n);
+    el(card, 'abs', {left: '330px', top: px(y), width: '530px', height: '44px', borderRadius: '12px', background: '#F1F1F4'});
+    return el(card, 'abs', {left: '330px', top: px(y), width: '0px', height: '44px', borderRadius: '12px', background: '#C9C9D1'});
+  });
+  const est = el(sc.cam, 'pill', {left: '0px', top: '1440px', height: '72px', padding: '0 30px', fontSize: '28px', fontWeight: 600, borderColor: PINK, background: '#fff', color: '#C21F6E', opacity: 0},
+    '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FF4FA3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Measured. Nothing estimated.');
+  layouts.push(() => { est.style.left = px(540 - est.offsetWidth / 2); });
+  sc.upd.push(t => {
+    const k = ease(seg(t, 40.55, 41.75)); cr.setAttribute('width', (CW * k).toFixed(1));
+    const fi = k * (N - 1), i0 = Math.floor(fi), fr = fi - i0, v = lerp(pts[i0], pts[Math.min(N - 1, i0 + 1)], fr);
+    hd.setAttribute('cx', (k * CW).toFixed(1)); hd.setAttribute('cy', (CH - v * CH).toFixed(1)); hd.style.opacity = k > 0.01 ? 1 : 0;
+    const q = sp(t, 40.45, 18, 0.7); ck.style.transform = `scale(${(0.7 + 0.3 * q).toFixed(3)})`; ck.style.opacity = clamp(q * 1.5).toFixed(3);
+    pg.forEach((b, i) => { b.style.width = px(530 * PG[i][1] * ease(seg(t, 41.2 + i * 0.12, 41.9 + i * 0.12))); });
+    const e = sp(t, 42.07, 16, 0.8); est.style.opacity = clamp(e * 1.4).toFixed(3); est.style.transform = `translateY(${((1 - e) * 24).toFixed(1)}px) scale(${(0.9 + 0.1 * e).toFixed(3)})`;
+  });
+  const cx = kf([[40.3, 540], [42.3, 540]]);
+  const cy = kf([[40.3, 760], [41.75, 780], [42.3, 1000]]);
+  const cs = kf([[40.3, 1.18], [41.75, 1.16], [42.3, 1.0], [43.3, 0.97]]);
+  sc.camF = t => ({x: cx(t), y: cy(t), s: cs(t)});
+}
+
+/* ---------- 14 · closer ---------- */
+{
+  const sc = makeScene(42.9, 46.35);
+  const T = title(sc, 'Your website, and / everything after the click.', 'everything after the click.', [43.11, 43.27, 44.07, 44.31, 44.87, 45.19, 45.35], 45.4, {size: 30});
+  sc.camF = t => T.cam(t, 43.0, 46.1);
+}
+
+/* ---------- 15 · end card ---------- */
+{
+  const sc = makeScene(46.0, DUR);
+  const grp = el(sc.cam, 'abs', {left: '0px', top: '0px', width: '1080px', height: '1px'});
+  const mark = el(grp, 'abs', {top: px(886)}, ZMARK(104));
+  const name = el(grp, 'abs', {top: px(880), font: '600 92px Geist', letterSpacing: '-0.035em', color: INK}, 'z-one<span style="color:#FF4FA3">.</span>dev');
+  layouts.push(() => { const w = 104 + 26 + name.offsetWidth, l = 540 - w / 2; mark.style.left = px(l); name.style.left = px(l + 130); });
+  const sub = el(sc.cam, 'abs', {top: '1040px', font: '400 30px Geist', color: '#4A4A52'}, 'The system behind your website.');
+  layouts.push(() => { sub.style.left = px(540 - sub.offsetWidth / 2); });
+  sc.upd.push(t => {
+    const k = sp(t, 46.0, 9, 1); grp.style.opacity = clamp(k * 1.3).toFixed(3); grp.style.transform = `translateY(${((1 - k) * 24).toFixed(1)}px)`;
+    const s = sp(t, 46.6, 9, 1); sub.style.opacity = clamp(s * 1.3).toFixed(3); sub.style.transform = `translateY(${((1 - s) * 16).toFixed(1)}px)`;
+  });
+  sc.camF = t => ({x: 540, y: 975, s: lerp(1.0, 1.06, ease(seg(t, 46.0, DUR)))});
+}
+
+/* ---------- seek ---------- */
+function seek(t) {
+  t = clamp(t, 0, DUR);
+  const v = silkVis(t);
+  silkLayer.style.display = v > 0.001 ? 'block' : 'none';
+  silkLayer.style.opacity = v.toFixed(4);
+  silk.style.transform = `translate(${(-210 + 70 * Math.sin(t * 0.21)).toFixed(1)}px,${(-290 + 60 * Math.sin(t * 0.13 + 1)).toFixed(1)}px)`;
+  scenes.forEach(sc => seekScene(sc, t));
+}
+
+/* ---------- boot ---------- */
+(async () => {
+  await document.fonts.ready;
+  await Promise.all(['500 30px Geist', '600 30px Geist', '400 30px Geist', '500 20px "Geist Mono"', '400 18px "Geist Mono"'].map(f => document.fonts.load(f)));
+  scenes.forEach(sc => sc.layer.style.display = 'block');
+  layouts.forEach(f => f());
+  window.VIDEO = {w: W, h: H, duration: DUR};
+  window.seek = seek;
+  seek(0);
+  const ctrl = document.getElementById('ctrl');
+  if (RENDER) { ctrl.style.display = 'none'; return; }
+  const fit = () => { const s = Math.min(innerWidth / W, (innerHeight - 50) / H); stage.style.transform = `scale(${s})`; };
+  fit(); addEventListener('resize', fit);
+  const au = new Audio('vo.mp3'), pb = document.getElementById('pb'), sc = document.getElementById('scrub'), tl = document.getElementById('tl');
+  let playing = false, off = 0, t0 = 0;
+  const now = () => playing ? off + (performance.now() - t0) / 1000 : off;
+  pb.onclick = () => { if (playing) { off = now(); playing = false; au.pause(); pb.textContent = 'Play'; } else { t0 = performance.now(); playing = true; au.currentTime = off; au.play().catch(() => {}); pb.textContent = 'Pause'; } };
+  sc.oninput = () => { off = +sc.value; if (playing) { t0 = performance.now(); au.currentTime = off; } };
+  (function loop() { let t = now(); if (t >= DUR) { t = DUR; playing = false; off = DUR; pb.textContent = 'Play'; } seek(t); sc.value = t; tl.textContent = t.toFixed(2); requestAnimationFrame(loop); })();
+})();
+</script>
+</body>
+</html>
