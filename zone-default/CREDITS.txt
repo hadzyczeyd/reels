@@ -12,5 +12,5 @@ Sound effects (all CC0 1.0, bundled with the sound-effects skill; credit optiona
 - Soft notification bell (fs 571513), Soft UI button click (fs 528561) — Freesound, CC0
 - Kenney Interface Sounds (glass, confirmation, pluck, drop, digital twotone) — https://kenney.nl, CC0
 
-Mix (measured on the exported MP4): MEASURE; mono fold-down shows no cancellation.
+Mix (measured on the exported MP4): -16.2 LUFS integrated, true peak -4.9 dBFS; mono fold-down shows no cancellation.
 - Quiet broomstick whoosh (fs 816262), triangle open (fs 349504) — Freesound, CC0
