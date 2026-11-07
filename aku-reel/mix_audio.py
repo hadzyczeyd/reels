@@ -54,12 +54,12 @@ CUES = [
     (53.00, 'kit/tick.ogg', -21, 1.12, 0),
 ]
 BISMILLAH_DB = 6.0      # brings the recitation to about -16 LUFS
-BED_DB = -14            # vocal-only bed under everything (relative to its own level after normalising)
+# bed level: --bed-db relative to the bed normalised at -16 LUFS (default -3 dB, so the vocals carry the video)
 BED_IN = 5.4            # starts after the Bismillah
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--bed'); ap.add_argument('--out', default='akademija-reel-audio.mp4'); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument('--bed'); ap.add_argument('--out', default='akademija-reel-audio.mp4'); ap.add_argument('--bed-start', type=float, default=0.0); ap.add_argument('--bed-db', type=float, default=-1.0); a = ap.parse_args()
     video = HERE / 'out/akademija-reel.mp4'
     args = ['ffmpeg', '-v', 'error', '-y', '-i', str(video), '-i', str(HERE / 'audio/bismillah_husary.mp3')]
     for c in CUES: args += ['-i', str(SFX / c[1])]
@@ -73,8 +73,8 @@ def main():
         parts.append(ch); labels.append(f'[s{i}]')
     if a.bed:
         n = len(CUES) + 2
-        args += ['-i', a.bed]
-        parts.append(f'[{n}:a]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-16:TP=-2,volume={BED_DB}dB,'
+        args += ['-ss', str(a.bed_start), '-i', a.bed]
+        parts.append(f'[{n}:a]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-16:TP=-2,volume={a.bed_db}dB,'
                      f'aloop=loop=-1:size=2147483647,atrim=0:{DUR - BED_IN},afade=t=in:d=1.5,afade=t=out:st={DUR - BED_IN - 2.5}:d=2.5,adelay={int(BED_IN * 1000)}:all=1[bed]')
         labels.append('[bed]')
     parts.append(''.join(labels) + f'amix=inputs={len(labels)}:normalize=0,atrim=0:{DUR},'

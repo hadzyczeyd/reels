@@ -1,4 +1,11 @@
 Akademija Ibn Usejmin promo — audio credits
 Bismillah: Mahmoud Khalil al-Husary (murattal), audio from everyayah.com (001001.mp3, 128 kbps).
 Sound effects: CC0 1.0 (Freesound / Kenney), bundled with the sound-effects skill; see zone-engaging/CREDITS.txt for the list.
-Vocal-only bed: none yet. Slot ready for a licensed track from halalsoundtracks.com (Professional license needed for promotional use).
+Vocal-only bed: see update below.
+
+Update: vocal-only beds from Aswati's free pack (aswati.co/vocals), Aswati Content License: royalty-free,
+commercial use allowed, no attribution required, raw files may not be redistributed (so they are not committed).
+- akademija-reel-peaceful.mp4: "Peaceful Contemplation" from 0:00, under the video from 5.4 s
+- akademija-reel-rising-hope.mp4: "Rising Hope" from 0:42.3, so its natural ending lands on the end card
+Measured on the exported MP4s: -17.0 / -16.9 LUFS integrated, true peak -4.8 dBFS; Bismillah section -17 LUFS.
+Re-mix: python3 mix_audio.py --bed audio/<track>.mp3 [--bed-start s] [--bed-db dB] --out <name>.mp4
