@@ -59,7 +59,7 @@ BED_IN = 5.4            # starts after the Bismillah
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--bed'); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument('--bed'); ap.add_argument('--out', default='akademija-reel-audio.mp4'); a = ap.parse_args()
     video = HERE / 'out/akademija-reel.mp4'
     args = ['ffmpeg', '-v', 'error', '-y', '-i', str(video), '-i', str(HERE / 'audio/bismillah_husary.mp3')]
     for c in CUES: args += ['-i', str(SFX / c[1])]
@@ -75,11 +75,11 @@ def main():
         n = len(CUES) + 2
         args += ['-i', a.bed]
         parts.append(f'[{n}:a]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-16:TP=-2,volume={BED_DB}dB,'
-                     f'atrim=0:{DUR - BED_IN},afade=t=in:d=1.5,afade=t=out:st={DUR - BED_IN - 2.5}:d=2.5,adelay={int(BED_IN * 1000)}:all=1[bed]')
+                     f'aloop=loop=-1:size=2147483647,atrim=0:{DUR - BED_IN},afade=t=in:d=1.5,afade=t=out:st={DUR - BED_IN - 2.5}:d=2.5,adelay={int(BED_IN * 1000)}:all=1[bed]')
         labels.append('[bed]')
     parts.append(''.join(labels) + f'amix=inputs={len(labels)}:normalize=0,atrim=0:{DUR},'
                  'alimiter=limit=0.56:attack=1:release=60:level=false,aresample=48000[out]')
-    out = HERE / 'out/akademija-reel-audio.mp4'
+    out = HERE / 'out' / a.out
     args += ['-filter_complex', ';'.join(parts), '-map', '0:v', '-map', '[out]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-t', str(DUR), str(out)]
     subprocess.run(args, check=True)
     print('written', out)
