@@ -1,457 +1,457 @@
 [
 {
 "w": "Let's",
-"start": 0.08,
-"end": 0.4
+"start": 0.0,
+"end": 0.32
 },
 {
 "w": "check",
-"start": 0.4,
-"end": 0.72
+"start": 0.32,
+"end": 0.56
 },
 {
 "w": "your",
-"start": 0.72,
-"end": 0.88
+"start": 0.56,
+"end": 0.72
 },
 {
 "w": "website",
-"start": 0.88,
-"end": 2.16
+"start": 0.72,
+"end": 1.52
 },
 {
 "w": "in",
-"start": 2.16,
-"end": 2.4
+"start": 1.52,
+"end": 1.76
 },
 {
 "w": "thirty",
-"start": 2.4,
-"end": 2.96
+"start": 1.76,
+"end": 2.24
 },
 {
 "w": "seconds.",
-"start": 2.96,
-"end": 4.4
+"start": 2.24,
+"end": 3.2
 },
 {
-"w": "One",
-"start": 4.4,
-"end": 5.2
+"w": "One,",
+"start": 3.2,
+"end": 3.92
 },
 {
 "w": "does",
-"start": 5.2,
-"end": 5.44
+"start": 3.92,
+"end": 4.16
 },
 {
 "w": "it",
-"start": 5.44,
-"end": 5.6
+"start": 4.16,
+"end": 4.32
 },
 {
 "w": "load",
-"start": 5.6,
-"end": 5.92
+"start": 4.32,
+"end": 4.56
 },
 {
 "w": "in",
-"start": 5.92,
-"end": 6.16
+"start": 4.56,
+"end": 4.8
 },
 {
 "w": "under",
-"start": 6.16,
-"end": 6.48
+"start": 4.8,
+"end": 5.04
 },
 {
 "w": "three",
-"start": 6.48,
-"end": 6.8
+"start": 5.04,
+"end": 5.36
 },
 {
 "w": "seconds",
-"start": 6.8,
-"end": 7.52
+"start": 5.36,
+"end": 6.0
 },
 {
 "w": "on",
-"start": 7.52,
-"end": 7.76
+"start": 6.0,
+"end": 6.24
 },
 {
 "w": "a",
-"start": 7.76,
-"end": 8.08
+"start": 6.24,
+"end": 6.4
 },
 {
-"w": "phone.",
-"start": 8.08,
-"end": 9.36
+"w": "phone?",
+"start": 6.4,
+"end": 7.2
 },
 {
 "w": "Two,",
-"start": 9.36,
-"end": 10.32
+"start": 7.2,
+"end": 7.92
 },
 {
 "w": "if",
-"start": 10.32,
-"end": 10.48
+"start": 7.92,
+"end": 8.08
 },
 {
 "w": "you",
-"start": 10.48,
-"end": 10.64
+"start": 8.08,
+"end": 8.24
 },
 {
 "w": "search",
-"start": 10.64,
-"end": 10.96
+"start": 8.24,
+"end": 8.48
 },
 {
 "w": "for",
+"start": 8.48,
+"end": 8.64
+},
+{
+"w": "what",
+"start": 8.64,
+"end": 8.88
+},
+{
+"w": "you",
+"start": 8.88,
+"end": 9.12
+},
+{
+"w": "do",
+"start": 9.12,
+"end": 9.52
+},
+{
+"w": "in",
+"start": 9.52,
+"end": 9.76
+},
+{
+"w": "your",
+"start": 9.76,
+"end": 10.0
+},
+{
+"w": "city,",
+"start": 10.0,
+"end": 10.72
+},
+{
+"w": "does",
+"start": 10.72,
+"end": 10.96
+},
+{
+"w": "it",
 "start": 10.96,
 "end": 11.2
 },
 {
-"w": "what",
+"w": "show",
 "start": 11.2,
 "end": 11.44
 },
 {
-"w": "you",
+"w": "up?",
 "start": 11.44,
-"end": 11.6
-},
-{
-"w": "do",
-"start": 11.6,
 "end": 12.0
 },
 {
-"w": "in",
-"start": 12.0,
-"end": 12.32
-},
-{
-"w": "your",
-"start": 12.32,
-"end": 12.56
-},
-{
-"w": "city,",
-"start": 12.56,
-"end": 13.36
-},
-{
-"w": "does",
-"start": 13.36,
-"end": 13.6
-},
-{
-"w": "it",
-"start": 13.6,
-"end": 13.92
-},
-{
-"w": "show",
-"start": 13.92,
-"end": 14.24
-},
-{
-"w": "up?",
-"start": 14.24,
-"end": 15.44
-},
-{
 "w": "Three,",
-"start": 15.44,
-"end": 16.48
+"start": 12.0,
+"end": 12.8
 },
 {
 "w": "if",
-"start": 16.48,
-"end": 16.72
+"start": 12.8,
+"end": 12.96
 },
 {
 "w": "you",
-"start": 16.72,
-"end": 16.88
+"start": 12.96,
+"end": 13.12
 },
 {
 "w": "ask",
-"start": 16.88,
-"end": 17.28
+"start": 13.12,
+"end": 13.44
 },
 {
-"w": "Chat",
-"start": 17.28,
-"end": 17.76
+"w": "chat",
+"start": 13.44,
+"end": 13.76
 },
 {
 "w": "GPT,",
-"start": 17.76,
-"end": 19.105
+"start": 13.76,
+"end": 14.72
 },
 {
-"w": "Does",
-"start": 19.105,
-"end": 19.425
+"w": "does",
+"start": 14.72,
+"end": 14.96
 },
 {
 "w": "it",
-"start": 19.425,
-"end": 19.585
+"start": 14.96,
+"end": 15.12
 },
 {
 "w": "mention",
-"start": 19.585,
-"end": 20.225
+"start": 15.12,
+"end": 15.52
 },
 {
 "w": "you?",
-"start": 20.225,
-"end": 21.505
+"start": 15.52,
+"end": 16.105
 },
 {
 "w": "4.",
-"start": 21.505,
-"end": 22.465
+"start": 16.105,
+"end": 16.905
 },
 {
 "w": "When",
-"start": 22.465,
-"end": 22.785
+"start": 16.905,
+"end": 17.145
 },
 {
 "w": "someone",
-"start": 22.785,
-"end": 23.185
+"start": 17.145,
+"end": 17.465
 },
 {
 "w": "sends",
-"start": 23.185,
-"end": 23.425
+"start": 17.465,
+"end": 17.705
 },
 {
 "w": "you",
-"start": 23.425,
-"end": 23.585
+"start": 17.705,
+"end": 17.865
 },
 {
 "w": "an",
-"start": 23.585,
-"end": 23.745
+"start": 17.865,
+"end": 18.025
 },
 {
 "w": "inquiry,",
-"start": 23.745,
-"end": 24.625
+"start": 18.025,
+"end": 18.745
 },
 {
 "w": "do",
-"start": 24.625,
-"end": 24.865
+"start": 18.745,
+"end": 18.985
 },
 {
 "w": "you",
-"start": 24.865,
-"end": 25.185
+"start": 18.985,
+"end": 19.225
 },
 {
 "w": "actually",
-"start": 25.185,
-"end": 25.505
+"start": 19.225,
+"end": 19.545
 },
 {
 "w": "know",
-"start": 25.505,
-"end": 25.825
+"start": 19.545,
+"end": 19.785
 },
 {
 "w": "where",
-"start": 25.825,
-"end": 26.305
+"start": 19.785,
+"end": 20.025
 },
 {
 "w": "it",
-"start": 26.305,
-"end": 26.625
+"start": 20.025,
+"end": 20.185
 },
 {
 "w": "went?",
-"start": 26.625,
-"end": 27.905
+"start": 20.185,
+"end": 20.905
 },
 {
 "w": "If",
-"start": 27.905,
-"end": 28.145
+"start": 20.905,
+"end": 21.065
 },
 {
 "w": "you",
-"start": 28.145,
-"end": 28.465
+"start": 21.065,
+"end": 21.385
 },
 {
 "w": "said",
-"start": 28.465,
-"end": 28.785
+"start": 21.385,
+"end": 21.625
 },
 {
 "w": "no",
-"start": 28.785,
-"end": 29.265
+"start": 21.625,
+"end": 22.025
 },
 {
 "w": "to",
-"start": 29.265,
-"end": 29.585
+"start": 22.025,
+"end": 22.265
 },
 {
 "w": "even",
-"start": 29.585,
-"end": 29.905
+"start": 22.265,
+"end": 22.585
 },
 {
 "w": "one",
-"start": 29.905,
-"end": 30.385
+"start": 22.585,
+"end": 22.905
 },
 {
 "w": "of",
-"start": 30.385,
-"end": 30.705
+"start": 22.905,
+"end": 23.065
 },
 {
 "w": "these,",
-"start": 30.705,
-"end": 31.505
+"start": 23.065,
+"end": 23.625
 },
 {
 "w": "your",
-"start": 31.505,
-"end": 31.665
+"start": 23.625,
+"end": 23.785
 },
 {
 "w": "website",
-"start": 31.665,
-"end": 32.385
+"start": 23.785,
+"end": 24.425
 },
 {
 "w": "isn't",
-"start": 32.385,
-"end": 32.865
+"start": 24.425,
+"end": 24.825
 },
 {
 "w": "working",
-"start": 32.865,
-"end": 33.345
+"start": 24.825,
+"end": 25.065
 },
 {
 "w": "for",
-"start": 33.345,
-"end": 33.585
+"start": 25.065,
+"end": 25.305
 },
 {
 "w": "you",
-"start": 33.585,
-"end": 33.825
+"start": 25.305,
+"end": 25.465
 },
 {
 "w": "yet.",
-"start": 33.825,
-"end": 34.945
+"start": 25.465,
+"end": 26.105
 },
 {
 "w": "That's",
-"start": 34.945,
-"end": 35.425
+"start": 26.105,
+"end": 26.425
 },
 {
 "w": "exactly",
-"start": 35.425,
-"end": 36.065
+"start": 26.425,
+"end": 26.905
 },
 {
 "w": "what",
-"start": 36.065,
-"end": 36.305
+"start": 26.905,
+"end": 27.065
 },
 {
 "w": "we",
-"start": 36.305,
-"end": 36.545
+"start": 27.065,
+"end": 27.225
 },
 {
-"w": "fix.",
-"start": 36.545,
-"end": 37.33
+"w": "fix",
+"start": 27.225,
+"end": 27.545
 },
 {
-"w": "At",
-"start": 37.33,
-"end": 37.57
+"w": "at",
+"start": 27.545,
+"end": 27.705
 },
 {
 "w": "z1.dev.",
-"start": 37.57,
-"end": 40.45
+"start": 27.705,
+"end": 29.305
 },
 {
 "w": "So,",
-"start": 40.45,
-"end": 41.01
+"start": 29.305,
+"end": 29.705
 },
 {
 "w": "how",
-"start": 41.01,
-"end": 41.25
+"start": 29.705,
+"end": 29.945
 },
 {
 "w": "many",
-"start": 41.25,
-"end": 41.57
+"start": 29.945,
+"end": 30.265
 },
 {
 "w": "did",
-"start": 41.57,
-"end": 41.89
+"start": 30.265,
+"end": 30.425
 },
 {
 "w": "you",
-"start": 41.89,
-"end": 42.21
+"start": 30.425,
+"end": 30.585
 },
 {
 "w": "pass?",
-"start": 42.21,
-"end": 43.17
+"start": 30.585,
+"end": 31.225
 },
 {
 "w": "Tell",
-"start": 43.17,
-"end": 43.57
+"start": 31.225,
+"end": 31.465
 },
 {
 "w": "me",
-"start": 43.57,
-"end": 43.73
+"start": 31.465,
+"end": 31.625
 },
 {
 "w": "in",
-"start": 43.73,
-"end": 43.89
+"start": 31.625,
+"end": 31.785
 },
 {
 "w": "the",
-"start": 43.89,
-"end": 44.05
+"start": 31.785,
+"end": 31.945
 },
 {
-"w": "comments.",
-"start": 44.05,
-"end": 44.669
+"w": "comments!",
+"start": 31.945,
+"end": 32.679
 }
 ]
