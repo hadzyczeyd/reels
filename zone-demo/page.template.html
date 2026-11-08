@@ -1,0 +1,377 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>How Z-One works</title>
+<style>
+/*FONTS*/
+html, body { margin: 0; background: #E9E6E0; overflow: hidden; }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; font-family: Geist, sans-serif; color: #111114; -webkit-font-smoothing: antialiased;
+  background: linear-gradient(160deg, #F4F2EE 0%, #ECE9E3 60%, #E6E2DA 100%); }
+#blobs { position: absolute; left: -200px; top: -200px; }
+#world { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+.abs { position: absolute; white-space: nowrap; }
+.win { position: absolute; left: 240px; top: 90px; width: 1440px; height: 944px; border-radius: 18px; background: #F7F7F5; overflow: hidden; transform-origin: 50% 50%;
+  box-shadow: 0 2px 6px rgba(30,25,20,0.06), 0 30px 80px rgba(30,25,20,0.16); border: 1px solid rgba(0,0,0,0.06); }
+.bar { position: absolute; left: 0; top: 0; width: 100%; height: 44px; background: #EFEDE8; border-bottom: 1px solid #E2DFD8; }
+.dots { position: absolute; left: 18px; top: 16px; display: flex; gap: 8px; }
+.dots i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+.url { position: absolute; left: 50%; top: 9px; transform: translateX(-50%); width: 420px; height: 26px; border-radius: 8px; background: #F7F6F2; border: 1px solid #E2DFD8;
+  font: 500 13px Geist; color: #6B6B70; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.content { position: absolute; left: 0; top: 44px; width: 1440px; height: 900px; overflow: hidden; }
+.shot { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; }
+.card { position: absolute; background: #fff; border-radius: 18px; border: 1px solid rgba(0,0,0,0.07); box-shadow: 0 18px 50px rgba(30,25,20,0.14); box-sizing: border-box; }
+.pill { position: absolute; white-space: nowrap; display: flex; align-items: center; gap: 8px; padding: 0 14px; height: 34px; border-radius: 999px; font: 600 15px Geist; box-sizing: border-box; }
+.mono { font-family: 'Geist Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; }
+#chapter { position: absolute; left: 48px; top: 40px; display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 20px 0 8px; border-radius: 999px; background: rgba(255,255,255,0.78);
+  box-shadow: 0 8px 24px rgba(30,25,20,0.08); font: 600 18px Geist; color: #111114; }
+#chapter b { width: 30px; height: 30px; border-radius: 50%; background: #FF4FA3; color: #fff; display: flex; align-items: center; justify-content: center; font: 600 14px 'Geist Mono'; }
+#ctrl { position: fixed; left: 10px; bottom: 10px; display: flex; gap: 8px; align-items: center; font: 13px sans-serif; z-index: 9; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="blobs" width="2320" height="1480"></canvas><div id="world"></div><div id="chapter"><b>01</b><span>Inbox</span></div></div>
+<div id="ctrl"><button id="pp">play</button><input id="scrub" type="range" min="0" max="1000" value="0" style="width:500px"><span id="tc"></span></div>
+<script>
+/* "How Z-One works" · landing-page demo · 1920×1080 · VO-led, quiet music bed + SFX.
+ * Real screenshots of the Z-One demo workspace (City Auto Care), filmed in a browser window: zooms, pans, a cursor,
+ * and rebuilt overlays where something has to move (new inbox row, reply draft, dragged card, notifications).
+ * time    VO                                          picture
+ *  0.0    "Your website brings people to your door."  the City Auto Care website, visitors arrive
+ *  2.8    "Z-One is what happens after they knock."   Z-One slides in next to it, an inquiry flies across
+ *  5.5    "…the system behind your website."          Z-One sits behind the website, then comes to the front
+ * 10.9    "City Auto Care, a car service."            zoom to the workspace switcher
+ * 13.3    "When someone sends an inquiry…"            4 sources fly into Leads, a new row slides in at 18.4
+ * 20.6    "who / what / where / worth"                pan along the row, one callout per column
+ * 27.2    "Open the inquiry…"                         lead page; Draft a reply; draft types; 9:00 → 8:30; Email/WhatsApp; Send
+ * 41.3    "…from new to qualified to a proposal…"     board: the card lifts and travels New → Qualified → Proposal → Won
+ * 51.9    "Customers can book online…"                booking page: 8:30, confirm; Bookings row; confirmation + reminder
+ * 61.1    "Your team works from the same place."      Tasks (deadline), roles, Team chat message
+ * 71.3    "Every week, Z-One suggests posts…"         Content/Marketing: copy, photo guide, tracked link, results
+ * 81.7    "…your dashboard brings it all together…"   Dashboard numbers, where inquiries came from, cookieless
+ * 92.4    "Z-One. Your website, and everything…"      logo lockup
+ */
+function spring(t, w = 14, z = 0.82) { if (t <= 0) return 0; if (z >= 1) return 1 - Math.exp(-w * t) * (1 + w * t); const wd = w * Math.sqrt(1 - z * z); return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t)); }
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => (x = clamp(x), x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const easeOut = x => 1 - Math.pow(1 - clamp(x), 3);
+const lerp = (a, b, k) => a + (b - a) * k;
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const rng = s => () => (s = (s + 0x6D2B79F5) | 0, s = Math.imul(s ^ (s >>> 15), 1 | s), s ^= s + Math.imul(s ^ (s >>> 7), 61 | s), ((s ^ (s >>> 14)) >>> 0) / 4294967296);
+const sp = (t, t0, w = 16, z = 0.8) => spring(t - t0, w, z);
+const PINK = '#FF4FA3', INK = '#111114', MUTED = '#6B6B70', LINE = '#E9E9E8', GREEN = '#2E9E6B';
+const DUR = 99.0;
+const stage = document.getElementById('stage'), world = document.getElementById('world');
+function el(parent, cls, css = {}, html = '') { const d = document.createElement('div'); if (cls) d.className = cls; Object.assign(d.style, css); d.innerHTML = html; parent.appendChild(d); return d; }
+const px = v => v + 'px';
+const pop = (e, k, d = 16, s0 = 0.85) => { e.style.opacity = clamp(k * 1.5).toFixed(3); e.style.transform = `translateY(${((1 - k) * d).toFixed(1)}px) scale(${(s0 + (1 - s0) * k).toFixed(3)})`; };
+const ZMARK = (w, c = PINK) => `<svg width="${w}" height="${(w * 622 / 649).toFixed(0)}" viewBox="175 188 649 622"><polygon fill="${c}" points="192,188 824,188 824,445 700,578 483,578 735,326 432,326"/><polygon fill="${c}" points="298,421 516,421 264,673 567,673 808,810 175,810 175,553"/></svg>`;
+const CHECK = (c = PINK, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+
+/* ---------- background blobs (drawn once) ---------- */
+(() => { const c = document.getElementById('blobs').getContext('2d'); c.filter = 'blur(90px)';
+  [[500, 380, 360, 'rgba(255,79,163,0.10)'], [1800, 1100, 420, 'rgba(255,170,120,0.10)'], [1500, 300, 300, 'rgba(255,79,163,0.06)']].forEach(([x, y, r, col]) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); }); })();
+
+/* ---------- the website (intro) ---------- */
+const site = el(world, 'win', {background: '#fff'});
+{
+  const b = el(site, 'bar'); el(b, 'dots', {}, '<i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i>'); el(b, 'url', {}, '🔒&nbsp;cityautocare.example');
+  const c = el(site, 'content', {background: '#fff'});
+  el(c, 'abs', {left: '70px', top: '34px', font: '700 22px Geist', letterSpacing: '-0.02em'}, 'City Auto Care');
+  ['Services', 'Prices', 'About', 'Contact'].forEach((n, i) => el(c, 'abs', {left: px(820 + i * 120), top: '38px', font: '500 16px Geist', color: MUTED}, n));
+  el(c, 'abs', {left: '1300px', top: '26px', width: '100px', height: '40px', borderRadius: '10px', background: INK, color: '#fff', font: '600 15px Geist', display: 'flex', alignItems: 'center', justifyContent: 'center'}, 'Book');
+  el(c, 'abs', {left: '70px', top: '180px', width: '700px', whiteSpace: 'normal', font: '700 66px Geist', letterSpacing: '-0.045em', lineHeight: 1.02}, 'Car service you can book in two minutes.');
+  el(c, 'abs', {left: '70px', top: '370px', width: '600px', whiteSpace: 'normal', font: '400 21px Geist', color: MUTED, lineHeight: 1.5}, 'Tyres, brakes, diagnostics and full service in Sarajevo. Fixed quote before any work starts.');
+  el(c, 'abs', {left: '70px', top: '470px', width: '230px', height: '58px', borderRadius: '14px', background: PINK, color: '#fff', font: '600 19px Geist', display: 'flex', alignItems: 'center', justifyContent: 'center'}, 'Get a quote');
+  const form = el(c, 'card', {left: '860px', top: '160px', width: '500px', height: '560px', boxShadow: '0 10px 30px rgba(0,0,0,0.06)'});
+  el(form, 'abs', {left: '32px', top: '30px', font: '600 22px Geist'}, 'Send us a message');
+  ['Name', 'Email or phone', 'Message'].forEach((n, i) => el(form, 'abs', {left: '32px', top: px(90 + i * 96), width: '436px', height: i === 2 ? '150px' : '56px', borderRadius: '12px', border: '1px solid #E4E4E7', boxSizing: 'border-box', font: '400 16px Geist', color: '#9A9AA2', padding: '16px'}, n));
+  el(form, 'abs', {left: '32px', top: '470px', width: '436px', height: '56px', borderRadius: '12px', background: INK, color: '#fff', font: '600 17px Geist', display: 'flex', alignItems: 'center', justifyContent: 'center'}, 'Send');
+  el(c, 'abs', {left: '0px', top: '800px', width: '1440px', height: '100px', background: '#F7F6F2'});
+}
+const visitors = Array.from({length: 7}, (_, i) => el(world, 'abs', {width: '38px', height: '38px', borderRadius: '50%', background: ['#FFD1E6', '#FFE4CC', '#D9ECFF', '#E2F5E9', '#EEE3FF', '#FFE0D6', '#E6F0FF'][i], border: '2px solid #fff', boxShadow: '0 6px 16px rgba(0,0,0,0.12)', opacity: 0}));
+const envelope = el(world, 'card', {width: '220px', height: '64px', borderRadius: '16px', display: 'flex', alignItems: 'center', gap: '10px', padding: '0 16px', font: '600 16px Geist', opacity: 0},
+  '<span style="width:34px;height:34px;border-radius:10px;background:#FFE3F0;display:flex;align-items:center;justify-content:center">✉️</span>New inquiry');
+
+/* ---------- the Z-One app window ---------- */
+const win = el(world, 'win');
+const bar = el(win, 'bar'); el(bar, 'dots', {}, '<i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i>'); el(bar, 'url', {}, '🔒&nbsp;app.z-one.dev');
+const content = el(win, 'content');
+const PAGES = ['dashboard', 'leads', 'lead_amra', 'board', 'bookings', 'tasks', 'chat', 'marketing'];
+const shots = {}; PAGES.forEach(p => { const im = document.createElement('img'); im.src = 'shots/' + p + '.png'; im.className = 'shot'; content.appendChild(im); shots[p] = im; });
+// which page is on screen when (crossfade 0.35 s)
+const PAGE_AT = [[0, 'dashboard'], [13.0, 'leads'], [27.05, 'lead_amra'], [41.2, 'board'], [51.7, 'bookings'], [61.0, 'tasks'], [68.1, 'chat'], [71.1, 'marketing'], [81.6, 'dashboard']];
+// leads: split for the row insertion (the lower part slides down 53 px)
+const leadsLow = document.createElement('img'); leadsLow.src = 'shots/leads.png'; leadsLow.className = 'shot'; leadsLow.style.clipPath = 'inset(306px 0 0 0)'; content.appendChild(leadsLow);
+const W2C = (cx, cy) => ({x: 240 + cx, y: 134 + cy});   // content → world
+
+/* overlays inside the content (they move with the camera) */
+const ov = el(content, 'abs', {left: '0px', top: '0px', width: '1440px', height: '900px'});
+// -- leads: the new row
+const newRow = el(ov, 'abs', {left: '300px', top: '306px', width: '1083px', height: '53px', background: '#FFF4F9', borderBottom: '1px solid ' + LINE, opacity: 0});
+el(newRow, 'abs', {left: '13px', top: '9px', font: '500 15px Geist', color: INK}, 'Amra Kovač');
+el(newRow, 'abs', {left: '13px', top: '28px', font: '400 12.5px Geist', color: MUTED}, 'amra.kovac@example.com');
+el(newRow, 'abs', {left: '234px', top: '9px', font: '500 15px Geist', color: INK}, 'Winter tyres');
+el(newRow, 'abs', {left: '234px', top: '28px', font: '400 12.5px Geist', color: MUTED}, 'Hi, can you swap my winter tyres this Saturday? 4 whee…');
+el(newRow, 'abs', {left: '583px', top: '16px', font: '400 15px Geist', color: INK}, 'Instagram');
+el(newRow, 'abs', {left: '724px', top: '15px', padding: '2px 7px', borderRadius: '6px', background: '#FFE3F0', color: '#C21F6E', font: '500 12.5px Geist'}, 'New');
+el(newRow, 'abs', {right: '149px', top: '16px', font: '400 15px Geist', color: INK}, '€80.00');
+el(newRow, 'abs', {left: '966px', top: '16px', font: '400 15px Geist', color: INK}, 'Nov 7, 2026');
+const rowRing = el(ov, 'abs', {left: '298px', top: '304px', width: '1087px', height: '57px', borderRadius: '8px', border: '2px solid ' + PINK, boxSizing: 'border-box', opacity: 0});
+const COLS = [['Who', 313, 21.0], ['What they want', 534, 21.9], ['Where they found you', 883, 22.85], ['What it\'s worth', 1180, 24.05]];
+const colTags = COLS.map(([n, x]) => el(ov, 'pill', {left: px(x - 4), top: '262px', height: '30px', background: PINK, color: '#fff', font: '600 14px Geist', opacity: 0}, n));
+// -- lead page: draft panel
+const draft = el(ov, 'card', {left: '300px', top: '612px', width: '712px', height: '270px', border: '2px solid ' + PINK, opacity: 0});
+el(draft, 'abs', {left: '22px', top: '18px', font: '600 16px Geist', display: 'flex', gap: '8px', alignItems: 'center'}, '<span style="color:#FF4FA3">✦</span>Draft');
+const chTone = el(draft, 'pill', {left: '110px', top: '12px', height: '30px', background: '#F4F4F5', color: MUTED, font: '500 13px Geist', opacity: 0}, 'Your tone');
+const chLang = el(draft, 'pill', {left: '214px', top: '12px', height: '30px', background: '#F4F4F5', color: MUTED, font: '500 13px Geist', opacity: 0}, 'Written in English, like Amra');
+const chEmail = el(draft, 'pill', {right: '120px', top: '12px', height: '30px', background: '#F4F4F5', color: MUTED, font: '500 13px Geist'}, '✉ Email');
+const chWa = el(draft, 'pill', {right: '18px', top: '12px', height: '30px', background: '#F4F4F5', color: MUTED, font: '500 13px Geist'}, 'WhatsApp');
+const draftTxt = el(draft, 'abs', {left: '22px', top: '60px', width: '660px', whiteSpace: 'pre-wrap', font: '400 17px Geist', lineHeight: 1.55, color: INK});
+const sendBtn = el(draft, 'abs', {right: '18px', bottom: '16px', width: '110px', height: '42px', borderRadius: '12px', background: PINK, color: '#fff', font: '600 16px Geist', display: 'flex', alignItems: 'center', justifyContent: 'center'}, 'Send');
+const DRAFT = ['Hi Amra,', '', 'yes, we can swap your winter tyres on Saturday. We have ', '9:00', ' or 11:30 free. Which one suits you?', '', 'Best, City Auto Care'];
+const DRAFT_FULL = DRAFT.join('').replace(/,\n?/g, m => m);
+const draftPlain = 'Hi Amra,\n\nyes, we can swap your winter tyres on Saturday. We have 9:00 or 11:30 free. Which one suits you?\n\nBest, City Auto Care';
+// -- board: mask the original card, the travelling card
+const boardMask = el(ov, 'abs', {left: '305px', top: '386px', width: '156px', height: '124px', background: '#F4F3F0', borderRadius: '12px', opacity: 0});
+const BCOL = {New: 306, Contacted: 491, Qualified: 677, Proposal: 862, Won: 1047};
+const HEAD = [['New', 306], ['Qualified', 677], ['Proposal', 862], ['Won', 1047]];
+const headGlow = HEAD.map(([n, x]) => el(ov, 'abs', {left: px(x - 2), top: '218px', width: '158px', height: '32px', borderRadius: '9px', border: '2px solid ' + PINK, boxSizing: 'border-box', opacity: 0}));
+const moving = el(ov, 'abs', {left: '0px', top: '0px', width: '154px', height: '121px', background: '#FBFBFA', borderRadius: '12px', border: '1px solid #E6E5E1', boxSizing: 'border-box', opacity: 0, transformOrigin: '50% 50%'});
+el(moving, 'abs', {left: '10px', top: '10px', font: '500 15px Geist'}, 'Amra Kovač');
+el(moving, 'abs', {left: '10px', top: '31px', font: '400 12.5px Geist', color: '#3F3F46'}, 'Winter tyres');
+el(moving, 'abs', {left: '10px', top: '55px', font: '400 12.5px Geist', color: MUTED}, 'Nov 7, 2026');
+el(moving, 'abs', {right: '10px', top: '55px', font: '400 12.5px Geist', color: MUTED}, '€80.00');
+const movSel = el(moving, 'abs', {left: '10px', top: '80px', width: '132px', height: '30px', borderRadius: '9px', border: '1px solid #E4E4E7', boxSizing: 'border-box', font: '400 13.5px Geist', padding: '6px 12px', background: '#fff'}, 'New');
+// -- bookings: ring on Amra's row
+const bookRing = el(ov, 'abs', {left: '298px', top: '243px', width: '1087px', height: '64px', borderRadius: '14px', border: '2px solid ' + PINK, boxSizing: 'border-box', opacity: 0});
+// -- tasks: ring on Amra's task, deadline highlight
+const taskRing = el(ov, 'abs', {left: '300px', top: '318px', width: '1084px', height: '84px', borderRadius: '12px', border: '2px solid ' + PINK, boxSizing: 'border-box', opacity: 0});
+const dueHl = el(ov, 'abs', {left: '340px', top: '374px', width: '140px', height: '20px', borderRadius: '5px', background: 'rgba(255,79,163,0.25)', opacity: 0});
+// -- chat: hide the bubble, then reveal it
+const chatMask = el(ov, 'abs', {left: '990px', top: '360px', width: '380px', height: '58px', background: '#FBFBFA', opacity: 0});
+const chatTyping = el(ov, 'abs', {left: '1290px', top: '370px', width: '64px', height: '32px', borderRadius: '16px', background: '#FFE3F0', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px', opacity: 0},
+  '<i style="width:7px;height:7px;border-radius:50%;background:#FF4FA3;display:block"></i><i style="width:7px;height:7px;border-radius:50%;background:#FF4FA3;display:block"></i><i style="width:7px;height:7px;border-radius:50%;background:#FF4FA3;display:block"></i>');
+const chatRing = el(ov, 'abs', {left: '994px', top: '363px', width: '372px', height: '40px', borderRadius: '20px', border: '2px solid ' + INK, boxSizing: 'border-box', opacity: 0});
+// -- marketing: rings
+const mkRings = [[310, 470, 505, 140, 74.46], [312, 666, 505, 230, 75.74]].map(([x, y, w, h, tk]) => ({e: el(ov, 'abs', {left: px(x), top: px(y), width: px(w), height: px(h), borderRadius: '12px', border: '2px solid ' + PINK, boxSizing: 'border-box', opacity: 0}), tk}));
+// -- dashboard: example visits + rings
+const visits = el(ov, 'abs', {left: '323px', top: '378px', width: '150px', height: '70px', background: '#FBFBFA', opacity: 0});
+el(visits, 'abs', {left: '14px', top: '0px', font: '600 26px Geist', letterSpacing: '-0.02em'}, '1,240');
+el(visits, 'abs', {left: '14px', top: '40px', font: '500 12.5px Geist', color: GREEN}, '↗ 18% vs previous 30 days');
+const dashRings = [[321, 339, 157, 121, 83.98], [491, 339, 157, 121, 84.7], [661, 339, 157, 121, 85.5], [830, 339, 157, 121, 85.74]].map(([x, y, w, h, tk]) => ({e: el(ov, 'abs', {left: px(x), top: px(y), width: px(w), height: px(h), borderRadius: '12px', border: '2px solid ' + PINK, boxSizing: 'border-box', opacity: 0}), tk}));
+const wsRing = el(ov, 'abs', {left: '12px', top: '52px', width: '216px', height: '42px', borderRadius: '12px', border: '2px solid ' + PINK, boxSizing: 'border-box', opacity: 0});
+
+/* floating motion-graphic cards (world coordinates) */
+const SRC = [['🌐', 'Website form', 15.28], ['📅', 'Booking', 16.08], ['✉️', 'Email', 16.8], ['📷', 'Instagram', 17.52]];
+const srcCards = SRC.map(([ic, n, tk], i) => ({e: el(world, 'card', {left: '0px', top: '0px', height: '68px', display: 'flex', alignItems: 'center', gap: '12px', padding: '0 22px 0 14px', font: '600 19px Geist', opacity: 0},
+  `<span style="width:42px;height:42px;border-radius:12px;background:#FFF1F7;display:flex;align-items:center;justify-content:center;font-size:20px">${ic}</span>${n}`), tk, i}));
+const toast = el(world, 'card', {left: '1290px', top: '150px', width: '360px', height: '76px', display: 'flex', alignItems: 'center', gap: '14px', padding: '0 18px', font: '600 18px Geist', opacity: 0},
+  `<span style="width:40px;height:40px;border-radius:50%;background:#E3F5EC;display:flex;align-items:center;justify-content:center">${CHECK(GREEN, 22)}</span><span>Sent to Amra<br><span style="font:400 14px Geist;color:#6B6B70">by WhatsApp · just now</span></span>`);
+const speed = el(world, 'abs', {left: '0px', top: '0px', width: '1920px', opacity: 0});
+const spA = el(speed, 'card', {left: '520px', top: '0px', width: '400px', height: '120px', padding: '22px 26px', border: '2px solid ' + PINK}, '<div class="mono" style="font-size:13px;color:#C21F6E">With Z-One</div><div style="font:700 40px Geist;letter-spacing:-.03em;margin-top:6px">Replied in 1 min</div>');
+const spB = el(speed, 'card', {left: '1000px', top: '0px', width: '400px', height: '120px', padding: '22px 26px'}, '<div class="mono" style="font-size:13px;color:#6B6B70">Without</div><div style="font:700 40px Geist;letter-spacing:-.03em;margin-top:6px;color:#9A9AA2;text-decoration:line-through">End of the day</div>');
+const follow = el(world, 'card', {left: '1330px', top: '880px', width: '380px', height: '74px', display: 'flex', alignItems: 'center', gap: '14px', padding: '0 18px', font: '600 17px Geist', opacity: 0},
+  `<span style="width:40px;height:40px;border-radius:50%;background:#E3F5EC;display:flex;align-items:center;justify-content:center">${CHECK(GREEN, 22)}</span><span>Needs follow-up<br><span style="font:400 14px Geist;color:#6B6B70">Nobody is waiting for you</span></span>`);
+// booking page (public)
+const bookW = el(world, 'card', {left: '660px', top: '170px', width: '600px', height: '700px', borderRadius: '26px', opacity: 0});
+{
+  el(bookW, 'abs', {left: '34px', top: '30px', font: '500 14px Geist Mono', color: MUTED, letterSpacing: '.08em'}, 'CITY AUTO CARE · BOOK ONLINE');
+  el(bookW, 'abs', {left: '34px', top: '58px', font: '700 32px Geist', letterSpacing: '-0.02em'}, 'Monday, 9 November');
+  el(bookW, 'abs', {left: '34px', top: '104px', font: '400 17px Geist', color: MUTED}, 'Tyre change · 45 min');
+}
+const night = el(bookW, 'pill', {right: '28px', top: '34px', background: '#1B1B22', color: '#fff', font: '600 15px Geist', opacity: 0}, '🌙&nbsp;23:48');
+const SLOTS = ['8:00', '8:30', '9:00', '10:00', '11:30', '13:00'];
+const slots = SLOTS.map((s, i) => el(bookW, 'abs', {left: px(34 + (i % 3) * 182), top: px(160 + Math.floor(i / 3) * 96), width: '168px', height: '80px', borderRadius: '16px', border: '1px solid #E4E4E7', boxSizing: 'border-box', font: '600 22px Geist', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#FAFAFA'}, s));
+const bookName = el(bookW, 'abs', {left: '34px', top: '370px', width: '532px', height: '60px', borderRadius: '14px', border: '1px solid #E4E4E7', boxSizing: 'border-box', font: '400 18px Geist', padding: '18px', color: INK}, 'Amra Kovač');
+const bookMail = el(bookW, 'abs', {left: '34px', top: '444px', width: '532px', height: '60px', borderRadius: '14px', border: '1px solid #E4E4E7', boxSizing: 'border-box', font: '400 18px Geist', padding: '18px', color: INK}, 'amra.kovac@example.com');
+const bookBtn = el(bookW, 'abs', {left: '34px', top: '540px', width: '532px', height: '66px', borderRadius: '16px', background: PINK, color: '#fff', font: '600 20px Geist', display: 'flex', alignItems: 'center', justifyContent: 'center'}, 'Confirm booking');
+const bookDone = el(bookW, 'abs', {left: '34px', top: '624px', font: '600 17px Geist', color: GREEN, opacity: 0}, '✓ Booked for Monday, 8:30');
+const notes = [['Confirmation sent', 'Amra Kovač · Mon 9 Nov, 8:30', 56.67], ['Reminder scheduled', 'Goes out the day before', 57.55]].map(([a, b, tk], i) => ({e: el(world, 'card', {left: '1330px', top: px(560 + i * 96), width: '400px', height: '80px', display: 'flex', alignItems: 'center', gap: '14px', padding: '0 18px', font: '600 18px Geist', opacity: 0},
+  `<span style="width:42px;height:42px;border-radius:12px;background:#FFF1F7;display:flex;align-items:center;justify-content:center;font-size:20px">${i ? '⏰' : '✉️'}</span><span>${a}<br><span style="font:400 14px Geist;color:#6B6B70">${b}</span></span>`), tk}));
+const noShow = el(world, 'pill', {left: '1330px', top: '760px', height: '44px', background: '#111114', color: '#fff', font: '600 17px Geist', opacity: 0}, 'Fewer no-shows');
+// roles
+const ROLES = [['Owner', 'Full access'], ['Front desk', 'Leads and bookings'], ['Mechanic', 'Tasks and chat']];
+const roles = ROLES.map(([a, b], i) => el(world, 'card', {left: '1330px', top: px(560 + i * 92), width: '330px', height: '76px', display: 'flex', alignItems: 'center', gap: '14px', padding: '0 18px', font: '600 18px Geist', opacity: 0},
+  `<span style="width:42px;height:42px;border-radius:50%;background:${['#FFD1E6', '#D9ECFF', '#E2F5E9'][i]};display:flex;align-items:center;justify-content:center;font:600 16px Geist">${a[0]}</span><span>${a}<br><span style="font:400 14px Geist;color:#6B6B70">${b}</span></span>`));
+// marketing: link + results
+const linkCard = el(world, 'card', {left: '1210px', top: '520px', width: '520px', height: '84px', display: 'flex', alignItems: 'center', gap: '14px', padding: '0 20px', font: '600 18px Geist', opacity: 0},
+  '<span style="width:44px;height:44px;border-radius:12px;background:#FFF1F7;display:flex;align-items:center;justify-content:center;font-size:20px">🔗</span><span>Its own tracked link<br><span style="font:400 14px Geist;color:#6B6B70">Transparent Diagnostics · Instagram</span></span>');
+const results = [['Transparent Diagnostics', '3 inquiries · 1 booking', true], ['Brake service awareness', '1 inquiry', false]].map(([a, b, top], i) => el(world, 'card', {left: '1210px', top: px(630 + i * 92), width: '520px', height: '76px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 20px', font: '600 17px Geist', opacity: 0, border: top ? '2px solid ' + PINK : '1px solid rgba(0,0,0,0.07)'},
+  `<span>${a}</span><span style="color:${top ? '#C21F6E' : '#6B6B70'}">${b}</span>`));
+// dashboard: where inquiries came from (real counts from the demo inbox)
+const SRCBARS = [['Booking', 4], ['Contact form', 2], ['Instagram', 2], ['Email', 1], ['Phone call', 1], ['Facebook', 1], ['Walk-in', 1]];
+const whereCard = el(world, 'card', {left: '1200px', top: '400px', width: '540px', height: '470px', padding: '26px 30px', opacity: 0});
+el(whereCard, 'abs', {left: '30px', top: '26px', font: '600 22px Geist'}, 'Where inquiries came from');
+el(whereCard, 'abs', {left: '30px', top: '58px', font: '400 15px Geist', color: MUTED}, 'Last 30 days');
+const bars = SRCBARS.map(([n, v], i) => { el(whereCard, 'abs', {left: '30px', top: px(108 + i * 48), font: '500 16px Geist'}, n); el(whereCard, 'abs', {left: '170px', top: px(106 + i * 48), width: '300px', height: '24px', borderRadius: '7px', background: '#F1F1F3'});
+  const b = el(whereCard, 'abs', {left: '170px', top: px(106 + i * 48), width: '0px', height: '24px', borderRadius: '7px', background: i === 0 ? PINK : '#C9C9D1'}); el(whereCard, 'abs', {left: '484px', top: px(108 + i * 48), font: '600 16px Geist'}, String(v)); return {b, v, i}; });
+const cookieChips = [['Cookieless', 88.9], ['Nothing is estimated', 90.85]].map(([n, tk], i) => ({e: el(world, 'pill', {left: px(1200 + i * 170), top: '890px', height: '44px', background: i ? '#111114' : '#fff', color: i ? '#fff' : '#111114', font: '600 17px Geist', border: '1px solid rgba(0,0,0,0.08)', opacity: 0}, n), tk}));
+// logo lockup (end)
+const lock = el(world, 'abs', {left: '0px', top: '0px', width: '1920px', opacity: 0});
+const lockRow = el(lock, 'abs', {left: '0px', top: '430px', width: '1920px', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '26px'}, ZMARK(110) + '<span style="font:700 120px Geist;letter-spacing:-.05em">Z-One</span>');
+const lockTag = el(lock, 'abs', {left: '0px', top: '590px', width: '1920px', textAlign: 'center', font: '500 40px Geist', letterSpacing: '-.02em', color: '#3F3F46'}, 'Your website, and everything after the click.');
+const lockUrl = el(lock, 'abs', {left: '0px', top: '670px', width: '1920px', textAlign: 'center', font: '500 24px Geist Mono', letterSpacing: '.08em', color: '#C21F6E'}, 'Z-ONE.DEV');
+
+/* cursor (world coordinates) */
+const cursor = el(world, 'abs', {width: '30px', height: '40px', left: '0px', top: '0px', opacity: 0, zIndex: 50}, '<svg width="30" height="40" viewBox="0 0 20 26"><path d="M1.5 1.5 L1.5 20.5 L6.4 15.9 L9.6 23.2 L12.6 21.9 L9.5 14.8 L16.2 14.8 Z" fill="#111114" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>');
+const ripple = el(world, 'abs', {width: '20px', height: '20px', borderRadius: '50%', border: '3px solid ' + PINK, opacity: 0, zIndex: 49});
+// cursor path: [t, contentX, contentY] keys, clicks at listed times
+const CUR = [[25.6, 1500, 700], [26.4, 660, 335], [27.0, 660, 335], [27.6, 700, 420], [28.3, 383, 569], [28.9, 383, 569], [29.4, 620, 760], [33.2, 640, 760], [33.9, 795, 745], [34.8, 795, 745], [35.6, 840, 642], [36.0, 840, 642], [36.5, 950, 642], [37.0, 950, 642], [37.5, 939, 848], [38.2, 939, 848], [39.0, 1300, 960]];
+const CLICKS = [26.85, 28.65, 34.3, 36.25, 36.8, 37.9];
+const curAt = t => { if (t <= CUR[0][0]) return CUR[0]; for (let i = 1; i < CUR.length; i++) if (t <= CUR[i][0]) { const [a, ax, ay] = CUR[i - 1], [b, bx, by] = CUR[i], k = ease((t - a) / (b - a)); return [t, lerp(ax, bx, k), lerp(ay, by, k)]; } return CUR[CUR.length - 1]; };
+
+[...world.children].forEach(ch => { if (ch !== site && ch !== win) ch.style.zIndex = ch === cursor ? 50 : ch === ripple ? 49 : 10; });
+/* ---------- camera ---------- */
+const F = {x: 960, y: 562, z: 1.0};
+const C = (cx, cy, z) => ({x: 240 + cx, y: 134 + cy, z});
+const CAM = [
+  [0, {x: 960, y: 562, z: 1.0}], [2.6, {x: 960, y: 562, z: 1.0}], [3.6, {x: 960, y: 562, z: 0.86}], [7.9, {x: 960, y: 562, z: 0.86}], [9.0, F],
+  [10.4, F], [11.4, C(120, 73, 2.3)], [12.6, C(120, 73, 2.3)], [13.6, F],
+  [17.9, F], [19.2, C(840, 400, 1.3)], [20.6, C(700, 330, 1.55)], [21.1, C(420, 335, 1.95)], [21.95, C(640, 335, 1.95)], [22.9, C(905, 335, 1.95)], [24.1, C(1150, 335, 1.95)], [25.4, C(840, 420, 1.3)],
+  [26.8, C(760, 420, 1.3)], [27.6, C(600, 268, 1.75)], [28.4, C(560, 470, 1.5)], [29.4, C(656, 680, 1.6)], [33.0, C(656, 700, 1.65)], [34.0, C(760, 700, 1.75)], [35.6, C(800, 690, 1.6)], [36.4, C(900, 700, 1.7)], [37.4, F], [38.0, {x: 960, y: 520, z: 0.92}], [40.9, {x: 960, y: 520, z: 0.92}],
+  [41.6, F], [42.6, C(760, 330, 1.2)], [43.6, C(500, 360, 1.45)], [44.7, C(700, 330, 1.4)], [45.8, C(880, 330, 1.4)], [46.8, C(1050, 340, 1.45)], [48.0, C(1050, 380, 1.5)], [49.2, C(840, 420, 1.0)], [51.3, {x: 960, y: 560, z: 0.95}],
+  [51.8, {x: 960, y: 540, z: 1.05}], [54.4, {x: 960, y: 540, z: 1.05}], [55.2, C(840, 275, 1.45)], [56.3, C(900, 300, 1.2)], [57.5, {x: 1180, y: 520, z: 1.05}], [60.6, {x: 1120, y: 540, z: 0.98}],
+  [61.3, F], [62.6, C(700, 360, 1.5)], [65.4, C(560, 370, 1.9)], [66.3, {x: 1150, y: 560, z: 1.05}], [67.8, {x: 1150, y: 560, z: 1.05}], [68.4, C(1000, 380, 1.5)], [70.6, C(950, 380, 1.4)],
+  [71.4, F], [72.6, C(560, 450, 1.35)], [74.4, C(560, 520, 1.65)], [75.7, C(560, 760, 1.65)], [77.0, {x: 1170, y: 600, z: 1.05}], [80.9, {x: 1170, y: 600, z: 1.05}],
+  [81.8, F], [83.2, C(655, 400, 1.5)], [86.2, C(655, 400, 1.5)], [87.2, {x: 1150, y: 600, z: 1.0}], [91.6, {x: 1120, y: 580, z: 0.98}],
+  [92.4, {x: 960, y: 562, z: 0.9}], [93.4, {x: 960, y: 562, z: 0.85}], [DUR, {x: 960, y: 562, z: 0.88}],
+];
+const camAt = t => { if (t <= CAM[0][0]) return CAM[0][1]; for (let i = 1; i < CAM.length; i++) if (t <= CAM[i][0]) { const [a, A] = CAM[i - 1], [b, B] = CAM[i], k = ease((t - a) / (b - a)); return {x: lerp(A.x, B.x, k), y: lerp(A.y, B.y, k), z: Math.exp(lerp(Math.log(A.z), Math.log(B.z), k))}; } return CAM[CAM.length - 1][1]; };
+
+/* chapters */
+const CHAP = [[13.1, '01', 'Inbox'], [27.0, '02', 'Assistant'], [41.2, '03', 'Pipeline'], [51.7, '04', 'Bookings'], [61.0, '05', 'Team'], [71.1, '06', 'Marketing'], [81.6, '07', 'Dashboard'], [92.2, '', '']];
+const chapEl = document.getElementById('chapter');
+
+/* ---------- seek ---------- */
+function seek(T) {
+  const t = clamp(T, 0, DUR);
+  const c = camAt(t);
+  world.style.transform = `translate(960px, 540px) scale(${c.z.toFixed(5)}) translate(${(-c.x).toFixed(2)}px, ${(-c.y).toFixed(2)}px)`;
+  document.getElementById('blobs').style.transform = `translate(${(-c.x * 0.05).toFixed(1)}px, ${(-c.y * 0.05 + Math.sin(t * 0.2) * 20).toFixed(1)}px)`;
+
+  // ---- intro: website and app window poses ----
+  const toSide = ease(seg(t, 2.8, 3.9)), behind = ease(seg(t, 5.4, 6.6)), front = ease(seg(t, 7.8, 9.0));
+  const siteX = lerp(lerp(0, -560, toSide), 0, behind), siteS = lerp(lerp(1, 0.62, toSide), 0.78, behind), siteRY = lerp(18 * toSide, 0, behind);
+  site.style.transform = `translate(${(siteX + front * -40).toFixed(1)}px, ${(front * 900).toFixed(1)}px) perspective(2400px) rotateY(${siteRY.toFixed(2)}deg) scale(${siteS.toFixed(4)})`;
+  site.style.opacity = (1 - ease(seg(t, 8.0, 8.9))).toFixed(3); site.style.display = t > 9.0 ? 'none' : 'block'; site.style.zIndex = 3;
+  const winX = lerp(lerp(1700, 560, toSide), 300, behind), winY = lerp(0, -120, behind), winS = lerp(lerp(0.62, 0.62, toSide), 0.74, behind), winRY = lerp(-18 * toSide, 0, behind);
+  const wx = lerp(winX, 0, front), wy = lerp(winY, 0, front), ws = lerp(winS, 1, front), wry = lerp(winRY, 0, front);
+  win.style.transform = `translate(${wx.toFixed(1)}px, ${wy.toFixed(1)}px) perspective(2400px) rotateY(${wry.toFixed(2)}deg) scale(${ws.toFixed(4)})`;
+  win.style.zIndex = 2; win.style.opacity = t < 2.8 ? 0 : 1;
+  visitors.forEach((v, i) => { const t0 = 0.3 + i * 0.22, k = easeOut(seg(t, t0, t0 + 0.9)); const sx = -200 + (i % 2) * 2200, sy = 200 + i * 110, tx = 240 + 860 + 250, ty = 134 + 160 + 280;
+    v.style.opacity = (t > t0 && t < 2.9 ? Math.min(1, k * 3) * (1 - seg(t, t0 + 0.75, t0 + 0.95)) : 0).toFixed(3); v.style.transform = `translate(${lerp(sx, tx, k).toFixed(1)}px, ${(lerp(sy, ty, k) - Math.sin(Math.PI * k) * 120).toFixed(1)}px)`; });
+  { const k = ease(seg(t, 4.1, 5.0)); const ax = 240 + 720 - 560 + 200, bx = 240 + 720 + 560 - 300; envelope.style.opacity = (t > 4.0 && t < 5.2 ? 1 - seg(t, 4.9, 5.1) : 0).toFixed(3);
+    envelope.style.transform = `translate(${lerp(ax, bx, k).toFixed(1)}px, ${(520 - Math.sin(Math.PI * k) * 160).toFixed(1)}px) rotate(${((k - 0.5) * 10).toFixed(1)}deg)`; }
+
+  // ---- pages ----
+  let cur = PAGE_AT[0][1], prev = null, ts = 0;
+  for (const [tt, p] of PAGE_AT) if (t >= tt) { prev = cur; cur = p; ts = tt; }
+  const fk = ease(seg(t, ts, ts + 0.35));
+  PAGES.forEach(p => { shots[p].style.opacity = p === cur ? fk : (p === prev && fk < 1 ? 1 : 0); shots[p].style.zIndex = p === cur ? 2 : 1; });
+  // leads row insertion: the lower half slides down
+  const ins = sp(t, 18.45, 14, 0.9), onLeads = cur === 'leads';
+  leadsLow.style.opacity = onLeads ? shots.leads.style.opacity : 0; leadsLow.style.zIndex = 3;
+  leadsLow.style.transform = `translateY(${(53 * ins).toFixed(2)}px)`;
+  if (onLeads) { shots.leads.style.clipPath = 'inset(0 0 594px 0)'; } else shots.leads.style.clipPath = 'none';
+  ov.style.zIndex = 4;
+  newRow.style.opacity = onLeads ? clamp(ins * 1.4).toFixed(3) : 0; newRow.style.transform = `translateY(${((1 - ins) * -20).toFixed(1)}px)`;
+  newRow.style.background = `rgba(255,${Math.round(lerp(244, 251, ease(seg(t, 25.0, 26.4))))},${Math.round(lerp(249, 250, ease(seg(t, 25.0, 26.4))))},1)`;
+  rowRing.style.opacity = onLeads ? (ease(seg(t, 20.5, 20.8)) * (1 - ease(seg(t, 25.2, 25.5)))).toFixed(3) : 0;
+  colTags.forEach((e, i) => { const tk = COLS[i][2]; pop(e, sp(t, tk, 18, 0.7) * (1 - ease(seg(t, 25.2, 25.5))), 10, 0.7); });
+  // sources fly in
+  srcCards.forEach(o => { const k = sp(t, o.tk, 12, 0.9), fly = ease(seg(t, 18.0, 18.6)); const x0 = 60, y0 = 300 + o.i * 110, tx = 240 + 700, ty = 134 + 330;
+    o.e.style.opacity = (t < o.tk ? 0 : clamp(k * 1.4) * (1 - fly)).toFixed(3);
+    o.e.style.transform = `translate(${lerp(x0 + (1 - k) * -80, tx, fly).toFixed(1)}px, ${lerp(y0, ty, fly).toFixed(1)}px) scale(${lerp(1, 0.4, fly).toFixed(3)})`; });
+  wsRing.style.opacity = (ease(seg(t, 11.3, 11.6)) * (1 - ease(seg(t, 12.7, 13.0)))).toFixed(3);
+  // ---- lead page: draft ----
+  const onLead = cur === 'lead_amra';
+  const dk = sp(t, 28.9, 14, 0.9); draft.style.opacity = onLead ? clamp(dk * 1.4).toFixed(3) : 0; draft.style.transform = `translateY(${((1 - dk) * 30).toFixed(1)}px)`;
+  { const n = Math.floor(draftPlain.length * seg(t, 29.1, 32.9)); let s2 = draftPlain.slice(0, n);
+    const edited = t > 34.3; if (edited) s2 = draftPlain.replace('9:00', '8:30');
+    const caretOn = (t < 33.0 || (t > 34.0 && t < 34.6)) && Math.floor(t * 2.6) % 2 === 0;
+    let html = s2.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    if (t > 33.9 && t <= 34.3) html = html.replace('9:00', '<span style="background:rgba(255,79,163,0.3);border-radius:4px">9:00</span>');
+    if (edited) html = html.replace('8:30', `<span style="background:rgba(255,79,163,${(0.3 * (1 - seg(t, 35.0, 36.0))).toFixed(3)});border-radius:4px">8:30</span>`);
+    draftTxt.innerHTML = html + (caretOn ? '<span style="display:inline-block;width:2px;height:19px;background:#FF4FA3;vertical-align:-4px"></span>' : ''); }
+  pop(chTone, sp(t, 30.6, 18, 0.7), 6, 0.7); pop(chLang, sp(t, 31.4, 18, 0.7), 6, 0.7);
+  [[chEmail, 36.2], [chWa, 36.77]].forEach(([e, tk]) => { const on = t >= tk && (e === chWa ? true : t < 36.77); e.style.background = on ? '#FFE3F0' : '#F4F4F5'; e.style.color = on ? '#C21F6E' : MUTED; });
+  { const dip = t >= 37.9 ? Math.exp(-(t - 37.9) * 12) : 0; sendBtn.style.transform = `scale(${(1 - 0.06 * dip).toFixed(3)})`; sendBtn.textContent = t > 38.0 ? '✓ Sent' : 'Send'; }
+  pop(toast, sp(t, 38.05, 16, 0.75) * (1 - ease(seg(t, 40.6, 40.9))), 20);
+  { const k = sp(t, 38.5, 14, 0.85), h = 1 - ease(seg(t, 40.7, 41.0)); speed.style.opacity = (clamp(k * 1.4) * h).toFixed(3); speed.style.transform = `translateY(${(780 + (1 - k) * 40).toFixed(1)}px)`;
+    spB.style.opacity = ease(seg(t, 39.6, 39.9)).toFixed(3); }
+  // ---- board ----
+  const onBoard = cur === 'board';
+  boardMask.style.opacity = onBoard && t > 43.55 ? 1 : 0;
+  { const lift = ease(seg(t, 43.55, 43.9)); const pts = [[43.9, 306, 387], [44.69, 677, 255], [45.73, 862, 255], [46.69, 1047, 255], [47.25, 1047, 387]];
+    let x = 306, y = 387; if (t >= 43.9) { for (let i = 1; i < pts.length; i++) { const [a, ax, ay] = pts[i - 1], [b, bx, by] = pts[i]; if (t <= b) { const k = ease((t - a) / (b - a)); x = lerp(ax, bx, k); y = lerp(ay, by, k) - (i < 4 ? Math.sin(Math.PI * k) * 40 : 0); break; } x = bx; y = by; } }
+    if (t < 43.9) { y = lerp(387, 330, lift); }
+    const land = t >= 47.25 ? Math.exp(-(t - 47.25) * 10) * Math.cos((t - 47.25) * 30) : 0;
+    moving.style.opacity = onBoard && t > 43.5 ? 1 : 0;
+    const raised = t < 47.25 ? lift : 0;
+    moving.style.transform = `translate(${x.toFixed(1)}px, ${(t < 43.9 ? lerp(387, 300, lift) : y).toFixed(1)}px) rotate(${(raised * -3).toFixed(2)}deg) scale(${(1 + 0.06 * raised + 0.03 * land).toFixed(3)}, ${(1 + 0.06 * raised - 0.03 * land).toFixed(3)})`;
+    moving.style.boxShadow = raised > 0.05 ? `0 ${(22 * raised).toFixed(0)}px ${(40 * raised).toFixed(0)}px rgba(30,25,20,${(0.22 * raised).toFixed(2)})` : 'none';
+    movSel.textContent = t < 44.69 ? 'New' : t < 45.73 ? 'Qualified' : t < 46.69 ? 'Proposal' : 'Won';
+    movSel.style.borderColor = t > 46.69 ? '#9ED9BC' : '#E4E4E7'; movSel.style.background = t > 46.69 ? '#E3F5EC' : '#fff';
+    HEAD.forEach(([n], i) => { const tk = [44.05, 44.69, 45.73, 46.69][i]; headGlow[i].style.opacity = onBoard ? (ease(seg(t, tk, tk + 0.15)) * (1 - ease(seg(t, tk + 0.7, tk + 1.0)))).toFixed(3) : 0; }); }
+  pop(follow, sp(t, 48.3, 15, 0.8) * (1 - ease(seg(t, 51.2, 51.5))), 20);
+  // ---- bookings ----
+  { const k = sp(t, 51.9, 13, 0.85), out = ease(seg(t, 54.5, 55.1)); bookW.style.opacity = (t < 51.9 ? 0 : clamp(k * 1.4) * (1 - out)).toFixed(3);
+    bookW.style.transform = `translateY(${((1 - k) * 60 + out * -40).toFixed(1)}px) scale(${lerp(1, 0.6, out).toFixed(3)})`;
+    pop(night, sp(t, 53.5, 18, 0.7), 8, 0.7);
+    const pick = t >= 52.65; slots[1].style.background = pick ? PINK : '#FAFAFA'; slots[1].style.color = pick ? '#fff' : INK; slots[1].style.borderColor = pick ? PINK : '#E4E4E7';
+    slots[1].style.transform = `scale(${(1 - 0.05 * (t >= 52.65 ? Math.exp(-(t - 52.65) * 12) : 0)).toFixed(3)})`;
+    const conf = t >= 54.1; bookBtn.style.transform = `scale(${(1 - 0.04 * (conf ? Math.exp(-(t - 54.1) * 12) : 0)).toFixed(3)})`; bookDone.style.opacity = ease(seg(t, 54.2, 54.4)).toFixed(3); }
+  bookRing.style.opacity = cur === 'bookings' ? (ease(seg(t, 55.0, 55.3)) * (1 - ease(seg(t, 60.4, 60.8)))).toFixed(3) : 0;
+  notes.forEach(o => pop(o.e, sp(t, o.tk, 15, 0.8) * (1 - ease(seg(t, 60.5, 60.9))), 24));
+  pop(noShow, sp(t, 59.3, 16, 0.7) * (1 - ease(seg(t, 60.5, 60.9))), 14, 0.7);
+  // ---- team ----
+  taskRing.style.opacity = cur === 'tasks' ? (ease(seg(t, 63.4, 63.7))).toFixed(3) : 0;
+  dueHl.style.opacity = cur === 'tasks' ? ease(seg(t, 65.5, 65.8)).toFixed(3) : 0;
+  roles.forEach((e, i) => pop(e, sp(t, 66.3 + i * 0.28, 16, 0.75) * (1 - ease(seg(t, 67.9, 68.2))), 20));
+  { const onChat = cur === 'chat'; chatMask.style.opacity = onChat && t < 69.0 ? 1 : 0; chatTyping.style.opacity = onChat && t > 68.4 && t < 69.0 ? 1 : 0;
+    chatRing.style.opacity = onChat ? (ease(seg(t, 69.1, 69.4)) * 0.0).toFixed(3) : 0; }
+  // ---- marketing ----
+  mkRings.forEach(o => { o.e.style.opacity = cur === 'marketing' ? (ease(seg(t, o.tk, o.tk + 0.3)) * (1 - ease(seg(t, o.tk + 1.6, o.tk + 1.9)))).toFixed(3) : 0; });
+  pop(linkCard, sp(t, 77.1, 15, 0.8) * (1 - ease(seg(t, 81.2, 81.5))), 24);
+  results.forEach((e, i) => pop(e, sp(t, 79.3 + i * 0.35, 15, 0.8) * (1 - ease(seg(t, 81.2, 81.5))), 24));
+  // ---- dashboard ----
+  const onDash2 = cur === 'dashboard' && t > 81;
+  visits.style.opacity = onDash2 ? 1 : 0;
+  dashRings.forEach(o => { o.e.style.opacity = onDash2 ? (ease(seg(t, o.tk, o.tk + 0.25)) * (1 - ease(seg(t, 86.6, 86.9)))).toFixed(3) : 0; });
+  pop(whereCard, sp(t, 86.4, 14, 0.85) * (1 - ease(seg(t, 92.0, 92.4))), 30);
+  bars.forEach(o => { o.b.style.width = px(300 * (o.v / 4) * ease(seg(t, 86.8 + o.i * 0.1, 87.6 + o.i * 0.1))); });
+  cookieChips.forEach(o => pop(o.e, sp(t, o.tk, 16, 0.7) * (1 - ease(seg(t, 92.0, 92.4))), 14, 0.7));
+  // ---- end ----
+  { const out = ease(seg(t, 92.2, 93.0)); win.style.opacity = t < 2.8 ? 0 : (1 - out).toFixed(3);
+    const k = sp(t, 92.5, 10, 0.95); lock.style.opacity = clamp(k * 1.3).toFixed(3); lock.style.transform = `translateY(${(lerp(40, 0, k)).toFixed(1)}px)`;
+    lockTag.style.opacity = ease(seg(t, 93.35, 93.9)).toFixed(3); lockUrl.style.opacity = ease(seg(t, 95.6, 96.1)).toFixed(3);
+    const lc = camAt(t); lock.style.left = px(lc.x - 960); lock.style.top = px(lc.y - 540); lock.style.transform += ` scale(${(1 / lc.z).toFixed(4)})`; lock.style.transformOrigin = '960px 540px'; }
+  // ---- cursor ----
+  { const [, cx, cy] = curAt(t); const p = W2C(cx, cy); const vis = t > 25.7 && t < 39.0 ? 1 : 0;
+    let press = 0; CLICKS.forEach(ck => { if (t >= ck && t < ck + 0.25) press = Math.sin(Math.PI * (t - ck) / 0.25); });
+    cursor.style.opacity = vis * (ease(seg(t, 25.7, 26.0)) * (1 - ease(seg(t, 38.6, 39.0)))); cursor.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) scale(${(1 - 0.15 * press).toFixed(3)})`;
+    let rk = -1; CLICKS.forEach(ck => { if (t >= ck && t < ck + 0.5) rk = (t - ck) / 0.5; });
+    ripple.style.opacity = rk >= 0 && vis ? (0.7 * (1 - rk)).toFixed(3) : 0; const rs = 20 + 70 * Math.max(rk, 0); ripple.style.width = ripple.style.height = px(rs);
+    ripple.style.transform = `translate(${(p.x - rs / 2).toFixed(1)}px, ${(p.y - rs / 2).toFixed(1)}px)`; }
+  // ---- chapter chip ----
+  let ch = null, chT = 0; for (const c2 of CHAP) if (t >= c2[0]) { ch = c2; chT = c2[0]; }
+  if (ch && ch[1]) { chapEl.querySelector('b').textContent = ch[1]; chapEl.querySelector('span').textContent = ch[2]; const k = sp(t, chT, 16, 0.8); chapEl.style.opacity = clamp(k * 1.5).toFixed(3); chapEl.style.transform = `translateX(${((1 - k) * -30).toFixed(1)}px)`; }
+  else chapEl.style.opacity = 0;
+}
+
+Promise.all([...document.images].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; }))).then(() => document.fonts.ready).then(async () => {
+  await Promise.all(['500 15px Geist', '600 18px Geist', '700 120px Geist', "500 14px 'Geist Mono'"].map(f => document.fonts.load(f)));
+  await Promise.all([...document.images].map(im => im.decode().catch(() => {})));
+  window.VIDEO = {w: 1920, h: 1080, duration: DUR}; window.seek = seek; seek(0);
+  const $ = id => document.getElementById(id);
+  if (location.search.includes('render')) { $('ctrl').style.display = 'none'; return; }
+  const fit = () => { const k = Math.min(innerWidth / 1920, (innerHeight - 50) / 1080); stage.style.transform = `scale(${k})`; }; fit(); addEventListener('resize', fit);
+  let playing = false, t0 = 0, off = 0; const audio = new Audio('vo.mp3');
+  $('pp').onclick = () => { playing = !playing; if (playing) { t0 = performance.now(); audio.currentTime = off; audio.play(); } else { off += (performance.now() - t0) / 1000; audio.pause(); } };
+  $('scrub').oninput = e => { off = e.target.value / 1000 * DUR; t0 = performance.now(); audio.currentTime = off; };
+  (function loop() { const now = playing ? off + (performance.now() - t0) / 1000 : off; if (now >= DUR) { playing = false; off = 0; audio.pause(); } seek(now); $('tc').textContent = now.toFixed(2); $('scrub').value = (now / DUR) * 1000; requestAnimationFrame(loop); })();
+});
+</script>
+</body>
+</html>

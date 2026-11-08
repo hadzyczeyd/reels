@@ -1,0 +1,6 @@
+Z-One demo video (zone-demo.mp4) — audio
+Voiceover: ElevenLabs (supplied by the client).
+Music: original quiet pad + bell bed synthesised in code for this video (zone-demo/music_bed.py), no third-party music, mixed about 13 dB under the voice.
+Sound effects: CC0 1.0 (Freesound / Kenney), bundled with the sound-effects skill; see zone-engaging/CREDITS.txt for the list.
+Screens: real screenshots of the Z-One demo workspace (City Auto Care, example data). The dashboard "Visits" figure and the post results are illustrative example numbers.
+Measured mix (before AAC): -16.4 LUFS integrated, true peak -5.1 dBFS.
