@@ -7,8 +7,12 @@ function guyOnCouch(ctx, t, x, y, s, face, o = {}) {
   drawStick(ctx, C(GUY, { x, y, s, legs: SIT, arms: o.arms || holdArms, face, headTilt: o.tilt || 0, bob: Math.sin(t * 2.2) * .003, shadow: false, alpha: o.alpha, lean: o.lean || 0 }));
   if (o.phone !== false) drawPhone(ctx, x + .005 * s, y - .44 * s, .14 * s, .24 * s, -.05, o.scr || null, o.glow == null ? 1 : o.glow);
 }
+const _roomCache = {};
 function blurredRoom(ctx, t, amt = 10, night = false) {
-  ctx.save(); ctx.filter = `blur(${amt}px)`; drawRoom(ctx, { x: 540, y: 900, z: 1.15 }, t, { night }); ctx.restore();
+  // the blurred room is drawn once and reused: blurring a full frame every frame is what made rendering slow
+  const key = amt + (night ? 'n' : 'd');
+  if (!_roomCache[key]) { const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c2 = cv.getContext('2d'); c2.filter = `blur(${amt}px)`; drawRoom(c2, { x: 540, y: 900, z: 1.15 }, 0, { night }); _roomCache[key] = cv; }
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(_roomCache[key], 0, 0); ctx.restore();
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = 'rgba(40,20,40,.18)'; ctx.fillRect(0, 0, W, H);
 }
 // clock on the wall

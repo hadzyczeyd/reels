@@ -3,4 +3,4 @@ Animation: drawn in code with the stick-figure engine from claude-animation-skil
 Voiceover: ElevenLabs (supplied by the client).
 Music: "Apple Cider" by Zane Little Music, CC0 1.0 (opengameart.org/content/apple-cider), via the editing-videos skill library.
 Sound effects: CC0 1.0 (Kenney, OpenGameArt and generated CC0 sounds from the editing-videos library; Freesound/Kenney from the sound-effects library).
-Mix (before AAC): -16.3 LUFS integrated, true peak -5.3 dBFS.
+Measured on the exported MP4: -16.1 LUFS integrated, true peak -5.8 dBFS.
