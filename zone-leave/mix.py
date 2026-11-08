@@ -98,8 +98,6 @@ def main():
         ch += f',pan=stereo|c0={min(1, l):.3f}*c0|c1={min(1, rr):.3f}*c0,volume={db}dB,adelay={int(t * 1000)}:all=1[s{i}]'
         parts.append(ch)
         labels.append(f'[s{i}]')
-    args += ['-i', str(SFX / 'editing-videos/library/music/music-cozy-acoustic.mp3')]
-    parts.append(f'[{len(CUES) + 1}:a]aresample=48000,atrim=0:{DUR},volume=-18dB,afade=t=in:d=1.0,afade=t=out:st={DUR - 2.5}:d=2.5[mus]'); labels.append('[mus]')
     parts.append(''.join(labels) + f'amix=inputs={len(labels)}:normalize=0[sfx]')
     parts.append('[vo][sfx]amix=inputs=2:normalize=0,atrim=0:%.3f[out]' % DUR)
     args += ['-filter_complex', ';'.join(parts), '-map', '[out]', '-ar', '48000', '-c:a', 'pcm_s16le', str(HERE / 'mix.wav')]
