@@ -24,7 +24,7 @@ Većina je već u repou u `.claude/skills/`. Ako neki fali, instaliraj ga iz izv
    - https://github.com/lemomo-ai/lemo-opuscar: lemo-opuscar (66 filmskih stilova)
    - https://github.com/remotion-dev/skills: Remotion skillovi (nisu u repou jer nemaju licencu; kopiraj ih u `~/.claude/skills` za sesiju)
    - https://github.com/deenukhan/stick-figure-shorts: stick-figure-shorts (isto, samo za sesiju)
-Audio izvori (nisu skillovi): everyayah.com (Husary Bismilla), aswati.co/vocals (besplatne vokalne pjesme, CC licenca uz email).
+Audio izvori (nisu skillovi): everyayah.com (Husary Bismilla), aswati.co/vocals (besplatne vokalne pjesme, Aswati Content License, stižu na email).
 
 ## Pravila (obavezno)
 1. **Nikad ne izmišljaj činjenice ni statistike.** Primjeri u UI-ju su ok (imena, poruke, termini), ali tvrdnje o proizvodu ili industriji samo ako su provjerene. Kad je nešto primjer, napiši "Example" gdje treba.
