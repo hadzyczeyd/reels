@@ -12,6 +12,20 @@ Radiš sa mnom na Instagram reelovima i video sadržaju za moje projekte. Repo j
 - Publika za Z-One: male firme, i lokalne usluge i info-product biznisi (kursevi, membershipi, digitalni proizvodi).
 - Ostali projekti u repou: kuran-rijecporijec.com (reelovi `kuran-reel*`), Akademija Ibn Usejmin (akademijaibnusejmin.ba, `aku-reel`).
 
+## Skillovi (izvori)
+Većina je već u repou u `.claude/skills/`. Ako neki fali, instaliraj ga iz izvora ispod (pregledaj sadržaj i licencu prije instalacije).
+1. https://github.com/Barty-Bart/motion-graphics: explainer-default, explainer-engaging, explainer-high-energy, motion-broll, object-separation, sound-effects
+2. Social media skillovi (Will Francis, zip koji sam uploadovao, u repou): hook-generator, story-reel-scriptwriter, caption-writer, social-seo-researcher, content-repurposer, trend-analyst, monthly-content-planner, performance-analyst, campaign-strategist
+3. https://awesomeclaude.ai/claude-motion-graphics: 17 motion graphics stilova sa pravilima i promptovima (referenca, nije instalirano)
+4. https://github.com/artemnovitckii/claude-animation-skills: stick-figure, zach-d-films, breakdown, graph, map-route, minimalistic-graphics (kopija u `tools/claude-animation-skills`, linkovi u `.claude/skills`)
+5. https://github.com/zhuyansen/awesome-claude-video-skills: lista video skillova; iz nje su instalirani:
+   - https://github.com/kmilo93sd/agent-video-editor: editing-videos (CC0 biblioteka efekata i muzike)
+   - https://github.com/echris6/motion-video-kit: business-motion-film
+   - https://github.com/lemomo-ai/lemo-opuscar: lemo-opuscar (66 filmskih stilova)
+   - https://github.com/remotion-dev/skills: Remotion skillovi (nisu u repou jer nemaju licencu; kopiraj ih u `~/.claude/skills` za sesiju)
+   - https://github.com/deenukhan/stick-figure-shorts: stick-figure-shorts (isto, samo za sesiju)
+Audio izvori (nisu skillovi): everyayah.com (Husary Bismilla), aswati.co/vocals (besplatne vokalne pjesme, CC licenca uz email).
+
 ## Pravila (obavezno)
 1. **Nikad ne izmišljaj činjenice ni statistike.** Primjeri u UI-ju su ok (imena, poruke, termini), ali tvrdnje o proizvodu ili industriji samo ako su provjerene. Kad je nešto primjer, napiši "Example" gdje treba.
 2. **Z-One reelovi idu BEZ muzike.** Samo voiceover + zvučni efekti. Muzika samo kad je izričito tražim (npr. demo video za landing page).
