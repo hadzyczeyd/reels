@@ -5,4 +5,5 @@ Voiceover: ElevenLabs (supplied by the client).
 Music: none.
 Sound effects: CC0 1.0, from the sound-effects library in .claude/skills/sound-effects/sfx (Freesound CC0 and Kenney CC0; kit/ sounds are Freesound CC0 by qubodup, adh.dreaming, ethernel0, BeaconStudio, peoplearehappy, Squirrel_404). Full list with sources: mix.py CUES + sfx/manifest.json.
 Fonts: Geist and Geist Mono (SIL Open Font License).
-Measured on the exported MP4: see README below (filled in after the final mux).
+Master: mix.py -> volume=9.0dB, alimiter limit 0.55 -> AAC 192k (out/zone-blueprint.mp4, 53.3 s, 1080x1920, 60 fps).
+Measured on the exported MP4: -16.0 LUFS integrated, true peak -4.9 dBFS, LRA 2.3 LU.
