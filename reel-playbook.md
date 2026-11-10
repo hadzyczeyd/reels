@@ -1,0 +1,97 @@
+# Z-One reel playbook (what actually got views)
+
+Read this before writing any Z-One hook or script. It overrides the generic structure lists in
+hook-generator and story-reel-scriptwriter. Update the results table every time new numbers come in.
+
+## Results so far (Instagram, views after ~3 days, numbers reported by Zejd)
+
+| Reel | Hook (first spoken sentence) | Format | Words / s | Word captions | Views |
+|---|---|---|---|---|---|
+| **zone-check** | "Let's check your website in thirty seconds." | self-test, 4 yes/no questions | 91 / 32.7 | yes | **1,180** |
+| **zone-leave** | "This guy just found your website. Eight seconds later, he's gone." | visitor story (stick figure) | 122 / 44.4 | yes (1–3 words) | **1,212** |
+| zone-form | "Most contact forms lose people before they ever hit send." | lesson, 5 reasons | 157 / 58.7 | no | 120–163 |
+| zone-reply | "Your reply decides whether they book, not your price." | lesson, 3 changes | 152 / 55.5 | key lines only | 120–163 |
+| zone-source | "You're paying for Instagram, Google, and flyers." | lesson, 3 steps | 143 / 46.6 | no | 120–163 |
+| zone-cost | "Same website, same visitors, 12,000 euros more a year." | maths on an example | 134 / 50.1 | no | 120–163 |
+| zone-ai | "I asked ChatGPT for the best online course on making money." | lesson, 5 things (course creators) | 135 / 50.3 | no | 120–163 |
+| zone-blueprint | "Your website looks fine, so why isn't it bringing in work?" | lesson, 7 layers | 134 / 51.6 | no | 120–163 |
+| zone-default | "Introducing the Z1 platform…" | product promo | 119 / 47.5 | key lines only | 120–163 |
+| zone-five | "Email for inquiries, WhatsApp for customers…" | product promo | 78 / 32.1 | yes | 120–163 |
+| zone-reel | "So you want to advertise your business online." | problem → product promo | 176 / 64.2 | yes | 120–163 |
+| zone-reel-ai | "So you ask ChatGPT for the best metal shop in your city." | story → product promo | 87 / 33.5 | yes | 120–163 |
+| zone-engaging | "Watch one inquiry." | product journey | 60 / 22.9 | no | 120–163 |
+
+Two winners out of thirteen is a small sample, and posting time, the first hour and the voice all play a part.
+Treat the rules below as the current best guess. Check them against Instagram Insights (skip rate / 3-second
+hold and average watch time per reel), not just views.
+
+## What only the two winners have in common
+
+1. **The viewer is inside it from word one.** Both hooks say "your website" in the first 4–6 words and put the viewer
+   in a situation: their site is being tested, or a customer is on their site right now. The losers open with a claim
+   about "most forms", a principle, an example business, or the product.
+2. **A small, concrete time that the video itself pays off.** "Thirty seconds" (the video is 33 s long), "eight seconds"
+   (we watch those 8 seconds). It promises a short, finished experience. No hypothetical money, no "five reasons" to sit through.
+3. **A short first sentence.** 6–7 words, finished by about 2 s. The second beat lands by 4–5 s and is already content
+   ("One, does it load…" / "Eight seconds later, he's gone.").
+4. **An experience, not a lesson.** The viewer either answers questions about their own site (self-test) or watches a person
+   use a website and leave (story). Every losing value reel is a lesson ("here are N things / here's the math").
+5. **Plain words from the customer's side.** "Does it load on a phone?", "Does ChatGPT mention you?", "Back button."
+   No SEO / AIO / GEO / schema / structured data / pipeline in the first 10 s. The technical idea shows up as what the visitor sees.
+6. **Short.** 33 s and 44 s, 91 and 122 words. Most losing value reels run 47–59 s with 134–157 words.
+7. **Big word-by-word captions synced to the voice.** Both winners have them. None of the losing HTML value reels caption
+   the whole voiceover (at most a few key lines or section titles). Captions alone don't save a promo (zone-five, zone-reel and zone-reel-ai had them and still lost),
+   but a reel without them loses everyone who watches with the sound off.
+8. **No pitch in the middle.** Every product promo (default, five, reel, reel-ai, engaging) sits in the low group, even with a good story opening (reel-ai).
+
+## Rules for every new Z-One script
+
+**Pick one of the two proven frames.** Anything else counts as an experiment: label it as one, and keep it to at most 1 in 4 reels.
+
+- **Frame A, self-test:** "Let's check your [website / Google listing / reply to an inquiry] in [30] seconds."
+  Then 3–4 numbered yes/no questions the viewer answers about their own business. Then "If you said no to even one…" and the CTA.
+- **Frame B, visitor story:** "This [guy / woman] just [found your website / sent you an inquiry / searched for (service) in (city)].
+  [N] seconds later, [he's gone / she booked someone else]." Then "Here's why." We watch what they see (max 3 problems),
+  they go to a competitor whose site is right, then "Same guy, same need. [N] small fixes and he books with you." Then the CTA.
+  This is the "Why customers leave your website" series. Episodes 2, 3… use this frame.
+
+**Hook checklist.** Every item must be a yes before a hook can win:
+- First sentence ≤ 7 words, spoken in about 2 s.
+- Says "your website" (or "your Google listing", "your reply", "your inquiry") in the first 6 words.
+- Contains a small concrete time or count that this video literally pays off (30 seconds, 8 seconds, 4 questions).
+- The second sentence is already the first beat of content or the turn ("…later, he's gone"). No setup line.
+- Zero jargon (SEO, AIO, GEO, schema, structured data, conversion, CRM, pipeline) and no product name in the first 10 s.
+- None of these openings: "Introducing", "Most businesses / most forms…", "Here are N reasons", "So you want to…",
+  a principle stated as a fact ("Your reply decides…"), or a hypothetical money figure.
+- On-screen text in the first frame says the same promise in ≤ 6 words ("30-second website check", "He left in 8 seconds").
+
+**Body.**
+- 30–45 s, 90–125 spoken words at about 2.7 words/s. Hard cap 130.
+- At most 4 items. Each one is a question the viewer answers or a moment the viewer watches, never a definition.
+- Technical ideas are said as what the visitor or owner experiences: "Does ChatGPT mention you?" instead of "structured data".
+- One emotional turn: the customer leaves, books someone else, or "you didn't even know".
+- No product pitch in the body. z-one.dev appears only as a quiet sign-off at the end, or not at all.
+
+**CTA.** Value reels still end with "Comment [WORD] and I'll send you [real resource]" (brand rule).
+In a self-test, tie it to the score: "How many did you pass? Comment your score and the word [WORD], and I'll send you [resource]."
+Test that wording once against the plain keyword CTA and record the result here.
+
+**Visual notes for the SHOT lines.**
+- Burned-in captions, 1–3 words at a time, synced to the VO (word times from Parakeet), key word highlighted in pink.
+- The first frame shows the subject (the website, the phone, the person), not a title card or an empty dark screen.
+- A person on screen (stick figure, a hand, a cursor with a name) beats floating UI cards.
+
+## Hook bank (derived from the two winners; only the first two are proven)
+
+- Let's check your website in thirty seconds. *(proven)*
+- This guy just found your website. Eight seconds later, he's gone. *(proven)*
+- Let's check your Google listing in twenty seconds.
+- She just sent you an inquiry. Two hours later, she booked someone else.
+- This woman just Googled "car service Sarajevo". Watch where she clicks.
+- Answer four questions. Find out if your website is working.
+- He just opened your website on his phone. Watch his thumb.
+- Let's test your contact form in thirty seconds.
+
+## Log
+
+- 2026-11: zone-check and zone-leave about 1,200 views each; the other 11 reels 120–163. Playbook written from that.

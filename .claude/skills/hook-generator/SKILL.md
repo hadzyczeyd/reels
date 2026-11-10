@@ -30,6 +30,21 @@ After the first run, persist the profile yourself - don't put the burden on the 
 - Hook styles to avoid: [list]
 ```
 
+## Step 1b: Load the performance playbook (Z-One and any brand that has one)
+
+Look for `reel-playbook.md` next to `brand-profile.md`. It holds what actually got views on this account, and it
+overrides the generic structure list below. For Z-One that means:
+
+- At least half of the hooks use the two proven frames: **self-test** ("Let's check your website in thirty seconds.")
+  and **visitor story** ("This guy just found your website. Eight seconds later, he's gone.").
+- Every hook goes through the playbook's hook checklist: first sentence 7 words or fewer (about 2 s), "your website" (or your listing,
+  reply or inquiry) in the first 6 words, a small concrete time or count the video literally pays off, no setup line,
+  no jargon or product name in the first 10 s, none of the banned openings ("Introducing", "Most businesses…",
+  "Here are N reasons", "So you want to…", a principle stated as fact, a hypothetical money figure).
+- The winner must pass the whole checklist. A hook outside the proven frames can only win if the user asked
+  for an experiment, and it is labelled **Experiment**.
+- When new results come in, add them to the playbook's table and log. Don't keep them in your head.
+
 ## Step 2: Understand what the hook must set up
 
 Establish: the topic and the single payoff of the content, the format (spoken video / carousel slide 1 / text post first line), and the platform. These change everything - a spoken hook needs conversational rhythm; a carousel hook needs to work as a static image headline; a LinkedIn first line has ~210 characters and sits next to a "…see more".
@@ -62,9 +77,10 @@ Score each hook 1–5 internally; cut or rewrite anything under 4:
 3. **Honest** - the content fully pays it off
 4. **Voice** - sounds like the brand; zero banned words or hated styles
 5. **Format fit** - right length and rhythm for spoken/static/text use
+6. **Proven pattern** - (if a playbook exists) passes every item of its hook checklist; anything that fails is cut, not just scored down
 
 Then the adversarial pass: read each hook as a jaded scroller who has seen ten thousand hooks today. Kill anything that smells like a template.
 
 ## Step 5: Deliver
 
-List the hooks grouped by structure label. Then rank the **top three** with one line each on why - and name a winner. The user came for a decision, not a buffet. Offer to script the full video or write the full post from the winning hook; if other skills from this set are installed (story-reel-scriptwriter, caption-writer), use them for that.
+List the hooks grouped by structure label. Then rank the **top three** with one line each on why - and name a winner. With a playbook, show for the winner which checklist items it meets (words in the first sentence, the time or count it promises, the frame). The user came for a decision, not a buffet. Offer to script the full video or write the full post from the winning hook; if other skills from this set are installed (story-reel-scriptwriter, caption-writer), use them for that.

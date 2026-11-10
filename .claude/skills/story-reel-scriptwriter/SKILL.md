@@ -29,9 +29,24 @@ After the first run, persist the profile yourself - don't put the burden on the 
 - Banned: [words/phrases] | Emoji: [rule]
 ```
 
+## Step 1b: Load the performance playbook (Z-One and any brand that has one)
+
+Look for `reel-playbook.md` next to `brand-profile.md` and follow it over the generic defaults below. For Z-One:
+
+- **Frame:** script in one of the two proven frames. **Self-test:** 3–4 yes/no questions the viewer answers about their own business.
+  **Visitor story:** a person finds the site, we see what they see (max 3 problems), they leave for a competitor, the fix, they book.
+  Any other frame is an experiment. Label it as one, and keep experiments to at most 1 in 4 reels.
+- **Length:** 30–45 s, 90–125 spoken words (Z-One voice: ~2.7 words/s). Hard cap 130. Count before delivering.
+- **Hook:** take the winner from hook-generator. It must pass the playbook's hook checklist.
+- **Body:** at most 4 items. Each is a question the viewer answers or a moment they watch, said in the customer's
+  words. Technical ideas are said as visible effects. No product pitch in the body.
+- **SHOT lines:** always specify burned-in captions (1–3 words, synced to the VO word times, key word in pink),
+  and a first frame that shows the subject (site, phone, person), not a title card.
+- **CTA:** "Comment [WORD] and I'll send you [real resource]". In a self-test, tie it to the score (see playbook).
+
 ## Step 2: Establish the brief
 
-Confirm (infer where possible, ask only for gaps): topic and the ONE takeaway; platform; target length (default 30–45s - under 60 unless the content earns it); goal (follows, saves, comments, DMs, clicks); format (talking-head, voiceover + b-roll, screen recording, text-on-screen, or Story sequence); and any constraints (no face on camera, no location options, etc.).
+Confirm (infer where possible, ask only for gaps): topic and the ONE takeaway; platform; target length (default 30–45s - under 60 unless the content earns it; with a playbook, use its length rule); goal (follows, saves, comments, DMs, clicks); format (talking-head, voiceover + b-roll, screen recording, text-on-screen, or Story sequence); and any constraints (no face on camera, no location options, etc.).
 
 One video, one idea. If the user's topic contains three videos, say so, script the strongest, and list the others as follow-ups.
 
@@ -81,6 +96,7 @@ Score internally, rewrite anything under 4/5:
 3. **Pace** - word count fits the runtime; no beat exceeds ~10 seconds without a visual change
 4. **Sounds spoken** - survives the read-aloud test; zero banned words
 5. **Filmable** - every SHOT line is something the user can actually capture with their stated constraints
+6. **Proven pattern** - (if a playbook exists) frame, word count, hook checklist, item count, captions and CTA all match it; list any deviation and why
 
 Then the adversarial pass: watch it in your head as a scroller with 200 other videos waiting. Mark the exact second you'd swipe away, and fix that beat.
 

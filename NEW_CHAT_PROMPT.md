@@ -32,7 +32,7 @@ Audio izvori (nisu skillovi): everyayah.com (Husary Bismilla), aswati.co/vocals 
 3. Captioni: minimalistički, Hormozi stil, bez emojija, bez AI fraza ("game-changer", "unlock", "elevate", "delve", "here's the thing", "nobody is talking about"), ne pretjeruj sa "but". Jasan CTA na kraju.
 4. Vrijedni (value) videi završavaju sa "Comment [WORD] and I'll send you [resurs]" i resurs mora stvarno postojati (PDF/Excel u `resources/`).
 5. Voiceover tekst mi daješ kao **jedan paragraf, bez tagova**, spreman za ElevenLabs. Ja ga snimim i pošaljem MP3.
-6. Za skripte UVIJEK koristi `hook-generator` pa `story-reel-scriptwriter`, za captione `caption-writer` + `social-seo-researcher` (brand profile je u `brand-profile.md`).
+6. Za skripte UVIJEK koristi `hook-generator` pa `story-reel-scriptwriter`, za captione `caption-writer` + `social-seo-researcher` (brand profile je u `brand-profile.md`). Za Z-One skripte se obavezno primjenjuje `reel-playbook.md` (šta je stvarno donijelo preglede: self-test i visitor-story okviri, checklista za hook, 30–45 s, titlovi riječ po riječ).
 7. Zvuk: efekti samo iz CC0 biblioteka u repou (`.claude/skills/sound-effects/sfx/` i `.claude/skills/editing-videos/library/sfx/`), nikad sintetisani SFX. Cilj oko −16 LUFS integrated, true peak ispod −4 dBFS, **izmjereno na izvezenom MP4** (poslije AAC). Napiši `CREDITS.txt`.
 8. Lozinke i pristupne podatke koje ti dam nikad ne upisuj u fajlove ni u repo; koristi ih samo kroz env varijable u toku sesije.
 9. Ne dodaji mrežne hostove bez razloga; ako treba, traži kroz alat okruženja (Mixkit sam odbio).
