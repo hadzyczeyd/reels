@@ -1,0 +1,8 @@
+"Your website, taken apart" (Z-One reel #7, BLUEPRINT) — credits
+Animation: built in code (HTML/CSS 3D, page.template.html), rendered with render.mjs (60 fps, 4-sample motion blur).
+Example business and data on screen (City Auto Care, names, messages, review, inquiries) are examples, labelled "Example".
+Voiceover: ElevenLabs (supplied by the client).
+Music: none.
+Sound effects: CC0 1.0, from the sound-effects library in .claude/skills/sound-effects/sfx (Freesound CC0 and Kenney CC0; kit/ sounds are Freesound CC0 by qubodup, adh.dreaming, ethernel0, BeaconStudio, peoplearehappy, Squirrel_404). Full list with sources: mix.py CUES + sfx/manifest.json.
+Fonts: Geist and Geist Mono (SIL Open Font License).
+Measured on the exported MP4: see README below (filled in after the final mux).
