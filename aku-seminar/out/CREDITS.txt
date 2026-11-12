@@ -10,4 +10,5 @@ Zvuk (video): bez muzike i instrumenata.
   Tišina prostorije: "apartment room tone" by cMilan, Freesound, CC0 1.0 (https://freesound.org/people/cMilan/sounds/426767/).
   Listanje papira: Kenney RPG Audio (bookFlip1, bookOpen), CC0 1.0; "Various Paper Sound Effects" by Luckius, OpenGameArt, CC0 1.0.
   Naracija: još nije snimljena (tekst u naracija.txt); titlovi prate planiranu naraciju.
-Izmjereno na izvezenim MP4 fajlovima: vidi README.md.
+Izmjereno na izvezenim MP4 fajlovima (poslije AAC): 15 s verzije -16.1 LUFS integrated, true peak -4.9 dBFS; 45 s verzije -17.4 LUFS, true peak -4.9 dBFS
+  (duga verzija je niža jer je poslije Bismille uglavnom tišina s titlovima; s naracijom dolazi na oko -16). Master: volume 8.6 dB, alimiter -5.2 dBFS, AAC 192k.
