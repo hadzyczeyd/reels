@@ -1,0 +1,25 @@
+NARACIJA — Seminar „PROPISI POSTA“ (smiren muški glas, bosanski, ijekavica)
+
+Video počinje Bismillom (šejh Mahmud Halil el-Husari, 5 sekundi). Naracija kreće poslije nje, oko 5,3 s.
+Brojevi i link su ispisani riječima, da ih TTS (ElevenLabs) pročita ispravno. Titlovi u videu ostaju s ciframa.
+Između rečenica ostavite kratku pauzu (oko pola sekunde).
+
+---------------------------------------------------------------
+DUGA VERZIJA (45 s), jedan paragraf za snimanje / TTS:
+
+Želite li naučiti propise posta i što spremnije dočekati mubarek ramazan? Akademija Ibn Usejmin organizuje seminar Propisi posta. Svakog radnog dana: poslušate predavanje, pročitate pe-de-ef i odgovorite na tri pitanja, u vrijeme koje vama odgovara. Početak dvadeset trećeg novembra. Prijave do dvadeset prvog novembra. Prijavite se na akademijaibnusejmin tačka ba, kosa crta, seminar.
+
+Raspored po kadrovima (planirano; poslije snimanja titlove usklađujem sa stvarnim glasom):
+ 5,4 – 9,6 s   Želite li naučiti propise posta i što spremnije dočekati mubarek ramazan?
+ 9,9 – 13,4 s  Akademija Ibn Usejmin organizuje seminar Propisi posta.
+13,8 – 24,1 s  Svakog radnog dana: poslušate predavanje, pročitate PDF i odgovorite na tri pitanja, u vrijeme koje vama odgovara.
+24,6 – 29,5 s  Početak dvadeset trećeg novembra. Prijave do dvadeset prvog novembra.
+30,0 – 34,4 s  Prijavite se na akademijaibnusejmin.ba/seminar.
+37 – 45 s      (bez glasa) dova u titlu + potpis Akademija Ibn Usejmin
+
+---------------------------------------------------------------
+KRATKA VERZIJA (15 s), poslije Bismille:
+
+Svakog radnog dana: poslušate predavanje, pročitate pe-de-ef i odgovorite na tri pitanja. Početak dvadeset trećeg novembra. Prijave do dvadeset prvog novembra. Prijavite se na akademijaibnusejmin tačka ba, kosa crta, seminar.
+
+Napomena: kratka verzija je gusta; glas treba biti ujednačen, bez dugih pauza (oko 10,5 s govora).

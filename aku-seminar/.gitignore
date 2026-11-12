@@ -1,0 +1,4 @@
+out/video/
+out/mix-*.wav
+out/render.log
+*.mp4

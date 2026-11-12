@@ -1,0 +1,13 @@
+Seminar „PROPISI POSTA“ (Akademija Ibn Usejmin): izvori i licence
+
+Logo i amblem: logo-gold.png i emblem-gold.png Akademije (aku-reel/public/brand), korišteni nepromijenjeni.
+Ilustracija (knjiga bez teksta, hurme, tespih, fenjer, hilal), ikone i geometrijski uzorak: nacrtani u kodu za ovaj materijal (lib.js).
+Fontovi: Cormorant Garamond (naslovi, datumi) i Fraunces (serifni tekst sa č, ć, š, ž, đ) - SIL Open Font License 1.1, Google Fonts;
+  Inter (tekst) - SIL Open Font License 1.1.
+  Napomena: Cormorant Garamond crta kvačice na malim slovima č/ć/š/ž vrlo visoko, pa je serifni tekst s tim slovima u Fraunces (alternativa iz briefa).
+Zvuk (video): bez muzike i instrumenata.
+  Bismilla: Mahmud Halil el-Husari (murattal), everyayah.com, 001001.mp3.
+  Tišina prostorije: "apartment room tone" by cMilan, Freesound, CC0 1.0 (https://freesound.org/people/cMilan/sounds/426767/).
+  Listanje papira: Kenney RPG Audio (bookFlip1, bookOpen), CC0 1.0; "Various Paper Sound Effects" by Luckius, OpenGameArt, CC0 1.0.
+  Naracija: još nije snimljena (tekst u naracija.txt); titlovi prate planiranu naraciju.
+Izmjereno na izvezenim MP4 fajlovima: vidi README.md.

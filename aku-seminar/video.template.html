@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="bs"><head><meta charset="utf-8"><title>Seminar „PROPISI POSTA“ (video)</title>
+<style>
+/*FONTS*/
+html, body { margin: 0; background: #431C2A; overflow: hidden; }
+#c { position: relative; overflow: hidden; -webkit-font-smoothing: antialiased; }
+.abs { position: absolute; }
+.full { position: absolute; left: 0; top: 0; }
+.ctr { position: absolute; left: 0; right: 0; display: flex; justify-content: center; text-align: center; }
+.sub { padding: 18px 46px; border-radius: 40px; background: radial-gradient(ellipse at center, rgba(43,14,24,0.62), rgba(43,14,24,0.38) 55%, rgba(43,14,24,0) 80%); font: 600 var(--subfs) / 1.3 Inter; color: #FFF2E9; text-shadow: 0 2px 10px rgba(20,4,10,.85), 0 0 2px rgba(20,4,10,.9); max-width: var(--subw); }
+#ctrl { position: fixed; left: 8px; bottom: 8px; display: flex; gap: 8px; font: 13px sans-serif; color: #ddd; z-index: 9; }
+</style></head>
+<body><div id="c"></div>
+<div id="ctrl"><button id="pp">play</button><input id="scrub" type="range" min="0" max="1000" value="0" style="width:420px"><span id="tc"></span></div>
+<script>/*ASSETS*/</script>
+<script>/*LIB*/</script>
+<script>
+/* Timeline (long, 45 s). The narration is not recorded yet: subtitle times follow the planned narration and are re-synced to the recording later.
+ *  0.0– 5.4  Bismillah (Husary) · lantern lights, hilal, logo rises, Seminar „PROPISI POSTA“
+ *  5.4– 9.8  camera slides over the book and the dates          | Želite li naučiti propise posta…?
+ *  9.8–13.8  the work line                                        | Akademija Ibn Usejmin organizuje seminar „PROPISI POSTA“.
+ * 13.8–24.4  three steps, then the summary line                   | Svakog radnog dana: poslušate predavanje, pročitate PDF i odgovorite na tri pitanja — u vrijeme koje vama odgovara.
+ * 24.4–30.0  two date cards                                       | Početak 23. novembra. Prijave do 21. novembra.
+ * 30.0–37.0  logo + big link                                      | Prijavite se na akademijaibnusejmin.ba/seminar
+ * 37.0–45.0  dova + Akademija Ibn Usejmin
+ * Short (16 s): opening 0–5.2, steps 5.2–10, dates 10–12.8, link 12.8–16. */
+const Q = new URLSearchParams(location.search);
+const F = Q.get('f') || 'story', V = Q.get('v') || 'long';
+const SIZE = { story: [1080, 1920], square: [1080, 1080], wide: [1920, 1080] }[F];
+const [W, H] = SIZE;
+const DUR = V === 'long' ? 45.0 : 16.0;
+const root = document.getElementById('c'); root.style.width = W + 'px'; root.style.height = H + 'px';
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => (x = clamp(x), x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const eo = x => 1 - Math.pow(1 - clamp(x), 3);
+const lerp = (a, b, k) => a + (b - a) * k;
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const win = (t, a, b, fi = 0.6, fo = 0.6) => ease(seg(t, a, a + fi)) * (1 - ease(seg(t, b - fo, b)));
+const el = (html, css = '') => { const d = document.createElement('div'); d.className = 'abs'; d.style.cssText = css; d.innerHTML = html; root.appendChild(d); return d; };
+const ctr = (html, top, css = '') => { const d = document.createElement('div'); d.className = 'ctr'; d.style.cssText = `top:${top}px;${css}`; d.innerHTML = html; root.appendChild(d); return d; };
+
+/* ---------- layout per format ---------- */
+const L = {
+  story:  { logoH: 96, logoY: 268, titleY: 400, tFs: 112, sFs: 48, stillW: 1000, stillX: 40, stillY: 700, subY: 1452, subFs: 46, subW: 920, linkY: 1622,
+            stepIc: 250, stepY: 660, stepTxtY: 1010, workY: 560, cardsY: [700, 1000], cardW: 760, ctaY: 860, ctaW: 960, dovaY: 640, rowY: 680 },
+  square: { logoH: 70, logoY: 70, titleY: 160, tFs: 92, sFs: 40, stillW: 700, stillX: 190, stillY: 300, subY: 868, subFs: 38, subW: 940, linkY: 1012,
+            stepIc: 150, stepY: 250, stepTxtY: 560, workY: 330, cardsY: [330, 330], cardW: 430, ctaY: 560, ctaW: 920, dovaY: 330, rowY: 420 },
+  wide:   { logoH: 96, logoY: 250, titleY: 380, tFs: 104, sFs: 44, stillW: 960, stillX: 900, stillY: 170, subY: 880, subFs: 42, subW: 1500, linkY: 1012,
+            stepIc: 210, stepY: 230, stepTxtY: 610, workY: 330, cardsY: [380, 380], cardW: 660, ctaY: 640, ctaW: 820, dovaY: 280, rowY: 330 },
+}[F];
+root.style.setProperty('--subfs', L.subFs + 'px'); root.style.setProperty('--subw', L.subW + 'px');
+
+/* ---------- static layers ---------- */
+root.innerHTML = background(W, H, { watermark: 0.06 });
+const bgPat = root.querySelector('.girih');
+const stillWrap = el(`<div class="cam" style="width:${L.stillW}px;transform-origin:50% 50%">${stillLife({ id: 'v' })}</div>`, `left:${L.stillX}px;top:${L.stillY}px;width:${L.stillW}px`);
+const cam = stillWrap.querySelector('.cam');
+const S = id => stillWrap.querySelector(id);
+const moon = S('.moon'), lglow = S('.lglow'), lcore = S('.lcore'), glass = S('.glass'), flame = S('.flame');
+const logo = ctr(logoImg(L.logoH), L.logoY);
+const title = ctr(titleBlock(L.tFs, L.sFs), L.titleY);
+
+// work line
+const work = ctr(`<div style="max-width:${F === 'wide' ? 1300 : 900}px">${divider(F === 'wide' ? 520 : 460)}
+  <div style="font:400 ${F === 'story' ? 46 : 40}px/1.38 Fraunces;color:${C.cream2};margin-top:34px">${nb(TXT.work)}</div></div>`, L.workY);
+
+// steps: one big icon at a time
+const STEP_IC = [ICON.audio, ICON.pdf, ICON.checks];
+const stepEls = TXT.steps.map((s, i) => {
+  const box = ctr(`<div style="text-align:center"><div style="position:relative;margin:0 auto;width:${L.stepIc + 90}px;height:${L.stepIc + 90}px;border-radius:50%;
+      border:2px solid rgba(196,154,76,.6);background:radial-gradient(circle,rgba(196,154,76,.2),rgba(196,154,76,0) 70%);display:flex;align-items:center;justify-content:center">${STEP_IC[i](L.stepIc)}
+      <span style="position:absolute;left:0;top:0;width:${Math.round(L.stepIc * 0.36)}px;height:${Math.round(L.stepIc * 0.36)}px;border-radius:50%;background:${C.gold};color:${C.bordoD};
+        font:700 ${Math.round(L.stepIc * 0.2)}px Inter;display:flex;align-items:center;justify-content:center">${i + 1}</span></div>
+    <div style="font:600 ${F === 'square' ? 50 : 60}px/1.15 Inter;color:${C.cream};margin-top:40px">${nb(s)}</div></div>`, L.stepY);
+  return box;
+});
+// summary row after the steps
+const row = ctr(`<div style="text-align:center">${steps(F === 'wide' ? 1100 : 1000, { icon: F === 'square' ? 70 : (F === 'story' ? 104 : 110), fs: F === 'square' ? 30 : (F === 'story' ? 30 : 36), gap: 18 })}
+  <div style="margin-top:${F === 'square' ? 34 : 60}px;font:500 ${F === 'square' ? 32 : 38}px/1.35 Inter;color:${C.goldL}">${TXT.short}</div></div>`, L.rowY);
+const rowSteps = [...row.querySelectorAll('.step')];
+
+// date cards
+const cardOpts = { big: F === 'story' ? 100 : (F === 'wide' ? 84 : 64), small: F === 'story' ? 44 : (F === 'wide' ? 38 : 32) };
+const card1 = el(dateCard(...TXT.d1, L.cardW, cardOpts)), card2 = el(dateCard(...TXT.d2, L.cardW, cardOpts));
+const cardsTitle = ctr(titleBlock(Math.round(L.tFs * 0.78), Math.round(L.sFs * 0.85)), F === 'story' ? 380 : (F === 'square' ? 120 : 150));
+if (F === 'story') { card1.style.left = card2.style.left = (W - L.cardW) / 2 + 'px'; card1.style.top = L.cardsY[0] + 'px'; card2.style.top = L.cardsY[1] + 'px'; }
+else { const g = 30, x0 = (W - 2 * L.cardW - g) / 2; card1.style.left = x0 + 'px'; card2.style.left = x0 + L.cardW + g + 'px'; card1.style.top = card2.style.top = L.cardsY[0] + 'px'; }
+
+// CTA end card
+const ctaLogo = ctr(logoImg(F === 'square' ? 84 : 110), F === 'story' ? 330 : (F === 'square' ? 110 : 200));
+const ctaTitle = ctr(titleBlock(Math.round(L.tFs * 0.8), Math.round(L.sFs * 0.85)), F === 'story' ? 500 : (F === 'square' ? 250 : 380));
+const cta = ctr(ctaBar(L.ctaW, F === 'wide' ? 34 : (F === 'square' ? 34 : 38), F === 'square' ? 96 : 110), L.ctaY);
+// wide: opening and CTA text sit in the left half, the still life on the right
+if (F === 'wide') [logo, title, ctaLogo, ctaTitle, cta].forEach(e => { e.style.right = '920px'; e.style.left = '40px'; });
+
+// dova + signature
+const dova = ctr(`<div style="max-width:${F === 'wide' ? 1300 : 920}px">${divider(F === 'wide' ? 520 : 460)}
+  <div style="font:400 ${F === 'story' ? 50 : (F === 'square' ? 40 : 46)}px/1.45 Fraunces;color:${C.cream2};margin-top:40px">${TXT.dovaVideo}</div>
+  <div style="font:600 ${F === 'square' ? 32 : 36}px Inter;color:${C.goldL};letter-spacing:.05em;margin-top:44px">${TXT.sign}</div></div>`, L.dovaY);
+
+// small persistent link + subtitles
+const smallLink = ctr(`<div style="font:500 ${F === 'square' ? 26 : 30}px Inter;color:${C.cream};opacity:.9">${TXT.ctaLead} <b style="color:${C.goldL};font-weight:700">${TXT.link}</b></div>`, L.linkY);
+const subEl = ctr('<div class="sub"></div>', L.subY); const subTxt = subEl.firstChild;
+
+/* ---------- subtitles (planned narration) ---------- */
+const SUBS = V === 'long' ? [
+  [5.4, 9.6, 'Želite li naučiti propise posta i što spremnije dočekati mubarek ramazan?'],
+  [9.9, 13.4, 'Akademija Ibn Usejmin organizuje seminar „PROPISI POSTA“.'],
+  [13.8, 17.3, 'Svakog radnog dana: poslušate predavanje,'],
+  [17.4, 19.3, 'pročitate PDF'],
+  [19.4, 21.5, 'i odgovorite na tri pitanja —'],
+  [21.6, 24.1, 'u vrijeme koje vama odgovara.'],
+  [24.6, 26.9, 'Početak 23. novembra.'],
+  [27.0, 29.5, 'Prijave do 21. novembra.'],
+  [30.0, 34.4, 'Prijavite se na akademijaibnusejmin.ba/seminar'],
+] : [
+  [5.3, 7.6, 'Svakog radnog dana: poslušate predavanje,'],
+  [7.7, 10.0, 'pročitate PDF i odgovorite na tri pitanja.'],
+  [10.1, 12.7, 'Početak 23. novembra. Prijave do 21. novembra.'],
+  [12.9, 15.8, 'Prijavite se na akademijaibnusejmin.ba/seminar'],
+];
+window.SUBS = SUBS;
+
+/* ---------- scene timing ---------- */
+const T = V === 'long'
+  ? { open: [0, 5.6], pan: [5.2, 10.0], work: [9.7, 13.9], steps: [[13.7, 17.5], [17.3, 19.5], [19.3, 21.7]], row: [21.5, 24.6], cards: [24.4, 30.2], cta: [29.9, 37.2], dova: [37.0, 45.0], link: [5.5, 29.9] }
+  : { open: [0, 5.4], pan: null, work: null, steps: null, row: [5.1, 10.1], cards: [9.9, 12.9], cta: [12.7, 16.0], dova: null, link: [5.3, 12.8] };
+
+function seek(t) {
+  t = clamp(t, 0, DUR);
+  // background drift
+  bgPat.style.transform = `translate(${(-t * 3).toFixed(1)}px, ${(-t * 1.5).toFixed(1)}px)`;
+  // lantern lights up, then breathes with a soft flicker
+  const lit = ease(seg(t, 0.3, 2.4));
+  const fl = 0.92 + 0.05 * Math.sin(t * 7.3) + 0.03 * Math.sin(t * 13.1 + 1.7);
+  lglow.style.opacity = (lit * fl).toFixed(3); lcore.style.opacity = (0.28 * lit * fl).toFixed(3);
+  glass.style.opacity = (0.25 + 0.75 * lit).toFixed(3); flame.style.opacity = (lit * (0.85 + 0.15 * fl)).toFixed(3);
+  flame.style.transformOrigin = '790px 446px'; flame.style.transform = `scale(${(0.96 + 0.06 * fl).toFixed(3)}, ${(0.95 + 0.1 * fl).toFixed(3)})`;
+  moon.style.opacity = ease(seg(t, 1.0, 2.8)).toFixed(3);
+  // still life: visible in opening + pan; dim behind work line; back for the CTA
+  let sOp = 0, sc = 1, tx = 0, ty = 0;
+  const [o0, o1] = T.open;
+  sOp = ease(seg(t, 0.2, 1.6));
+  if (V === 'long') {
+    const pk = ease(seg(t, 5.2, 9.8));                       // slide over the book, then the dates
+    const zin = ease(seg(t, 5.2, 6.4)) * (1 - ease(seg(t, 9.4, 10.2)));
+    sc = lerp(1, F === 'wide' ? 1.5 : (F === 'square' ? 1.45 : 1.75), zin);
+    tx = lerp(0, 1, zin) * lerp(L.stillW * 0.16, -L.stillW * 0.08, pk); ty = -L.stillW * 0.12 * zin;
+    sOp *= 1 - 0.9 * ease(seg(t, 9.6, 10.6)) * (1 - ease(seg(t, 13.4, 13.9)));
+    sOp *= 1 - ease(seg(t, 13.6, 14.2));                    // gone during steps, dates
+    sOp = Math.max(sOp, 0.0);
+    const back = ease(seg(t, 29.9, 31.0)) * (1 - ease(seg(t, 36.8, 37.6)));
+    if (t > 29) { sOp = back * (F === 'square' ? 0 : 0.95); sc = F === 'story' ? 0.5 : 0.9; ty = F === 'story' ? 150 : 40; tx = 0; }
+    if (t > 37) { sOp = (F === 'story' ? 0.25 : 0.12) * ease(seg(t, 37.4, 38.6)) * (1 - ease(seg(t, 44.2, 45))); sc = 1.0; ty = F === 'story' ? 380 : 120; tx = F === 'wide' ? -440 : 0; }
+  } else {
+    sOp *= 1 - ease(seg(t, 5.0, 5.6));
+    const back = ease(seg(t, 12.7, 13.6)); if (t > 12.5) { sOp = back * (F === 'square' ? 0 : 0.95); sc = F === 'story' ? 0.5 : 0.9; ty = F === 'story' ? 150 : 40; tx = 0; }
+  }
+  const drift = Math.sin(t * 0.35) * 6;
+  cam.style.transform = `translate(${(tx + drift).toFixed(1)}px, ${ty.toFixed(1)}px) scale(${sc.toFixed(4)})`;
+  stillWrap.style.opacity = sOp.toFixed(3);
+  // opening: logo rises, title appears
+  const lk = ease(seg(t, 1.6, 3.2)); logo.style.opacity = (lk * (1 - ease(seg(t, T.open[1] - 0.5, T.open[1])))).toFixed(3);
+  logo.style.transform = `translateY(${((1 - lk) * 40).toFixed(1)}px)`;
+  const tk = ease(seg(t, 2.6, 4.0)); title.style.opacity = (tk * (1 - ease(seg(t, T.open[1] - 0.5, T.open[1])))).toFixed(3);
+  title.style.transform = `translateY(${((1 - tk) * 24).toFixed(1)}px) scale(${lerp(0.96, 1, tk).toFixed(3)})`;
+  // work line
+  work.style.opacity = T.work ? win(t, ...T.work, 0.7, 0.5).toFixed(3) : 0;
+  // big steps
+  stepEls.forEach((e, i) => {
+    if (!T.steps) { e.style.opacity = 0; return; }
+    const [a, b] = T.steps[i], k = win(t, a, b, 0.45, 0.4);
+    e.style.opacity = k.toFixed(3); e.style.transform = `translateY(${((1 - ease(seg(t, a, a + 0.6))) * 30).toFixed(1)}px) scale(${lerp(0.97, 1.03, seg(t, a, b)).toFixed(3)})`;
+  });
+  // animated icon details (audio bars, PDF lines, checks) wherever they appear
+  root.querySelectorAll('.ic-audio .bars path').forEach((p, j) => { const h = 0.45 + 0.55 * Math.abs(Math.sin(t * 5 + j * 1.3)); p.style.transformOrigin = '50% 82px'; p.style.transformBox = 'view-box'; p.style.transform = `scaleY(${h.toFixed(3)})`; });
+  if (T.steps) {
+    stepEls[1].querySelectorAll('.lines path').forEach((p, j) => { const k = ease(seg(t, T.steps[1][0] + 0.3 + j * 0.25, T.steps[1][0] + 0.7 + j * 0.25)); p.style.strokeDasharray = '60'; p.style.strokeDashoffset = (60 * (1 - k)).toFixed(1); });
+    stepEls[2].querySelectorAll('.ck').forEach((g, j) => { const k = ease(seg(t, T.steps[2][0] + 0.3 + j * 0.35, T.steps[2][0] + 0.7 + j * 0.35)); g.style.opacity = (0.15 + 0.85 * k).toFixed(3); });
+  }
+  // summary row
+  const rk = win(t, ...T.row, 0.5, 0.45); row.style.opacity = rk.toFixed(3);
+  rowSteps.forEach((s, j) => { const k = ease(seg(t, T.row[0] + 0.15 + j * (V === 'long' ? 0.25 : 1.4), T.row[0] + 0.65 + j * (V === 'long' ? 0.25 : 1.4))); s.style.opacity = k.toFixed(3); s.style.transform = `translateY(${((1 - k) * 24).toFixed(1)}px)`; });
+  // date cards
+  const ck = win(t, ...T.cards, 0.5, 0.5);
+  cardsTitle.style.opacity = ck.toFixed(3);
+  const c1 = ease(seg(t, T.cards[0] + 0.2, T.cards[0] + 0.9)), c2 = ease(seg(t, T.cards[0] + (V === 'long' ? 2.6 : 1.0), T.cards[0] + (V === 'long' ? 3.3 : 1.7)));
+  card1.style.opacity = (ck * c1).toFixed(3); card1.style.transform = `translateY(${((1 - c1) * 30).toFixed(1)}px)`;
+  card2.style.opacity = (ck * c2).toFixed(3); card2.style.transform = `translateY(${((1 - c2) * 30).toFixed(1)}px)`;
+  // CTA
+  const ak = win(t, ...T.cta, 0.6, V === 'long' ? 0.6 : 0.01);
+  ctaLogo.style.opacity = ctaTitle.style.opacity = ak.toFixed(3);
+  const bk = ease(seg(t, T.cta[0] + 0.5, T.cta[0] + 1.2)), pulse = 1 + 0.015 * Math.sin(t * 2.4);
+  cta.style.opacity = (ak * bk).toFixed(3); cta.style.transform = `scale(${(lerp(0.92, 1, bk) * pulse).toFixed(4)})`;
+  // dova
+  dova.style.opacity = T.dova ? win(t, ...T.dova, 0.9, 0.8).toFixed(3) : 0;
+  // small link
+  smallLink.style.opacity = (0.95 * win(t, ...T.link, 0.6, 0.4)).toFixed(3);
+  // subtitles
+  const cur = SUBS.find(([a, b]) => t >= a && t < b);
+  subTxt.textContent = cur ? cur[2] : '';
+  subEl.style.opacity = cur ? Math.min(ease(seg(t, cur[0], cur[0] + 0.25)), 1 - ease(seg(t, cur[1] - 0.2, cur[1]))).toFixed(3) : 0;
+  // global fade in/out
+  root.style.filter = `brightness(${(Math.min(ease(seg(t, 0, 0.8)), 1 - ease(seg(t, DUR - 0.7, DUR))) * 0.85 + 0.15).toFixed(3)})`;
+}
+document.fonts.ready.then(async () => {
+  await Promise.all(["700 100px 'Cormorant Garamond'", "italic 600 40px 'Cormorant Garamond'", '400 40px Fraunces', '600 40px Inter', '500 30px Inter'].map(x => document.fonts.load(x)));
+  await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
+  window.VIDEO = { w: W, h: H, duration: DUR }; window.seek = seek; seek(0);
+  const $ = id => document.getElementById(id);
+  if (location.search.includes('render')) { $('ctrl').style.display = 'none'; return; }
+  let playing = false, t0 = 0, off = 0;
+  $('pp').onclick = () => { playing = !playing; if (playing) t0 = performance.now(); else off += (performance.now() - t0) / 1000; };
+  $('scrub').oninput = e => { off = e.target.value / 1000 * DUR; t0 = performance.now(); };
+  (function loop() { const now = playing ? off + (performance.now() - t0) / 1000 : off; seek(now % DUR); $('tc').textContent = now.toFixed(2); requestAnimationFrame(loop); })();
+});
+</script></body></html>
