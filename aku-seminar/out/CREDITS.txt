@@ -5,10 +5,10 @@ Ilustracija (knjiga bez teksta, hurme, hilal), ikone i geometrijski uzorak: nacr
 Fontovi: Cormorant Garamond (naslovi, datumi) i Fraunces (serifni tekst sa č, ć, š, ž, đ) - SIL Open Font License 1.1, Google Fonts;
   Inter (tekst) - SIL Open Font License 1.1.
   Napomena: Cormorant Garamond crta kvačice na malim slovima č/ć/š/ž vrlo visoko, pa je serifni tekst s tim slovima u Fraunces (alternativa iz briefa).
-Zvuk (video): bez muzike i instrumenata.
-  Bismilla: Mahmud Halil el-Husari (murattal), everyayah.com, 001001.mp3.
-  Tišina prostorije: "apartment room tone" by cMilan, Freesound, CC0 1.0 (https://freesound.org/people/cMilan/sounds/426767/).
-  Listanje papira: Kenney RPG Audio (bookFlip1, bookOpen), CC0 1.0; "Various Paper Sound Effects" by Luckius, OpenGameArt, CC0 1.0.
-  Naracija: još nije snimljena (tekst u naracija.txt); titlovi prate planiranu naraciju.
-Izmjereno na izvezenim MP4 fajlovima (poslije AAC): 15 s verzije -16.1 LUFS integrated, true peak -4.9 dBFS; 45 s verzije -17.4 LUFS, true peak -4.9 dBFS
-  (duga verzija je niža jer je poslije Bismille uglavnom tišina s titlovima; s naracijom dolazi na oko -16). Master: volume 8.6 dB, alimiter -5.2 dBFS, AAC 192k.
+Zvuk (video): bez muzike, bez recitacije i bez instrumenata; ilahiju klijent dodaje naknadno.
+  Zvučni efekti (CC0 1.0), na animacijama: whoosh "Whoosh" by qubodup, "broomstick whoosh" by Sadiquecat, "woosh"/"quick woosh" by florianreichelt,
+  "POP SFX Neutral" by ethernel0, "Click / Tick" by Squirrel_404, "soft_impact3" by peoplearehappy (Freesound); Kenney interface select;
+  listanje papira: Kenney RPG Audio (bookFlip1), "Various Paper Sound Effects" by Luckius (OpenGameArt). Spisak s vremenima: mix.py (CUES).
+  Bez zvona, triangla i tonalnih "riser" zvukova.
+Zvuk je namjerno tih (vrhovi oko -5 dBFS), da sjedne ispod ilahije; integrisana glasnoća od oko -16 LUFS se mjeri na konačnom mixu s ilahijom.
+  Zvučni efekti su i posebno, kao WAV: zvucni-efekti-45s.wav, zvucni-efekti-15s.wav (za montažu).

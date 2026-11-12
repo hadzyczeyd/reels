@@ -2,13 +2,13 @@
 
 Renderovani videi su napravljeni u kodu (HTML/SVG → MP4), pa promptovi ispod nisu potrebni za ove fajlove. Dati su za slučaj da želite pravu kameru / AI snimke kao zamjenu za ilustraciju. Tekst se uvijek dodaje u montaži.
 
-Zvuk: Bismilla (Husari) 0–5,1 s, zatim tišina prostorije (vrlo tiho) i listanje papira. Bez muzike i instrumenata. Naracija se dodaje kad je snimljena.
+Format: samo 1080×1920 (45 s i 15 s). Zvuk: samo zvučni efekti na animacijama (šuškanje, mekani klik i pop, tick na kvačicama, listanje papira). Bez muzike i instrumenata; ilahiju dodajete naknadno.
 
-## Duga verzija (45 s; 1080×1920, 1080×1080, 1920×1080)
+## Duga verzija (45 s, 1080×1920)
 
 | # | Vrijeme | Slika i pokret kamere | Tekst na ekranu | Naracija / titl |
 |---|---|---|---|---|
-| 1 | 0,0–5,4 | Tamno bordo, topla svjetlost polako raste iza knjige i hurmi, hilal se pojavljuje, zlatni logo se uzdiže, zatim naslov | Seminar „PROPISI POSTA“ | (Bismilla) |
+| 1 | 0,0–5,4 | Tamno bordo, topla svjetlost polako raste iza knjige i hurmi, hilal se pojavljuje, zlatni logo se uzdiže, zatim naslov | Seminar „PROPISI POSTA“ | (efekti: šuškanje, mekani udarac naslova) |
 | 2 | 5,4–9,8 | Kamera se blago primiče i klizi preko otvorene knjige i hurmi, hilal u pozadini | link (sitno, dno) | Želite li naučiti propise posta i što spremnije dočekati mubarek ramazan? |
 | 3 | 9,8–13,8 | Ilustracija se zatamni, zlatni razdjelnik s amblemom | prema djelu Ed-Durus el-fikhijje šejha Muhammeda b. Saliha el-Usejmina, Allah mu se smilovao | Akademija Ibn Usejmin organizuje seminar „PROPISI POSTA“. |
 | 4 | 13,8–17,4 | Krupna ikona slušalica, audio-talas se pomjera | 1 · Poslušate audio-predavanje | Svakog radnog dana: poslušate predavanje, |
@@ -20,7 +20,7 @@ Zvuk: Bismilla (Husari) 0–5,1 s, zatim tišina prostorije (vrlo tiho) i listan
 | 10 | 37,0–45,0 | Razdjelnik, dova, potpis; blijeda ilustracija u pozadini; lagani fade | dova + Akademija Ibn Usejmin | (bez glasa) |
 
 ## Kratka verzija (16 s)
-0–5,2 otvaranje (topla svjetlost, hilal, logo, naslov; Bismilla) → 5,2–10 tri koraka → 10–12,8 datumi → 12,8–16 link.
+0–5,2 otvaranje (topla svjetlost, hilal, logo, naslov) → 5,2–10 tri koraka → 10–12,8 datumi → 12,8–16 link.
 
 ## Promptovi za generator videa (opcionalno, po kadru, engleski)
 Svaki prompt završava sa: *no people, no faces, no hands, no animals, no musical instruments, no text, no letters, no Arabic script in the generated footage.*

@@ -206,12 +206,12 @@ function ctaBar(w, fs = 32, h = 0) {
       background:linear-gradient(180deg,${C.goldL},${C.gold} 55%,${C.goldD});box-shadow:0 14px 40px rgba(20,4,10,0.45), inset 0 1px 0 rgba(255,255,255,0.45);
       font:600 ${fs}px Inter;color:${C.bordoD};white-space:nowrap">${TXT.ctaLead}&nbsp;<b style="font-weight:800">${TXT.link}</b></div>`;
 }
-function titleBlock(fsTitle, fsSem, { align = 'center' } = {}) {
+function titleBlock(fsTitle, fsSem, { align = 'center', shadow = true } = {}) {
   return `<div class="tblock" style="text-align:${align}">
     <div style="font:italic 600 ${fsSem}px 'Cormorant Garamond';color:${C.cream};letter-spacing:0.02em">${TXT.seminar}</div>
     <div class="title" style="font:700 ${fsTitle}px/1.0 'Cormorant Garamond';color:${C.gold};letter-spacing:0.01em;margin-top:2px;
       background:linear-gradient(180deg,${C.goldL},${C.gold} 60%,${C.goldD});-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-      filter:drop-shadow(0 4px 14px rgba(20,4,10,0.45));white-space:nowrap">${TXT.title}</div></div>`;
+      ${shadow ? 'filter:drop-shadow(0 4px 14px rgba(20,4,10,0.45));' : ''}white-space:nowrap">${TXT.title}</div></div>`;
 }
 function steps(w, { icon = 96, fs = 28, gap = 18, numbered = true } = {}) {
   const ics = [ICON.audio, ICON.pdf, ICON.checks];
