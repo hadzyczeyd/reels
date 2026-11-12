@@ -10,5 +10,6 @@ Zvuk (video): bez muzike, bez recitacije i bez instrumenata; ilahiju klijent dod
   "POP SFX Neutral" by ethernel0, "Click / Tick" by Squirrel_404, "soft_impact3" by peoplearehappy (Freesound); Kenney interface select;
   listanje papira: Kenney RPG Audio (bookFlip1), "Various Paper Sound Effects" by Luckius (OpenGameArt). Spisak s vremenima: mix.py (CUES).
   Bez zvona, triangla i tonalnih "riser" zvukova.
-Zvuk je namjerno tih (vrhovi oko -5 dBFS), da sjedne ispod ilahije; integrisana glasnoća od oko -16 LUFS se mjeri na konačnom mixu s ilahijom.
+Zvuk je namjerno tih, da sjedne ispod ilahije. Izmjereno na izvezenim MP4: 45 s -28.5 LUFS integrated, true peak -5.2 dBFS; 15 s -28.6 LUFS, true peak -8.9 dBFS.
+  Ciljnih oko -16 LUFS se mjeri na konačnom mixu s ilahijom.
   Zvučni efekti su i posebno, kao WAV: zvucni-efekti-45s.wav, zvucni-efekti-15s.wav (za montažu).
