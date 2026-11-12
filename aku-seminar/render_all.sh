@@ -3,7 +3,7 @@
 set -e
 G=${1:-8.6}
 for v in long short; do for f in story square wide; do
-  node render.mjs "video.html?f=$f&v=$v" out/video/raw-$f-$v.mp4 30 2 4 > /dev/null
+  node render.mjs "video.html?f=$f&v=$v" out/video/raw-$f-$v.mp4 30 1 4 > /dev/null
 done; done
 for v in long short; do for f in story square wide; do
   case $f in story) n=1080x1920;; square) n=1080x1080;; wide) n=1920x1080;; esac

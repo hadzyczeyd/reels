@@ -1,7 +1,7 @@
 Seminar „PROPISI POSTA“ (Akademija Ibn Usejmin): izvori i licence
 
 Logo i amblem: logo-gold.png i emblem-gold.png Akademije (aku-reel/public/brand), korišteni nepromijenjeni.
-Ilustracija (knjiga bez teksta, hurme, tespih, fenjer, hilal), ikone i geometrijski uzorak: nacrtani u kodu za ovaj materijal (lib.js).
+Ilustracija (knjiga bez teksta, hurme, hilal), ikone i geometrijski uzorak: nacrtani u kodu za ovaj materijal (lib.js).
 Fontovi: Cormorant Garamond (naslovi, datumi) i Fraunces (serifni tekst sa č, ć, š, ž, đ) - SIL Open Font License 1.1, Google Fonts;
   Inter (tekst) - SIL Open Font License 1.1.
   Napomena: Cormorant Garamond crta kvačice na malim slovima č/ć/š/ž vrlo visoko, pa je serifni tekst s tim slovima u Fraunces (alternativa iz briefa).

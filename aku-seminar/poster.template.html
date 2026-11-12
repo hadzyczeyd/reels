@@ -31,7 +31,7 @@ if (f === 'post') {
     at(104, logoImg(80)) +
     at(192, titleBlock(100, 42)) +
     at(350, SUB(32, 900)) +
-    glow(540, 630, 330, 0.30) + still(540, 270, 396) +
+    glow(540, 630, 330, 0.30) + still(535, 272, 396) +
     at(818, steps(908, { icon: 66, fs: 28, gap: 22 })) +
     `<div class="center" style="top:1016px;gap:24px">${dateCard(...TXT.d1, 430, { big: 46, small: 28 })}${dateCard(...TXT.d2, 430, { big: 46, small: 28 })}</div>` +
     at(1160, ctaBar(908, 31));
@@ -40,7 +40,7 @@ if (f === 'post') {
     at(86, logoImg(76)) +
     at(178, titleBlock(100, 42)) +
     at(334, SUB(32, 900)) +
-    glow(540, 520, 300, 0.32) + still(470, 305, 382) +
+    glow(540, 520, 300, 0.32) + still(467, 306, 382) +
     at(728, divider(620)) +
     `<div class="center" style="top:770px;gap:24px">${dateCard(...TXT.d1, 430, { big: 50, small: 28 })}${dateCard(...TXT.d2, 430, { big: 50, small: 28 })}</div>` +
     at(912, ctaBar(908, 31));
@@ -50,7 +50,7 @@ if (f === 'post') {
     at(380, titleBlock(112, 48)) +
     at(548, SUB(36, 920)) +
     at(608, WORK(30, 900)) +
-    glow(540, 915, 390, 0.32) + still(620, 230, 690) +
+    glow(540, 915, 390, 0.32) + still(614, 233, 690) +
     at(1168, steps(920, { icon: 70, fs: 28, gap: 20 })) +
     `<div class="center" style="top:1372px;gap:24px">${dateCard(...TXT.d1, 440, { big: 48, small: 28 })}${dateCard(...TXT.d2, 440, { big: 48, small: 28 })}</div>` +
     at(1514, ctaBar(940, 32)) +
@@ -61,7 +61,7 @@ if (f === 'post') {
     at(206, titleBlock(104, 44)) +
     at(370, SUB(34, 900)) +
     at(428, WORK(30, 880)) +
-    glow(540, 860, 430, 0.34) + still(860, 110, 500) +
+    glow(540, 860, 430, 0.34) + still(853, 113, 500) +
     at(1168, divider(560)) +
     at(1206, LINKSM(28));
 } else if (f === 'car2') {
@@ -85,7 +85,7 @@ if (f === 'post') {
     glow(540, 560, 300, 0.22) +
     at(470, p(TXT.condText[0], `font:500 60px/1.2 Fraunces;color:${C.cream2};text-align:center;max-width:860px`)) +
     at(700, p(TXT.condText[1], `font:400 38px/1.45 Inter;color:${C.cream};text-align:center;max-width:820px`)) +
-    still(460, 310, 838) +
+    still(455, 312, 838) +
     at(1206, LINKSM(28));
 } else if (f === 'car4') {
   html = background(W, H) +
@@ -99,7 +99,7 @@ if (f === 'post') {
 } else if (f === 'cover') {
   const X = 130;
   html = background(W, H, { corner: 'br', watermark: 0.05 }) +
-    glow(1420, 560, 560, 0.36) + still(900, 960, 170, { moon: false }) + `<div class="abs" style="left:1520px;top:96px">${moonSvg(190)}</div>` +
+    glow(1420, 560, 560, 0.36) + still(893, 960, 170) +
     at(110, logoImg(84), X) +
     at(232, titleBlock(122, 48, { align: 'left' }), X) +
     at(412, SUB(38, 900).replace('text-align:center', 'text-align:left'), X) +

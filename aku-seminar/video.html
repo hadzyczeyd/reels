@@ -73,8 +73,10 @@ function background(w, h, { pattern = 0.07, watermark = 0.06, corner = 'br' } = 
 }
 
 /* ---------- the still life: crescent, open book, dates, lantern, tespih (no people, no letters) ---------- */
-function stillLife({ id = 'sl', parts = true, moon = true } = {}) {
+function stillLife({ id = 'sl', parts = true, moon = true, lantern = false, tespih = false } = {}) {
   const P = id;
+  // without the lantern the group is book + dates; the hilal moves to the upper right and the warm light sits behind the table
+  const MX = lantern ? 210 : 676, MY = lantern ? 168 : 342, GX = lantern ? 790 : 440, GY = lantern ? 420 : 540, VB = lantern ? '80 80 860 640' : '110 250 640 480';
   // dates in the bowl: [cx, cy, rx, ry, rot]
   const DATES = [[560, 588, 30, 15, -18], [600, 580, 31, 15, 12], [640, 586, 30, 14, -6], [676, 592, 28, 14, 20], [585, 600, 30, 15, 4],
                  [622, 602, 31, 15, -14], [660, 604, 29, 14, 8], [606, 566, 29, 14, -26], [645, 568, 28, 14, 18], [532, 600, 26, 13, 26], [700, 604, 25, 13, -20]];
@@ -88,7 +90,7 @@ function stillLife({ id = 'sl', parts = true, moon = true } = {}) {
   }).join('');
   // tespih beads along a curve
   const beads = []; for (let i = 0; i <= 26; i++) { const t = i / 26; const x = 120 + t * 250, y = 662 + Math.sin(t * Math.PI) * 22 - t * 6; beads.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i === 13 ? 9 : 7}" fill="url(#${P}bead)"/>`); }
-  return `<svg class="still" viewBox="80 80 860 640" xmlns="http://www.w3.org/2000/svg" style="overflow:visible">
+  return `<svg class="still" viewBox="${VB}" xmlns="http://www.w3.org/2000/svg" style="overflow:visible">
   <defs>
     <radialGradient id="${P}glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFD58A" stop-opacity="0.55"/><stop offset="0.45" stop-color="#E6A84E" stop-opacity="0.18"/><stop offset="1" stop-color="#E6A84E" stop-opacity="0"/></radialGradient>
     <radialGradient id="${P}glass" cx="0.5" cy="0.62" r="0.6"><stop offset="0" stop-color="#FFF6DA"/><stop offset="0.35" stop-color="#FFD98C"/><stop offset="0.8" stop-color="#E09A43"/><stop offset="1" stop-color="#A9612A"/></radialGradient>
@@ -103,20 +105,20 @@ function stillLife({ id = 'sl', parts = true, moon = true } = {}) {
     <linearGradient id="${P}edge" x1="0" x2="1"><stop offset="0" stop-color="${C.gold}" stop-opacity="0"/><stop offset="0.5" stop-color="${C.gold}" stop-opacity="0.22"/><stop offset="1" stop-color="${C.gold}" stop-opacity="0"/></linearGradient>
     <filter id="${P}soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
     <filter id="${P}soft2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
-    <mask id="${P}moonm"><rect x="0" y="0" width="1000" height="800" fill="#fff"/><circle cx="238" cy="150" r="58" fill="#000"/></mask>
+    <mask id="${P}moonm"><rect x="0" y="0" width="1000" height="800" fill="#fff"/><circle cx="${MX + 28}" cy="${MY - 18}" r="58" fill="#000"/></mask>
   </defs>
   <!-- crescent -->
-  <g class="moon" style="display:${moon ? 'inline' : 'none'}"><circle cx="210" cy="168" r="96" fill="url(#${P}glow)" opacity="0.55"/>
-    <circle cx="210" cy="168" r="62" fill="${C.goldL}" mask="url(#${P}moonm)"/></g>
+  <g class="moon" style="display:${moon ? 'inline' : 'none'}"><circle cx="${MX}" cy="${MY}" r="96" fill="url(#${P}glow)" opacity="0.55"/>
+    <circle cx="${MX}" cy="${MY}" r="62" fill="${C.goldL}" mask="url(#${P}moonm)"/></g>
   <!-- lantern glow (behind everything on the table) -->
-  <circle class="lglow" cx="790" cy="420" r="330" fill="url(#${P}glow)"/>
+  <circle class="lglow" cx="${GX}" cy="${GY}" r="${lantern ? 330 : 360}" fill="url(#${P}glow)" opacity="${lantern ? 1 : 0.8}"/>
   <!-- table -->
   <ellipse cx="500" cy="660" rx="470" ry="110" fill="url(#${P}table)"/>
   <path d="M90 598 L910 598" stroke="url(#${P}edge)" stroke-width="2"/>
   <!-- shadows -->
   <ellipse cx="400" cy="640" rx="250" ry="28" fill="#12050A" opacity="0.55" filter="url(#${P}soft)"/>
   <ellipse cx="615" cy="690" rx="120" ry="16" fill="#12050A" opacity="0.6" filter="url(#${P}soft)"/>
-  <ellipse cx="790" cy="596" rx="96" ry="14" fill="#12050A" opacity="0.6" filter="url(#${P}soft)"/>
+  ${lantern ? `<ellipse cx="790" cy="596" rx="96" ry="14" fill="#12050A" opacity="0.6" filter="url(#${P}soft)"/>` : ''}
   <!-- book: cover, page edges, pages -->
   <g class="book">
     <path d="M400 560 C330 528 240 524 150 540 L136 632 C232 616 330 622 400 650 C470 622 568 616 664 632 L650 540 C560 524 470 528 400 560 Z" fill="${C.bordoD}" stroke="${C.goldD}" stroke-width="2"/>
@@ -134,7 +136,7 @@ function stillLife({ id = 'sl', parts = true, moon = true } = {}) {
     <path d="M404 626 C410 650 402 668 412 690 L420 684 L424 694 C418 668 424 650 414 628 Z" fill="${C.gold}" opacity="0.9"/>
   </g>
   <!-- tespih -->
-  <g class="tespih">${beads.join('')}<path d="M245 683 L238 712 M245 683 L246 714 M245 683 L253 711" stroke="${C.goldD}" stroke-width="3"/><circle cx="245" cy="683" r="6" fill="${C.gold}"/></g>
+  ${tespih ? '' : '<!--'}<g class="tespih">${beads.join('')}<path d="M245 683 L238 712 M245 683 L246 714 M245 683 L253 711" stroke="${C.goldD}" stroke-width="3"/><circle cx="245" cy="683" r="6" fill="${C.gold}"/></g>${tespih ? '' : '-->'}
   <!-- bowl with dates -->
   <g class="bowl">
     <ellipse cx="615" cy="600" rx="112" ry="26" fill="#2E1A0C"/>
@@ -144,8 +146,7 @@ function stillLife({ id = 'sl', parts = true, moon = true } = {}) {
     <path d="M520 628 C560 650 670 650 710 628" stroke="#FFF2C8" stroke-width="2" fill="none" opacity="0.35"/>
     <ellipse cx="615" cy="694" rx="40" ry="7" fill="${C.goldD}"/>
   </g>
-  <!-- lantern (fanus) -->
-  <g class="lantern">
+  ${lantern ? '' : '<!--'}<g class="lantern">
     <circle cx="790" cy="166" r="15" fill="none" stroke="url(#${P}metal)" stroke-width="5"/>
     <circle cx="790" cy="190" r="9" fill="url(#${P}metal)"/>
     <path d="M790 198 C770 214 744 232 740 268 L840 268 C836 232 810 214 790 198 Z" fill="url(#${P}metal)"/>
@@ -162,7 +163,7 @@ function stillLife({ id = 'sl', parts = true, moon = true } = {}) {
     <path d="M760 520 C780 532 800 532 820 520" stroke="#FFF2C8" stroke-width="2" fill="none" opacity="0.4"/>
     <rect x="720" y="570" width="140" height="22" rx="6" fill="url(#${P}metalV)"/>
   </g>
-  <circle class="lcore" cx="790" cy="420" r="70" fill="#FFE6A8" opacity="0.28" filter="url(#${P}soft)"/>
+  <circle class="lcore" cx="790" cy="420" r="70" fill="#FFE6A8" opacity="0.28" filter="url(#${P}soft)"/>${lantern ? '' : '-->'}
 </svg>`;
 }
 
@@ -228,7 +229,7 @@ function steps(w, { icon = 96, fs = 28, gap = 18, numbered = true } = {}) {
 </script>
 <script>
 /* Timeline (long, 45 s). The narration is not recorded yet: subtitle times follow the planned narration and are re-synced to the recording later.
- *  0.0– 5.4  Bismillah (Husary) · lantern lights, hilal, logo rises, Seminar „PROPISI POSTA“
+ *  0.0– 5.4  Bismillah (Husary) · warm light rises, hilal, logo rises, Seminar „PROPISI POSTA“
  *  5.4– 9.8  camera slides over the book and the dates          | Želite li naučiti propise posta…?
  *  9.8–13.8  the work line                                        | Akademija Ibn Usejmin organizuje seminar „PROPISI POSTA“.
  * 13.8–24.4  three steps, then the summary line                   | Svakog radnog dana: poslušate predavanje, pročitate PDF i odgovorite na tri pitanja — u vrijeme koje vama odgovara.
@@ -255,9 +256,9 @@ const ctr = (html, top, css = '') => { const d = document.createElement('div'); 
 const L = {
   story:  { logoH: 96, logoY: 268, titleY: 400, tFs: 112, sFs: 48, stillW: 1000, stillX: 40, stillY: 700, subY: 1452, subFs: 46, subW: 920, linkY: 1622,
             stepIc: 250, stepY: 660, stepTxtY: 1010, workY: 560, cardsY: [700, 1000], cardW: 760, ctaY: 860, ctaW: 960, dovaY: 640, rowY: 680 },
-  square: { logoH: 70, logoY: 70, titleY: 160, tFs: 92, sFs: 40, stillW: 700, stillX: 190, stillY: 300, subY: 868, subFs: 38, subW: 940, linkY: 1012,
+  square: { logoH: 70, logoY: 70, titleY: 160, tFs: 92, sFs: 40, stillW: 682, stillX: 199, stillY: 300, subY: 868, subFs: 38, subW: 940, linkY: 1012,
             stepIc: 150, stepY: 250, stepTxtY: 560, workY: 330, cardsY: [330, 330], cardW: 430, ctaY: 560, ctaW: 920, dovaY: 330, rowY: 420 },
-  wide:   { logoH: 96, logoY: 250, titleY: 380, tFs: 104, sFs: 44, stillW: 960, stillX: 900, stillY: 170, subY: 880, subFs: 42, subW: 1500, linkY: 1012,
+  wide:   { logoH: 96, logoY: 250, titleY: 380, tFs: 104, sFs: 44, stillW: 933, stillX: 950, stillY: 200, subY: 880, subFs: 42, subW: 1500, linkY: 1012,
             stepIc: 210, stepY: 230, stepTxtY: 610, workY: 330, cardsY: [380, 380], cardW: 660, ctaY: 640, ctaW: 820, dovaY: 280, rowY: 330 },
 }[F];
 root.style.setProperty('--subfs', L.subFs + 'px'); root.style.setProperty('--subw', L.subW + 'px');
@@ -313,6 +314,7 @@ const dova = ctr(`<div style="max-width:${F === 'wide' ? 1300 : 920}px">${divide
 // small persistent link + subtitles
 const smallLink = ctr(`<div style="font:500 ${F === 'square' ? 26 : 30}px Inter;color:${C.cream};opacity:.9">${TXT.ctaLead} <b style="color:${C.goldL};font-weight:700">${TXT.link}</b></div>`, L.linkY);
 const subEl = ctr('<div class="sub"></div>', L.subY); const subTxt = subEl.firstChild;
+const fade = el('', `left:0;top:0;width:${W}px;height:${H}px;background:#12050A;opacity:0`);
 
 /* ---------- subtitles (planned narration) ---------- */
 const SUBS = V === 'long' ? [
@@ -345,9 +347,10 @@ function seek(t) {
   // lantern lights up, then breathes with a soft flicker
   const lit = ease(seg(t, 0.3, 2.4));
   const fl = 0.92 + 0.05 * Math.sin(t * 7.3) + 0.03 * Math.sin(t * 13.1 + 1.7);
-  lglow.style.opacity = (lit * fl).toFixed(3); lcore.style.opacity = (0.28 * lit * fl).toFixed(3);
-  glass.style.opacity = (0.25 + 0.75 * lit).toFixed(3); flame.style.opacity = (lit * (0.85 + 0.15 * fl)).toFixed(3);
-  flame.style.transformOrigin = '790px 446px'; flame.style.transform = `scale(${(0.96 + 0.06 * fl).toFixed(3)}, ${(0.95 + 0.1 * fl).toFixed(3)})`;
+  lglow.style.opacity = (0.8 * lit * (0.97 + 0.03 * Math.sin(t * 0.9))).toFixed(3);   // warm dusk light (no lantern in this version)
+  if (lcore) lcore.style.opacity = (0.28 * lit * fl).toFixed(3);
+  if (glass) glass.style.opacity = (0.25 + 0.75 * lit).toFixed(3);
+  if (flame) { flame.style.opacity = (lit * (0.85 + 0.15 * fl)).toFixed(3); flame.style.transformOrigin = '790px 446px'; flame.style.transform = `scale(${(0.96 + 0.06 * fl).toFixed(3)}, ${(0.95 + 0.1 * fl).toFixed(3)})`; }
   moon.style.opacity = ease(seg(t, 1.0, 2.8)).toFixed(3);
   // still life: visible in opening + pan; dim behind work line; back for the CTA
   let sOp = 0, sc = 1, tx = 0, ty = 0;
@@ -356,8 +359,8 @@ function seek(t) {
   if (V === 'long') {
     const pk = ease(seg(t, 5.2, 9.8));                       // slide over the book, then the dates
     const zin = ease(seg(t, 5.2, 6.4)) * (1 - ease(seg(t, 9.4, 10.2)));
-    sc = lerp(1, F === 'wide' ? 1.5 : (F === 'square' ? 1.45 : 1.75), zin);
-    tx = lerp(0, 1, zin) * lerp(L.stillW * 0.16, -L.stillW * 0.08, pk); ty = -L.stillW * 0.12 * zin;
+    sc = lerp(1, F === 'wide' ? 1.22 : (F === 'square' ? 1.2 : 1.12), zin);
+    tx = (F === 'story' ? 0.4 : 1) * lerp(0, 1, zin) * lerp(L.stillW * 0.07, -L.stillW * 0.05, pk) + (F === 'wide' ? -300 * zin : 0); ty = -L.stillW * 0.05 * zin;
     sOp *= 1 - 0.9 * ease(seg(t, 9.6, 10.6)) * (1 - ease(seg(t, 13.4, 13.9)));
     sOp *= 1 - ease(seg(t, 13.6, 14.2));                    // gone during steps, dates
     sOp = Math.max(sOp, 0.0);
@@ -413,7 +416,7 @@ function seek(t) {
   subTxt.textContent = cur ? cur[2] : '';
   subEl.style.opacity = cur ? Math.min(ease(seg(t, cur[0], cur[0] + 0.25)), 1 - ease(seg(t, cur[1] - 0.2, cur[1]))).toFixed(3) : 0;
   // global fade in/out
-  root.style.filter = `brightness(${(Math.min(ease(seg(t, 0, 0.8)), 1 - ease(seg(t, DUR - 0.7, DUR))) * 0.85 + 0.15).toFixed(3)})`;
+  fade.style.opacity = (0.85 * (1 - Math.min(ease(seg(t, 0, 0.8)), 1 - ease(seg(t, DUR - 0.7, DUR))))).toFixed(3);
 }
 document.fonts.ready.then(async () => {
   await Promise.all(["700 100px 'Cormorant Garamond'", "italic 600 40px 'Cormorant Garamond'", '400 40px Fraunces', '600 40px Inter', '500 30px Inter'].map(x => document.fonts.load(x)));
