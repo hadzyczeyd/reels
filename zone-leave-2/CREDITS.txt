@@ -1,0 +1,9 @@
+"Why customers leave your website" (ep. 2, BOOK) — credits
+Animation: drawn in code with the stick-figure engine from claude-animation-skills (MIT, Artem Novitckii); episode 1 set (web/world.js) plus new props in web/world2.js (paper plane, clock, storefronts, office, inbox, chat, stamp, stopwatch).
+Voiceover: ElevenLabs (supplied by the client).
+Music: none.
+Sound effects: CC0 1.0, real recordings only (no synthesised sounds):
+  Kenney (interface, UI, impact, RPG and casino packs) and OpenGameArt (Luckius paper sounds, IgnasD clock tick, unicaegames keyboard) from the editing-videos library;
+  Freesound: "swoosh" by Halgrimm, "swipe" by LilMati, "quick woosh" and "woosh" by florianreichelt, "fast forward" by plasterbrain, "rewind" by kasa90 (sound-effects library).
+  Exact files and times: mix.py (CUES).
+Fonts: Poppins (OFL).
