@@ -95,3 +95,4 @@ Test that wording once against the plain keyword CTA and record the result here.
 ## Log
 
 - 2026-11: zone-check and zone-leave about 1,200 views each; the other 11 reels 120–163. Playbook written from that.
+- 2026-11-14: zone-leave-2 (ep. 2, BOOK) made with Frame B: hook "This guy just sent you an inquiry. Two hours later, he booked someone else.", 112 words / 38.3 s, on-screen hook "He asked you. / He booked them." Views: to be added.
