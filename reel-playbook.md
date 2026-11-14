@@ -123,3 +123,4 @@ Test that wording once against the plain keyword CTA and record the result here.
 - 2026-11: zone-check and zone-leave about 1,200 views each; the other 11 reels 120–163. Playbook written from that.
 - 2026-11-14: zone-leave-2 (ep. 2, BOOK) made with Frame B: hook "This guy just sent you an inquiry. Two hours later, he booked someone else.", 112 words / 38.3 s, on-screen hook "He asked you. / He booked them." Views: to be added.
 - 2026-11-14: ep. 2 at 6 h: 1,220 views, 13 likes. Views confirm Frame B; likes are low. Added the engagement rules above; ep. 3 follows them (viewer as hero, fixes said in the video, win before the CTA) and uses the z-one.dev colour theme.
+- 2026-11-14: zone-leave-3 (ep. 3, NIGHT) made with Frame B + the engagement rules, in the z-one.dev theme: hook "Your website closes at four. Your customers don't.", 110 words / 42.8 s, fixes said + numbered chips + save card. Views/likes/saves: to be added.

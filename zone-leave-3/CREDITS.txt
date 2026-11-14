@@ -7,3 +7,4 @@ Music: none.
 Sound effects: CC0 1.0, real recordings only: Kenney (interface, UI, impact, RPG and casino packs) and OpenGameArt (Luckius paper,
 IgnasD clock tick, unicaegames keyboard, AntumDeluge pencil) from the editing-videos library; Freesound "swipe" by LilMati,
 "quick woosh" by florianreichelt, "rewind" by kasa90 (sound-effects library). Exact files and times: mix.py (CUES).
+Measured on the exported MP4: -16.0 LUFS integrated, true peak -4.9 dBFS (43.3 s, 1080x1920, 30 fps).
