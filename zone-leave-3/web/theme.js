@@ -70,3 +70,75 @@ function slotsScreen(c, x, y, w, h, pick = 0, btn = 1) {
     times.forEach((tm, j) => { const sx = x + w * (.08 + i * .3), sy = y + w * (.65 + j * .12), on = d === 'Sat' && tm === '9:00' && pick > 0;
       rrect(c, sx, sy, w * .24, w * .09, w * .03); fillStroke(c, on ? Z.pink : Z.n2, 3, on ? Z.pink : Z.n4); zText(c, tm, sx + w * .12, sy + w * .047, w * .045, on ? Z.n0 : Z.text, 'center', 600); }); });
 }
+
+// ---------- ep. 3 props ----------
+function zTitle(ctx, rows, y, k, size = 100) {
+  // rows: [[text, colour], ...] centred, Geist Bold with a dark outline
+  if (k <= 0 || window.NO_HOOK) return; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = Math.min(1, k * 2);
+  const s = .85 + .15 * backOut(Math.min(1, k)); ctx.translate(540, y); ctx.scale(s, s);
+  rows.forEach(([str, col], i) => { ctx.font = `700 ${size}px Geist`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+    const dark = col === Z.ink || col === Z.n0; ctx.lineWidth = size * .16; ctx.strokeStyle = dark ? '#fff' : Z.n0; ctx.strokeText(str, 0, i * size * 1.1); ctx.fillStyle = col; ctx.fillText(str, 0, i * size * 1.1); });
+  ctx.restore();
+}
+function browserCard(ctx, x, y, w, h, name, scr) {
+  rrect(ctx, x, y, w, h, 28); fillStroke(ctx, Z.n2, 6, Z.n4);
+  for (let i = 0; i < 3; i++) { circle(ctx, x + 40 + i * 30, y + 38, 9); ctx.fillStyle = Z.n4; ctx.fill(); }
+  rrect(ctx, x + 140, y + 20, w - 180, 36, 18); ctx.fillStyle = Z.n1; ctx.fill(); zText(ctx, name, x + 165, y + 39, 22, Z.muted, 'left', 500);
+  ctx.save(); rrect(ctx, x + 12, y + 74, w - 24, h - 86, 18); ctx.clip(); ctx.fillStyle = Z.n0; ctx.fillRect(x, y, w, h); if (scr) scr(ctx, x + 12, y + 74, w - 24, h - 86); ctx.restore();
+}
+function doorSign(ctx, x, y, s, flip, swing) {
+  // hanging sign, flip 0 = OPEN, 1 = CLOSED (flips around its vertical axis)
+  ctx.save(); ctx.translate(x, y); ctx.rotate(swing); line(ctx, -70 * s, -150 * s, 0, -230 * s, 5 * s, Z.n5); line(ctx, 70 * s, -150 * s, 0, -230 * s, 5 * s, Z.n5);
+  circle(ctx, 0, -232 * s, 9 * s); ctx.fillStyle = Z.n5; ctx.fill();
+  const sx = Math.cos(flip * Math.PI); ctx.scale(Math.max(.04, Math.abs(sx)), 1);
+  const closed = flip > .5; rrect(ctx, -190 * s, -150 * s, 380 * s, 190 * s, 24 * s); fillStroke(ctx, closed ? Z.pink : Z.text, 8 * s, Z.n0);
+  zText(ctx, closed ? 'CLOSED' : 'OPEN', 0, -78 * s, 74 * s, Z.n0, 'center', 700);
+  if (closed) zText(ctx, 'from 16:00', 0, -10 * s, 34 * s, Z.n0, 'center', 600);
+  ctx.restore();
+}
+function cityNight(ctx, t, lit) {
+  ctx.fillStyle = Z.n0; ctx.fillRect(0, 0, W, H); dotGrid(ctx, 24, 24, W, H, '#16181B');
+  circle(ctx, 930, 520, 50); ctx.fillStyle = Z.text; ctx.fill(); circle(ctx, 951, 503, 46); ctx.fillStyle = Z.n0; ctx.fill();
+  const B = [[60, 640, 230, 760], [300, 520, 220, 880], [530, 700, 210, 700], [750, 580, 270, 820]];
+  let k = 0; B.forEach(([x, y, w, h], bi) => { rrect(ctx, x, y, w, h + 200, 14); fillStroke(ctx, Z.n2, 6, Z.n4);
+    for (let r = 0; r < Math.floor(h / 110); r++) for (let c = 0; c < 2; c++) { const wx = x + 30 + c * (w / 2), wy = y + 40 + r * 110, on = (k++ * 7 % 23) / 23 < lit;
+      rrect(ctx, wx, wy, w / 2 - 60, 70, 8); ctx.fillStyle = on ? 'rgba(255,79,163,.85)' : Z.n3; ctx.fill();
+      if (on) { ctx.save(); ctx.globalCompositeOperation = 'screen'; const g = ctx.createRadialGradient(wx + (w / 2 - 60) / 2, wy + 35, 4, wx + (w / 2 - 60) / 2, wy + 35, 90); g.addColorStop(0, 'rgba(255,79,163,.35)'); g.addColorStop(1, 'rgba(255,79,163,0)'); ctx.fillStyle = g; ctx.fillRect(wx - 70, wy - 60, w / 2 + 80, 190); ctx.restore(); } } });
+}
+function chip(ctx, n, str, x, y, k, w = 250) {
+  if (k <= 0) return; ctx.save(); ctx.globalAlpha = Math.min(1, k * 2); ctx.translate(x, y); const s = .8 + .2 * backOut(Math.min(1, k)); ctx.scale(s, s);
+  const L = str.split('\n'); const h = 50 + L.length * 40;
+  rrect(ctx, -w / 2, -h / 2, w, h, 26); fillStroke(ctx, Z.n2, 5, Z.pink);
+  circle(ctx, -w / 2 + 40, 0, 26); ctx.fillStyle = Z.pink; ctx.fill(); zText(ctx, n, -w / 2 + 40, 2, 32, Z.n0, 'center', 700);
+  L.forEach((s2, i) => zText(ctx, s2, -w / 2 + 82, (i - (L.length - 1) / 2) * 40, 32, Z.text, 'left', 600));
+  ctx.restore();
+}
+function confirmScreen(c, x, y, w, h, k) {
+  c.fillStyle = Z.n0; c.fillRect(x, y, w, h); zHeader(c, x, y, w, 'Other Garage');
+  const cx = x + w / 2, cy = y + h * .36, r = w * .17 * backOut(Math.min(1, k));
+  circle(c, cx, cy, r); c.fillStyle = Z.pink; c.fill();
+  c.beginPath(); c.moveTo(cx - r * .42, cy); c.lineTo(cx - r * .1, cy + r * .32); c.lineTo(cx + r * .45, cy - r * .32); c.lineWidth = r * .16; c.strokeStyle = Z.n0; c.lineCap = 'round'; c.lineJoin = 'round'; c.stroke();
+  zText(c, 'Booked', cx, y + h * .56, w * .09, Z.text, 'center', 700);
+  zText(c, 'Saturday, 9:00', cx, y + h * .63, w * .06, Z.muted, 'center', 500);
+  zText(c, 'Confirmation sent', cx, y + h * .72, w * .05, Z.muted, 'center', 500);
+}
+function notifBanner(c, x, y, w, k) {
+  if (k <= 0) return; const by = y + lerp(-w * .3, w * .04, easeOut(Math.min(1, k)));
+  rrect(c, x + w * .04, by, w * .92, w * .22, w * .05); fillStroke(c, Z.n3, 3, Z.n5);
+  rrect(c, x + w * .08, by + w * .05, w * .12, w * .12, w * .03); c.fillStyle = Z.pink; c.fill();
+  zText(c, 'Reminder: tomorrow 9:00', x + w * .25, by + w * .085, w * .05, Z.text, 'left', 600);
+  zText(c, 'Other Garage · car service', x + w * .25, by + w * .15, w * .042, Z.muted, 'left', 500);
+}
+function noIcon(ctx, x, y, kind, k) {
+  if (k <= 0) return; ctx.save(); ctx.translate(x, y); const s = backOut(Math.min(1, k)); ctx.scale(s, s);
+  circle(ctx, 0, 0, 80); fillStroke(ctx, Z.n2, 6, Z.n5);
+  if (kind === 'call') { ctx.save(); ctx.rotate(-.6); rrect(ctx, -18, -45, 36, 90, 16); fillStroke(ctx, Z.text, 5, Z.n0); ctx.restore(); }
+  else if (kind === 'wait') { path(ctx, [[-30, -45], [30, -45], [0, 0]]); fillStroke(ctx, Z.text, 5, Z.n0); path(ctx, [[-30, 45], [30, 45], [0, 0]]); fillStroke(ctx, Z.text, 5, Z.n0); }
+  line(ctx, -55, 55, 55, -55, 12, Z.pink); ctx.restore();
+}
+function lightOffice(ctx, cam, t) {
+  lightRoom(ctx, cam, t); applyCam(ctx, cam, 1);
+  rrect(ctx, 130, 930, 820, 56, 14); fillStroke(ctx, '#D9D9DF', 8, Z.ink); line(ctx, 190, 986, 190, 1180, 14, Z.ink); line(ctx, 890, 986, 890, 1180, 14, Z.ink);
+  rrect(ctx, 600, 760, 280, 180, 14); fillStroke(ctx, Z.n2, 8, Z.ink); rrect(ctx, 700, 940, 80, 14, 6); ctx.fillStyle = Z.ink; ctx.fill();
+  for (let i = 0; i < 4; i++) { ctx.save(); ctx.translate(250 + i * 40, 900 - i * 10); ctx.rotate(-.1 + i * .08); rrect(ctx, -70, -50, 140, 100, 6); fillStroke(ctx, '#fff', 5, Z.ink); ctx.restore(); }
+}

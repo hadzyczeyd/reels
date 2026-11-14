@@ -1,0 +1,9 @@
+"Why customers leave your website" (ep. 3, NIGHT) — credits
+Animation: drawn in code with the stick-figure engine from claude-animation-skills (MIT, Artem Novitckii), episode 1–2 sets plus the
+z-one.dev colour theme and ep. 3 props in web/theme.js (night room, bed, city, door sign, slot screen, chips, save card).
+Fonts: Geist (OFL, the z-one.dev typeface) for captions and on-screen text; Poppins (OFL) inside a few reused props.
+Voiceover: ElevenLabs (supplied by the client).
+Music: none.
+Sound effects: CC0 1.0, real recordings only: Kenney (interface, UI, impact, RPG and casino packs) and OpenGameArt (Luckius paper,
+IgnasD clock tick, unicaegames keyboard, AntumDeluge pencil) from the editing-videos library; Freesound "swipe" by LilMati,
+"quick woosh" by florianreichelt, "rewind" by kasa90 (sound-effects library). Exact files and times: mix.py (CUES).
