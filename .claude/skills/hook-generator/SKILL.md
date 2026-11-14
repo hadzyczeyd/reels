@@ -43,6 +43,7 @@ overrides the generic structure list below. For Z-One that means:
   "Here are N reasons", "So you want to…", a principle stated as fact, a hypothetical money figure).
 - The winner must pass the whole checklist. A hook outside the proven frames can only win if the user asked
   for an experiment, and it is labelled **Experiment**.
+- The hook may name the viewer's problem, but it must not make the viewer look bad. Prefer hooks where the viewer can be the one who wins (see the playbook's engagement rules).
 - When new results come in, add them to the playbook's table and log. Don't keep them in your head.
 
 ## Step 2: Understand what the hook must set up

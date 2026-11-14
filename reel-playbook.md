@@ -9,6 +9,7 @@ hook-generator and story-reel-scriptwriter. Update the results table every time 
 |---|---|---|---|---|---|
 | **zone-check** | "Let's check your website in thirty seconds." | self-test, 4 yes/no questions | 91 / 32.7 | yes | **1,180** |
 | **zone-leave** | "This guy just found your website. Eight seconds later, he's gone." | visitor story (stick figure) | 122 / 44.4 | yes (1–3 words) | **1,212** |
+| **zone-leave-2** | "This guy just sent you an inquiry. Two hours later, he booked someone else." | visitor story (stick figure) | 112 / 38.3 | yes | **1,220 in 6 h, 13 likes** |
 | zone-form | "Most contact forms lose people before they ever hit send." | lesson, 5 reasons | 157 / 58.7 | no | 120–163 |
 | zone-reply | "Your reply decides whether they book, not your price." | lesson, 3 changes | 152 / 55.5 | key lines only | 120–163 |
 | zone-source | "You're paying for Instagram, Google, and flyers." | lesson, 3 steps | 143 / 46.6 | no | 120–163 |
@@ -43,6 +44,31 @@ hold and average watch time per reel), not just views.
    the whole voiceover (at most a few key lines or section titles). Captions alone don't save a promo (zone-five, zone-reel and zone-reel-ai had them and still lost),
    but a reel without them loses everyone who watches with the sound off.
 8. **No pitch in the middle.** Every product promo (default, five, reel, reel-ai, engaging) sits in the low group, even with a good story opening (reel-ai).
+
+## Reach is solved, engagement is not (added after ep. 2)
+
+Ep. 2 reached 1,220 views in 6 hours but got only 13 likes (about 1 like per 94 views). The hook format clearly gets the reel
+shown and watched. People just don't press like. Likely reasons (hypotheses, check them against Insights: saves, shares,
+"BOOK" comments, average watch time):
+1. **The viewer is the villain.** Every problem in ep. 2 is the owner's fault ("an inbox nobody checks", "when you finally reply").
+   People watch that, but they don't like a post that calls them slow in public.
+2. **The fixes are not in the video.** The three fixes show up for one second as ticks. The value sits in the PDF, so there is
+   nothing to save or like for someone who doesn't comment.
+3. **It ends on the CTA, not on a payoff.** No punchline, no "aha", no win the viewer feels.
+4. **The cartoon also pulls in viewers who are not business owners.** They enjoy the story but have no reason to like it.
+5. **The CTA asks for a comment, not a like.** That is by design. Count the BOOK comments before calling the reel weak.
+
+## Engagement rules (on top of the frames)
+
+- **The viewer is the hero, not the culprit.** The mistake belongs to "a website", "this shop", or the old way.
+  "You" gets the win: "Your website could take that booking tonight", not "your inbox nobody checks".
+- **Say the fixes in the video.** Name every fix in one short line, on screen as a numbered card, before the CTA. The PDF is the
+  bonus, never the only place the value lives.
+- **Show the viewer's own experience as a customer.** Pick a moment everyone has lived (booking at night, waiting for a reply,
+  a form that won't send). Then owners and non-owners both recognise it, which drives likes and shares.
+- **End on a win or a twist, then a short CTA.** The last story beat should feel good (booked, solved, "that's it?").
+  The CTA comes after it and stays under 4 s.
+- **Give one reason to save.** The numbered fixes card stays on screen for about 2 s, so the viewer can pause and save it.
 
 ## Rules for every new Z-One script
 
@@ -96,3 +122,4 @@ Test that wording once against the plain keyword CTA and record the result here.
 
 - 2026-11: zone-check and zone-leave about 1,200 views each; the other 11 reels 120–163. Playbook written from that.
 - 2026-11-14: zone-leave-2 (ep. 2, BOOK) made with Frame B: hook "This guy just sent you an inquiry. Two hours later, he booked someone else.", 112 words / 38.3 s, on-screen hook "He asked you. / He booked them." Views: to be added.
+- 2026-11-14: ep. 2 at 6 h: 1,220 views, 13 likes. Views confirm Frame B; likes are low. Added the engagement rules above; ep. 3 follows them (viewer as hero, fixes said in the video, win before the CTA) and uses the z-one.dev colour theme.

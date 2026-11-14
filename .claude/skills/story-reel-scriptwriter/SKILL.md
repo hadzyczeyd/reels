@@ -43,6 +43,7 @@ Look for `reel-playbook.md` next to `brand-profile.md` and follow it over the ge
 - **SHOT lines:** always specify burned-in captions (1–3 words, synced to the VO word times, key word in pink),
   and a first frame that shows the subject (site, phone, person), not a title card.
 - **CTA:** "Comment [WORD] and I'll send you [real resource]". In a self-test, tie it to the score (see playbook).
+- **Engagement:** follow the playbook's engagement rules: the viewer is the hero (the mistake belongs to "a website" or "this shop"), every fix is said in the video and shown as a numbered card, and the story ends on a win before a CTA of under 4 s.
 
 ## Step 2: Establish the brief
 
