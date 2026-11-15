@@ -7,9 +7,10 @@ hook-generator and story-reel-scriptwriter. Update the results table every time 
 
 | Reel | Hook (first spoken sentence) | Format | Words / s | Word captions | Views |
 |---|---|---|---|---|---|
-| **zone-check** | "Let's check your website in thirty seconds." | self-test, 4 yes/no questions | 91 / 32.7 | yes | **1,180** |
-| **zone-leave** | "This guy just found your website. Eight seconds later, he's gone." | visitor story (stick figure) | 122 / 44.4 | yes (1–3 words) | **1,212** |
-| **zone-leave-2** | "This guy just sent you an inquiry. Two hours later, he booked someone else." | visitor story (stick figure) | 112 / 38.3 | yes | **1,220 in 6 h, 13 likes** |
+| **zone-check** | "Let's check your website in thirty seconds." | self-test, 4 yes/no questions | 91 / 32.7 | yes | **1,187 · 24 likes · 24 saves · 9 s avg** |
+| **zone-leave** | "This guy just found your website. Eight seconds later, he's gone." | visitor story (stick figure) | 122 / 44.4 | yes (1–3 words) | **1,215 · 18 likes · 18 s avg** |
+| **zone-leave-2** | "This guy just sent you an inquiry. Two hours later, he booked someone else." | visitor story (stick figure) | 112 / 38.3 | yes | **1,237 · 13 likes · 17 s avg** |
+| **zone-leave-3** | "Your website closes at four. Your customers don't." | visitor story, z-one.dev theme, fixes said + chips | 110 / 42.8 | yes (Geist) | **629 in 6 h (fastest) · 11 likes · 16 s avg** |
 | zone-form | "Most contact forms lose people before they ever hit send." | lesson, 5 reasons | 157 / 58.7 | no | 120–163 |
 | zone-reply | "Your reply decides whether they book, not your price." | lesson, 3 changes | 152 / 55.5 | key lines only | 120–163 |
 | zone-source | "You're paying for Instagram, Google, and flyers." | lesson, 3 steps | 143 / 46.6 | no | 120–163 |
@@ -44,6 +45,38 @@ hold and average watch time per reel), not just views.
    the whole voiceover (at most a few key lines or section titles). Captions alone don't save a promo (zone-five, zone-reel and zone-reel-ai had them and still lost),
    but a reel without them loses everyone who watches with the sound off.
 8. **No pitch in the middle.** Every product promo (default, five, reel, reel-ai, engaging) sits in the low group, even with a good story opening (reel-ai).
+
+## The four videos over 1,000 views, compared (2026-11-15)
+
+| | Views | Likes | Like rate | Saves | Avg watch | Watched of length | Value starts at |
+|---|---|---|---|---|---|---|---|
+| 30-second check | 1,187 | 24 | 2.0 % | 24 | 9 s | 9 of 33 s (27 %) | **3 s** (question 1) |
+| Stickman ep. 1 | 1,215 | 18 | 1.5 % | ? | 18 s | 18 of 44 s (41 %) | 24 s ("The next site says…") |
+| Stickman ep. 2 | 1,237 | 13 | 1.1 % | ? | 17 s | 17 of 39 s (44 %) | 24 s ("The other shop answered…") |
+| Stickman ep. 3 (6 h) | 629 | 11 | 1.7 % | ? | 16 s | 16 of 43 s (37 %) | 20 s ("Here's what they had") |
+
+What this says (small numbers, so a difference of a few likes is noise; treat this as a direction, not proof):
+1. **The hooks work.** These four are the only videos over 1,000 views. Every other reel sits around 150.
+2. **Stickman holds people about twice as long (16–18 s against 9 s), but earns fewer likes and saves.**
+   The average viewer leaves at 16–18 s, and in all three episodes the useful part starts at 20–24 s.
+   Most viewers never see the fixes, so they have nothing to like or save.
+3. **The 30-second check gives the first useful question at 3 s** and one every few seconds after that.
+   People get the value, like it, save the list (24 saves) and swipe on. Short watch time with high saves means the list was the product.
+4. **Ep. 3 (viewer as hero, fixes shown as chips) got more likes per view than ep. 2 (1.7 % vs 1.1 %)** and reached views fastest.
+   The fixes still came after the drop-off point, though.
+
+## Rules v3 (replace the old length and structure rules)
+
+- **Value before 10 s.** The first fix or the first check question is spoken by second 8–10. Nothing that only sets up the story runs past 6 s.
+- **Problem and fix in the same beat.** Each beat is one line about what goes wrong, then the fix ("No button. Put one 'Book a time' button on top.").
+  No long "first it fails, then a competitor gets it right" structure. The competitor is at most one line.
+- **25–32 s, 70–90 words.** All three stickman episodes lose the average viewer at 16–18 s, so the last fix must land by about 20 s.
+- **The list builds on screen from the first fix.** Numbered items accumulate and stay. At the end the full list holds for about 2 s so it can be saved.
+- **Frame C (new, the default for stickman): stickman self-test.** It combines the two best performers: the 30-second-check structure
+  (questions from 3 s, saves) with the stickman look (watch time, reach). "Let's test your website in 20 seconds. This guy is your customer."
+  Then 3–4 checks, one stick scene each, a countdown on screen, and a tick or an X per check. End with "How many did you get?" and the keyword CTA.
+- **Keep:** the hook checklist, burned-in word captions, the viewer as the hero, no music, and the z-one.dev theme (ep. 3 reached views fastest).
+- **Ask for more numbers every time:** saves, shares, keyword comments and the retention graph (the second where the curve drops). Likes alone are too few to decide on.
 
 ## Reach is solved, engagement is not (added after ep. 2)
 
@@ -92,7 +125,7 @@ shown and watched. People just don't press like. Likely reasons (hypotheses, che
 - On-screen text in the first frame says the same promise in ≤ 6 words ("30-second website check", "He left in 8 seconds").
 
 **Body.**
-- 30–45 s, 90–125 spoken words at about 2.7 words/s. Hard cap 130.
+- 25–32 s, 70–90 spoken words (rules v3; was 30–45 s / 90–125 words). Hard cap 95.
 - At most 4 items. Each one is a question the viewer answers or a moment the viewer watches, never a definition.
 - Technical ideas are said as what the visitor or owner experiences: "Does ChatGPT mention you?" instead of "structured data".
 - One emotional turn: the customer leaves, books someone else, or "you didn't even know".
@@ -124,3 +157,4 @@ Test that wording once against the plain keyword CTA and record the result here.
 - 2026-11-14: zone-leave-2 (ep. 2, BOOK) made with Frame B: hook "This guy just sent you an inquiry. Two hours later, he booked someone else.", 112 words / 38.3 s, on-screen hook "He asked you. / He booked them." Views: to be added.
 - 2026-11-14: ep. 2 at 6 h: 1,220 views, 13 likes. Views confirm Frame B; likes are low. Added the engagement rules above; ep. 3 follows them (viewer as hero, fixes said in the video, win before the CTA) and uses the z-one.dev colour theme.
 - 2026-11-14: zone-leave-3 (ep. 3, NIGHT) made with Frame B + the engagement rules, in the z-one.dev theme: hook "Your website closes at four. Your customers don't.", 110 words / 42.8 s, fixes said + numbered chips + save card. Views/likes/saves: to be added.
+- 2026-11-15: compared the four 1k+ videos. Stickman viewers leave at 16–18 s; the fixes started at 20–24 s. Added rules v3 (value before 10 s, problem+fix per beat, 25–32 s, Frame C stickman self-test). Ep. 4 is written in Frame C.

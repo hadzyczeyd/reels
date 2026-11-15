@@ -35,6 +35,7 @@ After the first run, persist the profile yourself - don't put the burden on the 
 Look for `reel-playbook.md` next to `brand-profile.md`. It holds what actually got views on this account, and it
 overrides the generic structure list below. For Z-One that means:
 
+- The default for the stickman series is Frame C (stickman self-test, see the playbook's rules v3); its hook should reach the first check question by second 8–10.
 - At least half of the hooks use the two proven frames: **self-test** ("Let's check your website in thirty seconds.")
   and **visitor story** ("This guy just found your website. Eight seconds later, he's gone.").
 - Every hook goes through the playbook's hook checklist: first sentence 7 words or fewer (about 2 s), "your website" (or your listing,

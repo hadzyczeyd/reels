@@ -36,7 +36,7 @@ Look for `reel-playbook.md` next to `brand-profile.md` and follow it over the ge
 - **Frame:** script in one of the two proven frames. **Self-test:** 3–4 yes/no questions the viewer answers about their own business.
   **Visitor story:** a person finds the site, we see what they see (max 3 problems), they leave for a competitor, the fix, they book.
   Any other frame is an experiment. Label it as one, and keep experiments to at most 1 in 4 reels.
-- **Length:** 30–45 s, 90–125 spoken words (Z-One voice: ~2.7 words/s). Hard cap 130. Count before delivering.
+- **Length:** 25–32 s, 70–90 spoken words (rules v3; viewers leave at 16–18 s). Hard cap 95. The first fix or check question is spoken by second 8–10, and each beat pairs the problem with its fix. Count before delivering.
 - **Hook:** take the winner from hook-generator. It must pass the playbook's hook checklist.
 - **Body:** at most 4 items. Each is a question the viewer answers or a moment they watch, said in the customer's
   words. Technical ideas are said as visible effects. No product pitch in the body.
