@@ -46,6 +46,28 @@ hold and average watch time per reel), not just views.
    but a reel without them loses everyone who watches with the sound off.
 8. **No pitch in the middle.** Every product promo (default, five, reel, reel-ai, engaging) sits in the low group, even with a good story opening (reel-ai).
 
+## Content mix (from 2026-11-15, Zejd's direction)
+
+Not every video is about a Z-One solution, and not every video is a stickman. The goal is reach and strong value for the viewer.
+
+**Pillars (rough share over 8 videos):**
+- **Claude at work (~3 in 8):** tips, tricks and short tutorials that make a small-business owner's day easier
+  (replies, quotes, reviews, captions, price lists, planning). Prefer *prompts and habits* (always true) over *feature claims*.
+  Every claim about a Claude feature (Projects, file and image uploads, Artifacts, web search …) must be checked in the current
+  Claude app or docs before recording. No plan or price claims. Show the exact prompt on screen so it can be saved.
+- **General small-business value (~3 in 8):** reviews, Instagram, messages after a job, pricing, follow-ups. No product.
+- **Website and customer tips (~2 in 8):** the "Why customers leave your website" stickman series and self-tests. z-one.dev at most as a quiet sign-off.
+
+**Formats (rotate, never more than two in a row of the same):**
+- **Stickman:** Frame C self-test (default) or a short Frame B story under rules v3. z-one.dev theme.
+- **Motion graphics:** kinetic type + UI close-ups in the z-one.dev look (the zone-* pages, `render.mjs`), with word captions.
+- **Chat tutorial (motion graphics):** a simulated chat window labelled "Claude" with the prompt typing in and the answer appearing.
+  Don't copy Anthropic's logo or interface pixel-for-pixel; a neutral chat window with the name is enough. If Zejd can record the real
+  Claude screen, that beats a simulation.
+
+All rules v3 still apply to every pillar: hook checklist, value before 10 s, 25–32 s, list on screen, viewer as hero, word captions, no music
+(except when Zejd asks), and a "Comment [WORD]" CTA with a real resource.
+
 ## The four videos over 1,000 views, compared (2026-11-15)
 
 | | Views | Likes | Like rate | Saves | Avg watch | Watched of length | Value starts at |
@@ -72,7 +94,7 @@ What this says (small numbers, so a difference of a few likes is noise; treat th
   No long "first it fails, then a competitor gets it right" structure. The competitor is at most one line.
 - **25–32 s, 70–90 words.** All three stickman episodes lose the average viewer at 16–18 s, so the last fix must land by about 20 s.
 - **The list builds on screen from the first fix.** Numbered items accumulate and stay. At the end the full list holds for about 2 s so it can be saved.
-- **Frame C (new, the default for stickman): stickman self-test.** It combines the two best performers: the 30-second-check structure
+- **Frame C (new, the default when the format is stickman): stickman self-test.** It combines the two best performers: the 30-second-check structure
   (questions from 3 s, saves) with the stickman look (watch time, reach). "Let's test your website in 20 seconds. This guy is your customer."
   Then 3–4 checks, one stick scene each, a countdown on screen, and a tick or an X per check. End with "How many did you get?" and the keyword CTA.
 - **Keep:** the hook checklist, burned-in word captions, the viewer as the hero, no music, and the z-one.dev theme (ep. 3 reached views fastest).
@@ -158,3 +180,4 @@ Test that wording once against the plain keyword CTA and record the result here.
 - 2026-11-14: ep. 2 at 6 h: 1,220 views, 13 likes. Views confirm Frame B; likes are low. Added the engagement rules above; ep. 3 follows them (viewer as hero, fixes said in the video, win before the CTA) and uses the z-one.dev colour theme.
 - 2026-11-14: zone-leave-3 (ep. 3, NIGHT) made with Frame B + the engagement rules, in the z-one.dev theme: hook "Your website closes at four. Your customers don't.", 110 words / 42.8 s, fixes said + numbered chips + save card. Views/likes/saves: to be added.
 - 2026-11-15: compared the four 1k+ videos. Stickman viewers leave at 16–18 s; the fixes started at 20–24 s. Added rules v3 (value before 10 s, problem+fix per beat, 25–32 s, Frame C stickman self-test). Ep. 4 is written in Frame C.
+- 2026-11-15: content mix widened (Claude tips pillar, general value, format rotation stickman / motion graphics / chat tutorial). Plan in content-plan.md.

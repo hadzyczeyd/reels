@@ -7,4 +7,6 @@
 - Banned: invented statistics or claims, "game-changer", "unlock", "elevate", "delve", "here's the thing", "nobody is talking about", overusing "but", direct hard-sell in value videos | Emoji: none in captions or scripts
 - Hook styles to avoid: "STOP scrolling", fake urgency, clickbait the video can't pay off
 - Voiceover: generated in ElevenLabs by the user, English, delivered as one plain paragraph without tags
-- Proven formats: see reel-playbook.md (self-test and visitor-story frames, hook checklist, 30–45 s). hook-generator and story-reel-scriptwriter must apply it.
+- Content pillars (from 2026-11-15): (1) website and customer tips, (2) Claude tips, tricks and tutorials for everyday small-business work, (3) general small-business value (reviews, Instagram, messages, pricing). Most videos do NOT need to point at a Z-One product; the goal is reach and real value.
+- Formats rotate: stickman (story or self-test) and motion graphics (kinetic type, UI close-ups, simulated chat for Claude tutorials). Never more than two videos in a row in the same format.
+- Proven formats and rules: see reel-playbook.md (hook checklist, rules v3: value before 10 s, 25–32 s). hook-generator and story-reel-scriptwriter must apply it.
