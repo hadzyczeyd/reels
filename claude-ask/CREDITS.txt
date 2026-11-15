@@ -1,0 +1,7 @@
+"Let it ask you first" (ASK, Claude at work) — credits
+Animation: motion graphics in code (page.template.html, render.mjs), z-one.dev look; the chat window is a neutral design labelled "Claude", not a copy of Anthropic's interface or logo.
+Fonts: Geist and Geist Mono (OFL).
+Voiceover: ElevenLabs (supplied by the client).
+Music: none.
+Sound effects: CC0 1.0, real recordings only: Kenney (interface, UI, impact, RPG and casino packs) and OpenGameArt (Luckius paper, IgnasD clock tick, unicaegames keyboard) from the editing-videos library; Freesound "swipe" by LilMati and "quick woosh" by florianreichelt (sound-effects library). Exact files and times: mix.py (CUES).
+Measured on the exported MP4: -16.0 LUFS integrated, true peak -4.7 dBFS (29.6 s, 1080x1920, 30 fps).

@@ -1,0 +1,7 @@
+"Why you have so few Google reviews" (REVIEW) — credits
+Animation: drawn in code with the stick-figure engine from claude-animation-skills (MIT, Artem Novitckii), z-one.dev theme (web/theme.js) and new props in web/shots.js.
+Fonts: Geist and Geist Mono (OFL).
+Voiceover: ElevenLabs (supplied by the client).
+Music: none.
+Sound effects: CC0 1.0, real recordings only: Kenney (interface, UI, impact, RPG and casino packs) and OpenGameArt (Luckius paper, IgnasD clock tick, unicaegames keyboard) from the editing-videos library; Freesound "swipe" by LilMati and "quick woosh" by florianreichelt (sound-effects library). Exact files and times: mix.py (CUES).
+Measured on the exported MP4: -16.1 LUFS integrated, true peak -4.8 dBFS (26.6 s, 1080x1920, 30 fps).
