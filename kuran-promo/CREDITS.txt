@@ -1,0 +1,30 @@
+Kur'an riječ po riječ: premium promo (2026-11-16)
+
+SADRŽAJ
+- Svi ekrani u telefonu i računaru: pravi screenshotovi sajta https://kuran-rijecporijec.com/ (snimljeni 2026-11-16).
+- Arapski tekst (112:1) i bosanski prijevod: preuzeti iz sadržaja sajta, bez izmjena.
+- Fontovi: Amiri Quran (Khaled Hosny, SIL Open Font License 1.1) i Atkinson Hyperlegible Next (Braille Institute, SIL OFL 1.1),
+  isti fajlovi koje sajt koristi.
+- Logo: SVG logo sa sajta.
+
+ZVUK (bez muzike, bez instrumenata, bez glasa, bez učenja). Svi efekti su CC0 snimci iz biblioteka u repou:
+.claude/skills/sound-effects/sfx/
+- transition/fs-816262-broomstick-whoosh-3-quiet-okm1.ogg: Sadiquecat, Freesound, CC0
+- whoosh/fs-683101-quick-woosh.ogg: florianreichelt, Freesound, CC0
+- transition/fs-683096-woosh.ogg: florianreichelt, Freesound, CC0
+- kit/whoosh.ogg: qubodup, Freesound, CC0
+- kit/tick.ogg: Squirrel_404, Freesound, CC0
+- kit/impact.ogg: peoplearehappy, Freesound, CC0
+.claude/skills/editing-videos/library/sfx/
+- click-soft.wav, click-mouse.wav: Kenney UI Audio, CC0
+- toggle.wav, scroll.wav: Kenney Interface Sounds, CC0
+- slide-1.wav, slide-2.wav: Kenney Casino Audio (card slide), CC0
+- book-open.wav, page-turn.wav: Kenney RPG Audio, CC0
+- impact-soft-3.wav: Kenney Impact Sounds, CC0
+- paper-handle-1.wav, paper-handle-2.wav: Luckius, OpenGameArt, CC0
+
+NIVO (izmjereno na izvezenom MP4, poslije AAC, ffmpeg ebur128 true peak)
+@@LEVELS@@
+Napomena: video ima samo kratke, tihe efekte, nema glasa ni muzike. Do −16 LUFS integrated bi se došlo samo
+jakim gnječenjem limiterom (testirano: +36 dB daje −17,8 LUFS, a true peak skoči na −3,1 dBFS). Zato je ostavljeno
+oko −20 LUFS, s true peakom ispod −4 dBFS. Ako se doda glas ili ilahija, ukupni miks se normalizuje na −16.

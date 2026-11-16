@@ -26,7 +26,7 @@ html,body{margin:0;background:#131210}
 #tr{position:absolute;left:50%;white-space:nowrap;font-family:'Atkinson';font-weight:500;transform:translateX(-50%)}
 #tr span{display:inline-block;padding:0 .08em;border-radius:.25em;margin:0 .1em}
 /* headlines */
-.hd{position:absolute;left:0;top:0;font-weight:700;letter-spacing:-.012em;line-height:1.12}
+.hd{position:absolute;left:0;top:0;font-weight:700;letter-spacing:-.012em;line-height:1.12;text-wrap:balance}
 .hd .k{display:block;font-weight:600;letter-spacing:.02em;margin-bottom:.45em}
 .hd .m{display:block}
 .mini{display:flex;align-items:center;gap:.4em}
@@ -144,7 +144,7 @@ window.VIDEO_TIMES = T;
 // ---------- layout per format ----------
 const L = V ? {
   head: { x: 70, y: 268, w: 940, align: 'center', size: 82, kick: 40 },
-  ayHook: { x: 540, y: 1000, w: 960 }, ayReveal: { y: 960 }, ayPairs: { y: 640, s: .78 }, ayColors: { x: 540, y: 600, s: .6 },
+  ayHook: { x: 540, y: 1000, w: 960 }, ayReveal: { y: 1010 }, ayPairs: { y: 640, s: .78 }, ayColors: { x: 540, y: 600, s: .6 },
   tr: 64, pair: { x: 540, y: 1300, w: 780, h: 600 },
   phLegend: { x: 610, y: 1560, k: 1.9 }, phRoot: { x: 540, y: 1150, k: 1.18 }, phPush: { k: 1.9, fx: 195, fy: 400, x: 540, y: 1000 },
   desk: { x: 540, y: 880, k: .72 }, phPlat: { x: 800, y: 1330, k: 1.06 },
@@ -153,8 +153,8 @@ const L = V ? {
   head: { x: 130, y: null, w: 740, align: 'left', size: 86, kick: 36 },
   ayHook: { x: 1370, y: 520, w: 900 }, ayReveal: { y: 460 }, ayPairs: { y: 300, s: .74 }, ayColors: { x: 1000, y: 210, s: .5 },
   tr: 56, pair: { x: 1330, y: 750, w: 700, h: 400 },
-  phLegend: { x: 1560, y: 700, k: 1.25 }, phRoot: { x: 1330, y: 545, k: .98 }, phPush: { k: 1.62, fx: 195, fy: 520, x: 1330, y: 520 },
-  desk: { x: 1240, y: 520, k: .63 }, phPlat: { x: 1640, y: 640, k: .78 },
+  phLegend: { x: 1560, y: 700, k: 1.25 }, phRoot: { x: 1330, y: 545, k: .98 }, phPush: { k: 1.62, fx: 195, fy: 400, x: 1330, y: 430 },
+  desk: { x: 1335, y: 520, k: .63 }, phPlat: { x: 1700, y: 650, k: .78 },
   closeHead: { x: 160, y: 400, w: 1600, size: 96 }, brand: { x: 960, y: 610, scale: .9 },
 };
 
@@ -189,9 +189,9 @@ const MAIN = F === 's' ? [
   { a: T.mini, b: T.pairs + .05, mini: true },
   { a: T.pairs + .35, b: T.taps[1] - .2, m: 'Dodirni riječ.' },
   { a: T.taps[1] - .2, b: T.taps[2] - .2, m: 'Vidi šta znači.' },
-  { a: T.taps[2] - .2, b: T.pairsEnd + .3, m: 'I koja je vrsta riječi.' },
+  { a: T.taps[2] - .2, b: T.pairsEnd + .3, m: 'I koja je vrsta&nbsp;riječi.' },
   { a: T.colors + .4, b: T.colorsEnd + .2, m: 'Boja pokazuje ulogu&nbsp;riječi.' },
-  { a: T.root + .45, b: T.scroll - .1, m: 'Dodirni riječ: čuj izgovor i vidi korijen.' },
+  { a: T.root + .45, b: T.scroll - .1, m: 'Dodirni riječ: čuj izgovor i&nbsp;vidi&nbsp;korijen.' },
   { a: T.scroll - .1, b: T.rootEnd + .2, m: 'Uz primjere iz drugih&nbsp;sura.' },
   { a: T.plat + .3, b: T.dark - .1, m: 'Na telefonu i&nbsp;na&nbsp;računaru.' },
   { a: T.dark - .1, b: T.sure - .1, m: 'Svijetla ili tamna tema.' },
@@ -328,7 +328,9 @@ function seek(t) {
   // highlight: taps on أَحَدٌ (reveal), then 4 taps right to left in the pairs scene
   let hp = 3, ho = ramp(t, T.tapA + .05, T.tapA + .3, 'out');
   if (!isS) {
-    hp = kf(t, [[T.taps[0] - .35, 3], ...T.taps.map((a, i) => [a + .02, i, 'io'])]);
+    const hk = [[T.taps[0] - .3, 3]];
+    T.taps.forEach((a, i) => { if (i) hk.push([a - .3, i - 1]); hk.push([a + .02, i, 'io']); });   // hold, then glide only at the tap
+    hp = kf(t, hk);
     ho *= 1 - ramp(t, T.pairsEnd, T.pairsEnd + .4);
   } else ho *= 1 - ramp(t, T.root - .1, T.root + .3);
   const i0 = Math.floor(hp), i1 = Math.min(3, i0 + 1), f = hp - i0, b0 = AY.boxes[i0], b1 = AY.boxes[i1];
@@ -397,8 +399,8 @@ function seek(t) {
   if (!isS && t >= T.plat && t < T.close + 1) {
     const P = L.phPlat, e = ramp(t, T.platEnd, T.platEnd + .5, 'in');
     ph = { x: P.x, y: P.y + e * 120, k: P.k * (1 - .05 * e), rx: 0, ry: 0, o: 1 - e };
-    scr.s112 = 1; scr.dark = ramp(t, T.dark, T.dark + .45); scr.sure = ramp(t, T.sure, T.sure + .45);
-    scr.sureScroll = ramp(t, T.sure + .5, T.platEnd - .2, 'io') * 1500;
+    scr.s112 = 1; scr.dark = ramp(t, T.dark, T.dark + .45); scr.sure = ramp(t, T.sure, T.sure + .1);
+    scr.sureScroll = ramp(t, T.sure + .6, T.platEnd - .1, 'io') * 760;
     const de = ramp(t, T.plat, T.plat + 1.1, 'expo');
     dsk = { x: L.desk.x + (1 - de) * (V ? 0 : 260), y: L.desk.y + (1 - de) * (V ? -120 : 0), k: L.desk.k, ry: lerp(V ? 0 : -14, 0, de), o: ramp(t, T.plat, T.plat + .6) * (1 - e) };
   }
@@ -430,9 +432,11 @@ function seek(t) {
       if (p <= 0) return;
       const [wx, wy, b] = wpos(i), sy = wy + b.h * .36 * as;
       const [dx, dy] = pm.map(LEGEND_DOT_X, LEGEND_Y[w.legRow]);
-      const c = C[w.c][0], c1x = wx, c1y = sy + (V ? 220 : 160), c2x = dx - (V ? 260 : 200), c2y = dy;
-      const len = 1400;
-      lhtml += `<path d="M${wx},${sy} C${c1x},${c1y} ${c2x},${c2y} ${dx - 12 * k},${dy}" fill="none" stroke="${c}" stroke-width="${V ? 5 : 4}" stroke-linecap="round" stroke-dasharray="${len}" stroke-dashoffset="${len * (1 - p)}" opacity="${lo}"/>`;
+      const c = C[w.c][0], phLeft = ph.x - (PW + 2 * BZ) * k / 2, rx = phLeft - (V ? 70 : 60);
+      const y2 = Math.min(sy + (V ? 260 : 200), dy - 80);
+      const d = `M${wx},${sy} C${wx},${y2 - 40} ${rx},${y2 - 150} ${rx},${y2} L${rx},${dy - 60} Q${rx},${dy} ${rx + 60},${dy} L${dx - 12 * k},${dy}`;
+      const len = 2600;
+      lhtml += `<path d="${d}" fill="none" stroke="${c}" stroke-width="${V ? 5 : 4}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${len}" stroke-dashoffset="${len * (1 - p)}" opacity="${lo}"/>`;
       const ring = ramp(t, T.lines + i * .55 + .7, T.lines + i * .55 + 1.0, 'back');
       lhtml += `<circle cx="${dx}" cy="${dy}" r="${(14 * k) * ring}" fill="none" stroke="${c}" stroke-width="${V ? 4 : 3}" opacity="${lo * ring}"/>`;
       lhtml += `<circle cx="${wx}" cy="${sy}" r="${(V ? 7 : 6) * clamp(p * 4)}" fill="${c}" opacity="${lo}"/>`;
