@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<title>Kur'an riječ po riječ: promo</title>
+<style>
+/* fonts served by kuran-rijecporijec.com (Amiri Quran, Atkinson Hyperlegible Next; both SIL OFL) */
+@font-face{font-family:'Amiri Quran';src:url(assets/fonts/137f1962cfe21ffb-s.p.woff2) format('woff2');unicode-range:u+06??,u+0750-077f,u+0870-0891,u+0897-08e1,u+08e3-08ff,u+200c-200e,u+2010-2011,u+204f,u+2e41,u+fb50-fdff,u+fe70-fe74,u+fe76-fefc}
+@font-face{font-family:'Amiri Quran';src:url(assets/fonts/04ecb4bc14615f31-s.woff2) format('woff2');unicode-range:u+00??,u+2000-206f}
+@font-face{font-family:'Atkinson';font-weight:200 800;src:url(assets/fonts/8192f1afef14275b.p.woff2) format('woff2');unicode-range:u+0100-02ba,u+02bd-02c5,u+02c7-02cc,u+02ce-02d7,u+02dd-02ff,u+0304,u+0308,u+0329,u+1d00-1dbf,u+1e00-1e9f,u+1ef2-1eff,u+2020,u+20a0-20ab,u+20ad-20c4,u+2113,u+2c60-2c7f,u+a720-a7ff}
+@font-face{font-family:'Atkinson';font-weight:200 800;src:url(assets/fonts/b04fe76c44ae53c6.p.woff2) format('woff2');unicode-range:u+00??,u+0131,u+0152-0153,u+02bb-02bc,u+02c6,u+02da,u+02dc,u+0304,u+0308,u+0329,u+2000-206f,u+20ac,u+2122,u+2191,u+2193,u+2212,u+2215,u+feff,u+fffd}
+html,body{margin:0;background:#131210}
+#stage{position:relative;overflow:hidden;font-family:'Atkinson',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.abs{position:absolute;left:0;top:0}
+#bg,#bgD,#glow,#grain,#vig{position:absolute;inset:0}
+#bgD{background:#131210}
+#grain{opacity:.07;mix-blend-mode:multiply}
+#vig{pointer-events:none}
+/* ayah, styled like .ayah-arabic / .ayah-translation on the site */
+#ayah{position:absolute;left:0;top:0;transform-origin:50% 50%}
+#ar{direction:rtl;font-family:'Amiri Quran',serif;white-space:nowrap;line-height:1.75;text-align:center;position:relative}
+#ar .w{display:inline-block;position:relative;padding:0 .14em;z-index:1}
+#ar .end{display:inline-block;padding:0 .1em}
+#hl{position:absolute;border-radius:.25em;z-index:0}
+.dot{position:absolute;border-radius:50%;z-index:1}
+#tr{position:absolute;left:50%;white-space:nowrap;font-family:'Atkinson';font-weight:500;transform:translateX(-50%)}
+#tr span{display:inline-block;padding:0 .08em;border-radius:.25em;margin:0 .1em}
+/* headlines */
+.hd{position:absolute;left:0;top:0;font-weight:700;letter-spacing:-.012em;line-height:1.12}
+.hd .k{display:block;font-weight:600;letter-spacing:.02em;margin-bottom:.45em}
+.hd .m{display:block}
+.mini{display:flex;align-items:center;gap:.4em}
+/* devices */
+.dev{position:absolute;left:0;top:0;transform-origin:50% 50%}
+#phone .frame{position:absolute;background:#121110;box-shadow:0 0 0 1px #2b2925 inset}
+#phone .scr{position:absolute;overflow:hidden;background:#f7f6f3}
+#phone .scr img,#phone .scr .lay{position:absolute;left:0;top:0;width:100%}
+#phone .clipTop{position:absolute;left:0;top:0;width:100%;overflow:hidden}
+#sheet{position:absolute;left:0;width:100%;overflow:hidden;background:#fff}
+#sheet .sh-h,#sheet .sh-b{position:absolute;left:0;width:100%;overflow:hidden}
+#sheet img{position:absolute;left:0;width:100%}
+#desk .win{position:absolute;overflow:hidden;background:#ecebe7}
+#desk .bar{position:absolute;left:0;top:0;width:100%;background:#ecebe7;border-bottom:1px solid #dcd8cf}
+#desk .url{position:absolute;background:#fff;color:#59544a;border-radius:999px;display:flex;align-items:center;white-space:nowrap}
+#desk img{position:absolute;left:0;width:100%}
+/* pair card */
+#pair{position:absolute;left:0;top:0;background:#fff;border:1px solid #e3dfd6;box-shadow:0 30px 70px rgba(60,48,20,.13)}
+#pair .pc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#pair .pa{font-family:'Amiri Quran';direction:rtl;line-height:1.6;margin-top:-.25em}
+#pair .eq{width:22%;height:3px;border-radius:2px;background:#a07d22;margin:.1em 0 .35em}
+#pair .pb{font-weight:700}
+#pair .chip{display:flex;align-items:center;gap:.45em;color:#59544a;background:#f7f6f3;border:1px solid #e3dfd6;border-radius:999px;padding:.3em .8em;margin-top:.7em;font-weight:500}
+#pair .chip i{display:inline-block;width:.62em;height:.62em;border-radius:50%}
+#lines{position:absolute;left:0;top:0;overflow:visible}
+#tap{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none}
+/* brand lockup */
+#brand{position:absolute;left:0;top:0;text-align:center}
+#brand .wm{font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+#brand .btn{display:inline-block;border-radius:999px;font-weight:700}
+#brand .url{font-weight:600;letter-spacing:.01em}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div><div id="bgD"></div><div id="glow"></div>
+  <svg id="grain" width="100%" height="100%"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+
+  <div id="desk" class="dev"><div class="win"><div class="bar"><div class="url">kuran-rijecporijec.com/sura/112</div></div><img src="assets/shots/d_s112_tap.png"></div></div>
+
+  <div id="phoneMask" class="abs" style="width:100%;height:100%"><div id="phone" class="dev"><div class="frame"></div><div class="scr">
+    <img id="sc_s112" src="assets/shots/m_s112.png">
+    <div class="clipTop" id="sc_tapTop"><img src="assets/shots/m_s112_tap_W001.png"></div>
+    <div id="sheet"><div class="sh-b"><img id="sh_body" src="assets/shots/rp_qul.jpg"></div><div class="sh-h"><img src="assets/shots/rp_qul.jpg"></div></div>
+    <img id="sc_legend" src="assets/shots/m_legend.png">
+    <img id="sc_dark" src="assets/shots/m_s112_dark.png">
+    <div class="lay" id="sc_sure"><img id="sure_img" src="assets/shots/m_sure_full.jpg"></div>
+  </div></div></div>
+
+  <div id="ayah"><div id="ar"><div id="hl"></div></div><div id="tr"></div></div>
+  <div id="pair"></div>
+  <svg id="lines"></svg>
+  <div id="heads"></div>
+  <div id="brand"></div>
+  <div id="tap"></div>
+  <div id="vig"></div>
+</div>
+<script>
+// ---------- format & tokens ----------
+const Q = new URLSearchParams(location.search), F = Q.get('f') || 'v';           // v = 9:16 main, h = 16:9 main, s = 9:16 15 s
+const W = F === 'h' ? 1920 : 1080, H = F === 'h' ? 1080 : 1920, V = F !== 'h';
+const C = {  // exact CSS tokens of kuran-rijecporijec.com: [light, dark]
+  bg: ['#f7f6f3', '#131210'], text: ['#1f1d19', '#efebe3'], text2: ['#59544a', '#bcb5a8'], accent: ['#866514', '#d9b662'],
+  ornament: ['#a07d22', '#d4b467'], logo: ['#b8912e', '#d4b05a'], hl: ['#fff0a0', '#fff0a0'],
+  seagreen: ['#2a7442', '#6cc58a'], metal: ['#4f6880', '#9db2c8'], blue: ['#1a6f80', '#5cc0d2'], sky: ['#2f6ea6', '#7fb2e3'],
+};
+// sura 112, ayah 1 exactly as in the site's DOM (word, data-qac-class, legend label)
+const WORDS = [
+  { ar: 'قُلۡ', c: 'seagreen', bs: 'Reci', tok: 0, leg: 'glagol', legRow: 0 },
+  { ar: 'هُوَ', c: 'metal', bs: 'On', tok: 1, leg: 'lična/posvojna zamjenica', legRow: 5 },
+  { ar: 'ٱللَّهُ', c: 'blue', bs: 'Allah', tok: 3, leg: 'vlastita imenica', legRow: 2 },
+  { ar: 'أَحَدٌ', c: 'sky', bs: 'Jedan', tok: 4, leg: 'imenica / vezana zamjenica', legRow: 1 },
+];
+const TOKENS = [['Reci:', 'seagreen'], ['"On', 'metal'], ['je', null], ['Allah-', 'blue'], ['Jedan!', 'sky']];
+const LEGEND_Y = [212.6, 248.6, 284.6, 320.6, 356.6, 392.6].map(y => y + 16);   // legend-item centres, CSS px of the 390x844 screen
+const LEGEND_DOT_X = 25 + 13;
+
+// ---------- helpers ----------
+const $ = s => document.querySelector(s);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const E = {
+  lin: x => x, out: x => 1 - Math.pow(1 - x, 3), in: x => x * x * x,
+  io: x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2,
+  soft: x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2,
+  expo: x => x === 1 ? 1 : 1 - Math.pow(2, -10 * x),
+  back: x => { const c = 1.25; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); },
+};
+const ramp = (t, a, b, e = 'io') => E[e](clamp((t - a) / (b - a)));     // 0..1 between a and b
+// keyframes: [[t, v, ease?], ...]; ease belongs to the segment that ends at that key
+function kf(t, keys) {
+  if (t <= keys[0][0]) return keys[0][1];
+  for (let i = 1; i < keys.length; i++) {
+    const [t1, v1, e = 'io'] = keys[i], [t0, v0] = keys[i - 1];
+    if (t <= t1) return lerp(v0, v1, E[e](clamp((t - t0) / Math.max(1e-6, t1 - t0))));
+  }
+  return keys[keys.length - 1][1];
+}
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, k) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(lerp(v, B[i], k))).join(',')})`; };
+const tok = (name, dk) => mix(C[name][0], C[name][1], dk);
+const pulse = (t, a, d) => (t > a && t < a + d) ? Math.sin(Math.PI * (t - a) / d) : 0;
+
+// ---------- timing (v and h share the long timeline) ----------
+const LONG = { dur: 58.5, q: 1.3, dots: 2.4, dotGap: .5, reveal: 5.2, tapA: 6.1, mini: 8.3,
+  pairs: 10.2, taps: [11.0, 13.6, 16.2, 18.8], pairsEnd: 21.0, colors: 21.6, lines: 23.3, colorsEnd: 29.2,
+  root: 29.6, rootTap: 30.9, push: 32.2, scroll: 34.9, scrollEnd: 37.4, rootEnd: 40.0,
+  plat: 40.4, dark: 43.8, sure: 46.6, platEnd: 49.3, close: 49.85, line2: 51.2, brand: 53.5 };
+const SHORT = { dur: 15, q: .75, dots: 1.55, dotGap: .32, reveal: 3.4, tapA: 4.1, mini: null,
+  pairs: null, colors: null, root: 6.9, rootTap: 7.7, push: 8.5, scroll: 9.4, scrollEnd: 10.5, rootEnd: 10.7,
+  plat: null, close: 10.9, line2: null, brand: 11.6 };
+const T = F === 's' ? SHORT : LONG;
+window.VIDEO_TIMES = T;
+
+// ---------- layout per format ----------
+const L = V ? {
+  head: { x: 70, y: 268, w: 940, align: 'center', size: 82, kick: 40 },
+  ayHook: { x: 540, y: 1000, w: 960 }, ayReveal: { y: 960 }, ayPairs: { y: 640, s: .78 }, ayColors: { x: 540, y: 600, s: .6 },
+  tr: 64, pair: { x: 540, y: 1300, w: 780, h: 600 },
+  phLegend: { x: 610, y: 1560, k: 1.9 }, phRoot: { x: 540, y: 1150, k: 1.18 }, phPush: { k: 1.9, fx: 195, fy: 400, x: 540, y: 1000 },
+  desk: { x: 540, y: 880, k: .72 }, phPlat: { x: 800, y: 1330, k: 1.06 },
+  closeHead: { x: 70, y: 760, w: 940, size: 100 }, brand: { x: 540, y: 1010, scale: 1 },
+} : {
+  head: { x: 130, y: null, w: 740, align: 'left', size: 86, kick: 36 },
+  ayHook: { x: 1370, y: 520, w: 900 }, ayReveal: { y: 460 }, ayPairs: { y: 300, s: .74 }, ayColors: { x: 1000, y: 210, s: .5 },
+  tr: 56, pair: { x: 1330, y: 750, w: 700, h: 400 },
+  phLegend: { x: 1560, y: 700, k: 1.25 }, phRoot: { x: 1330, y: 545, k: .98 }, phPush: { k: 1.62, fx: 195, fy: 520, x: 1330, y: 520 },
+  desk: { x: 1240, y: 520, k: .63 }, phPlat: { x: 1640, y: 640, k: .78 },
+  closeHead: { x: 160, y: 400, w: 1600, size: 96 }, brand: { x: 960, y: 610, scale: .9 },
+};
+
+// ---------- build DOM ----------
+const stage = $('#stage'); stage.style.width = W + 'px'; stage.style.height = H + 'px';
+const ar = $('#ar'), tr = $('#tr'), hl = $('#hl');
+const wEls = WORDS.map((w, i) => { const s = document.createElement('span'); s.className = 'w'; s.textContent = w.ar; ar.appendChild(s); ar.appendChild(document.createTextNode(' ')); return s; });
+const endEl = document.createElement('span'); endEl.className = 'end'; endEl.textContent = '﴿١﴾'; ar.appendChild(endEl);
+const dots = WORDS.map(() => { const d = document.createElement('div'); d.className = 'dot'; ar.appendChild(d); return d; });
+const tEls = TOKENS.map(([t]) => { const s = document.createElement('span'); s.textContent = t; tr.appendChild(s); return s; });
+const LOGO = `<svg viewBox="16 22 96 84" width="100%" height="100%"><g fill="currentColor"><path d="M28 30.6 L31.6 30.6 L22.8 60.3 L64 79.4 L64 83.2 L19.4 63.8 L19.4 58.3 Z"/><path d="M33.8 30.6 C42 33 52 34.3 61.6 42.3 L61.6 76.6 C57.5 72.2 45.5 66.4 25.6 58.2 Z"/><path d="M64 78.6 L41 84.6 C38.5 86.8 36.5 88.6 34 89.8 L29.5 91.8 C27.6 92.8 27 94.6 27.3 96.4 C27.6 98.2 28.6 98.8 30 98.6 L40.5 93.4 L64 83.4 Z"/><path d="M38.4 76.8 L41.6 76.8 L47.5 80 L47 84 L38.5 80.6 Z"/><path d="M46 75 L64 81 L64 84 L46 87.5 Z"/><g transform="translate(128 0) scale(-1 1)"><path d="M28 30.6 L31.6 30.6 L22.8 60.3 L64 79.4 L64 83.2 L19.4 63.8 L19.4 58.3 Z"/><path d="M33.8 30.6 C42 33 52 34.3 61.6 42.3 L61.6 76.6 C57.5 72.2 45.5 66.4 25.6 58.2 Z"/><path d="M64 78.6 L41 84.6 C38.5 86.8 36.5 88.6 34 89.8 L29.5 91.8 C27.6 92.8 27 94.6 27.3 96.4 C27.6 98.2 28.6 98.8 30 98.6 L40.5 93.4 L64 83.4 Z"/><path d="M38.4 76.8 L41.6 76.8 L47.5 80 L47 84 L38.5 80.6 Z"/><path d="M46 75 L64 81 L64 84 L46 87.5 Z"/></g></g></svg>`;
+
+// ---------- headlines: kickers (small, gold) and main lines; a kicker spans several main lines ----------
+const g = s => `<span class="gold">${s}</span>`;
+const KICK = F === 's' ? [
+  { a: .15, b: T.reveal, t: 'Suru El-Ihlas znaš napamet.', hook: true },
+  { a: T.root + .25, b: T.close - .05, t: 'Korijen riječi' },
+] : [
+  { a: .25, b: T.reveal, t: 'Suru El-Ihlas znaš napamet.', hook: true },
+  { a: T.pairs + .25, b: T.pairsEnd + .3, t: 'Riječ po riječ' },
+  { a: T.colors + .3, b: T.colorsEnd + .2, t: 'Legenda boja' },
+  { a: T.root + .35, b: T.rootEnd + .2, t: 'Korijen riječi' },
+];
+const MAIN = F === 's' ? [
+  { a: T.q, b: T.reveal, m: `Koja riječ znači ${g('„Jedan“')}?` },
+  { a: T.reveal + .45, b: T.root - .1, m: 'Svaka riječ je povezana s&nbsp;prijevodom.' },
+  { a: T.root + .35, b: T.close - .05, m: 'Dodirni riječ: čuj izgovor i vidi korijen.' },
+  { a: T.close + .25, b: T.dur + 1, m: `${g('Razumij')} ono&nbsp;što&nbsp;učiš.`, close: true },
+] : [
+  { a: T.q, b: T.reveal, m: `Koja od ove četiri riječi znači ${g('„Jedan“')}?` },
+  { a: T.reveal + .45, b: T.mini, m: 'Svaka riječ je povezana s&nbsp;prijevodom.' },
+  { a: T.mini, b: T.pairs + .05, mini: true },
+  { a: T.pairs + .35, b: T.taps[1] - .2, m: 'Dodirni riječ.' },
+  { a: T.taps[1] - .2, b: T.taps[2] - .2, m: 'Vidi šta znači.' },
+  { a: T.taps[2] - .2, b: T.pairsEnd + .3, m: 'I koja je vrsta riječi.' },
+  { a: T.colors + .4, b: T.colorsEnd + .2, m: 'Boja pokazuje ulogu&nbsp;riječi.' },
+  { a: T.root + .45, b: T.scroll - .1, m: 'Dodirni riječ: čuj izgovor i vidi korijen.' },
+  { a: T.scroll - .1, b: T.rootEnd + .2, m: 'Uz primjere iz drugih&nbsp;sura.' },
+  { a: T.plat + .3, b: T.dark - .1, m: 'Na telefonu i&nbsp;na&nbsp;računaru.' },
+  { a: T.dark - .1, b: T.sure - .1, m: 'Svijetla ili tamna tema.' },
+  { a: T.sure - .1, b: T.platEnd, m: 'Svih 114 sura.' },
+  { a: T.close + .3, b: T.brand, m: 'Uči Kur\'an.', close: true, l2: T.line2, m2: 'I razumij ono&nbsp;što&nbsp;učiš.' },
+];
+const HK = L.head;
+const headY = V ? HK.y : 330, mainY = headY + HK.kick * 1.75;
+const mkHead = (html, cls, size, align, w) => { const d = document.createElement('div'); d.className = 'hd ' + cls; d.style.width = w + 'px'; d.style.fontSize = size + 'px'; d.style.textAlign = align; d.innerHTML = html; $('#heads').appendChild(d); return d; };
+const kicks = KICK.map(k => ({ ...k, el: mkHead(k.t, 'kick', k.hook ? HK.kick * 1.3 : HK.kick, HK.align, HK.w), x0: HK.x, y0: headY }));
+kicks.forEach(k => { k.el.style.fontWeight = k.hook ? 500 : 700; k.el.style.letterSpacing = k.hook ? '0' : '.06em'; if (!k.hook) k.el.style.textTransform = 'uppercase'; });
+const mains = MAIN.map(h => {
+  const box = h.close ? L.closeHead : HK, size = h.close ? L.closeHead.size : HK.size;
+  let html = h.m || '';
+  if (h.mini) html = `<div class="mini" style="justify-content:${HK.align === 'center' ? 'center' : 'flex-start'};font-size:${size * .8}px"><span class="lg" style="width:1.5em;height:1.31em;display:inline-block">${LOGO}</span><span>Kur'an riječ po riječ</span></div>`;
+  if (h.m2) html = `<span class="m">${h.m}</span><span class="m m2" style="display:block">${h.m2}</span>`;
+  return { ...h, el: mkHead(html, 'main', size, h.close ? 'center' : HK.align, box.w), x0: box.x, y0: h.close ? (F === 's' ? 540 : box.y) : mainY };
+});
+// pair card contents
+const pair = $('#pair');
+const pcs = WORDS.map(w => { const d = document.createElement('div'); d.className = 'pc';
+  d.innerHTML = `<div class="pa" style="color:${C[w.c][0]}">${w.ar}</div><div class="eq"></div><div class="pb" style="color:${C[w.c][0]}">${w.bs}</div><div class="chip"><i style="background:${C[w.c][0]}"></i>${w.leg}</div>`;
+  pair.appendChild(d); return d; });
+pair.style.width = L.pair.w + 'px'; pair.style.height = L.pair.h + 'px'; pair.style.borderRadius = (V ? 40 : 34) + 'px';
+pcs.forEach(d => { d.querySelector('.pa').style.fontSize = (V ? 190 : 140) + 'px'; d.querySelector('.pb').style.fontSize = (V ? 84 : 66) + 'px'; d.querySelector('.chip').style.fontSize = (V ? 36 : 30) + 'px'; });
+
+// brand lockup (close)
+const brand = $('#brand');
+brand.innerHTML = `<div class="lg" style="width:${190 * L.brand.scale}px;height:${166 * L.brand.scale}px;margin:0 auto;color:${C.logo[1]}">${LOGO}</div>
+  <div class="wm" style="font-size:${96 * L.brand.scale}px;color:${C.text[1]};margin-top:${28 * L.brand.scale}px">Kur'an riječ po riječ</div>
+  <div class="btn" style="font-size:${46 * L.brand.scale}px;padding:${.5}em ${1.25}em;background:${C.accent[1]};color:#1e1707;margin-top:${54 * L.brand.scale}px">Počni čitati</div>
+  <div class="url" style="font-size:${54 * L.brand.scale}px;color:${C.accent[1]};margin-top:${40 * L.brand.scale}px">kuran-rijecporijec.com</div>`;
+const bParts = [...brand.children];
+
+// devices
+const PW = 390, PH = 844, BZ = 13;
+function placePhone(x, y, k, rx = 0, ry = 0, o = 1) {
+  const el = $('#phone'), fw = (PW + 2 * BZ) * k, fh = (PH + 2 * BZ) * k;
+  el.style.width = fw + 'px'; el.style.height = fh + 'px';
+  el.style.transform = `translate(${x - fw / 2}px,${y - fh / 2}px) perspective(${2400}px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+  el.style.opacity = o; el.style.display = o > .001 ? 'block' : 'none';
+  const fr = el.querySelector('.frame'); fr.style.width = fw + 'px'; fr.style.height = fh + 'px'; fr.style.borderRadius = 60 * k + 'px';
+  fr.style.boxShadow = `0 ${40 * k}px ${90 * k}px rgba(30,24,10,.28), 0 0 0 ${1.2 * k}px #3a3732 inset`;
+  const s = el.querySelector('.scr'); s.style.left = s.style.top = BZ * k + 'px'; s.style.width = PW * k + 'px'; s.style.height = PH * k + 'px'; s.style.borderRadius = 48 * k + 'px';
+  return { map: (lx, ly) => [x - fw / 2 + (BZ + lx) * k, y - fh / 2 + (BZ + ly) * k] };
+}
+const DW = 1440, DH = 900, BAR = 40;
+function placeDesk(x, y, k, ry = 0, o = 1) {
+  const el = $('#desk'), w = DW * k, h = (DH + BAR) * k;
+  el.style.width = w + 'px'; el.style.height = h + 'px';
+  el.style.transform = `translate(${x - w / 2}px,${y - h / 2}px) perspective(2600px) rotateY(${ry}deg)`;
+  el.style.opacity = o; el.style.display = o > .001 ? 'block' : 'none';
+  const win = el.querySelector('.win'); win.style.width = w + 'px'; win.style.height = h + 'px'; win.style.borderRadius = 16 * k + 'px';
+  win.style.boxShadow = `0 ${36 * k}px ${90 * k}px rgba(30,24,10,.25), 0 0 0 1px rgba(0,0,0,.08)`;
+  const bar = el.querySelector('.bar'); bar.style.height = BAR * k + 'px';
+  bar.style.backgroundImage = `radial-gradient(circle at ${22 * k}px 50%, #e0685c ${6 * k}px, transparent ${6.5 * k}px), radial-gradient(circle at ${44 * k}px 50%, #e2b54d ${6 * k}px, transparent ${6.5 * k}px), radial-gradient(circle at ${66 * k}px 50%, #7cbf63 ${6 * k}px, transparent ${6.5 * k}px)`;
+  const u = el.querySelector('.url'); u.style.left = 520 * k + 'px'; u.style.top = 8 * k + 'px'; u.style.height = 24 * k + 'px'; u.style.padding = `0 ${16 * k}px`; u.style.fontSize = 14 * k + 'px';
+  const im = el.querySelector('img'); im.style.top = BAR * k + 'px';
+}
+
+// ---------- measurement ----------
+let AY = {};
+function layoutAyah() {
+  ar.style.fontSize = '100px';
+  const w100 = ar.scrollWidth;
+  const fs = Math.min(V ? 190 : 150, 100 * L.ayHook.w / w100);
+  ar.style.fontSize = fs + 'px';
+  tr.style.fontSize = L.tr + 'px';
+  const aw = ar.offsetWidth, ah = ar.offsetHeight;
+  AY = { fs, w: aw, h: ah, boxes: wEls.map(e => ({ x: e.offsetLeft, y: e.offsetTop, w: e.offsetWidth, h: e.offsetHeight })) };
+  $('#ayah').style.width = aw + 'px';
+  tr.style.top = ah * .96 + L.tr * .35 + 'px';
+  dots.forEach((d, i) => { const b = AY.boxes[i], w = b.w * .5, h = V ? 7 : 6; d.style.width = w + 'px'; d.style.height = h + 'px'; d.style.borderRadius = h + 'px'; d.style.left = b.x + b.w / 2 - w / 2 + 'px'; d.style.top = b.y + b.h * 1.04 + 'px'; });
+}
+function placeAyah(x, y, s, o, blur = 0) {
+  const el = $('#ayah');
+  el.style.transform = `translate(${x - AY.w / 2}px,${y - AY.h / 2}px) scale(${s})`;
+  el.style.opacity = o; el.style.filter = blur > .05 ? `blur(${blur}px)` : 'none';
+  el.style.display = o > .001 ? 'block' : 'none';
+  return (i) => { const b = AY.boxes[i]; return [x - AY.w / 2 + (AY.w / 2 + (b.x + b.w / 2 - AY.w / 2) * s), y - AY.h / 2 + (AY.h / 2 + (b.y + b.h / 2 - AY.h / 2) * s), b]; };
+}
+
+// ---------- the frame ----------
+function seek(t) {
+  const isS = F === 's';
+  // background darkness: dark hook -> light product -> dark close
+  const dk = isS
+    ? kf(t, [[0, 1], [T.reveal, 1], [T.reveal + .9, 0, 'soft'], [T.close, 0], [T.close + .8, 1, 'soft']])
+    : kf(t, [[0, 1], [T.reveal, 1], [T.reveal + .9, 0, 'soft'], [T.close, 0], [T.close + .8, 1, 'soft']]);
+  // the theme changes as a soft circular wipe (light opens from the centre, dark closes in at the end), not a grey crossfade
+  $('#bg').style.background = C.bg[0];
+  const bd = $('#bgD'), Rmax = Math.hypot(W, H) * .62 + 260;
+  const wIn = ramp(t, T.reveal, T.reveal + .9, 'io'), wOut = ramp(t, T.close, T.close + .8, 'io');
+  if (t < T.close) { const r = wIn * Rmax; bd.style.display = wIn >= 1 ? 'none' : 'block';
+    bd.style.webkitMaskImage = bd.style.maskImage = `radial-gradient(circle at 50% 52%, transparent ${Math.max(0, r - 260)}px, #000 ${r}px)`; }
+  else { const r = wOut * Rmax; bd.style.display = 'block';
+    bd.style.webkitMaskImage = bd.style.maskImage = wOut >= 1 ? 'none' : `radial-gradient(circle at 50% 52%, #000 ${Math.max(0, r - 260)}px, transparent ${r}px)`; }
+  const gx = V ? 50 : 66, gy = V ? 52 : 50;
+  $('#glow').style.background = `radial-gradient(ellipse ${V ? '80% 46%' : '50% 70%'} at ${gx}% ${gy}%, rgba(255,255,255,${(.75 * Math.pow(1 - dk, 3)).toFixed(3)}), transparent 70%), radial-gradient(ellipse ${V ? '80% 46%' : '50% 70%'} at ${gx}% ${gy}%, rgba(217,182,98,${(.10 * dk).toFixed(3)}), transparent 70%)`;
+  $('#grain').style.opacity = lerp(.06, .10, dk);
+  $('#vig').style.background = `radial-gradient(ellipse 85% 75% at 50% 50%, transparent 55%, rgba(${dk > .5 ? '0,0,0' : '60,48,20'},${lerp(.10, .55, dk).toFixed(3)}) 100%)`;
+  const ink = tok('text', dk), gold = tok('accent', dk);
+
+  // ----- ayah block
+  const hook = L.ayHook;
+  let ax = hook.x, ay = hook.y, as = 1, ao = 1, ab = 0;
+  as = kf(t, [[0, .955], [T.reveal, 1, 'lin']]);
+  ab = kf(t, [[0, 14], [.9, 0, 'out']]);
+  ao = kf(t, [[0, 0], [.9, 1, 'out']]);
+  ay = kf(t, [[0, hook.y], [T.reveal + .3, hook.y], [T.reveal + 1.4, L.ayReveal.y]]);
+  if (!isS) {
+    ay = kf(t, [[0, hook.y], [T.reveal + .3, hook.y], [T.reveal + 1.4, L.ayReveal.y], [T.pairs, L.ayReveal.y], [T.pairs + .9, L.ayPairs.y], [T.colors, L.ayPairs.y], [T.colors + .9, L.ayColors.y]]);
+    ax = kf(t, [[T.colors, hook.x], [T.colors + .9, L.ayColors.x]]);
+    as = t < T.reveal ? as : kf(t, [[T.pairs, 1], [T.pairs + .9, L.ayPairs.s], [T.colors, L.ayPairs.s], [T.colors + .9, L.ayColors.s]]);
+    ao *= 1 - ramp(t, T.colorsEnd, T.colorsEnd + .5);
+  } else {
+    ao *= 1 - ramp(t, T.root - .1, T.root + .4);
+    ay -= ramp(t, T.root - .1, T.root + .5) * 60;
+  }
+  const wpos = placeAyah(ax, ay, as, ao, ab);
+  // word colours: plain until the reveal, then each word takes its grammar colour, right to left
+  WORDS.forEach((w, i) => {
+    const k = ramp(t, T.reveal + .2 + i * .18, T.reveal + .75 + i * .18);
+    const plain = hex(C.text[0]).map((v, j) => lerp(v, hex(C.text[1])[j], dk)), fin = hex(C[w.c][0]);
+    wEls[i].style.color = `rgb(${plain.map((v, j) => Math.round(lerp(v, fin[j], k))).join(',')})`;
+  });
+  endEl.style.color = tok('ornament', dk);
+  // gold dots under the words, right to left: "which one?"
+  dots.forEach((d, i) => {
+    const a = T.dots + i * T.dotGap, on = ramp(t, a, a + .25, 'back') * (1 - ramp(t, T.reveal - .4, T.reveal));
+    d.style.background = C.ornament[1]; d.style.opacity = on * (t > a + .45 ? .55 : 1);
+    d.style.transform = `scale(${lerp(.2, 1, on) * (1 + .5 * pulse(t, a, .45))})`;
+  });
+  // highlight: taps on أَحَدٌ (reveal), then 4 taps right to left in the pairs scene
+  let hp = 3, ho = ramp(t, T.tapA + .05, T.tapA + .3, 'out');
+  if (!isS) {
+    hp = kf(t, [[T.taps[0] - .35, 3], ...T.taps.map((a, i) => [a + .02, i, 'io'])]);
+    ho *= 1 - ramp(t, T.pairsEnd, T.pairsEnd + .4);
+  } else ho *= 1 - ramp(t, T.root - .1, T.root + .3);
+  const i0 = Math.floor(hp), i1 = Math.min(3, i0 + 1), f = hp - i0, b0 = AY.boxes[i0], b1 = AY.boxes[i1];
+  hl.style.left = lerp(b0.x, b1.x, f) + 'px'; hl.style.top = lerp(b0.y, b1.y, f) + AY.fs * .12 + 'px';
+  hl.style.width = lerp(b0.w, b1.w, f) + 'px'; hl.style.height = lerp(b0.h, b1.h, f) - AY.fs * .2 + 'px';
+  hl.style.background = C.hl[0]; hl.style.opacity = ho;
+  // translation, appears after the first tap
+  const trO = ramp(t, T.tapA + .25, T.tapA + .7) * (isS ? 1 - ramp(t, T.root - .1, T.root + .3) : 1 - ramp(t, T.colors, T.colors + .5));
+  tr.style.opacity = trO;
+  const curW = Math.round(hp);
+  tEls.forEach((e, i) => {
+    const k = ramp(t, T.tapA + .3 + i * .12, T.tapA + .75 + i * .12, 'out');
+    e.style.opacity = k; e.style.transform = `translateY(${(1 - k) * 18}px)`;
+    const c = TOKENS[i][1]; e.style.color = c ? C[c][0] : C.text[0];
+    const on = c && WORDS[curW].tok === i ? ho * ramp(t, T.tapA + .9, T.tapA + 1.2) : 0;
+    e.style.background = c ? `rgba(${hex(C[c][0]).join(',')},${(.18 * on).toFixed(3)})` : 'none';
+  });
+
+  // ----- pair card (long only)
+  if (!isS) {
+    const po = ramp(t, T.taps[0] + .1, T.taps[0] + .6, 'out') * (1 - ramp(t, T.pairsEnd - .2, T.pairsEnd + .3));
+    const py = L.pair.y + (1 - ramp(t, T.taps[0] + .1, T.taps[0] + .7, 'out')) * 60;
+    pair.style.opacity = po; pair.style.display = po > .001 ? 'block' : 'none';
+    pair.style.transform = `translate(${L.pair.x - L.pair.w / 2}px,${py - L.pair.h / 2}px) scale(${lerp(.97, 1, po)})`;
+    pcs.forEach((d, i) => {
+      const a = T.taps[i] + .08, b = i < 3 ? T.taps[i + 1] + .08 : 1e9;
+      const kin = ramp(t, a, a + .45, 'out'), kout = ramp(t, b - .02, b + .3, 'in');
+      d.style.opacity = i === 0 ? (1 - kout) : kin * (1 - kout);
+      d.style.transform = `translateX(${(1 - kin) * -46 + kout * 46}px)`;
+    });
+  } else pair.style.display = 'none';
+
+  // ----- phone + desk
+  let ph = { x: 0, y: 0, k: 1, rx: 0, ry: 0, o: 0 }, dsk = null;
+  const scr = { legend: 0, s112: 0, tap: 0, sheetY: 1, scroll: 0, dark: 0, sure: 0, sureScroll: 0 };
+  if (!isS && t >= T.colors && t < T.root) {
+    const e = ramp(t, T.colors + .2, T.colors + 1.4, 'expo');
+    ph = { x: L.phLegend.x, y: L.phLegend.y + (1 - e) * 700, k: L.phLegend.k, rx: (1 - e) * 26, ry: 0, o: ramp(t, T.colors + .2, T.colors + .7) };
+    scr.legend = 1;
+  }
+  const rootIn = T.root, rootOut = T.rootEnd;
+  if (t >= rootIn - (isS ? 0 : .4) && t < (isS ? T.close + .6 : T.plat + .01)) {
+    const e = ramp(t, rootIn, rootIn + 1.0, isS ? 'expo' : 'io');
+    const P = L.phRoot;
+    let x, y, k, o = 1, rx = 0;
+    if (isS) { x = P.x; y = P.y + (1 - e) * 760; k = P.k; rx = (1 - e) * 24; o = ramp(t, rootIn, rootIn + .4); }
+    else { x = lerp(L.phLegend.x, P.x, e); y = lerp(L.phLegend.y, P.y, e); k = lerp(L.phLegend.k, P.k, e); }
+    // push into the root panel
+    const pe = ramp(t, T.push, T.push + 1.5, 'io'), out = ramp(t, rootOut, rootOut + (isS ? .5 : .6), 'io');
+    const Pp = L.phPush;
+    const kk = lerp(k, Pp.k, pe);
+    // keep the focus point steady while zooming: screen pos of (fx,fy)
+    const fxs = lerp(x + (Pp.fx - PW / 2) * k, Pp.x, pe), fys = lerp(y + (Pp.fy - PH / 2) * k, Pp.y, pe);
+    x = fxs - (Pp.fx - PW / 2) * kk; y = fys - (Pp.fy - PH / 2) * kk; k = kk;
+    if (!isS) { // zoom back out into the platform layout
+      x = lerp(x, L.phPlat.x, out); y = lerp(y, L.phPlat.y, out); k = lerp(k, L.phPlat.k, out);
+    } else { o *= 1 - ramp(t, T.close - .2, T.close + .3); y += ramp(t, T.close - .2, T.close + .4) * 80; }
+    ph = { x, y, k, rx, ry: 0, o };
+    scr.legend = isS ? 0 : 1 - ramp(t, rootIn, rootIn + .5);
+    scr.s112 = 1;
+    const closeK = isS ? 0 : 1;
+    scr.tap = ramp(t, T.rootTap + .1, T.rootTap + .45) * (1 - closeK * ramp(t, rootOut - .1, rootOut + .3));
+    scr.sheetY = 1 - ramp(t, T.rootTap + .15, T.rootTap + .8, 'expo') + closeK * ramp(t, rootOut - .1, rootOut + .45, 'in');
+    scr.scroll = ramp(t, T.scroll, T.scrollEnd, 'io') * (isS ? 420 : 600);
+  }
+  if (!isS && t >= T.plat && t < T.close + 1) {
+    const P = L.phPlat, e = ramp(t, T.platEnd, T.platEnd + .5, 'in');
+    ph = { x: P.x, y: P.y + e * 120, k: P.k * (1 - .05 * e), rx: 0, ry: 0, o: 1 - e };
+    scr.s112 = 1; scr.dark = ramp(t, T.dark, T.dark + .45); scr.sure = ramp(t, T.sure, T.sure + .45);
+    scr.sureScroll = ramp(t, T.sure + .5, T.platEnd - .2, 'io') * 1500;
+    const de = ramp(t, T.plat, T.plat + 1.1, 'expo');
+    dsk = { x: L.desk.x + (1 - de) * (V ? 0 : 260), y: L.desk.y + (1 - de) * (V ? -120 : 0), k: L.desk.k, ry: lerp(V ? 0 : -14, 0, de), o: ramp(t, T.plat, T.plat + .6) * (1 - e) };
+  }
+  const pm = placePhone(ph.x, ph.y, ph.k, ph.rx, ph.ry, ph.o);
+  // in 9:16 the pushed-in phone passes under the headline: fade its top edge out below the text
+  const mk = V && T.push ? ramp(t, T.push, T.push + 1.2) * (isS ? 1 : 1 - ramp(t, T.rootEnd, T.rootEnd + .5)) : 0;
+  $('#phoneMask').style.webkitMaskImage = $('#phoneMask').style.maskImage = mk > 0 ? `linear-gradient(to bottom, transparent ${lerp(-200, 545, mk)}px, #000 ${lerp(-100, 650, mk)}px)` : 'none';
+  if (dsk) placeDesk(dsk.x, dsk.y, dsk.k, dsk.ry, dsk.o); else $('#desk').style.display = 'none';
+  // phone screen layers
+  const k = ph.k;
+  $('#sc_legend').style.opacity = scr.legend;
+  $('#sc_s112').style.opacity = scr.s112 || (scr.legend < 1 ? 1 : 0);
+  const top = $('#sc_tapTop'); top.style.height = 379.8 * k + 'px'; top.style.opacity = scr.tap; top.querySelector('img').style.width = PW * k + 'px';
+  const sh = $('#sheet'); sh.style.top = (379.8 + scr.sheetY * 470) * k + 'px'; sh.style.height = 464.2 * k + 'px'; sh.style.display = scr.sheetY < .999 ? 'block' : 'none';
+  sh.style.boxShadow = `0 ${-10 * k}px ${30 * k}px rgba(0,0,0,.10)`; sh.style.borderRadius = `${22 * k}px ${22 * k}px 0 0`;
+  const shH = sh.querySelector('.sh-h'), shB = sh.querySelector('.sh-b');
+  shH.style.top = 0; shH.style.height = 45 * k + 'px'; shH.querySelector('img').style.top = 0;
+  shB.style.top = 45 * k + 'px'; shB.style.height = (464.2 - 45) * k + 'px'; shB.querySelector('img').style.top = -(45 + scr.scroll) * k + 'px';
+  $('#sc_dark').style.opacity = scr.dark;
+  $('#sc_sure').style.opacity = scr.sure; $('#sure_img').style.top = -scr.sureScroll * k + 'px';
+
+  // ----- legend lines (colours scene)
+  const svg = $('#lines'); svg.setAttribute('width', W); svg.setAttribute('height', H);
+  let lhtml = '';
+  if (!isS && t > T.lines - .1 && t < T.colorsEnd + .6) {
+    const lo = 1 - ramp(t, T.colorsEnd, T.colorsEnd + .45);
+    WORDS.forEach((w, i) => {
+      const p = ramp(t, T.lines + i * .55, T.lines + i * .55 + .8, 'io');
+      if (p <= 0) return;
+      const [wx, wy, b] = wpos(i), sy = wy + b.h * .36 * as;
+      const [dx, dy] = pm.map(LEGEND_DOT_X, LEGEND_Y[w.legRow]);
+      const c = C[w.c][0], c1x = wx, c1y = sy + (V ? 220 : 160), c2x = dx - (V ? 260 : 200), c2y = dy;
+      const len = 1400;
+      lhtml += `<path d="M${wx},${sy} C${c1x},${c1y} ${c2x},${c2y} ${dx - 12 * k},${dy}" fill="none" stroke="${c}" stroke-width="${V ? 5 : 4}" stroke-linecap="round" stroke-dasharray="${len}" stroke-dashoffset="${len * (1 - p)}" opacity="${lo}"/>`;
+      const ring = ramp(t, T.lines + i * .55 + .7, T.lines + i * .55 + 1.0, 'back');
+      lhtml += `<circle cx="${dx}" cy="${dy}" r="${(14 * k) * ring}" fill="none" stroke="${c}" stroke-width="${V ? 4 : 3}" opacity="${lo * ring}"/>`;
+      lhtml += `<circle cx="${wx}" cy="${sy}" r="${(V ? 7 : 6) * clamp(p * 4)}" fill="${c}" opacity="${lo}"/>`;
+    });
+  }
+  svg.innerHTML = lhtml;
+
+  // ----- tap ripple
+  let tapAt = null, tapT = 0;
+  const taps = [[T.tapA, () => wpos(3)]];
+  if (!isS) T.taps.forEach((a, i) => taps.push([a, () => wpos(i)]));
+  taps.push([T.rootTap, () => pm.map(356.2, 521)]);
+  for (const [a, fpos] of taps) if (t >= a - .25 && t < a + .55) { tapAt = fpos(); tapT = t - a; }
+  const tp = $('#tap');
+  if (tapAt) {
+    const pre = clamp((tapT + .25) / .25), post = clamp(tapT / .55), r = V ? 62 : 52;
+    const s = tapT < 0 ? lerp(1.25, .8, E.out(pre)) : lerp(.8, 1.6, E.out(post));
+    const o = tapT < 0 ? pre * .55 : .55 * (1 - post);
+    tp.style.display = 'block'; tp.style.width = tp.style.height = 2 * r + 'px';
+    tp.style.transform = `translate(${tapAt[0] - r}px,${tapAt[1] - r}px) scale(${s})`;
+    tp.style.background = `radial-gradient(circle, rgba(31,29,25,${(o * .35).toFixed(3)}) 0 38%, transparent 40%)`;
+    tp.style.boxShadow = `0 0 0 ${V ? 4 : 3}px rgba(160,125,34,${o.toFixed(3)})`;
+  } else tp.style.display = 'none';
+
+  // ----- headlines
+  const show = (h, el, dyMax = 34) => {
+    const inK = ramp(t, h.a, h.a + .5, 'out'), outK = ramp(t, h.b - .35, h.b, 'in'), o = inK * (1 - outK);
+    el.style.display = o > .001 ? 'block' : 'none';
+    if (o <= .001) return false;
+    el.style.opacity = o; el.style.filter = inK < .99 ? `blur(${(1 - inK) * 10}px)` : 'none';
+    el.style.transform = `translate(${h.x0}px,${h.y0 + (1 - inK) * dyMax - outK * 16}px)`;
+    return true;
+  };
+  for (const k of kicks) if (show(k, k.el, 20)) k.el.style.color = k.hook ? tok('text2', dk) : gold;
+  for (const h of mains) {
+    if (!show(h, h.el)) continue;
+    h.el.style.color = ink;
+    h.el.querySelectorAll('.gold').forEach(e => e.style.color = gold);
+    const lg = h.el.querySelector('.lg'); if (lg) lg.style.color = tok('logo', dk);
+    const m2 = h.el.querySelector('.m2');
+    if (m2) { const k2 = ramp(t, h.l2, h.l2 + .6, 'out'); m2.style.opacity = k2; m2.style.color = gold; m2.style.transform = `translateY(${(1 - k2) * 26}px)`; m2.style.filter = k2 < .99 ? `blur(${(1 - k2) * 8}px)` : 'none'; }
+  }
+
+  // ----- brand lockup
+  const bA = T.brand, bo = ramp(t, bA, bA + .8, 'out');
+  brand.style.display = bo > .001 ? 'block' : 'none';
+  const bw = V ? 1000 : 1400;
+  brand.style.width = bw + 'px';
+  const bh = brand.offsetHeight;
+  brand.style.transform = `translate(${L.brand.x - bw / 2}px,${L.brand.y + (isS ? 110 : 0) - bh / 2}px)`;
+  bParts.forEach((p, i) => {
+    const a = bA + [0, .25, .65, .95][i], kk = ramp(t, a, a + .7, i === 0 ? 'back' : 'out');
+    p.style.opacity = kk; p.style.transform = i === 0 ? `scale(${lerp(.82, 1, kk)})` : `translateY(${(1 - kk) * 28}px)`;
+    p.style.filter = kk < .99 ? `blur(${(1 - kk) * 8}px)` : 'none';
+  });
+}
+
+window.seek = seek;
+(async () => {
+  await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
+  await Promise.all([...document.fonts].map(f => f.load().catch(() => {})));
+  await document.fonts.ready;
+  layoutAyah();
+  window.VIDEO = { w: W, h: H, duration: T.dur };
+  seek(+(Q.get('t') || 0));
+})();
+</script>
+</body>
+</html>
