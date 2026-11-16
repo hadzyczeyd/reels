@@ -47,7 +47,7 @@ html,body{margin:0;background:#131210}
 #pair{position:absolute;left:0;top:0;background:#fff;border:1px solid #e3dfd6;box-shadow:0 30px 70px rgba(60,48,20,.13)}
 #pair .pc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 #pair .pa{font-family:'Amiri Quran';direction:rtl;line-height:1.6;margin-top:-.25em}
-#pair .eq{width:22%;height:3px;border-radius:2px;background:#a07d22;margin:.1em 0 .35em}
+#pair .eq{width:22%;height:3px;border-radius:2px;background:#a07d22;margin:.5em 0 .3em}
 #pair .pb{font-weight:700}
 #pair .chip{display:flex;align-items:center;gap:.45em;color:#59544a;background:#f7f6f3;border:1px solid #e3dfd6;border-radius:999px;padding:.3em .8em;margin-top:.7em;font-weight:500}
 #pair .chip i{display:inline-block;width:.62em;height:.62em;border-radius:50%}
@@ -355,7 +355,7 @@ function seek(t) {
     pair.style.transform = `translate(${L.pair.x - L.pair.w / 2}px,${py - L.pair.h / 2}px) scale(${lerp(.97, 1, po)})`;
     pcs.forEach((d, i) => {
       const a = T.taps[i] + .08, b = i < 3 ? T.taps[i + 1] + .08 : 1e9;
-      const kin = ramp(t, a, a + .45, 'out'), kout = ramp(t, b - .02, b + .3, 'in');
+      const kin = ramp(t, a + .1, a + .5, 'out'), kout = ramp(t, b - .25, b + .05, 'in');   // old card leaves before the new one comes in
       d.style.opacity = i === 0 ? (1 - kout) : kin * (1 - kout);
       d.style.transform = `translateX(${(1 - kin) * -46 + kout * 46}px)`;
     });
