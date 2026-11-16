@@ -6,3 +6,6 @@ mix-*.wav
 render.log
 covers_chk.png
 *.frames/
+*_seg*.mp4
+*_segs.txt
+*.pcm
