@@ -24,7 +24,9 @@ ZVUK (bez muzike, bez instrumenata, bez glasa, bez učenja). Svi efekti su CC0 s
 - paper-handle-1.wav, paper-handle-2.wav: Luckius, OpenGameArt, CC0
 
 NIVO (izmjereno na izvezenom MP4, poslije AAC, ffmpeg ebur128 true peak)
-@@LEVELS@@
+- kuran-promo-9x16.mp4 (58,5 s):     −20,5 LUFS integrated, true peak −4,9 dBFS
+- kuran-promo-16x9.mp4 (58,5 s):     −20,5 LUFS integrated, true peak −4,9 dBFS
+- kuran-promo-15s-9x16.mp4 (15 s):   −19,6 LUFS integrated, true peak −5,5 dBFS
 Napomena: video ima samo kratke, tihe efekte, nema glasa ni muzike. Do −16 LUFS integrated bi se došlo samo
 jakim gnječenjem limiterom (testirano: +36 dB daje −17,8 LUFS, a true peak skoči na −3,1 dBFS). Zato je ostavljeno
 oko −20 LUFS, s true peakom ispod −4 dBFS. Ako se doda glas ili ilahija, ukupni miks se normalizuje na −16.
