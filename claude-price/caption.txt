@@ -1,0 +1,29 @@
+=== INSTAGRAM ===
+Take a photo of your price list. Claude turns it into website text.
+
+Upload the photo and paste this:
+"Turn this price list into a clean table. Then write a short prices section for my website. Plain words, no hype."
+
+You get a table with every service and price, and a short text you can paste.
+
+One rule: check every price against the photo before you publish.
+
+Comment PRICE and I'll send you the prompt card, with 5 follow-up prompts and a check list.
+
+#smallbusiness #claudeai #aitools #websitetips
+
+Alternative first line: Stop typing your prices. Take a photo.
+
+Cover alt text: A paper price list next to a clean table of the same prices, with the title "Price list → website text" and a pink button "1 photo + 1 prompt".
+
+=== TIKTOK ===
+Price list → website text with one photo and one prompt. Check every price before you publish. Comment PRICE for the prompt card.
+
+#smallbusiness #claudeai #aitools #websitetips
+
+=== SEO NOTES (social-seo-researcher) ===
+Main keyword phrase: "Claude prompt" / "price list for website"
+Said in the first 3 s: "Take a photo of your price list." On screen: "Price list → website text".
+Spoken keywords later: upload the photo, clean table, prices section, website.
+Hashtag tiers: broad #smallbusiness | mid #aitools #websitetips | niche #claudeai
+Tag volumes are assumptions, not verified: type each tag into Instagram/TikTok search once and swap any that shows mostly unrelated content.

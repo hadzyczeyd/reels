@@ -1,0 +1,147 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Price list to website text</title>
+<style>
+/*FONTS*/
+html, body { margin: 0; background: #0B0C0D; overflow: hidden; }
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0B0C0D; font-family: Geist, sans-serif; color: #EDEDEB; -webkit-font-smoothing: antialiased; }
+#bg { position: absolute; inset: 0; background-image: radial-gradient(circle, #1F2124 2px, transparent 2.4px); background-size: 48px 48px; }
+#glow { position: absolute; left: -200px; top: 300px; width: 1480px; height: 1480px; border-radius: 50%; background: radial-gradient(circle, rgba(255,79,163,0.10) 0%, rgba(255,79,163,0) 60%); }
+.a { position: absolute; } .nw { white-space: nowrap; }
+.card { position: absolute; border-radius: 34px; background: linear-gradient(180deg,#17191C,#121416); border: 1.5px solid rgba(255,255,255,.10); box-shadow: 0 40px 90px rgba(0,0,0,.55); box-sizing: border-box; }
+.mono { font-family: 'Geist Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: #7D8186; }
+.paper { position: absolute; background: #F4F1EA; color: #26221d; border-radius: 10px; box-shadow: 0 50px 110px rgba(0,0,0,.6); box-sizing: border-box; font-family: 'Geist Mono', monospace; }
+.row { position: absolute; left: 36px; right: 36px; display: flex; justify-content: space-between; font: 500 40px Geist; border-bottom: 1.5px solid rgba(255,255,255,.08); padding: 18px 0; }
+#cap { position: absolute; left: 0; width: 1080px; top: 1290px; text-align: center; font: 700 76px Geist; color: #fff; }
+#vign { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.5) 100%); }
+</style></head>
+<body><div id="stage"><div id="bg"></div><div id="glow"></div></div>
+<script>/*WORDS*/</script>
+<script>
+/* "Price list to website text" · Claude at work · motion graphics in the z-one.dev look · timed to audio/words.json. No music.
+ *  0.00 "Take a photo of your price list."          a paper price list (Example), shutter flash
+ *  2.12 "Claude turns it into website text."         the photo flies into a chat window labelled Claude
+ *  4.55 "Upload the photo and paste this."           the photo sits in the input as an attachment
+ *  6.75–14.3 the prompt types into the "Copy this prompt" card, word by word
+ * 14.34 "You get a table … a short text you can paste."   table rows pop, then the website section (both Example)
+ * 19.26 "One rule. Check every price against the photo before you publish."   photo next to the table, tick per row
+ * 23.78 "Comment price …"                            CTA + the PDF
+ */
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k, seg = (t, a, b) => clamp((t - a) / (b - a));
+const ease = x => (x = clamp(x), x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+function spring(t, w = 16, z = .8) { if (t <= 0) return 0; const wd = w * Math.sqrt(1 - z * z); return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t)); }
+const sp = (t, t0, w = 16, z = .8) => spring(t - t0, w, z);
+const PINK = '#FF4FA3', DUR = 28.0;
+const stage = document.getElementById('stage');
+const el = (css, html = '', cls = 'a', parent = stage) => { const d = document.createElement('div'); d.className = cls; Object.assign(d.style, css); d.innerHTML = html; parent.appendChild(d); return d; };
+const pop = (e, k, dy = 24) => { e.style.opacity = clamp(k * 1.5).toFixed(3); e.style.transform = `translateY(${((1 - k) * dy).toFixed(1)}px) scale(${(.9 + .1 * k).toFixed(3)})`; };
+const win = (t, a, b, f = .35) => ease(seg(t, a, a + f)) * (1 - ease(seg(t, b - f, b)));
+const W_ = WORDS;
+const saidBetween = (a, b, t) => W_.filter(w => w.s >= a && w.s < b && t >= w.s).map(w => w.w).join(' ');
+
+const ITEMS = [['Oil change', '60 KM'], ['Brake pads', '90 KM'], ['Tyre change', '30 KM'], ['Diagnostics', '40 KM']];
+// --- the paper price list (a drawn photo, Example) ---
+const paperHTML = sz => `<div style="font:700 ${sz * 1.15}px 'Geist Mono';letter-spacing:.04em;margin-bottom:${sz * .9}px">PRICE LIST</div>` +
+  ITEMS.map(([a, b]) => `<div style="display:flex;justify-content:space-between;font:500 ${sz}px 'Geist Mono';padding:${sz * .38}px 0;border-bottom:${sz * .05}px dashed #b9b2a5"><span>${a}</span><span>${b}</span></div>`).join('') +
+  `<div style="font:500 ${sz * .7}px 'Geist Mono';color:#7a7368;margin-top:${sz * .8}px">Mon–Sat · 033 123 456</div>`;
+const paper = el({ left: '170px', top: '560px', width: '740px', height: '820px', padding: '64px 60px' }, paperHTML(44), 'paper');
+const exP = el({ right: '30px', bottom: '22px', fontSize: '22px', color: '#9a9284' }, 'Example', 'a mono', paper);
+const flash = el({ left: '0', top: '0', width: '1080px', height: '1920px', background: '#fff', opacity: 0 });
+const frame = el({ left: '130px', top: '520px', width: '820px', height: '900px', border: '4px solid rgba(255,255,255,.85)', borderRadius: '24px', boxSizing: 'border-box', opacity: 0 });
+
+// --- the chat window ---
+const chat = el({ left: '70px', top: '640px', width: '940px', height: '560px', opacity: 0 }, '', 'card');
+el({ left: '40px', top: '34px', font: '600 34px Geist' }, '<span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#FF4FA3;margin-right:14px;vertical-align:4px"></span>Claude', 'a', chat);
+el({ left: '0', top: '100px', width: '940px', height: '1.5px', background: 'rgba(255,255,255,.08)' }, '', 'a', chat);
+const input = el({ left: '36px', top: '380px', width: '868px', height: '144px', borderRadius: '28px', background: '#0E1012', border: '2px solid rgba(255,255,255,.12)', boxSizing: 'border-box' }, '', 'a', chat);
+const thumb = el({ left: '22px', top: '16px', width: '96px', height: '108px', borderRadius: '10px', overflow: 'hidden', background: '#F4F1EA', opacity: 0 }, `<div style="transform:scale(.13);transform-origin:0 0;width:740px;padding:64px 60px;box-sizing:border-box;color:#26221d">${paperHTML(44)}</div>`, 'a', input);
+const inTxt = el({ left: '142px', top: '30px', width: '690px', font: '400 34px/1.35 Geist', color: '#B8BBC0' }, '', 'a', input);
+const flyer = el({ left: '170px', top: '560px', width: '740px', height: '820px', padding: '64px 60px', opacity: 0, transformOrigin: '0 0' }, paperHTML(44), 'paper');
+
+// --- titles ---
+const t1 = el({ left: '0', width: '1080px', top: '230px', textAlign: 'center', font: '700 84px/1.08 Geist', letterSpacing: '-.03em' }, 'Price list <span style="color:#FF4FA3">→</span><br>website text', 'a');
+const t3 = el({ left: '0', width: '1080px', top: '250px', textAlign: 'center', font: '600 52px Geist', color: '#B8BBC0', opacity: 0 }, 'Upload the photo + paste this', 'a');
+
+// --- the save card (the prompt) ---
+const PROMPT = 'Turn this price list into a clean table. Then write a short prices section for my website. Plain words, no hype.';
+const card = el({ left: '70px', top: '200px', width: '940px', height: '400px', opacity: 0, borderColor: 'rgba(255,79,163,.7)' }, '', 'card');
+el({ left: '44px', top: '36px', fontSize: '24px' }, 'Copy this prompt', 'a mono', card);
+const cardTxt = el({ left: '44px', top: '86px', width: '852px', font: '600 46px/1.3 Geist', color: '#fff' }, '', 'a', card);
+
+// --- results: table + website section (Example) ---
+const table = el({ left: '70px', top: '640px', width: '940px', height: '470px', opacity: 0 }, '', 'card');
+el({ left: '36px', top: '30px', fontSize: '24px' }, 'Table · example', 'a mono', table);
+const hdr = el({ top: '70px', color: '#7D8186', fontSize: '30px' }, '<span>Service</span><span>Price</span>', 'row', table);
+const rows = ITEMS.map(([a, b], i) => { const r = el({ top: `${136 + i * 80}px` }, `<span>${a}</span><span style="color:#FF4FA3">${b}</span>`, 'row', table); r.style.borderBottom = i === 3 ? 'none' : ''; return r; });
+const ticks = ITEMS.map((_, i) => el({ left: '36px', top: `${150 + i * 80}px`, width: '56px', height: '56px', borderRadius: '50%', background: PINK, opacity: 0 }, '<svg viewBox="0 0 56 56" width="56" height="56"><path d="M15 29 L24 38 L41 19" fill="none" stroke="#0B0C0D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>', 'a', table));
+const site = el({ left: '70px', top: '1130px', width: '940px', height: '150px', opacity: 0, borderColor: 'rgba(255,79,163,.7)' }, '', 'card');
+el({ left: '36px', top: '26px', fontSize: '22px', color: PINK }, 'Website text · example', 'a mono', site);
+el({ left: '36px', top: '64px', width: '868px', font: '500 34px/1.3 Geist', color: '#fff' }, 'Clear prices for every service. You know the price before we start.', 'a', site);
+const t4 = el({ left: '0', width: '1080px', top: '230px', textAlign: 'center', font: '700 92px Geist', letterSpacing: '-.03em', opacity: 0 }, 'One rule:', 'a');
+const t5 = el({ left: '0', width: '1080px', top: '350px', textAlign: 'center', font: '700 72px Geist', color: PINK, opacity: 0 }, 'check every price', 'a');
+
+// --- CTA ---
+const cta1 = el({ left: '0', width: '1080px', top: '300px', textAlign: 'center', font: '700 96px Geist', opacity: 0 }, 'Comment', 'a');
+const cta2 = el({ left: '0', width: '1080px', top: '420px', textAlign: 'center', opacity: 0 }, '<span style="display:inline-block;background:#FF4FA3;color:#0B0C0D;font:700 130px Geist;border-radius:32px;padding:0 44px">PRICE</span>', 'a');
+const cta3 = el({ left: '0', width: '1080px', top: '620px', textAlign: 'center', font: '500 46px/1.3 Geist', color: '#B8BBC0', opacity: 0 }, 'and get the prompt card', 'a');
+const pdf = el({ left: '270px', top: '760px', width: '540px', height: '764px', borderRadius: '14px', overflow: 'hidden', background: '#fff', boxShadow: '0 50px 120px rgba(0,0,0,.6), 0 0 0 2px rgba(255,79,163,.5)', opacity: 0 }, '<img src="/*PDFIMG*/" style="width:540px;height:764px;display:block">', 'a');
+
+// --- captions (1–2 words, lowercase, apostrophes kept) ---
+const capEl = el({}, '', ''); capEl.id = 'cap';
+const capText = s => s.toLowerCase().replace(/[-–—]/g, ' ').replace(/’/g, "'").replace(/[^\p{L}\p{N}%' ]/gu, '').replace(/\s+/g, ' ').trim();
+const CHUNKS = (() => { const ch = []; let cur = null; const FUNC = /^(a|an|the|to|in|at|for|of|with)$/i;
+  W_.forEach((w, i) => { const prev = W_[i - 1]; const brk = !cur || cur.words.length >= 2 || (cur.text + ' ' + w.w).length > 13 || /[.,?!:]$/.test(prev ? prev.w : '') || (FUNC.test(w.w) && !FUNC.test(cur.words[cur.words.length - 1].w));
+    if (brk) { cur = { words: [w], text: w.w, s: w.s, e: w.e }; ch.push(cur); } else { cur.words.push(w); cur.text += ' ' + w.w; cur.e = w.e; } });
+  ch.forEach((c, i) => { const n = ch[i + 1]; c.e = n && n.s - c.e < .5 ? n.s : c.e + .25; }); return ch; })();
+const vign = el({}, '', ''); vign.id = 'vign';
+
+function seek(T) {
+  const t = clamp(T, 0, DUR);
+  // 0–2.1: the paper price list, camera frame, shutter flash on "photo"
+  pop(t1, win(t, 0.05, 4.4));
+  const pv = t < 2.15 ? ease(seg(t, 0, .4)) : 0;
+  paper.style.opacity = pv.toFixed(3); paper.style.transform = `rotate(${(-3 + t * .8).toFixed(2)}deg) scale(${(1.02 - t * .015).toFixed(3)})`;
+  frame.style.opacity = (t > .3 && t < 1.3 ? ease(seg(t, .3, .6)) : 0).toFixed(3);
+  flash.style.opacity = (t > 1.25 && t < 1.6 ? (1 - seg(t, 1.25, 1.6)) * .85 : 0).toFixed(3);
+  // 2.1–3.0: the photo flies into the chat window
+  const cw = win(t, 2.1, 14.3, .4); chat.style.opacity = cw.toFixed(3); chat.style.transform = `translateY(${((1 - cw) * 40).toFixed(1)}px)`;
+  const fk = ease(seg(t, 2.15, 2.95)); flyer.style.opacity = (t > 2.15 && t < 2.95 ? 1 : 0);
+  // fly from the paper position (170,560, w740) to the attachment thumbnail (70+36+22, 640+380+16, w96)
+  flyer.style.left = lerp(170, 128, fk) + 'px'; flyer.style.top = lerp(560, 1036, fk) + 'px'; flyer.style.transform = `scale(${lerp(1, 96 / 740, fk).toFixed(4)}) rotate(${lerp(-1.3, 0, fk).toFixed(2)}deg)`;
+  thumb.style.opacity = t >= 2.9 ? 1 : 0;
+  inTxt.textContent = t > 4.55 && t < 6.7 ? 'Paste the prompt…' : (t >= 6.7 && t < 14.3 ? 'Turn this price list…' : '');
+  inTxt.style.color = t >= 6.7 ? PINK : '#B8BBC0';
+  input.style.borderColor = t > 4.55 && t < 14.3 ? PINK : 'rgba(255,255,255,.12)';
+  pop(t3, win(t, 4.55, 6.6));
+  // 6.75–: the prompt types into the save card on top, held until 19.2
+  const ck = win(t, 6.6, 19.2, .35); card.style.opacity = ck.toFixed(3); card.style.transform = `translateY(${((1 - ck) * -30).toFixed(1)}px)`;
+  const typed = saidBetween(6.6, 14.3, t); cardTxt.innerHTML = t < 14.3 ? typed + '<span style="display:inline-block;width:4px;height:48px;background:#FF4FA3;vertical-align:-8px;margin-left:4px"></span>' : PROMPT;
+  // 14.34–23.7: the table; rows pop on "every service and price"
+  const tb = win(t, 14.3, 23.7, .4); table.style.opacity = tb.toFixed(3);
+  const tx = ease(seg(t, 19.3, 19.9)); table.style.transform = `scale(${lerp(1, .62, tx).toFixed(3)})`;
+  rows.forEach(r => r.style.left = lerp(36, 110, tx) + 'px'); hdr.style.left = lerp(36, 110, tx) + 'px'; table.style.transformOrigin = '100% 0';
+  pop(hdr, sp(t, 14.5));
+  rows.forEach((r, i) => pop(r, sp(t, 15.4 + i * .28)));
+  // the website section, then it makes room for the check
+  const sk = win(t, 17.6, 19.4, .35); site.style.opacity = sk.toFixed(3); site.style.transform = `translateY(${((1 - sk) * 30).toFixed(1)}px)`;
+  // 19.26–23.7: one rule — the photo next to the table, a tick per row
+  pop(t4, win(t, 19.26, 23.7)); pop(t5, win(t, 20.35, 23.7));
+  const ph = win(t, 19.3, 23.7, .4);
+  if (t > 19.3 && t < 23.7) { paper.style.opacity = ph.toFixed(3); paper.style.transform = `translate(-110px, 90px) rotate(-3deg) scale(.46)`; paper.style.transformOrigin = '0 0'; }
+  else paper.style.transformOrigin = '50% 50%';
+  ticks.forEach((k, i) => pop(k, sp(t, 20.7 + i * .5) * (t < 23.7 ? 1 : 0), 0));
+  // CTA 23.78 →
+  pop(cta1, sp(t, 23.8)); pop(cta2, sp(t, 24.25, 14, .6)); pop(cta3, sp(t, 25.0)); const pk = sp(t, 25.4, 11, .9); pdf.style.opacity = clamp(pk * 1.4).toFixed(3);
+  pdf.style.transform = `translateY(${((1 - pk) * 100).toFixed(1)}px) perspective(2200px) rotateX(${lerp(30, 8, pk).toFixed(2)}deg) rotateZ(-3deg)`;
+  // captions
+  const c = CHUNKS.find(c => t >= c.s && t < c.e); capEl.textContent = c ? capText(c.text) : '';
+  capEl.style.textShadow = '0 0 2px #0B0C0D, 0 4px 14px rgba(0,0,0,.6), 3px 3px 0 #0B0C0D, -3px -3px 0 #0B0C0D, 3px -3px 0 #0B0C0D, -3px 3px 0 #0B0C0D';
+  capEl.style.transform = c ? `scale(${(.85 + .15 * ease(seg(t, c.s, c.s + .1))).toFixed(3)})` : 'none';
+  capEl.style.top = t > 23.7 ? '1600px' : (t < 2.1 ? '1450px' : '1330px');
+  document.getElementById('glow').style.transform = `translate(${(Math.sin(t * .3) * 80).toFixed(1)}px, ${(Math.cos(t * .23) * 120).toFixed(1)}px)`;
+}
+document.fonts.ready.then(async () => {
+  await Promise.all(['700 84px Geist', '600 40px Geist', '500 34px Geist', '400 32px Geist', "500 22px 'Geist Mono'", "700 44px 'Geist Mono'"].map(f => document.fonts.load(f)));
+  await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
+  window.VIDEO = { w: 1080, h: 1920, duration: DUR }; window.seek = seek; seek(0);
+});
+</script></body></html>
