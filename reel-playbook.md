@@ -162,6 +162,34 @@ Test that wording once against the plain keyword CTA and record the result here.
 - The first frame shows the subject (the website, the phone, the person), not a title card or an empty dark screen.
 - A person on screen (stick figure, a hand, a cursor with a name) beats floating UI cards.
 
+## Hook system (from 2026-11-17, Milan Bojić's "50 hookova za Reels")
+
+Every video now also follows `.claude/skills/hook-generator/references/hook-system-bojic.md`. How it fits the rules above:
+- It matches what our data already showed: value early (3 s+ DELIVER ≈ rules v3 "value before 10 s"), one promise per video,
+  a list with big numbers on screen, works without sound. Our proven frames map onto its groups:
+  Frame A "Let's check your website in 30 s" = Callout #36/#41 + List script 6; Frame B "This guy just found your website…" = Story
+  (visitor story) + Mistake; Frame C stickman self-test = Callout #41 + List script 6.
+- New from the system: label every hook with its group and template number; plan the first frame (motion in second 0–1); hook text
+  8 words max in the safe zone; run the red list; use the "Not an ad" test (the viewer's problem, never "we/our").
+- New formats to try, one at a time and logged: Myth vs truth (script 2), Reply to a comment (script 5, once we get real comments),
+  How much it costs (script 9, only with real Z-One prices), the golden hook #50 ("I build websites, and I shouldn't tell you this…",
+  only with a true statement we can defend).
+- Measure as the system says: skip rate (if the account shows it), average watch time, saves and shares, DMs per video. If people
+  leave in the first 3 s, repost the same video with a different hook from another group. At month end remake the top 3 with new hooks.
+
+### Videos already made, labelled with the system
+| Video | Hook group | Script structure |
+|---|---|---|
+| zone-check "Let's check your website in 30 s" | Callout #41 | List "3 things" (6) |
+| zone-leave ep. 1–3 | Story #43-type (visitor story) + Mistake | Mistake + fix (1) |
+| ep. 4 FIX, review-test | Callout #41 (self-test) | List (6) |
+| claude-ask ASK | Mistake #1 ("Stop telling Claude…") | Mistake + fix (1) |
+| claude-price PRICE | Behind the scenes #24 (photo → result) | Mistake + fix (1) |
+| after-job AFTER | Curiosity #11 ("3 messages after every job") | List (6) |
+| calm-reply CALM | Story (one night) + Mistake #1 ("not with your thumbs") | Mistake + fix (1) |
+| insta-bio BIO | Callout + List | List (6) |
+| claude-setup SETUP | Mistake #6 (explaining every time) | From message to result (10) |
+
 ## Hook bank (derived from the two winners; only the first two are proven)
 
 - Let's check your website in thirty seconds. *(proven)*
@@ -182,3 +210,5 @@ Test that wording once against the plain keyword CTA and record the result here.
 - 2026-11-15: compared the four 1k+ videos. Stickman viewers leave at 16–18 s; the fixes started at 20–24 s. Added rules v3 (value before 10 s, problem+fix per beat, 25–32 s, Frame C stickman self-test). Ep. 4 is written in Frame C.
 - 2026-11-15: content mix widened (Claude tips pillar, general value, format rotation stickman / motion graphics / chat tutorial). Plan in content-plan.md.
 - 2026-11-15: made plan #1 claude-ask (ASK, chat tutorial, 83 words / 28.8 s, the prompt line typed big from 6 s) and #2 review-test (REVIEW, stickman self-test, 23.5 s VO; the CTA sentence was missing from the recording, so the CTA is on screen only). Results: to be added.
+- 2026-11-16/17: made plan #3–#8 (FIX, PRICE, AFTER, CALM, BIO, SETUP) with the Kokoro voice. Results: to be added.
+- 2026-11-17: adopted Milan Bojić's hook system for all videos (see the section above); hook-generator and story-reel-scriptwriter load it.

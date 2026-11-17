@@ -6,7 +6,11 @@
 - CTAs: "Comment [WORD] and I'll send you [free resource]" (value videos); z-one.dev only as a quiet sign-off
 - Banned: invented statistics or claims, "game-changer", "unlock", "elevate", "delve", "here's the thing", "nobody is talking about", overusing "but", direct hard-sell in value videos | Emoji: none in captions or scripts
 - Hook styles to avoid: "STOP scrolling", fake urgency, clickbait the video can't pay off
-- Voiceover: generated in ElevenLabs by the user, English, delivered as one plain paragraph without tags
+- Voiceover: English, one plain paragraph without tags (ElevenLabs by the user until 2026-11-16; see the Kokoro line below)
 - Content pillars (from 2026-11-15): (1) website and customer tips, (2) Claude tips, tricks and tutorials for everyday small-business work, (3) general small-business value (reviews, Instagram, messages, pricing). Most videos do NOT need to point at a Z-One product; the goal is reach and real value.
 - Formats rotate: stickman (story or self-test) and motion graphics (kinetic type, UI close-ups, simulated chat for Claude tutorials). Never more than two videos in a row in the same format.
 - Proven formats and rules: see reel-playbook.md (hook checklist, rules v3: value before 10 s, 25–32 s). hook-generator and story-reel-scriptwriter must apply it.
+- Hook and script system (from 2026-11-17, every video): Milan Bojić's "50 hookova za Reels", summarised in
+  `.claude/skills/hook-generator/references/hook-system-bojic.md` (7 hook groups + golden hook #50, 5 substitutions, 3 layers of the
+  first 3 s, red list, 10 script structures, checklist, Mon/Wed/Fri rhythm). The Z-One business card is in section 9 of that file.
+- Voiceover (from 2026-11-17): made here with Kokoro-82M (voice am_michael, speed 1.0) unless the user sends an ElevenLabs file.

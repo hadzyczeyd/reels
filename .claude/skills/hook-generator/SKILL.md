@@ -47,6 +47,14 @@ overrides the generic structure list below. For Z-One that means:
 - The hook may name the viewer's problem, but it must not make the viewer look bad. Prefer hooks where the viewer can be the one who wins (see the playbook's engagement rules).
 - When new results come in, add them to the playbook's table and log. Don't keep them in your head.
 
+## Step 1c: Load the hook system (from 2026-11-17, all videos)
+
+Read `references/hook-system-bojic.md` (summary of Milan Bojić's "50 hookova za Reels"). It is the default structure list for
+every video: 7 hook groups with 7 templates each, the golden hook #50, the 5 substitutions (who, problem, result, mistake,
+number), the three layers of the first 3 seconds and the red list. Fill the templates from the business card in section 9 of
+that file (Z-One) or from the client's card. It works together with the playbook (Step 1b): the playbook's proven frames and
+hook checklist still decide the winner when they conflict.
+
 ## Step 2: Understand what the hook must set up
 
 Establish: the topic and the single payoff of the content, the format (spoken video / carousel slide 1 / text post first line), and the platform. These change everything - a spoken hook needs conversational rhythm; a carousel hook needs to work as a static image headline; a LinkedIn first line has ~210 characters and sits next to a "…see more".
@@ -55,7 +63,12 @@ A hook must be paid off by the content. Never write a hook the content can't hon
 
 ## Step 3: Generate across structures
 
-Produce 5–10 hooks, deliberately spread across DIFFERENT structures (don't deliver eight variants of the same shape). Label each with its structure:
+Produce 5–10 hooks, deliberately spread across DIFFERENT structures (don't deliver eight variants of the same shape). Label each with its structure.
+
+Default (videos): use the **7 groups of the hook system**: Mistake (1–7), Curiosity (8–14), Contrarian (15–21), Behind the scenes
+(22–28), Proof (29–35), Callout (36–42), Story (43–49), plus the golden hook #50. Label each hook with group and template number,
+e.g. "Mistake #1", and cover at least 4 groups. Fill the [brackets] with the 5 substitutions in the client's words. The older
+labels below map onto them and are still fine for text posts and carousels:
 
 - **Curiosity gap** - opens a question the viewer needs closed ("The post that doubled my reach broke every rule I teach")
 - **Contrarian** - challenges what the audience believes ("Posting daily is keeping your account small")
@@ -70,6 +83,9 @@ Rules: concrete beats clever; numbers beat adjectives; the audience's words beat
 
 For spoken hooks, also supply the matching **on-screen text** version (shorter - max ~8 words).
 
+For every video hook also write the **first frame** (what moves or changes in second 0–1), because a hook has three layers:
+what is seen, heard and read. The spoken line starts mid-conversation; the on-screen text is 7–8 words max and sits in the safe zone.
+
 ## Step 4: Quality loop - never deliver a first draft
 
 Score each hook 1–5 internally; cut or rewrite anything under 4:
@@ -80,9 +96,12 @@ Score each hook 1–5 internally; cut or rewrite anything under 4:
 4. **Voice** - sounds like the brand; zero banned words or hated styles
 5. **Format fit** - right length and rhythm for spoken/static/text use
 6. **Proven pattern** - (if a playbook exists) passes every item of its hook checklist; anything that fails is cut, not just scored down
+7. **Red list** (hook system) - no name intro, no logo intro, no announcing, on-screen text readable in 2 s (8 words max), one promise the
+   video keeps, a first frame that moves, no offer or price in the first sentence. One hit = rewrite.
+8. **Not an ad** - about the viewer's problem, not "we/our"; a concrete situation, not adjectives ("quality, fast, affordable")
 
 Then the adversarial pass: read each hook as a jaded scroller who has seen ten thousand hooks today. Kill anything that smells like a template.
 
 ## Step 5: Deliver
 
-List the hooks grouped by structure label. Then rank the **top three** with one line each on why - and name a winner. With a playbook, show for the winner which checklist items it meets (words in the first sentence, the time or count it promises, the frame). The user came for a decision, not a buffet. Offer to script the full video or write the full post from the winning hook; if other skills from this set are installed (story-reel-scriptwriter, caption-writer), use them for that.
+List the hooks grouped by structure label (group + template number for videos, plus the first frame and on-screen text). Then rank the **top three** with one line each on why - and name a winner. With a playbook, show for the winner which checklist items it meets (words in the first sentence, the time or count it promises, the frame). The user came for a decision, not a buffet. Offer to script the full video or write the full post from the winning hook; if other skills from this set are installed (story-reel-scriptwriter, caption-writer), use them for that.

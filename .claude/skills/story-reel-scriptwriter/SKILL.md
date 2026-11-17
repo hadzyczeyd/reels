@@ -45,6 +45,14 @@ Look for `reel-playbook.md` next to `brand-profile.md` and follow it over the ge
 - **CTA:** "Comment [WORD] and I'll send you [real resource]". In a self-test, tie it to the score (see playbook).
 - **Engagement:** follow the playbook's engagement rules: the viewer is the hero (the mistake belongs to "a website" or "this shop"), every fix is said in the video and shown as a numbered card, and the story ends on a win before a CTA of under 4 s.
 
+## Step 1c: Load the hook system (from 2026-11-17, all videos)
+
+Read `../hook-generator/references/hook-system-bojic.md`. Pick one of its **10 script structures** (Mistake + fix, Myth vs truth,
+Behind the scenes without talking, Before and after, Reply to a comment, List "3 things", Client story, Why we started, How much it
+costs, From message to result) or the playbook's Frame C self-test, and say which one in the script header. Keep its beats and
+second ranges unless the playbook's rules v3 say otherwise (value before 10 s, 25–32 s for value videos). Run its checklist
+(before, edit, before posting) on every script.
+
 ## Step 2: Establish the brief
 
 Confirm (infer where possible, ask only for gaps): topic and the ONE takeaway; platform; target length (default 30–45s - under 60 unless the content earns it; with a playbook, use its length rule); goal (follows, saves, comments, DMs, clicks); format (talking-head, voiceover + b-roll, screen recording, text-on-screen, or Story sequence); and any constraints (no face on camera, no location options, etc.).
@@ -58,6 +66,7 @@ Use this exact format:
 ```
 TITLE: [working title]
 PLATFORM: [x] | LENGTH: ~[x]s | GOAL: [x]
+STRUCTURE: [hook system script N or Frame C] | HOOK: [group + template number]
 
 [0:00–0:03] HOOK
 SAY: "..."
@@ -81,10 +90,13 @@ TEXT ON SCREEN: "..."
 Craft rules that make scripts perform:
 
 - **Pacing maths**: people speak ~2.5 words per second. A 30-second script is ~75 spoken words. Count, and trim until it fits - overlong scripts get rushed deliveries.
+- **0–1 s STOP, 1–3 s PROMISE, 3 s+ DELIVER**: the first frame moves (face, hand, result, odd object), the promise is clear by second 3, and the body starts with what was promised, no warm-up. One video, one idea, one promise.
 - **Hook (0–3s)**: spoken line and on-screen text together, and they should differ slightly (text complements, not subtitles). No greetings, no "hey guys", no intro - start mid-thought.
 - **Re-hook around the midpoint**: an open loop, pattern interrupt or "but here's the part nobody does" to catch the drop-off.
 - **Spoken language**: contractions, short sentences, no subordinate clauses. Read-aloud test everything.
 - **Visual change every 3–7 seconds**: cut, zoom, b-roll, text change - note these in the SHOT lines.
+- **Works without sound**: the hook text, every list item (big numbers 1, 2, 3) and the CTA are on screen; captions run through the whole video.
+- **CTA options**: save it, send it to someone who…, comment WORD (value videos with a real resource), tag that person (relatable situations).
 - **Payoff before CTA**: deliver the promised value fully, THEN ask. One CTA only, matched to the goal and the profile's CTA rules.
 - **Story sequences** (Instagram Stories): script as numbered frames instead of timestamps, 1–2 sentences per frame, with an interaction sticker (poll/slider/question) by frame 3 - Stories are a tap-through medium, not a monologue.
 

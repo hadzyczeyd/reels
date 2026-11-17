@@ -37,3 +37,29 @@ environment's network. Word timings come from its aligner (`zone-leave-4/words_f
 | 8 | `claude-setup/` | out/claude-setup.mp4 | Claude project setup - checklist.pdf (Projects facts checked on the Claude Help Center) |
 
 Posting order that keeps formats rotating: 3 (stickman) → 4 (chat) → 5 (kinetic) → 6 (stickman) → 7 (motion) → 8 (chat).
+
+# Next 12 reels (4 weeks), planned with the hook system (2026-11-17)
+
+Rhythm from the system: **Monday education · Wednesday trust · Friday proof or sale**, three a week. Pillars and formats still rotate
+(stickman, motion graphics, chat tutorial; never more than two in a row in one format). Every hook is labelled with its group and
+template number from `.claude/skills/hook-generator/references/hook-system-bojic.md`; every script uses one of its 10 structures.
+Proof and sale videos only use real facts: where a video needs something only Zejd can give (real prices, a real story, a client's
+permission), it is marked **needs input** and is not made until that exists.
+
+| Wk | Day | Pillar | Hook (group #) | Script | Format | CTA · resource |
+|---|---|---|---|---|---|---|
+| 1 | Mon | Website tips | "If your website's first line says 'Welcome', stop. Here's why people leave." (Mistake #1) | 1 Mistake + fix | stickman | FIX · 10-minute fix list (exists) |
+| 1 | Wed | Website tips | "This is what happens to an inquiry before you see it." (Behind the scenes #26) | 10 From message to result | motion | INQUIRY · inquiry fix list (exists) |
+| 1 | Fri | Website tips | "Same website. Ten minutes apart." (Proof #29; a demo site labelled Example, before → after) | 4 Before and after | motion | FIX · fix list (exists) |
+| 2 | Mon | Claude | "Myth: Claude can't write like you. Truth: you never showed it how." (Contrarian #17) | 2 Myth vs truth | chat | ASK · 10 prompts (exists) |
+| 2 | Wed | General value | "Three signs your Google profile is losing you calls." (Callout #41) | 6 List | stickman self-test | REVIEW · 10 reply templates (exists) |
+| 2 | Fri | Website tips | "How much does a website for a small business really cost? Honestly." (Callout #42) | 9 How much it costs | motion | **needs input**: real Z-One price ranges |
+| 3 | Mon | Claude | "Don't send a quote until Claude checks these 3 things." (Mistake #3) | 6 List | chat | QUOTE · quote check prompt (build) |
+| 3 | Wed | Website tips | "I build websites, and I shouldn't tell you this: most small businesses need one page, not ten." (Golden #50) | 2 Myth vs truth | stickman | BLUEPRINT · one-page blueprint (exists) |
+| 3 | Fri | General value | "Do you also answer 'how much?' ten times a day?" (Callout #38) | 1 Mistake + fix | motion | PRICE · prompt card (exists) |
+| 4 | Mon | Claude | "This question gets 5 different answers from 5 staff. Here's the fix." (Curiosity #14) | 10 From message to result | chat | SETUP · setup checklist (exists) |
+| 4 | Wed | Brand | "A year ago Z-One was [humble start]. Today [now]." (Story #44) | 8 Why we started | motion | **needs input**: Zejd's real story |
+| 4 | Fri | Website tips | "Replying to a comment: 'Instagram is enough, I don't need a website.'" (Callout #40) | 5 Reply to a comment | stickman | BLUEPRINT (exists) · use a real comment when one comes |
+
+After each week: log views, average watch time, saves, shares and DMs in reel-playbook.md. If a video loses people in the first
+3 s, repost it with a hook from a different group.
