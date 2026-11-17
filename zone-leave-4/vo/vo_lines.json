@@ -1,0 +1,82 @@
+[
+ {
+  "n": 0,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 0.0,
+  "end": 2.229,
+  "text": "Let's test your website in twenty seconds."
+ },
+ {
+  "n": 1,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 2.529,
+  "end": 4.026,
+  "text": "This guy is your customer."
+ },
+ {
+  "n": 2,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 4.326,
+  "end": 6.114,
+  "text": "One: he reads your first line."
+ },
+ {
+  "n": 3,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 6.414,
+  "end": 8.218,
+  "text": "Does he know what you do, and where?"
+ },
+ {
+  "n": 4,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 8.518,
+  "end": 11.231,
+  "text": "Two: is there one big button on the first screen?"
+ },
+ {
+  "n": 5,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 11.531,
+  "end": 13.55,
+  "text": "Three: can he tap your number and call?"
+ },
+ {
+  "n": 6,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 13.85,
+  "end": 17.46,
+  "text": "Four: does it open fast on his phone, on mobile data?"
+ },
+ {
+  "n": 7,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 17.76,
+  "end": 21.258,
+  "text": "Four yeses, and he books before the twenty seconds are up."
+ },
+ {
+  "n": 8,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 21.558,
+  "end": 22.797,
+  "text": "How many did you get?"
+ },
+ {
+  "n": 9,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 23.097,
+  "end": 26.372,
+  "text": "Comment fix, and I'll send you the ten-minute fix list."
+ }
+]
