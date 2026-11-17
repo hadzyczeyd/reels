@@ -1,0 +1,74 @@
+[
+ {
+  "n": 0,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 0.0,
+  "end": 3.043,
+  "text": "Stop explaining your business to Claude every time."
+ },
+ {
+  "n": 1,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 3.343,
+  "end": 5.89,
+  "text": "Make a project once, and add three things."
+ },
+ {
+  "n": 2,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 6.19,
+  "end": 7.162,
+  "text": "Your prices."
+ },
+ {
+  "n": 3,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 7.462,
+  "end": 9.962,
+  "text": "Your most asked questions, with your answers."
+ },
+ {
+  "n": 4,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 10.262,
+  "end": 12.313,
+  "text": "And how you sound, in three words."
+ },
+ {
+  "n": 5,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 12.613,
+  "end": 15.825,
+  "text": "Now every chat in that project starts from your business."
+ },
+ {
+  "n": 6,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 16.125,
+  "end": 20.385,
+  "text": "Ask for a reply to a customer, and it uses your real prices."
+ },
+ {
+  "n": 7,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 20.685,
+  "end": 23.27,
+  "text": "Free accounts can make up to five projects."
+ },
+ {
+  "n": 8,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 23.57,
+  "end": 27.166,
+  "text": "Comment setup, and I'll send you the checklist of what to put in."
+ }
+]

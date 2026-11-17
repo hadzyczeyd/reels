@@ -19,4 +19,21 @@ Formats rotate (never more than two in a row): stickman, motion graphics, chat t
 Rules for the Claude videos: show the exact prompt on screen (people save prompts), keep the answer on screen short and readable,
 don't claim features, plans or prices you haven't checked in the current app, and don't present a simulated window as Anthropic's own design.
 
-Scripts ready now: #1 (`claude-ask/`), #2 (`review-test/`), #3 (`zone-leave-4/`).
+## Status (2026-11-17)
+
+All 8 are made. From #3 on, the voiceover is made here with Kokoro-82M (open-source, free; voice am_michael, speed 1.0) through
+`.claude/skills/stickman-film/scripts/tts.py`, because Microsoft neural voices (edge-tts) and Piper models are blocked by this
+environment's network. Word timings come from its aligner (`zone-leave-4/words_from_align.py` maps them back onto the script).
+
+| # | Folder | Video | CTA file (resources/) |
+|---|---|---|---|
+| 1 | `claude-ask/` | out/ (ElevenLabs VO) | 10 prompts that make Claude ask first.pdf |
+| 2 | `review-test/` | out/ (ElevenLabs VO) | 10 reply templates.pdf |
+| 3 | `zone-leave-4/` | out/zone-leave-4.mp4 | The 10-minute fix list.pdf |
+| 4 | `claude-price/` | out/claude-price.mp4 | Price list to website text - prompt card.pdf |
+| 5 | `after-job/` | out/after-job.mp4 | 3 messages to send after every job.pdf |
+| 6 | `calm-reply/` | out/calm-reply.mp4 | Calm reply to an angry review - prompt and 3 examples.pdf |
+| 7 | `insta-bio/` | out/insta-bio.mp4 | Instagram bio in 4 lines - template and 10 examples.pdf |
+| 8 | `claude-setup/` | out/claude-setup.mp4 | Claude project setup - checklist.pdf (Projects facts checked on the Claude Help Center) |
+
+Posting order that keeps formats rotating: 3 (stickman) → 4 (chat) → 5 (kinetic) → 6 (stickman) → 7 (motion) → 8 (chat).
