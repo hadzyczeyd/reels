@@ -1,0 +1,127 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Your Instagram bio in 4 lines</title>
+<style>
+/*FONTS*/
+html, body { margin: 0; background: #0B0C0D; overflow: hidden; }
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0B0C0D; font-family: Geist, sans-serif; color: #EDEDEB; -webkit-font-smoothing: antialiased; }
+#bg { position: absolute; inset: 0; background-image: radial-gradient(circle, #1F2124 2px, transparent 2.4px); background-size: 48px 48px; }
+#glow { position: absolute; left: -200px; top: 300px; width: 1480px; height: 1480px; border-radius: 50%; background: radial-gradient(circle, rgba(255,79,163,0.10) 0%, rgba(255,79,163,0) 60%); }
+.a { position: absolute; } .nw { white-space: nowrap; }
+.card { position: absolute; border-radius: 34px; background: linear-gradient(180deg,#17191C,#121416); border: 1.5px solid rgba(255,255,255,.10); box-shadow: 0 40px 90px rgba(0,0,0,.55); box-sizing: border-box; }
+.mono { font-family: 'Geist Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: #7D8186; }
+.ln { position: absolute; left: 130px; font: 500 46px Geist; white-space: nowrap; color: #EDEDEB; }
+.num { position: absolute; left: 50px; width: 54px; height: 54px; border-radius: 50%; background: #FF4FA3; color: #0B0C0D; font: 700 30px Geist; display: flex; align-items: center; justify-content: center; }
+.chip { position: absolute; height: 76px; border-radius: 38px; padding: 0 24px; display: flex; align-items: center; gap: 14px; font: 500 32px 'Geist Mono'; white-space: nowrap; box-sizing: border-box; }
+#cap { position: absolute; left: 0; width: 1080px; top: 1400px; text-align: center; font: 700 76px Geist; color: #fff; }
+#vign { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.5) 100%); }
+</style></head>
+<body><div id="stage"><div id="bg"></div><div id="glow"></div></div>
+<script>/*WORDS*/</script>
+<script>
+/* "Your Instagram bio in 4 lines" · general value · motion graphics (a profile card that rebuilds), z-one.dev look · timed to audio/words.json. No music.
+ *  0.00 "Your Instagram bio in four lines."   a vague bio (slogans) is swept away
+ *  2.60 line 1 who you help · 6.36 line 2 where · 9.51 line 3 one proof · 13.92 line 4 one action (each line types as it is spoken)
+ * 17.20 "Then one link, straight to booking, not to your homepage."   /book ✓, homepage ✗
+ * 20.62 "Someone opens your profile, and they know right away if you're for them."   tap, the four lines light up, "for me" bubble
+ * 24.86 CTA
+ * The profile card is a neutral design, not Instagram's interface; the business is an Example.
+ */
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k, seg = (t, a, b) => clamp((t - a) / (b - a));
+const ease = x => (x = clamp(x), x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+function spring(t, w = 16, z = .8) { if (t <= 0) return 0; const wd = w * Math.sqrt(1 - z * z); return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t)); }
+const sp = (t, t0, w = 16, z = .8) => spring(t - t0, w, z);
+const PINK = '#FF4FA3', DUR = 30.4;
+const stage = document.getElementById('stage');
+const el = (css, html = '', cls = 'a', parent = stage) => { const d = document.createElement('div'); d.className = cls; Object.assign(d.style, css); d.innerHTML = html; parent.appendChild(d); return d; };
+const pop = (e, k, dy = 24) => { e.style.opacity = clamp(k * 1.5).toFixed(3); e.style.transform = `translateY(${((1 - k) * dy).toFixed(1)}px) scale(${(.9 + .1 * k).toFixed(3)})`; };
+const win = (t, a, b, f = .35) => ease(seg(t, a, a + f)) * (1 - ease(seg(t, b - f, b)));
+const W_ = WORDS;
+const saidBetween = (a, b, t) => W_.filter(w => w.s >= a && w.s < b && t >= w.s).map(w => w.w).join(' ');
+
+// --- titles ---
+const title = el({ left: '0', width: '1080px', top: '230px', textAlign: 'center', font: '700 84px Geist', letterSpacing: '-.03em', opacity: 0 }, '', 'a');
+
+// --- the profile card (Example) ---
+const card = el({ left: '70px', top: '420px', width: '940px', height: '800px' }, '', 'card');
+el({ left: '50px', top: '50px', width: '150px', height: '150px', borderRadius: '50%', background: 'linear-gradient(135deg,#FF4FA3,#7a2a55)', display: 'flex', alignItems: 'center', justifyContent: 'center', font: '700 56px Geist', color: '#0B0C0D' }, 'EG', 'a', card);
+el({ left: '240px', top: '70px', font: '700 46px Geist' }, 'Example Garage', 'a nw', card);
+el({ left: '240px', top: '134px', font: "500 30px 'Geist Mono'", color: '#7D8186' }, '@example.garage', 'a nw', card);
+el({ right: '40px', top: '34px', fontSize: '22px' }, 'Example', 'a mono', card);
+el({ left: '50px', top: '240px', width: '840px', height: '1.5px', background: 'rgba(255,255,255,.08)' }, '', 'a', card);
+// the vague bio (before)
+const VAGUE = ['★ Passion · Quality · Trust ★', 'Your partner for everything', 'automotive since forever', 'link in bio ↓ ↓ ↓'];
+const vague = VAGUE.map((s, i) => el({ left: '50px', top: `${290 + i * 70}px`, font: '500 40px Geist', color: '#8E9297' }, s, 'a nw', card));
+const sweep = el({ left: '40px', top: '300px', width: '0px', height: '260px', background: 'linear-gradient(90deg, rgba(255,79,163,0), rgba(255,79,163,.35))', borderRadius: '20px' }, '', 'a', card);
+// the 4 lines (after)
+const LINES = [['Car service for busy people', 2.60, 4.20, 6.30], ['Sarajevo and Ilidža', 6.36, 7.62, 9.45], ['Family garage since 2009', 9.51, 11.22, 13.85], ['Book a time below ↓', 13.92, 15.62, 17.1]];
+const nums = LINES.map((_, i) => el({ top: `${284 + i * 96}px`, opacity: 0 }, String(i + 1), 'num', card));
+const lns = LINES.map((_, i) => el({ top: `${282 + i * 96}px` }, '', 'ln', card));
+// link chips
+const linkGood = el({ left: '50px', top: '690px', opacity: 0, background: 'rgba(255,79,163,.12)', border: '2px solid #FF4FA3', color: PINK }, '<span style="font:700 34px Geist">↗</span>your-site.com/book', 'chip', card);
+const tickG = el({ left: '512px', top: '698px', width: '60px', height: '60px', borderRadius: '50%', background: PINK, opacity: 0 }, '<svg viewBox="0 0 56 56" width="60" height="60"><path d="M15 29 L24 38 L41 19" fill="none" stroke="#0B0C0D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>', 'a', card);
+const linkBad = el({ left: '590px', top: '690px', opacity: 0, background: '#121416', border: '2px solid rgba(255,255,255,.14)', color: '#7D8186' }, '<span style="font:700 34px Geist">↗</span>your-site.com', 'chip', card);
+const xBad = el({ left: '580px', top: '726px', width: '0px', height: '6px', background: PINK, borderRadius: '3px' }, '', 'a', card);
+// "for me" bubble
+const forMe = el({ left: '600px', top: '1245px', padding: '22px 34px', borderRadius: '34px', borderBottomLeftRadius: '10px', background: '#EDEDEB', color: '#0B0C0D', font: '700 46px Geist', opacity: 0 }, 'This is for me.', 'a nw');
+const tap = el({ left: '0', top: '0', width: '120px', height: '120px', borderRadius: '50%', border: '6px solid #FF4FA3', opacity: 0, boxSizing: 'border-box' });
+
+// --- CTA ---
+const cta1 = el({ left: '0', width: '1080px', top: '300px', textAlign: 'center', font: '700 96px Geist', opacity: 0 }, 'Comment', 'a');
+const cta2 = el({ left: '0', width: '1080px', top: '420px', textAlign: 'center', opacity: 0 }, '<span style="display:inline-block;background:#FF4FA3;color:#0B0C0D;font:700 130px Geist;border-radius:32px;padding:0 44px">BIO</span>', 'a');
+const cta3 = el({ left: '0', width: '1080px', top: '620px', textAlign: 'center', font: '500 46px/1.3 Geist', color: '#B8BBC0', opacity: 0 }, 'and get the template + 10 examples', 'a');
+const pdf = el({ left: '270px', top: '760px', width: '540px', height: '764px', borderRadius: '14px', overflow: 'hidden', background: '#fff', boxShadow: '0 50px 120px rgba(0,0,0,.6), 0 0 0 2px rgba(255,79,163,.5)', opacity: 0 }, '<img src="/*PDFIMG*/" style="width:540px;height:764px;display:block">', 'a');
+
+// --- captions ---
+const capEl = el({}, '', ''); capEl.id = 'cap';
+const capText = s => s.toLowerCase().replace(/[-–—]/g, ' ').replace(/’/g, "'").replace(/[^\p{L}\p{N}%' ]/gu, '').replace(/\s+/g, ' ').trim();
+const CHUNKS = (() => { const ch = []; let cur = null; const FUNC = /^(a|an|the|to|in|at|for|of|with)$/i;
+  W_.forEach((w, i) => { const prev = W_[i - 1]; const brk = !cur || cur.words.length >= 2 || (cur.text + ' ' + w.w).length > 13 || /[.,?!:]$/.test(prev ? prev.w : '') || (FUNC.test(w.w) && !FUNC.test(cur.words[cur.words.length - 1].w));
+    if (brk) { cur = { words: [w], text: w.w, s: w.s, e: w.e }; ch.push(cur); } else { cur.words.push(w); cur.text += ' ' + w.w; cur.e = w.e; } });
+  ch.forEach((c, i) => { const n = ch[i + 1]; c.e = n && n.s - c.e < .5 ? n.s : c.e + .25; }); return ch; })();
+const vign = el({}, '', ''); vign.id = 'vign';
+
+function seek(T) {
+  const t = clamp(T, 0, DUR);
+  // titles
+  const TT = [['Your bio in 4 lines', 0.05, 2.55, '#EDEDEB'], ['1 · who you help', 2.6, 6.3], ['2 · where', 6.36, 9.45], ['3 · one proof', 9.51, 13.85], ['4 · one action', 13.92, 17.1],
+              ['One link → the action', 17.2, 20.55, PINK], ["They know it's for them", 20.62, 24.8]];
+  const cur = TT.find(([, a, b]) => t >= a && t < b);
+  title.innerHTML = cur ? cur[0] : ''; title.style.color = cur && cur[3] ? cur[3] : '#EDEDEB';
+  title.style.opacity = cur ? (ease(seg(t, cur[1], cur[1] + .25)) * (1 - ease(seg(t, cur[2] - .2, cur[2])))).toFixed(3) : 0;
+  title.style.transform = cur ? `translateY(${((1 - ease(seg(t, cur[1], cur[1] + .25))) * 20).toFixed(1)}px)` : 'none';
+  // card visible 0–24.8, slow push
+  const cv = win(t, 0, 24.8, .4); card.style.opacity = cv.toFixed(3);
+  const tapK = ease(seg(t, 20.62, 21.4));
+  card.style.transform = `translateY(${((1 - cv) * 40).toFixed(1)}px) scale(${(1 + .03 * tapK).toFixed(3)})`;
+  // the vague bio, swept away 1.0–2.4
+  const sw = ease(seg(t, 1.0, 1.8)); sweep.style.width = (sw * 860) + 'px'; sweep.style.opacity = (1 - ease(seg(t, 1.9, 2.4))).toFixed(3);
+  vague.forEach((v, i) => { const k = ease(seg(t, 1.6 + i * .1, 2.2 + i * .1)); v.style.opacity = (1 - k).toFixed(3); v.style.transform = `translateX(${(-k * 60).toFixed(1)}px)`; });
+  // the four lines: number pops on "Line one", text types as spoken
+  LINES.forEach(([full, a, b, c], i) => { pop(nums[i], sp(t, a), 0);
+    const ws = W_.filter(w => w.s >= b - .05 && w.s < c), e1 = ws.length ? ws[ws.length - 1].e : c;
+    const typed = t < e1 ? full.slice(0, Math.round(full.length * seg(t, b - .05, e1))) : full; lns[i].innerHTML = t >= b - .05 ? (t < e1 ? typed + '<span style="display:inline-block;width:4px;height:44px;background:#FF4FA3;vertical-align:-6px;margin-left:4px"></span>' : full) : '';
+    // glow when the visitor reads them (20.9 →)
+    const g = win(t, 21.0 + i * .45, 21.0 + i * .45 + 1.1, .25); lns[i].style.color = g > .01 ? `rgb(${Math.round(lerp(237, 255, g))},${Math.round(lerp(237, 79, g))},${Math.round(lerp(235, 163, g))})` : '#EDEDEB'; });
+  // link: /book good (on "booking"), homepage crossed (on "homepage")
+  pop(linkGood, sp(t, 17.3)); pop(tickG, sp(t, 18.6), 0);
+  pop(linkBad, sp(t, 19.2)); xBad.style.width = (ease(seg(t, 19.75, 20.1)) * 340) + 'px';
+  if (t > 20.5) { linkBad.style.opacity = (1 - ease(seg(t, 20.5, 20.9))).toFixed(3); xBad.style.opacity = (1 - ease(seg(t, 20.5, 20.9))).toFixed(3); } else xBad.style.opacity = 1;
+  // a visitor taps the profile, "This is for me."
+  const tk = seg(t, 20.62, 21.1); tap.style.opacity = (t > 20.62 && t < 21.1 ? (1 - tk) : 0).toFixed(3); tap.style.transform = `translate(${180 - 60}px, ${540 - 60}px) scale(${lerp(.4, 1.4, tk).toFixed(3)})`;
+  pop(forMe, win(t, 23.0, 24.8));
+  // CTA
+  pop(cta1, sp(t, 24.9)); pop(cta2, sp(t, 25.4, 14, .6)); pop(cta3, sp(t, 26.2)); const pk = sp(t, 26.6, 11, .9); pdf.style.opacity = clamp(pk * 1.4).toFixed(3);
+  pdf.style.transform = `translateY(${((1 - pk) * 100).toFixed(1)}px) perspective(2200px) rotateX(${lerp(30, 8, pk).toFixed(2)}deg) rotateZ(-3deg)`;
+  // captions
+  const c = CHUNKS.find(c => t >= c.s && t < c.e); capEl.textContent = c ? capText(c.text) : '';
+  capEl.style.textShadow = '0 0 2px #0B0C0D, 0 4px 14px rgba(0,0,0,.6), 3px 3px 0 #0B0C0D, -3px -3px 0 #0B0C0D, 3px -3px 0 #0B0C0D, -3px 3px 0 #0B0C0D';
+  capEl.style.transform = c ? `scale(${(.85 + .15 * ease(seg(t, c.s, c.s + .1))).toFixed(3)})` : 'none';
+  capEl.style.top = t > 24.8 ? '1600px' : '1420px';
+  document.getElementById('glow').style.transform = `translate(${(Math.sin(t * .3) * 80).toFixed(1)}px, ${(Math.cos(t * .23) * 120).toFixed(1)}px)`;
+}
+document.fonts.ready.then(async () => {
+  await Promise.all(['700 84px Geist', '600 40px Geist', '500 42px Geist', "500 30px 'Geist Mono'", "500 22px 'Geist Mono'"].map(f => document.fonts.load(f)));
+  await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
+  window.VIDEO = { w: 1080, h: 1920, duration: DUR }; window.seek = seek; seek(0);
+});
+</script></body></html>
