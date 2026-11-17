@@ -1,0 +1,10 @@
+"Send these 3 messages after every job" (AFTER) · 2026-11-17
+
+VOICE: Kokoro-82M (open-source TTS, weights Apache-2.0, kokoro-onnx MIT), voice am_michael, speed 1.0, made with
+.claude/skills/stickman-film/scripts/tts.py. Word timings from its align.py.
+MUSIC: none.
+SOUND EFFECTS (CC0 1.0, real recordings): .claude/skills/editing-videos/library/sfx (Kenney packs, OpenGameArt) and
+.claude/skills/sound-effects/sfx (Freesound CC0). Full cue list in mix.py.
+FONTS: Geist, Geist Mono (SIL OFL).
+
+LEVEL (measured on out/after-job.mp4 after AAC, ffmpeg ebur128): -15.8 LUFS integrated, true peak -4.5 dBFS.

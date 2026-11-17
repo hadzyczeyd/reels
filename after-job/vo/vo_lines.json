@@ -1,0 +1,98 @@
+[
+ {
+  "n": 0,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 0.0,
+  "end": 2.85,
+  "text": "Send these three messages after every job."
+ },
+ {
+  "n": 1,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 3.15,
+  "end": 4.32,
+  "text": "One, the same day."
+ },
+ {
+  "n": 2,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 4.62,
+  "end": 6.166,
+  "text": "Thanks for coming in today."
+ },
+ {
+  "n": 3,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 6.466,
+  "end": 9.37,
+  "text": "Any questions about the work, just reply here."
+ },
+ {
+  "n": 4,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 9.67,
+  "end": 10.921,
+  "text": "Two, two days later."
+ },
+ {
+  "n": 5,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 11.221,
+  "end": 15.082,
+  "text": "If you're happy with the result, a short review would help us a lot."
+ },
+ {
+  "n": 6,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 15.382,
+  "end": 16.352,
+  "text": "Here's the link."
+ },
+ {
+  "n": 7,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 16.652,
+  "end": 18.497,
+  "text": "Three, before they need you again."
+ },
+ {
+  "n": 8,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 18.797,
+  "end": 21.174,
+  "text": "It's been six months since your last service."
+ },
+ {
+  "n": 9,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 21.474,
+  "end": 22.963,
+  "text": "Want me to save you a time?"
+ },
+ {
+  "n": 10,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 23.263,
+  "end": 24.881,
+  "text": "Three messages, two minutes."
+ },
+ {
+  "n": 11,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 25.181,
+  "end": 28.551,
+  "text": "Comment after, and I'll send you all three, ready to copy."
+ }
+]
