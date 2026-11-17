@@ -1,0 +1,9 @@
+mix.wav
+vo/vo.wav
+vo/voice_parts/
+out/silent.mp4
+render.log
+sheet*.jpg
+seg/
+stills/
+qa.png

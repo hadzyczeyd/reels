@@ -1,0 +1,10 @@
+"An angry review at 11 p.m." (CALM) · 2026-11-17
+
+VOICE: Kokoro-82M (open-source TTS, weights Apache-2.0, kokoro-onnx MIT), voice am_michael, speed 1.0, made with
+.claude/skills/stickman-film/scripts/tts.py. Word timings from its align.py.
+MUSIC: none.
+SOUND EFFECTS (CC0 1.0, real recordings): .claude/skills/editing-videos/library/sfx (Kenney packs, OpenGameArt) and
+.claude/skills/sound-effects/sfx (Freesound CC0). Full cue list in mix.py.
+FONTS: Geist (SIL OFL), as on z-one.dev.
+
+LEVEL (measured on out/calm-reply.mp4 after AAC, ffmpeg ebur128): -16.0 LUFS integrated, true peak -4.6 dBFS.

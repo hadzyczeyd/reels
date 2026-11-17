@@ -1,0 +1,82 @@
+[
+ {
+  "n": 0,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 0.0,
+  "end": 2.541,
+  "text": "An angry review at eleven p.m."
+ },
+ {
+  "n": 1,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 2.841,
+  "end": 4.252,
+  "text": "Here's the calm reply."
+ },
+ {
+  "n": 2,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 4.552,
+  "end": 6.281,
+  "text": "Don't answer it with your thumbs."
+ },
+ {
+  "n": 3,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 6.581,
+  "end": 8.654,
+  "text": "Paste the review into Claude with this."
+ },
+ {
+  "n": 4,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 8.954,
+  "end": 10.967,
+  "text": "Write a calm reply to this review."
+ },
+ {
+  "n": 5,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 11.267,
+  "end": 16.561,
+  "text": "Thank them, say sorry for how they felt, give one fact, and offer to fix it by phone."
+ },
+ {
+  "n": 6,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 16.861,
+  "end": 18.898,
+  "text": "Under fifty words, no arguing."
+ },
+ {
+  "n": 7,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 19.198,
+  "end": 23.981,
+  "text": "Read it once, change one word so it sounds like you, and post it in the morning."
+ },
+ {
+  "n": 8,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 24.281,
+  "end": 26.78,
+  "text": "The next customer reads your reply too."
+ },
+ {
+  "n": 9,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 27.08,
+  "end": 30.65,
+  "text": "Comment calm, and I'll send you the prompt and three examples."
+ }
+]
