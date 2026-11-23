@@ -212,3 +212,6 @@ Every video now also follows `.claude/skills/hook-generator/references/hook-syst
 - 2026-11-15: made plan #1 claude-ask (ASK, chat tutorial, 83 words / 28.8 s, the prompt line typed big from 6 s) and #2 review-test (REVIEW, stickman self-test, 23.5 s VO; the CTA sentence was missing from the recording, so the CTA is on screen only). Results: to be added.
 - 2026-11-16/17: made plan #3–#8 (FIX, PRICE, AFTER, CALM, BIO, SETUP) with the Kokoro voice. Results: to be added.
 - 2026-11-17: adopted Milan Bojić's hook system for all videos (see the section above); hook-generator and story-reel-scriptwriter load it.
+- 2026-11-23: Zejd: the last four videos (Kokoro-voiced explainers, 28–32 s) did badly. New direction: silent, text-led reels with strong
+  visuals and sound effects only (no voice, no music), 5–16 s, in the style of four reference reels. Rules v4 and ideas: reel-styles-v4.md.
+  Exact numbers for the four videos: to be added when Zejd sends them.

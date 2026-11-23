@@ -13,4 +13,4 @@
 - Hook and script system (from 2026-11-17, every video): Milan Bojić's "50 hookova za Reels", summarised in
   `.claude/skills/hook-generator/references/hook-system-bojic.md` (7 hook groups + golden hook #50, 5 substitutions, 3 layers of the
   first 3 s, red list, 10 script structures, checklist, Mon/Wed/Fri rhythm). The Z-One business card is in section 9 of that file.
-- Voiceover (from 2026-11-17): made here with Kokoro-82M (voice am_michael, speed 1.0) unless the user sends an ElevenLabs file.
+- Voiceover (2026-11-17 to 2026-11-22): Kokoro-82M. From 2026-11-23: **no voice and no music by default**; silent, text-led reels with sound effects only (reel-styles-v4.md).
