@@ -1,0 +1,10 @@
+Silent reels 01–03 (rules v4) · 2026-11-23
+VOICE: none. MUSIC: none.
+SOUND EFFECTS (CC0 1.0): .claude/skills/sound-effects/sfx (Freesound CC0 recordings, Kenney) and
+.claude/skills/editing-videos/library/sfx (Kenney, OpenGameArt). Cue lists: 01-brochure/cues.py, 02-hi-website/cues.py, 03-pov-2300/cues.py.
+FONTS: Geist, Geist Mono (SIL OFL). Logo: z-one mark.
+All websites, times and bookings shown are examples.
+LEVELS (measured on the MP4 after AAC, ffmpeg ebur128):
+- 01-brochure.mp4 (12.0 s): -16.0 LUFS integrated, true peak -4.7 dBFS
+- 02-hi-website.mp4 (11.0 s): -15.9 LUFS integrated, true peak -4.7 dBFS
+- 03-pov-2300.mp4 (11.5 s): -16.1 LUFS integrated, true peak -5.1 dBFS

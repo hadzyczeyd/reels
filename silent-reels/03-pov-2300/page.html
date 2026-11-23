@@ -1,0 +1,117 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>POV: it's 23:00</title>
+<link rel="stylesheet" href="../fonts.css">
+<style>
+html, body { margin: 0; background: #0B0C0D; overflow: hidden; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: Geist, sans-serif; -webkit-font-smoothing: antialiased; color: #EDEDEB; }
+.c { position: absolute; left: 0; width: 1080px; text-align: center; white-space: nowrap; }
+.digit { display: inline-block; height: 1em; overflow: hidden; vertical-align: top; }
+.digit span { display: block; height: 1em; line-height: 1em; }
+</style></head>
+<body><div id="stage"></div>
+<script src="../lib.js"></script>
+<script>
+/* 03 · "POV: it's 23:00." · a situation every owner knows, told in text + UI, no voice, no music. 11.5 s.
+   0.0 clock rolls to 23:00 · 0.9 "He wants a car service." search types · 2.7 your website: "Call us Mon–Fri 8–4" ·
+   4.0 "He waits." the clock runs on · 5.1 "He forgets." days flip · 6.3 "He books someone else." · 7.8 "Open at 23:00?" · 9.3 end card */
+const DUR = 11.5, T = { want: .9, site: 2.7, wait: 4.0, forget: 5.1, other: 6.3, booked: 6.95, open: 7.8, end: 9.3 };
+const bg = el({ left: '0', top: '0', width: '1080px', height: '1920px', background: 'radial-gradient(ellipse 90% 70% at 50% 40%, #1A1C21 0%, #0B0C0D 72%)' });
+const moon = el({ left: '820px', top: '170px', width: '90px', height: '90px', borderRadius: '50%', boxShadow: 'inset -26px 6px 0 0 #EDEDEB', opacity: .0 });
+// clock
+const pov = el({ top: '560px', font: "600 40px 'Geist Mono'", letterSpacing: '.3em', color: Z.pink }, 'POV', stage, 'c');
+const clock = el({ top: '640px', font: '700 300px Geist', letterSpacing: '-.04em', color: Z.text, transformOrigin: '50% 0' }, '', stage, 'c');
+const DIG = ['2', '3', ':', '0', '0'];
+clock.innerHTML = DIG.map((d, i) => d === ':' ? '<span class="digit" style="width:.32em">:</span>' : `<span class="digit"><div class="roll">${'0123456789'.split('').map(x => `<span>${x}</span>`).join('')}</div></span>`).join('');
+const rolls = [...clock.querySelectorAll('.roll')];
+// headline line under the clock
+const line = el({ top: '0', font: '700 92px Geist', letterSpacing: '-.04em', color: Z.text }, '', stage, 'c');
+// phone
+const phone = el({ left: '250px', top: '760px', width: '580px', height: '1060px', borderRadius: '78px', background: '#16181B', boxShadow: '0 0 0 3px #2A2D31, 0 60px 120px rgba(0,0,0,.6)' });
+const scr = el({ left: '18px', top: '18px', width: '544px', height: '1024px', borderRadius: '62px', background: '#0B0C0D', overflow: 'hidden' }, '', phone);
+const notch = el({ left: '210px', top: '34px', width: '160px', height: '34px', borderRadius: '17px', background: '#16181B' }, '', phone);
+const pTime = el({ left: '48px', top: '40px', font: '600 26px Geist', color: Z.text }, '23:00', scr);
+// screen A: search
+const sA = el({ left: '0', top: '0', width: '544px', height: '1024px' }, '', scr);
+const sbar = el({ left: '34px', top: '120px', width: '476px', height: '84px', borderRadius: '42px', background: '#1F2124', font: '500 30px Geist', color: Z.text, display: 'flex', alignItems: 'center', padding: '0 34px', boxSizing: 'border-box', whiteSpace: 'nowrap' }, '', sA);
+const results = [0, 1, 2].map(i => el({ left: '34px', top: `${250 + i * 150}px`, width: '476px', height: '120px', borderRadius: '24px', background: '#16181B', opacity: 0 }, `<div style="position:absolute;left:28px;top:26px;width:${[300, 260, 280][i]}px;height:22px;border-radius:11px;background:#2A2D31"></div><div style="position:absolute;left:28px;top:66px;width:${[200, 230, 170][i]}px;height:18px;border-radius:9px;background:#1F2124"></div>`, sA));
+// screen B: your website
+const sB = el({ left: '0', top: '0', width: '544px', height: '1024px', opacity: 0 }, '', scr);
+sB.innerHTML = `<div style="position:absolute;left:0;top:96px;width:544px;height:90px;border-bottom:2px solid #23262B;font:600 28px Geist;padding:30px 36px;box-sizing:border-box;color:#8A8A94">your-website.com</div>
+<div style="position:absolute;left:36px;top:240px;font:700 54px/1.1 Geist;color:#EDEDEB">Car service<br>in Sarajevo.</div>
+<div style="position:absolute;left:36px;top:420px;width:472px;height:200px;border-radius:30px;background:#16181B;border:2px solid #2A2D31;box-sizing:border-box"></div>
+<div style="position:absolute;left:36px;top:470px;width:472px;text-align:center;font:600 44px Geist;color:#EDEDEB">Call us</div>
+<div id="hours" style="position:absolute;left:36px;top:540px;width:472px;text-align:center;font:500 34px Geist;color:#8A8A94">Mon–Fri · 8–4</div>`;
+const hoursBox = el({ left: '70px', top: '525px', width: '404px', height: '64px', borderRadius: '18px', border: '5px solid #FF4FA3', boxSizing: 'border-box', opacity: 0 }, '', sB);
+const closed = el({ left: '128px', top: '660px', width: '288px', height: '74px', borderRadius: '37px', background: 'rgba(255,79,163,.14)', border: '2px solid #FF4FA3', font: "600 28px 'Geist Mono'", color: Z.pink, display: 'flex', alignItems: 'center', justifyContent: 'center', letterSpacing: '.12em', opacity: 0 }, 'CLOSED NOW', sB);
+const dim = el({ left: '0', top: '0', width: '544px', height: '1024px', background: '#000', opacity: 0 }, '', scr);
+// calendar (he forgets)
+const cal = el({ left: '340px', top: '820px', width: '400px', height: '460px', borderRadius: '40px', background: '#16181B', border: '3px solid #2A2D31', overflow: 'hidden', opacity: 0 });
+const calHead = el({ left: '0', top: '0', width: '400px', height: '120px', background: Z.pink, font: '700 58px Geist', color: Z.dark, display: 'flex', alignItems: 'center', justifyContent: 'center' }, 'MON', cal);
+const calNum = el({ left: '0', top: '150px', width: '400px', textAlign: 'center', font: '700 220px Geist', color: Z.text }, '24', cal);
+// other website
+const other = el({ left: '250px', top: '760px', width: '580px', height: '1060px', borderRadius: '78px', background: '#16181B', boxShadow: '0 0 0 3px #2A2D31, 0 60px 120px rgba(0,0,0,.6)', opacity: 0 });
+const oScr = el({ left: '18px', top: '18px', width: '544px', height: '1024px', borderRadius: '62px', background: '#0B0C0D', overflow: 'hidden' }, `<div style="position:absolute;left:0;top:96px;width:544px;height:90px;border-bottom:2px solid #23262B;font:600 28px Geist;padding:30px 36px;box-sizing:border-box;color:#8A8A94">other-garage.com</div>
+<div style="position:absolute;left:36px;top:240px;font:700 54px/1.1 Geist;color:#EDEDEB">Book online,<br>any time.</div>`, other);
+const bookBtn = el({ left: '36px', top: '440px', width: '472px', height: '120px', borderRadius: '60px', background: Z.pink, font: '700 46px Geist', color: Z.dark, display: 'flex', alignItems: 'center', justifyContent: 'center' }, 'Book a time', oScr);
+const okCard = el({ left: '0', top: '600px', width: '544px', textAlign: 'center', opacity: 0 }, `<div style="width:140px;height:140px;border-radius:50%;background:#FF4FA3;margin:0 auto"><svg viewBox="0 0 56 56" width="140" height="140"><path d="M15 29 L24 38 L41 19" fill="none" stroke="#0B0C0D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="font:700 56px Geist;margin-top:30px">Booked</div><div style="font:500 30px Geist;color:#8A8A94;margin-top:10px">Saturday, 9:00</div>`, oScr);
+const ripple = el({ left: '0', top: '0', width: '160px', height: '160px', borderRadius: '50%', border: '6px solid #EDEDEB', boxSizing: 'border-box', opacity: 0 });
+// twist + end
+const open1 = el({ top: '760px', font: '700 150px Geist', letterSpacing: '-.045em', color: Z.text, opacity: 0 }, 'Open at', stage, 'c');
+const open2 = el({ top: '920px', font: '700 190px Geist', letterSpacing: '-.045em', color: Z.pink, opacity: 0 }, '23:00?', stage, 'c');
+const end = el({ left: '0', top: '0', width: '1080px', height: '1920px', opacity: 0, background: Z.dark });
+const eMark = el({ left: '480px', top: '700px', width: '120px' }, ZMARK(120), end);
+const eTag = el({ top: '880px', font: '700 76px/1.15 Geist', letterSpacing: '-.035em', color: Z.text, whiteSpace: 'normal', padding: '0 80px', boxSizing: 'border-box' }, 'Tag a business<br>that closes at <span style="color:#FF4FA3">4</span>.', end, 'c');
+const eUrl = el({ top: '1110px', font: '600 44px Geist', color: '#8A8A94', opacity: 0 }, 'z-one<span style="color:#FF4FA3">.</span>dev', end, 'c');
+const tickGrain = grain(.07); vignette(.3);
+
+const showLine = (t, a, b, txt, y, col = Z.text) => { const k = clamp((t - a) / .14), sp = spring(t - a, 22, .62);
+  if (t < a || t >= b) return false; line.innerHTML = txt; line.style.top = y + 'px'; line.style.color = col; line.style.opacity = k; line.style.filter = k < 1 ? `blur(${((1 - k) * 16).toFixed(1)}px)` : 'none';
+  line.style.transform = `scale(${lerp(1.18, 1, clamp(sp)).toFixed(3)})`; return true; };
+function rollTo(r, digit, k) { r.style.transform = `translateY(${(-digit * k)}em)`; }
+function seek(T0) {
+  const t = clamp(T0, 0, DUR); tickGrain(t);
+  // clock: rolls in to 23:00, later runs on 23:15 → 23:40 → 00:10
+  const ck = eout(seg(t, 0, .45)), up = ease(seg(t, T.want - .1, T.want + .4));
+  let hh = 23, mm = 0; if (t >= T.wait + .35) { mm = 15; } if (t >= T.wait + .65) { mm = 40; } if (t >= T.wait + .95) { hh = 0; mm = 10; }
+  const digs = [Math.floor(hh / 10), hh % 10, Math.floor(mm / 10), mm % 10];
+  rolls.forEach((r, i) => { const target = digs[i]; const k = t < .45 ? ck : 1; rollTo(r, t < .45 ? Math.round(target * k + (1 - k) * (9 - i)) : target, 1); });
+  clock.style.transform = `translateY(${lerp(0, -380, up).toFixed(1)}px) scale(${lerp(1, .42, up).toFixed(3)})`;
+  clock.style.opacity = t < T.forget ? 1 : 1 - seg(t, T.forget, T.forget + .2);
+  clock.style.color = t >= T.wait + .35 && t < T.forget ? Z.pink : Z.text;
+  pov.style.opacity = (1 - up).toFixed(3); moon.style.opacity = t < T.open ? .9 * eout(seg(t, .2, .6)) : 0;
+  // headline lines
+  line.style.opacity = 0;
+  showLine(t, T.want, T.site, 'He wants a car service.', 470) || showLine(t, T.site, T.wait, 'Your website:', 470) || showLine(t, T.wait, T.forget, 'He waits.', 470) ||
+    showLine(t, T.forget, T.other, 'He forgets.', 470) || showLine(t, T.other, T.booked, 'Two days later…', 470, '#8A8A94') || showLine(t, T.booked, T.open, 'He books <span style="color:#FF4FA3">someone else.</span>', 470);
+  // phone: rises at "want", leaves at "forget"
+  const pin = expo(seg(t, T.want + .1, T.want + .7)), pout = ein(seg(t, T.forget, T.forget + .4));
+  phone.style.opacity = t < T.forget + .45 ? 1 : 0; phone.style.transform = `translateY(${((1 - pin) * 1200 + pout * 1300).toFixed(1)}px) rotate(${(pout * 8).toFixed(2)}deg)`;
+  pTime.textContent = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+  const q = 'car service near me', n = Math.floor(q.length * seg(t, T.want + .6, T.want + 1.5));
+  sbar.innerHTML = `<span style="color:#8A8A94;margin-right:14px">⌕</span>${q.slice(0, n)}<span style="display:inline-block;width:3px;height:34px;background:#FF4FA3;margin-left:3px;opacity:${Math.floor(t * 4) % 2}"></span>`;
+  results.forEach((r, i) => r.style.opacity = eout(seg(t, T.want + 1.55 + i * .1, T.want + 1.75 + i * .1)));
+  const sb = seg(t, T.site, T.site + .15); sA.style.opacity = 1 - sb; sB.style.opacity = sb;
+  const hb = spring(t - (T.site + .55), 18, .6); hoursBox.style.opacity = t > T.site + .55 ? 1 : 0; hoursBox.style.transform = `scale(${lerp(1.3, 1, clamp(hb)).toFixed(3)})`;
+  closed.style.opacity = t > T.site + .9 ? clamp(spring(t - (T.site + .9), 20, .6)) : 0;
+  dim.style.opacity = (seg(t, T.wait + .1, T.wait + .9) * .65).toFixed(3);
+  // calendar flips MON 24 → TUE 25 → WED 26
+  const cv = t >= T.forget + .35 && t < T.other + .3; cal.style.opacity = cv ? 1 : 0;
+  const ci = Math.min(2, Math.floor(seg(t, T.forget + .4, T.forget + 1.15) * 3)); calHead.textContent = ['MON', 'TUE', 'WED'][ci]; calNum.textContent = String(24 + ci);
+  const fl = ((seg(t, T.forget + .4, T.forget + 1.15) * 3) % 1); cal.style.transform = `translate(0px,${(1 - eout(seg(t, T.forget + .35, T.forget + .6))) * 400}px) rotateX(${(fl > .75 && ci < 2 ? (fl - .75) * 4 * 70 : 0).toFixed(1)}deg)`;
+  // other website: tap "Book a time" → Booked
+  const oin = expo(seg(t, T.other + .15, T.other + .7)); other.style.opacity = t >= T.other && t < T.open ? 1 : 0; other.style.transform = `translateY(${((1 - oin) * 1200).toFixed(1)}px)`;
+  const press = t > T.booked - .2 && t < T.booked + .05; bookBtn.style.transform = `scale(${press ? .94 : 1})`;
+  const rk = seg(t, T.booked - .15, T.booked + .35); ripple.style.opacity = t > T.booked - .15 && t < T.booked + .35 ? (1 - rk) : 0; ripple.style.transform = `translate(${540 - 80}px, ${760 + 18 + 440 + 60 - 80}px) scale(${lerp(.4, 1.6, rk).toFixed(3)})`;
+  const ok = spring(t - (T.booked + .1), 18, .6); okCard.style.opacity = t > T.booked + .1 ? clamp(ok * 1.5) : 0; okCard.style.transform = `scale(${lerp(.6, 1, clamp(ok)).toFixed(3)})`;
+  bookBtn.style.opacity = t > T.booked + .15 ? 1 - seg(t, T.booked + .15, T.booked + .35) : 1;
+  // twist
+  const o1 = spring(t - T.open, 20, .6), o2 = spring(t - (T.open + .45), 20, .55);
+  open1.style.opacity = t >= T.open && t < T.end ? clamp(o1 * 2) : 0; open1.style.transform = `scale(${lerp(1.3, 1, clamp(o1)).toFixed(3)})`;
+  open2.style.opacity = t >= T.open + .45 && t < T.end ? clamp(o2 * 2) : 0; open2.style.transform = `scale(${lerp(1.4, 1, clamp(o2)).toFixed(3)})`; open2.style.filter = o2 < .7 ? `blur(${((.7 - o2) * 20).toFixed(1)}px)` : 'none';
+  // end
+  end.style.opacity = seg(t, T.end, T.end + .15); const em = spring(t - T.end, 16, .55); eMark.style.transform = `scale(${lerp(.3, 1, clamp(em)).toFixed(3)})`;
+  const et = eout(seg(t, T.end + .3, T.end + .7)); eTag.style.opacity = et; eTag.style.transform = `translateY(${((1 - et) * 40).toFixed(1)}px)`;
+  eUrl.style.opacity = eout(seg(t, T.end + .9, T.end + 1.3));
+}
+ready(DUR, seek);
+</script></body></html>

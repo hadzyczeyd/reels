@@ -1,0 +1,68 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Your website isn't a brochure</title>
+<link rel="stylesheet" href="../fonts.css">
+<style>
+html, body { margin: 0; background: #0B0C0D; overflow: hidden; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: Geist, sans-serif; -webkit-font-smoothing: antialiased; }
+.big { position: absolute; left: 0; width: 1080px; text-align: center; font-weight: 700; letter-spacing: -.045em; line-height: 1; white-space: nowrap; }
+.small { position: absolute; left: 0; width: 1080px; text-align: center; font-weight: 600; letter-spacing: -.03em; white-space: nowrap; }
+</style></head>
+<body><div id="stage"></div>
+<script src="../lib.js"></script>
+<script>
+/* 01 · "Your website isn't a brochure." · rules v4 style D: one word per beat, the background flips light/dark on every word.
+   No voice, no music: every word lands on a sound effect (cues.py). 12 s, loops back to "Your". */
+const DUR = 12.0;
+// [t, small line above, big word, bg, accent]
+const F = [
+  [0.00, '', 'Your', 'L'], [0.38, 'Your', 'website', 'D'], [0.76, 'Your website', "isn't", 'L'], [1.14, "isn't", 'a brochure.', 'D', 'strike'],
+  [2.20, '', "It's", 'L'], [2.55, "It's", 'your', 'D'], [2.90, "It's your", 'best', 'L'], [3.25, 'your best', 'employee.', 'D', 'pink'],
+  [4.40, 'It', 'answers.', 'L'], [5.00, 'It', 'books.', 'D'], [5.60, 'at', '23:00.', 'L', 'pink'], [6.25, 'on', 'Sunday.', 'D'],
+  [6.90, 'without', 'a day off.', 'L'], [7.85, '', 'Is yours?', 'D', 'pink'],
+];
+const LOGO_T = 9.0;
+const bg = el({ left: '0', top: '0', width: '1080px', height: '1920px' });
+const glow = el({ left: '-300px', top: '-300px', width: '1680px', height: '2520px', pointerEvents: 'none' });
+const cam = el({ left: '0', top: '0', width: '1080px', height: '1920px' });
+const small = el({ top: '0' }, '', cam, 'small');
+const big = el({ top: '0' }, '', cam, 'big');
+const strike = el({ height: '14px', borderRadius: '7px', background: Z.pink, width: '0px' }, '', cam);
+// logo end card
+const logo = el({ left: '0', top: '0', width: '1080px', height: '1920px', opacity: 0 });
+const mark = el({ left: '420px', top: '700px', width: '240px' }, ZMARK(240), logo);
+const word = el({ left: '0', width: '1080px', top: '990px', textAlign: 'center', font: '600 104px Geist', letterSpacing: '-.035em', color: Z.text }, 'z-one<span style="color:#FF4FA3">.</span>dev', logo);
+const sub = el({ left: '0', width: '1080px', top: '1150px', textAlign: 'center', font: '500 44px Geist', color: Z.grey }, 'Follow for more website secrets', logo);
+const sweep = el({ left: '0', top: '1110px', height: '4px', background: Z.pink, width: '0px' }, '', logo);
+const tickGrain = grain(.07); vignette(.28);
+
+function fit(text, maxW, maxSize) { const c = fit.c || (fit.c = document.createElement('canvas').getContext('2d')); c.font = `700 ${maxSize}px Geist`; c.letterSpacing = '-0.045em'; const w = c.measureText(text).width * .955; return Math.min(maxSize, maxSize * maxW / w); }
+function seek(T) {
+  const t = clamp(T, 0, DUR); tickGrain(t);
+  let i = F.length - 1; while (i > 0 && F[i][0] > t) i--;
+  const [t0, sm, bw, mode, acc] = F[i], lt = t - t0, dark = mode === 'D';
+  const end = t >= LOGO_T;
+  bg.style.background = end || dark ? 'radial-gradient(ellipse 90% 70% at 50% 42%, #1B1D21 0%, #0B0C0D 70%)' : 'radial-gradient(ellipse 90% 70% at 50% 42%, #FFFFFF 0%, #ECECEF 75%)';
+  glow.style.background = `radial-gradient(circle at ${dark ? 78 : 22}% ${dark ? 22 : 78}%, rgba(255,79,163,${dark || end ? .16 : .10}) 0%, rgba(255,79,163,0) 38%)`;
+  cam.style.opacity = end ? 0 : 1;
+  if (!end) {
+    const size = fit(bw, 900, 230), k = spring(lt, 22, .6), kb = clamp(lt / .14);
+    big.textContent = bw; big.style.fontSize = size + 'px'; big.style.color = acc === 'pink' ? Z.pink : (dark ? Z.text : Z.dark);
+    big.style.top = (960 - size * .52) + 'px';
+    big.style.opacity = kb.toFixed(3); big.style.filter = kb < 1 ? `blur(${((1 - kb) * 18).toFixed(1)}px)` : 'none';
+    const z = 1 + .035 * lt; big.style.transform = `scale(${(lerp(1.22, 1, k) * z).toFixed(4)})`;
+    small.textContent = sm; small.style.fontSize = '64px'; small.style.color = dark ? '#7D8186' : '#8A8A94';
+    const ks = eout(seg(lt, 0, .16)); small.style.top = (960 - size * .52 - 96 + (1 - ks) * 60) + 'px'; small.style.opacity = sm ? ks.toFixed(3) : 0;
+    // strike through "a brochure."
+    if (acc === 'strike') { const c = fit.c; c.font = `700 ${size}px Geist`; const w = c.measureText(bw).width * .955, sk = ease(seg(lt, .48, .72));
+      strike.style.left = (540 - w / 2 - 10) + 'px'; strike.style.top = (960 - 7 + size * .02) + 'px'; strike.style.width = (sk * (w + 20)) + 'px'; strike.style.transform = 'rotate(-4deg)'; }
+    else strike.style.width = '0px';
+  }
+  // logo card
+  const lk = seg(t, LOGO_T, LOGO_T + .2); logo.style.opacity = lk.toFixed(3);
+  const mk = spring(t - LOGO_T, 16, .55); mark.style.transform = `scale(${lerp(.4, 1, mk).toFixed(3)}) rotate(${lerp(-25, 0, clamp(mk)).toFixed(2)}deg)`;
+  const wk = eout(seg(t, LOGO_T + .35, LOGO_T + .8)); word.style.opacity = wk.toFixed(3); word.style.transform = `translateY(${((1 - wk) * 40).toFixed(1)}px)`; word.style.filter = wk < 1 ? `blur(${((1 - wk) * 10).toFixed(1)}px)` : 'none';
+  const sw = ease(seg(t, LOGO_T + .7, LOGO_T + 1.2)); sweep.style.width = (sw * 1080) + 'px'; sweep.style.opacity = (1 - seg(t, LOGO_T + 1.2, LOGO_T + 1.6)).toFixed(3);
+  const sk2 = eout(seg(t, LOGO_T + 1.0, LOGO_T + 1.4)); sub.style.opacity = sk2.toFixed(3); sub.style.transform = `translateY(${((1 - sk2) * 24).toFixed(1)}px)`;
+}
+ready(DUR, seek);
+</script></body></html>

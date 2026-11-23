@@ -1,0 +1,32 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>covers</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+html,body{margin:0}
+#c{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Geist;color:#EDEDEB;-webkit-font-smoothing:antialiased;background:radial-gradient(ellipse 90% 70% at 50% 45%,#1B1D21 0%,#0B0C0D 72%)}
+.t{position:absolute;left:0;width:1080px;text-align:center;font-weight:700;letter-spacing:-.045em;line-height:1.02}
+.p{color:#FF4FA3}.m{position:absolute;left:0;width:1080px;text-align:center;font:600 34px 'Geist Mono';letter-spacing:.3em;color:#FF4FA3}
+.light{background:radial-gradient(ellipse 90% 70% at 50% 45%,#FFFFFF 0%,#ECECEF 75%)!important;color:#0B0C0D}
+</style></head><body><div id="c"></div>
+<script>
+// covers for the three silent reels; everything important inside y 330-1620 (3:4 grid crop)
+const c = document.getElementById('c'), k = new URLSearchParams(location.search).get('c');
+const Z = '<svg width="110" height="105" viewBox="175 188 649 622"><polygon fill="#FF4FA3" points="192,188 824,188 824,445 700,578 483,578 735,326 432,326"/><polygon fill="#FF4FA3" points="298,421 516,421 264,673 567,673 808,810 175,810 175,553"/></svg>';
+const logo = y => `<div style="position:absolute;left:485px;top:${y}px">${Z}</div>`;
+if (k === '1') c.innerHTML = `<div class="t" style="top:560px;font-size:150px">Your website<br>isn't a</div>
+  <div class="t" style="top:880px;font-size:170px;position:absolute">brochure.<div style="position:absolute;left:150px;top:92px;width:780px;height:16px;border-radius:8px;background:#FF4FA3;transform:rotate(-4deg)"></div></div>
+  <div class="t p" style="top:1150px;font-size:110px">It's your best<br>employee.</div>${logo(1460)}`;
+if (k === '2') { c.className = 'light'; c.innerHTML = `<div style="position:absolute;left:290px;top:430px;width:500px;height:640px;border-radius:44px;background:#0B0C0D">
+  <div style="position:absolute;left:0;top:0;width:100%;height:70px;border-bottom:2px solid #23262B"></div>
+  ${[0,1,2].map(i=>`<div style="position:absolute;left:${30+i*34}px;top:24px;width:20px;height:20px;border-radius:50%;background:#2A2D31"></div>`).join('')}
+  <div style="position:absolute;left:0;width:100%;top:270px;text-align:center;font:700 92px Geist;color:#EDEDEB;letter-spacing:-.04em">Hi.</div></div>
+  <div class="t" style="top:1130px;font-size:130px;color:#0B0C0D">I'm your<br><span class="p">website.</span></div>
+  <div style="position:absolute;left:0;width:1080px;top:1430px;text-align:center;font:600 44px Geist;color:#8A8A94">…and I have something to say.</div>`; }
+if (k === '3') c.innerHTML = `<div class="m" style="top:450px">POV</div>
+  <div class="t" style="top:510px;font-size:290px">23:00</div>
+  <div class="t" style="top:860px;font-size:96px">He wants to book.</div>
+  <div style="position:absolute;left:190px;top:1040px;width:700px;height:260px;border-radius:40px;background:#16181B;border:3px solid #2A2D31">
+  <div style="position:absolute;left:0;width:100%;top:50px;text-align:center;font:600 56px Geist">Call us</div>
+  <div style="position:absolute;left:150px;top:140px;width:400px;height:76px;border-radius:20px;border:6px solid #FF4FA3;box-sizing:border-box;text-align:center;font:500 44px/64px Geist;color:#8A8A94">Mon–Fri · 8–4</div></div>
+  <div class="t p" style="top:1380px;font-size:100px">Your website?</div>`;
+</script></body></html>
