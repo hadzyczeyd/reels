@@ -1,0 +1,16 @@
+node_modules/
+out/*_silent.mp4
+*/mix.wav
+*/render.log
+*/sheet*.png
+*/sbs.png
+cand/
+cand2/
+cand_sheet.png
+cand2_sheet.png
+cut_sheet.png
+cut2_sheet.png
+*/guide/voice_parts/
+assets/**/*.jpg
+*/guide/*.wav
+*/qc.png

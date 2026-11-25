@@ -1,0 +1,42 @@
+[
+ {
+  "n": 0,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 0.0,
+  "end": 2.646,
+  "text": "Instagram started as a different app, called Burbn."
+ },
+ {
+  "n": 1,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 2.946,
+  "end": 6.51,
+  "text": "Kevin Systrom and Mike Krieger cut it down to one thing: photos."
+ },
+ {
+  "n": 2,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 6.81,
+  "end": 8.421,
+  "text": "October twenty ten, it launched."
+ },
+ {
+  "n": 3,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 8.721,
+  "end": 10.891,
+  "text": "In two months, it had one million users."
+ },
+ {
+  "n": 4,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 11.191,
+  "end": 14.534,
+  "text": "Eighteen months later, Facebook paid about one billion dollars."
+ }
+]

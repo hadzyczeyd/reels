@@ -14,3 +14,6 @@
   `.claude/skills/hook-generator/references/hook-system-bojic.md` (7 hook groups + golden hook #50, 5 substitutions, 3 layers of the
   first 3 s, red list, 10 script structures, checklist, Mon/Wed/Fri rhythm). The Z-One business card is in section 9 of that file.
 - Voiceover (2026-11-17 to 2026-11-22): Kokoro-82M. From 2026-11-23: **no voice and no music by default**; silent, text-led reels with sound effects only (reel-styles-v4.md).
+- From 2026-11-25 (after reference.mp4): **story reels for follower growth** in `story-reels/` (reference style: sand paper, cream card, one rust accent;
+  4 scenes hook → fact with a number → person → payoff; 10–15 s). Goal is follows, not sales: no link, no offer. CTA panel: "Follow For A New “STORY” Every Day".
+  Zejd records the VO; it is transcribed for word timing. SFX from the CC0 library, no music. Ideas and series: `story-reels/IDEAS.md`.

@@ -1,0 +1,50 @@
+[
+ {
+  "n": 0,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 0.0,
+  "end": 1.849,
+  "text": "Vera Wang quit her job at forty."
+ },
+ {
+  "n": 1,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 2.149,
+  "end": 3.085,
+  "text": "Before that, Vogue."
+ },
+ {
+  "n": 2,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 3.385,
+  "end": 5.391,
+  "text": "She was an editor there for seventeen years."
+ },
+ {
+  "n": 3,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 5.691,
+  "end": 9.198,
+  "text": "In nineteen ninety, Vera Wang opened her own bridal boutique."
+ },
+ {
+  "n": 4,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 9.498,
+  "end": 10.563,
+  "text": "Forty wasn't late."
+ },
+ {
+  "n": 5,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 10.863,
+  "end": 11.748,
+  "text": "It was her start."
+ }
+]

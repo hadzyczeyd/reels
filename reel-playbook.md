@@ -215,3 +215,4 @@ Every video now also follows `.claude/skills/hook-generator/references/hook-syst
 - 2026-11-23: Zejd: the last four videos (Kokoro-voiced explainers, 28–32 s) did badly. New direction: silent, text-led reels with strong
   visuals and sound effects only (no voice, no music), 5–16 s, in the style of four reference reels. Rules v4 and ideas: reel-styles-v4.md.
   Exact numbers for the four videos: to be added when Zejd sends them.
+- 2026-11-25: Zejd: none of the silent reels did well. New direction from reference.mp4: story reels for growth (story-reels/). Built 01-nike, 02-instagram, 03-vera-wang previews with a guide voice; waiting for his VO.

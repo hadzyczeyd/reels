@@ -1,0 +1,42 @@
+[
+ {
+  "n": 0,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 0.0,
+  "end": 2.211,
+  "text": "The Nike logo cost thirty-five dollars."
+ },
+ {
+  "n": 1,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 2.511,
+  "end": 6.981,
+  "text": "In nineteen seventy-one, Carolyn Davidson was paid for seventeen and a half hours."
+ },
+ {
+  "n": 2,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 7.281,
+  "end": 8.457,
+  "text": "Phil Knight didn't love it."
+ },
+ {
+  "n": 3,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 8.757,
+  "end": 10.539,
+  "text": "\"Maybe it'll grow on me,\" he said."
+ },
+ {
+  "n": 4,
+  "beat": 0,
+  "voice": "am_michael",
+  "start": 10.839,
+  "end": 13.551,
+  "text": "Twelve years later, he gave her five hundred shares."
+ }
+]

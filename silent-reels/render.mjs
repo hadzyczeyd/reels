@@ -42,7 +42,7 @@ const shot = async (page, t) => { await page.evaluate(t => window.seek(t), t); r
 if (a3 === '--stills') {
   const page = await openPage();
   const times = a4.split(',').map(Number), dir = out + '.frames';
-  mkdirSync(dir, { recursive: true });
+  mkdirSync(dir, { recursive: true }); await shot(page, times[0]); // warm-up: the first seek after load can paint stale
   for (let i = 0; i < times.length; i++) writeFileSync(`${dir}/${String(i).padStart(3, '0')}.jpg`, await shot(page, times[i]));
   await browser.close();
   const cols = Math.min(3, times.length), rows = Math.ceil(times.length / cols);
