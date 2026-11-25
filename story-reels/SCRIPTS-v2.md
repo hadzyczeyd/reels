@@ -46,7 +46,7 @@ Written 2026-11-25. All facts were checked on Wikipedia the same day. Sources ar
 ## 01 · NVIDIA · thirty days
 
 - PLATFORM: Instagram Reels
-- LENGTH: ~14 s (43 words)
+- LENGTH: ~15 s (43 words)
 - GOAL: follows and shares
 - STRUCTURE: Story #44 ("N years ago, humble start. Today, now.")
 - HOOK: Proof/Story, a number in the first sentence
@@ -69,7 +69,7 @@ Written 2026-11-25. All facts were checked on Wikipedia the same day. Sources ar
 
 ## 02 · WHATSAPP · rejected
 
-- LENGTH: ~13 s (40 words)
+- LENGTH: ~13 s (39 words)
 - STRUCTURE: Story #48 ("They told me [doubt]. Here's what happened.")
 
 **VO:**
@@ -91,7 +91,7 @@ Written 2026-11-25. All facts were checked on Wikipedia the same day. Sources ar
 
 ## 03 · FIGMA · paid not to be sold
 
-- LENGTH: ~15 s (45 words)
+- LENGTH: ~16 s (45 words)
 - STRUCTURE: Contrarian/Curiosity #9 ("There's a reason [odd detail]. And it's not what you think.")
 
 **VO:**
@@ -111,7 +111,7 @@ Written 2026-11-25. All facts were checked on Wikipedia the same day. Sources ar
 
 ## 04 · YOUTUBE · dating site
 
-- LENGTH: ~15 s (45 words)
+- LENGTH: ~16 s (45 words)
 - STRUCTURE: Story #44
 
 **VO:**
@@ -131,7 +131,7 @@ Written 2026-11-25. All facts were checked on Wikipedia the same day. Sources ar
 
 ## 05 · SLACK · failed game
 
-- LENGTH: ~15 s (46 words)
+- LENGTH: ~16 s (46 words)
 - STRUCTURE: Story #45 ("I almost quit because of this"), turned into a pivot
 
 **VO:**
@@ -155,7 +155,7 @@ Written 2026-11-25. All facts were checked on Wikipedia the same day. Sources ar
 
 ## 06 · SHOPIFY · snowboard shop
 
-- LENGTH: ~14 s (45 words)
+- LENGTH: ~14 s (42 words)
 - STRUCTURE: Story #47 ("This is the reason I became …")
 
 **VO:**
@@ -195,7 +195,7 @@ Written 2026-11-25. All facts were checked on Wikipedia the same day. Sources ar
 
 ## 08 · JAVASCRIPT · ten days
 
-- LENGTH: ~13 s (40 words)
+- LENGTH: ~12 s (36 words)
 - STRUCTURE: Behind the scenes #23 ("N hours of work in N seconds")
 
 **VO:**
