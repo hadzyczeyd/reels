@@ -17,3 +17,7 @@
 - From 2026-11-25 (after reference.mp4): **story reels for follower growth** in `story-reels/` (reference style: sand paper, cream card, one rust accent;
   4 scenes hook → fact with a number → person → payoff; 10–15 s). Goal is follows, not sales: no link, no offer. CTA panel: "Follow For A New “STORY” Every Day".
   Zejd records the VO; it is transcribed for word timing. SFX from the CC0 library, no music. Ideas and series: `story-reels/IDEAS.md`.
+- From 2026-11-25 (Zejd, after the first story previews): story reels are **full-frame** (the card content is the whole video; no sand frame,
+  no logo tile, no "Follow For A New STORY" panel). Real photos are allowed (Wikimedia Commons / free licences, credit in caption + CREDITS.txt).
+  Voice: Zejd's ElevenLabs. Sound effects quieter and fewer (scene whoosh, rust hit, box punch, payoff drop; no per-word ticks).
+  Topics: web dev, AI, Claude, business. Scripts: `story-reels/SCRIPTS-v2.md`.

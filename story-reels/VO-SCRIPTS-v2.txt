@@ -1,0 +1,31 @@
+VO scripts v2 (English, one plain paragraph each, for ElevenLabs). Facts checked on Wikipedia, 2026-11-25. Posting order = numbering.
+
+01 NVIDIA
+Nvidia was thirty days from going out of business. In nineteen ninety-seven, it had money for one more month of payroll. Jensen Huang opened company meetings with that line for years. In twenty twenty-five, Nvidia became the first company worth five trillion dollars.
+
+02 WHATSAPP
+Facebook rejected the guys behind WhatsApp. Brian Acton and Jan Koum both tried to get jobs there. Neither was hired. In two thousand nine, they started WhatsApp. In twenty fourteen, the same Facebook paid nineteen billion dollars for it.
+
+03 FIGMA
+Figma got a billion dollars for not being sold. In twenty twenty-two, Adobe agreed to buy it for twenty billion. Regulators in Europe and the UK stood in the way. The deal was called off. Adobe still paid Figma a one billion dollar breakup fee.
+
+04 YOUTUBE
+YouTube started as a dating site. On Valentine's Day, two thousand five, youtube dot com went live. The slogan was, tune in, hook up. The dating part failed. The video uploads didn't. Twenty months later, Google bought YouTube for one point six five billion dollars.
+
+05 SLACK
+Slack came from a failed video game. Stewart Butterfield's team was building a game called Glitch. To work together, they made their own chat tool. In twenty twelve, the game shut down. The chat tool became Slack. Salesforce bought it for twenty-seven point seven billion dollars.
+
+06 SHOPIFY
+Shopify started as a snowboard shop. In two thousand four, Tobias Lütke wanted to sell snowboards online. He didn't like any store software out there, so he built his own. Two years later, they stopped selling snowboards. They started selling the store.
+
+07 MAILCHIMP
+Mailchimp never took a cent from investors. Ben Chestnut and Mark Armstrong started it in two thousand one. No outside funding. No plan to go public. Twenty years later, Intuit bought it for about twelve billion dollars.
+
+08 JAVASCRIPT
+JavaScript was built in ten days. In nineteen ninety-five, Netscape needed a language for its browser, and the deadline was close. Brendan Eich wrote the first version in ten days. Today, every web browser runs it.
+
+09 LINUX
+Just a hobby. Won't be big and professional. That's how Linus Torvalds announced Linux. August nineteen ninety-one. He was a twenty-one year old student in Helsinki. Today, Linux runs all of the world's five hundred fastest supercomputers. And Android is built on it.
+
+10 CLAUDE
+Seven people quit OpenAI and built Claude. January twenty twenty-one. They started a new company called Anthropic. Two of them were siblings, Dario and Daniela Amodei. Two years later, they released Claude. Reportedly named after Claude Shannon, the man behind information theory.
