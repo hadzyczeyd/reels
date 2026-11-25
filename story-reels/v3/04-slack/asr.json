@@ -1,0 +1,592 @@
+[
+{
+"w": "Slack",
+"start": 0.0,
+"end": 0.64
+},
+{
+"w": "came",
+"start": 0.64,
+"end": 0.8
+},
+{
+"w": "from",
+"start": 0.8,
+"end": 0.96
+},
+{
+"w": "a",
+"start": 0.96,
+"end": 1.12
+},
+{
+"w": "video",
+"start": 1.12,
+"end": 1.44
+},
+{
+"w": "game",
+"start": 1.44,
+"end": 1.76
+},
+{
+"w": "that",
+"start": 1.76,
+"end": 2.0
+},
+{
+"w": "failed.",
+"start": 2.0,
+"end": 2.8
+},
+{
+"w": "Stuart",
+"start": 2.8,
+"end": 3.28
+},
+{
+"w": "Butterfield's",
+"start": 3.28,
+"end": 4.08
+},
+{
+"w": "company",
+"start": 4.08,
+"end": 4.4
+},
+{
+"w": "was",
+"start": 4.4,
+"end": 4.56
+},
+{
+"w": "building",
+"start": 4.56,
+"end": 4.88
+},
+{
+"w": "an",
+"start": 4.88,
+"end": 5.04
+},
+{
+"w": "online",
+"start": 5.04,
+"end": 5.52
+},
+{
+"w": "game",
+"start": 5.52,
+"end": 5.84
+},
+{
+"w": "called",
+"start": 5.84,
+"end": 6.08
+},
+{
+"w": "Glitch.",
+"start": 6.08,
+"end": 7.04
+},
+{
+"w": "To",
+"start": 7.04,
+"end": 7.2
+},
+{
+"w": "work",
+"start": 7.2,
+"end": 7.44
+},
+{
+"w": "together,",
+"start": 7.44,
+"end": 8.0
+},
+{
+"w": "the",
+"start": 8.0,
+"end": 8.16
+},
+{
+"w": "team",
+"start": 8.16,
+"end": 8.4
+},
+{
+"w": "built",
+"start": 8.4,
+"end": 8.72
+},
+{
+"w": "their",
+"start": 8.72,
+"end": 8.96
+},
+{
+"w": "own",
+"start": 8.96,
+"end": 9.2
+},
+{
+"w": "chat",
+"start": 9.2,
+"end": 9.6
+},
+{
+"w": "tool.",
+"start": 9.6,
+"end": 10.08
+},
+{
+"w": "By",
+"start": 10.08,
+"end": 10.32
+},
+{
+"w": "October",
+"start": 10.32,
+"end": 10.88
+},
+{
+"w": "2012,",
+"start": 10.88,
+"end": 11.6
+},
+{
+"w": "Butterfield",
+"start": 11.6,
+"end": 12.4
+},
+{
+"w": "knew",
+"start": 12.4,
+"end": 12.64
+},
+{
+"w": "the",
+"start": 12.64,
+"end": 12.8
+},
+{
+"w": "game",
+"start": 12.8,
+"end": 13.12
+},
+{
+"w": "would",
+"start": 13.12,
+"end": 13.36
+},
+{
+"w": "never",
+"start": 13.36,
+"end": 13.6
+},
+{
+"w": "make",
+"start": 13.6,
+"end": 13.84
+},
+{
+"w": "money.",
+"start": 13.84,
+"end": 14.48
+},
+{
+"w": "So,",
+"start": 14.48,
+"end": 14.72
+},
+{
+"w": "he",
+"start": 14.72,
+"end": 14.88
+},
+{
+"w": "shut",
+"start": 14.88,
+"end": 15.2
+},
+{
+"w": "it",
+"start": 15.2,
+"end": 15.44
+},
+{
+"w": "down",
+"start": 15.44,
+"end": 15.68
+},
+{
+"w": "and",
+"start": 15.68,
+"end": 15.92
+},
+{
+"w": "kept",
+"start": 15.92,
+"end": 16.24
+},
+{
+"w": "the",
+"start": 16.24,
+"end": 16.32
+},
+{
+"w": "tool",
+"start": 16.32,
+"end": 16.72
+},
+{
+"w": "his",
+"start": 16.72,
+"end": 16.88
+},
+{
+"w": "team",
+"start": 16.88,
+"end": 17.2
+},
+{
+"w": "used",
+"start": 17.2,
+"end": 17.52
+},
+{
+"w": "every",
+"start": 17.52,
+"end": 17.76
+},
+{
+"w": "day.",
+"start": 17.76,
+"end": 18.385
+},
+{
+"w": "He",
+"start": 18.385,
+"end": 18.625
+},
+{
+"w": "called",
+"start": 18.625,
+"end": 18.785
+},
+{
+"w": "it",
+"start": 18.785,
+"end": 19.105
+},
+{
+"w": "Slack,",
+"start": 19.105,
+"end": 19.905
+},
+{
+"w": "short",
+"start": 19.905,
+"end": 20.145
+},
+{
+"w": "for",
+"start": 20.145,
+"end": 20.465
+},
+{
+"w": "Searchable",
+"start": 20.465,
+"end": 21.025
+},
+{
+"w": "Log",
+"start": 21.025,
+"end": 21.345
+},
+{
+"w": "of",
+"start": 21.345,
+"end": 21.505
+},
+{
+"w": "All",
+"start": 21.505,
+"end": 21.745
+},
+{
+"w": "Conversation",
+"start": 21.745,
+"end": 22.465
+},
+{
+"w": "and",
+"start": 22.465,
+"end": 22.705
+},
+{
+"w": "Knowledge.",
+"start": 22.705,
+"end": 23.425
+},
+{
+"w": "It",
+"start": 23.425,
+"end": 23.585
+},
+{
+"w": "launched",
+"start": 23.585,
+"end": 23.985
+},
+{
+"w": "in",
+"start": 23.985,
+"end": 24.145
+},
+{
+"w": "twenty",
+"start": 24.145,
+"end": 24.465
+},
+{
+"w": "thirteen.",
+"start": 24.465,
+"end": 25.265
+},
+{
+"w": "Eight",
+"start": 25.265,
+"end": 25.585
+},
+{
+"w": "years",
+"start": 25.585,
+"end": 25.905
+},
+{
+"w": "later,",
+"start": 25.905,
+"end": 26.385
+},
+{
+"w": "Salesforce",
+"start": 26.385,
+"end": 27.185
+},
+{
+"w": "bought",
+"start": 27.185,
+"end": 27.425
+},
+{
+"w": "it",
+"start": 27.425,
+"end": 27.585
+},
+{
+"w": "for",
+"start": 27.585,
+"end": 27.745
+},
+{
+"w": "about",
+"start": 27.745,
+"end": 28.065
+},
+{
+"w": "twenty",
+"start": 28.065,
+"end": 28.465
+},
+{
+"w": "seven",
+"start": 28.465,
+"end": 28.865
+},
+{
+"w": "point",
+"start": 28.865,
+"end": 29.105
+},
+{
+"w": "seven",
+"start": 29.105,
+"end": 29.505
+},
+{
+"w": "billion",
+"start": 29.505,
+"end": 30.145
+},
+{
+"w": "dollars.",
+"start": 30.145,
+"end": 30.945
+},
+{
+"w": "So",
+"start": 30.945,
+"end": 31.105
+},
+{
+"w": "look",
+"start": 31.105,
+"end": 31.265
+},
+{
+"w": "at",
+"start": 31.265,
+"end": 31.425
+},
+{
+"w": "the",
+"start": 31.425,
+"end": 31.505
+},
+{
+"w": "tools",
+"start": 31.505,
+"end": 31.905
+},
+{
+"w": "you",
+"start": 31.905,
+"end": 32.065
+},
+{
+"w": "made",
+"start": 32.065,
+"end": 32.225
+},
+{
+"w": "for",
+"start": 32.225,
+"end": 32.385
+},
+{
+"w": "yourself",
+"start": 32.385,
+"end": 33.185
+},
+{
+"w": "the",
+"start": 33.185,
+"end": 33.345
+},
+{
+"w": "checklist,",
+"start": 33.345,
+"end": 34.145
+},
+{
+"w": "the",
+"start": 34.145,
+"end": 34.225
+},
+{
+"w": "template,",
+"start": 34.225,
+"end": 34.945
+},
+{
+"w": "the",
+"start": 34.945,
+"end": 35.105
+},
+{
+"w": "way",
+"start": 35.105,
+"end": 35.265
+},
+{
+"w": "you",
+"start": 35.265,
+"end": 35.425
+},
+{
+"w": "onboard",
+"start": 35.425,
+"end": 35.905
+},
+{
+"w": "a",
+"start": 35.905,
+"end": 36.065
+},
+{
+"w": "client.",
+"start": 36.065,
+"end": 36.71
+},
+{
+"w": "Someone",
+"start": 36.71,
+"end": 37.27
+},
+{
+"w": "out",
+"start": 37.27,
+"end": 37.43
+},
+{
+"w": "there",
+"start": 37.43,
+"end": 37.67
+},
+{
+"w": "needs",
+"start": 37.67,
+"end": 37.99
+},
+{
+"w": "it",
+"start": 37.99,
+"end": 38.15
+},
+{
+"w": "too.",
+"start": 38.15,
+"end": 38.79
+},
+{
+"w": "Follow.",
+"start": 38.79,
+"end": 39.67
+},
+{
+"w": "Tomorrow,",
+"start": 39.67,
+"end": 40.47
+},
+{
+"w": "the",
+"start": 40.47,
+"end": 40.63
+},
+{
+"w": "snowboard",
+"start": 40.63,
+"end": 41.27
+},
+{
+"w": "shop",
+"start": 41.27,
+"end": 41.59
+},
+{
+"w": "that",
+"start": 41.59,
+"end": 41.75
+},
+{
+"w": "became",
+"start": 41.75,
+"end": 42.07
+},
+{
+"w": "Shopify.",
+"start": 42.07,
+"end": 42.998
+}
+]

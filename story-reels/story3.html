@@ -1,0 +1,250 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>story reel v3</title>
+<style>
+@font-face { font-family: Archivo; src: url(fonts/Archivo[wdth,wght].ttf); font-weight: 100 900; font-stretch: 62% 125%; }
+@font-face { font-family: Archivo; src: url(fonts/Archivo-Italic[wdth,wght].ttf); font-weight: 100 900; font-stretch: 62% 125%; font-style: italic; }
+@font-face { font-family: Serif4; src: url(fonts/SourceSerif4[opsz,wght].ttf); font-weight: 200 900; }
+@font-face { font-family: Serif4; src: url(fonts/SourceSerif4-Italic[opsz,wght].ttf); font-weight: 200 900; font-style: italic; }
+html, body { margin: 0; background: #000; overflow: hidden; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: Archivo, sans-serif; -webkit-font-smoothing: antialiased; color: #2A1A12; background: #F4EBE2; }
+.a { position: absolute; }
+#light { position: absolute; left: -300px; top: -420px; width: 2000px; height: 1400px; background: repeating-linear-gradient(-32deg, rgba(160,120,90,0) 0 52px, rgba(160,120,90,.09) 52px 76px); -webkit-mask-image: radial-gradient(ellipse 55% 50% at 78% 32%, #000 25%, transparent 75%); }
+#vig { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 70% at 50% 45%, rgba(0,0,0,0) 60%, rgba(120,80,50,.14) 100%); }
+#grain { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: multiply; opacity: .10; }
+#content { position: absolute; inset: 0; }
+.bracket { position: absolute; width: 0; height: 0; z-index: 30; }
+.bracket i { position: absolute; display: block; background: #2A1308; border-radius: 8px; }
+.serif { font-family: Serif4; font-weight: 400; color: #3A2820; }
+.heavy { font-weight: 800; letter-spacing: -.02em; }
+.kicker { font-style: italic; font-weight: 300; }
+.caps { font-weight: 900; font-stretch: 112%; text-transform: uppercase; letter-spacing: .01em; }
+.cond { font-style: italic; font-weight: 400; font-stretch: 75%; }
+.plain { font-weight: 500; }
+.w { display: inline-block; transform-origin: 50% 70%; margin: 0 .12em; }
+.caps .w { margin: 0 .2em; }
+.rust { color: #C0522D; }
+.grey { color: #8C7E74; }
+.strike { position: relative; color: #8C7E74; }
+.strike::after { content: ''; position: absolute; left: -4%; right: -4%; top: 54%; height: .09em; background: #C0522D; border-radius: 4px; }
+.box { display: inline-block; background: #2E1610; color: #fff; font-weight: 800; padding: .02em .32em .1em; box-shadow: 0 14px 28px rgba(40,15,5,.3); }
+.card { background: #FBF6F0; border: 3px solid #2A1A12; border-radius: 26px; box-shadow: 0 16px 30px rgba(60,35,20,.18); }
+.ex { font: italic 300 30px Archivo; color: #8C7E74; letter-spacing: .02em; }
+</style>
+<script src="node_modules/gsap/dist/gsap.min.js"></script>
+<script src="art.js"></script>
+</head>
+<body><div id="stage">
+  <div id="light"></div><canvas id="grain" width="540" height="960"></canvas><div id="vig"></div>
+  <div id="content"></div>
+  <div id="brTL" class="bracket"></div><div id="brBR" class="bracket"></div>
+</div>
+<script>
+/* Story reel engine v3: full frame (no sand frame, no CTA panel). Same visual language as reference.mp4: cream paper,
+   dark brown ink, one rust accent, words pop on the frame they are spoken. A story = spec.js (beats) + words.js (ASR word times).
+   One paused GSAP timeline; the renderer calls seek(t) frame by frame. */
+const Q = new URLSearchParams(location.search), STORY = Q.get('s');
+const load = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+const $ = id => document.getElementById(id);
+const el = (parent, css, html = '', cls = 'a') => { const d = document.createElement('div'); d.className = cls; Object.assign(d.style, css); d.innerHTML = html; parent.appendChild(d); return d; };
+const W = 1080, H = 1920;
+function noise(cv, seed) { const g = cv.getContext('2d'), id = g.createImageData(cv.width, cv.height); let s = seed; for (let i = 0; i < id.data.length; i += 4) { s = (s * 16807) % 2147483647; const v = 150 + (s % 105); id.data[i] = v; id.data[i + 1] = v * .96; id.data[i + 2] = v * .9; id.data[i + 3] = 255; } g.putImageData(id, 0, 0); }
+const IMG = f => `${STORY}/img/${f}`;
+
+async function main() {
+  await load(`${STORY}/words.js`); await load(`${STORY}/spec.js`);
+  const SP = window.SPEC, WD = window.WORDS;
+  const norm = s => s.toLowerCase().replace(/[^a-z0-9$]/g, '');
+  let cursor = 0;
+  const find = (txt, from) => { const n = norm(txt); for (let i = from ?? cursor; i < WD.length; i++) if (norm(WD[i].w).startsWith(n) && n) { cursor = i + 1; return i; } throw new Error('word not found: ' + txt + ' after ' + (WD[from ?? cursor] || {}).w); };
+  const T = i => WD[i].s, TE = i => WD[i].e;
+  const END = TE(WD.length - 1) + (SP.tail ?? 1.2);
+  noise($('grain'), 11);
+  const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
+  const CUES = []; const cue = (t, k, g = 0) => CUES.push([+t.toFixed(3), k, g]);
+  const LIVE = []; // functions(t) run on every seek (counters, sway)
+  // brackets (reference motif) at the frame corners, swaying
+  const brTL = $('brTL'), brBR = $('brBR');
+  Object.assign(brTL.style, { left: '96px', top: '150px' }); Object.assign(brBR.style, { left: '990px', top: '1560px' });
+  brTL.innerHTML = '<i style="left:-8px;top:-8px;width:34px;height:210px;transform:rotate(-5deg);transform-origin:17px 10px"></i><i style="left:-8px;top:-8px;width:170px;height:34px;transform:rotate(31deg);transform-origin:10px 17px"></i>';
+  brBR.innerHTML = '<i style="left:-8px;top:-84px;width:30px;height:96px;transform:rotate(18deg);transform-origin:15px 88px"></i><i style="left:-92px;top:-12px;width:96px;height:30px;transform:rotate(30deg);transform-origin:88px 15px"></i>';
+  LIVE.push(t => { brTL.style.transform = `rotate(${(Math.sin(t * 2.1) * 2.2).toFixed(2)}deg) translate(${(Math.sin(t * 1.3) * 3).toFixed(1)}px,0)`; brBR.style.transform = `rotate(${(Math.sin(t * 2.4 + 1) * 3).toFixed(2)}deg)`; });
+  LIVE.push(t => { $('light').style.transform = `translate(${(t * 2.2).toFixed(1)}px,${(t * 1.1).toFixed(1)}px)`; });
+
+  const C = $('content');
+  // pop: 0 -> 1.08 -> 1 on the word
+  const pop = (e, at, sound) => { if (sound) cue(at, sound); tl.set(e, { opacity: 1, display: 'inline-block' }, at); tl.fromTo(e, { scale: 0 }, { scale: 1.08, duration: .11, ease: 'power2.out' }, at).to(e, { scale: 1, duration: .1, ease: 'power1.inOut' }, at + .11); return at; };
+  // text tokens: *rust* _grey_ ~strike~ word@spoken (timed at that spoken word), word@+ (same time as previous), / (line break)
+  const parse = txt => txt.split(' ').filter(Boolean).map(raw => { if (raw === '/') return { br: 1 };
+    let [t, at] = raw.split('@'); let cls = '';
+    if (/^\*.*\*$/.test(t)) { cls = 'rust'; t = t.slice(1, -1); } else if (/^_.*_$/.test(t)) { cls = 'grey'; t = t.slice(1, -1); } else if (/^~.*~$/.test(t)) { cls = 'strike'; t = t.slice(1, -1); }
+    return { t: t.replace(/\+/g, ' '), at, cls }; });
+  let lastT = 0;
+  const timeOf = tok => {
+    if (tok.at === '+') return lastT;
+    if (tok.at) return (lastT = T(find(tok.at)));
+    const n = norm(tok.t); for (let i = cursor; i < Math.min(WD.length, cursor + 8); i++) if (n && norm(WD[i].w).startsWith(n)) { cursor = i + 1; return (lastT = T(i)); }
+    return (lastT = lastT + .12);
+  };
+  // writes timed words into parent; sound: 'hit' for rust words when loud=true
+  const words = (parent, txt, loud = false) => parse(txt).map(tok => { if (tok.br) { parent.appendChild(document.createElement('br')); return null; }
+    const s = document.createElement('span'); s.className = 'w ' + tok.cls; s.textContent = tok.t; s.style.display = 'none'; s.style.opacity = 0; parent.appendChild(s);
+    pop(s, timeOf(tok), loud && tok.cls === 'rust' ? 'hit' : null); return s; }).filter(Boolean);
+  const clear = (scene, at) => { cue(at - .05, 'whoosh'); tl.to(scene, { opacity: 0, y: -30, scale: .985, duration: .18, ease: 'power2.in' }, at); tl.set(scene, { display: 'none' }, at + .19); };
+  const pic = (o, extra = '') => o.art ? `<div>${ART[o.art](o)}</div>` : o.mode === 'photo'
+    ? `<div style="width:100%;aspect-ratio:${o.ratio || '4/3'};background:url(${IMG(o.img)}) ${o.pos || '50% 50%'}/cover;border:14px solid #FBF6F0;box-shadow:0 0 0 2px #E6CDB6,0 24px 44px rgba(60,35,20,.28);${o.filter ? 'filter:' + o.filter : ''}"></div>`
+    : `<img src="${IMG(o.img)}" style="width:100%;display:block;filter:${o.filter || 'contrast(1.03)'} drop-shadow(0 22px 22px rgba(60,35,20,.25));${extra}">`;
+  const dotgrid = (S, x, y, w, h) => el(S, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px', backgroundImage: 'radial-gradient(circle, rgba(60,40,30,.28) 2.2px, transparent 2.8px)', backgroundSize: '34px 34px', WebkitMaskImage: 'radial-gradient(ellipse at center, #000 40%, transparent 75%)' });
+  const ex = (S, x, y) => el(S, { left: x + 'px', top: y + 'px' }, 'Example', 'a ex');
+
+  const beats = SP.beats; let c0 = 0;
+  const findPhrase = (ph, from) => { const ws = ph.split(' '); for (let i = from; i < WD.length; i++) if (ws.every((x, j) => WD[i + j] && norm(WD[i + j].w) === norm(x))) return i; return find(ws[0], from); };
+  const firsts = beats.map(b => (c0 = findPhrase(b.at, c0)) + (c0++, 0)); cursor = 0;
+  const starts = firsts.map((i, k) => k === 0 ? 0 : T(i) - .1);
+  const scenes = beats.map(() => el(C, { left: '0', top: '0', width: W + 'px', height: H + 'px' }));
+  beats.forEach((b, k) => {
+    const S = scenes[k], t0 = starts[k], t1 = k < beats.length - 1 ? starts[k + 1] : END;
+    cursor = firsts[k]; lastT = T(firsts[k]);
+    tl.set(S, { display: 'none' }, 0); tl.set(S, { display: 'block', opacity: 1, y: 0, scale: 1 }, Math.max(0, t0 - .001));
+    if (k < beats.length - 1) clear(S, t1 - .02);
+    tl.fromTo(S, { y: 8 }, { y: -8, duration: t1 - t0, ease: 'none' }, t0);
+    const ta = w => T(find(w));
+
+    if (b.type === 'hook') {
+      const ghost = el(S, { left: '0', top: '200px', whiteSpace: 'nowrap', font: '900 300px Archivo', fontStretch: '120%', color: 'rgba(120,90,70,.07)', letterSpacing: '.02em' }, b.ghost || '');
+      tl.fromTo(ghost, { x: 160 }, { x: -420, duration: t1 - t0, ease: 'none' }, t0);
+      const hl = el(S, { left: '985px', top: '250px', width: '2px', height: '0px', background: 'rgba(60,35,25,.7)' });
+      const hl2 = el(S, { left: '760px', top: '320px', width: '0px', height: '2px', background: 'rgba(60,35,25,.7)' });
+      const spk = el(S, { left: '967px', top: '302px', width: '38px', height: '38px' }, '<svg viewBox="0 0 20 20" width="38" height="38"><path d="M10 0 L11.2 8.8 L20 10 L11.2 11.2 L10 20 L8.8 11.2 L0 10 L8.8 8.8 Z" fill="#2A1A12"/></svg>');
+      tl.fromTo(hl, { height: 0 }, { height: 1200, duration: 1.3, ease: 'power2.inOut' }, t0 + .2); tl.fromTo(hl2, { width: 0 }, { width: 260, duration: .6 }, t0 + .3);
+      tl.fromTo(spk, { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: .5, ease: 'back.out(2)' }, t0 + .4);
+      // hero first so text sits above it
+      const h = b.hero;
+      if (h && h.mode === 'photo') {
+        const hero = el(S, { left: ((W - h.w) / 2) + 'px', top: (h.top || 820) + 'px', width: h.w + 'px', transform: `rotate(${h.rot ?? -3}deg)` }, pic(h));
+        cue(t0 + .05, 'rise'); tl.fromTo(hero, { y: 900 }, { y: 0, duration: .9, ease: 'back.out(1.15)' }, t0 + .05); tl.to(hero, { y: -24, scale: 1.04, duration: t1 - t0 - .95, ease: 'none' }, t0 + .95);
+      } else if (h && h.art) {
+        const hero = el(S, { left: ((W - h.w) / 2) + 'px', top: (h.top || 860) + 'px', width: h.w + 'px', transform: `rotate(${h.rot ?? -4}deg)` }, `<div>${ART[h.art](h)}</div>`);
+        cue(t0 + .05, 'rise'); tl.fromTo(hero, { y: 1000 }, { y: 0, duration: .9, ease: 'back.out(1.15)' }, t0 + .05); tl.to(hero, { y: -24, scale: 1.04, duration: t1 - t0 - .95, ease: 'none' }, t0 + .95);
+      } else if (h) {
+        const hero = el(S, { left: '50%', bottom: (h.bottom ?? 0) + 'px', height: h.h + 'px', width: 'auto' }, `<img src="${IMG(h.img)}" style="height:100%;display:block;filter:${h.filter || 'contrast(1.03)'} drop-shadow(0 20px 30px rgba(60,35,20,.25));transform:translateX(-50%)">`);
+        cue(t0 + .05, 'rise'); tl.fromTo(hero, { y: h.h }, { y: h.drop || 0, duration: .9, ease: 'back.out(1.1)' }, t0 + .05); tl.to(hero, { y: (h.drop || 0) - 20, duration: t1 - t0 - .95, ease: 'none' }, t0 + .95);
+      }
+      const line = el(S, { left: '90px', top: (b.lineTop || 400) + 'px', zIndex: 5, width: (W - 180) + 'px', textAlign: 'center', fontSize: '58px', lineHeight: '1.2' }, '', 'a serif');
+      words(line, b.line);
+      const big = el(S, { left: '40px', top: (b.bigTop || 480) + 'px', width: (W - 80) + 'px', textAlign: 'center', fontSize: (b.bigSize || 190) + 'px', lineHeight: '.95', zIndex: 5 }, '', 'a heavy');
+      words(big, b.big, true);
+      if (b.sub) { const sub = el(S, { left: '90px', top: (b.subTop || 690) + 'px', zIndex: 5, width: (W - 180) + 'px', textAlign: 'center', fontSize: '64px' }, '', 'a plain'); words(sub, b.sub); }
+    }
+
+    if (b.type === 'fact') {
+      if (b.kicker) words(el(S, { right: '110px', top: '410px', fontSize: '62px', textAlign: 'right' }, '', 'a kicker'), b.kicker);
+      if (b.title) words(el(S, { right: '96px', top: '485px', fontSize: (b.titleSize || 78) + 'px', textAlign: 'right', whiteSpace: 'nowrap' }, '', 'a caps'), b.title, true);
+      dotgrid(S, 160, 640, 760, 560); const o = b.obj ? { ...b.obj, w: b.obj.w * 1.2, top: b.obj.top ? b.obj.top + 70 : 910 } : null;
+      if (o) {
+        const holder = el(S, { left: (540 - o.w / 2) + 'px', top: (o.top || 830) + 'px', width: o.w + 'px', transform: `translateY(-50%) rotate(${o.rot || 0}deg)` }, o.html || pic(o));
+        tl.fromTo(holder.firstChild, { scale: .6, opacity: 0, y: 50 }, { scale: 1, opacity: 1, y: 0, duration: .5, ease: 'back.out(1.6)' }, t0 + .05);
+        tl.to(holder.firstChild, { y: -14, duration: Math.max(.1, t1 - t0 - .55), ease: 'none' }, t0 + .55);
+        if (o.html && o.example !== false) ex(S, 540 + o.w / 2 - 120, (o.top || 830) + (o.exampleDy || 170));
+        if (o.stamp) { const st = el(S, { left: '600px', top: ((o.top || 830) - 150) + 'px', width: '260px', height: '260px', zIndex: 6 }, '<svg viewBox="0 0 100 100" width="260" height="260"><path d="M18 18 L82 82 M82 18 L18 82" stroke="#C0522D" stroke-width="13" stroke-linecap="round"/></svg>');
+          const sv = cursor; cursor = firsts[k]; const sa = ta(o.stamp); cursor = sv; cue(sa, 'hit'); tl.fromTo(st, { scale: 2, opacity: 0, rotation: -20 }, { scale: 1, opacity: 1, rotation: 0, duration: .22, ease: 'back.out(2)' }, sa); }
+        if (o.grey) { const sv = cursor; cursor = firsts[k]; const ga = ta(o.grey); cursor = sv; tl.to(holder.firstChild, { filter: 'grayscale(1) opacity(.45)', duration: .5 }, ga); }
+      }
+      if (b.scraps) { cue(t0 + .1, 'paper');
+        [[-120, 160, 170, 104, -30], [1100, 380, 100, 74, 40], [-90, 1100, 130, 200, 15], [1120, 1250, 92, 92, -20], [450, -110, 84, 58, 60]].forEach(([x, y, w, h2, r], i) => {
+          const p = el(S, { left: x + 'px', top: y + 'px', width: w + 'px', height: h2 + 'px', background: ['#8E6A55', '#A07A62', '#7A5844'][i % 3], clipPath: 'polygon(6% 0, 100% 12%, 92% 100%, 0 86%)', filter: 'blur(2px)', opacity: .8 });
+          const dx = (x < 450 ? 1 : -1) * (760 + i * 80), dy = 220 + i * 60; tl.fromTo(p, { x: 0, y: 0, rotation: r }, { x: dx, y: dy, rotation: r + 300 * (i % 2 ? 1 : -1), duration: 1.9 + i * .2, ease: 'power1.inOut' }, t0 + .1 + i * .12); }); }
+      if (b.setup) words(el(S, { left: '120px', top: '1225px', fontSize: '66px' }, '', 'a cond'), b.setup);
+      if (b.number) words(el(S, { left: '120px', top: (b.setup ? 1305 : 1250) + 'px', fontSize: (b.numberSize || 96) + 'px', fontWeight: 800, whiteSpace: 'nowrap', letterSpacing: '-.02em' }, ''), b.number, true);
+    }
+
+    if (b.type === 'person') {
+      const name = el(S, { left: '0', top: '330px', width: W + 'px', textAlign: 'center', fontSize: '70px' }, '', 'a plain');
+      const nw = words(name, b.name); const nl = nw[nw.length - 1]; nl.classList.add('grey'); tl.to(nl, { color: '#2A1A12', duration: .5 }, lastT + .25);
+      const ph = b.photo.img ? el(S, { left: '240px', top: '440px', width: '600px', height: '600px', background: `#1A0600 url(${IMG(b.photo.img)}) ${b.photo.pos || '50% 30%'}/${b.photo.zoom || 'cover'}`, boxShadow: '0 40px 70px rgba(40,15,5,.45)', filter: b.photo.filter || 'sepia(.25) saturate(.85) contrast(1.06)' })
+        : el(S, { left: '240px', top: '440px', width: '600px', height: '600px', background: 'radial-gradient(ellipse at 55% 40%, #3A1A10 0%, #1A0600 75%)', boxShadow: '0 40px 70px rgba(40,15,5,.45)', display: 'flex', alignItems: 'center', justifyContent: 'center' },
+          `<div style="width:380px;height:380px;border-radius:50%;border:5px solid #C0522D;display:flex;align-items:center;justify-content:center;font:italic 600 170px Serif4;color:#F4EBE2;letter-spacing:-.02em">${b.photo.initials}</div>`);
+      tl.fromTo(ph, { scale: .86, opacity: 0 }, { scale: 1, opacity: 1, duration: .45, ease: 'back.out(1.4)' }, t0 + .02); tl.to(ph, { scale: 1.05, duration: t1 - t0 - .45, ease: 'none' }, t0 + .47);
+      const svg = el(S, { left: '0', top: '0', width: W + 'px', height: H + 'px' }, `<svg width="${W}" height="${H}"><path d="M240 440 C 170 360, 60 270, 0 250" fill="none" stroke="rgba(60,35,25,.55)" stroke-width="2.4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path d="M840 1040 C 900 1140, 990 1220, 1080 1260" fill="none" stroke="rgba(60,35,25,.55)" stroke-width="2.4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path d="M240 440 C 190 300, 110 100, 80 0" fill="none" stroke="rgba(60,35,25,.35)" stroke-width="2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path d="M840 1040 C 880 1250, 950 1550, 1000 1920" fill="none" stroke="rgba(60,35,25,.35)" stroke-width="2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>`);
+      svg.querySelectorAll('path').forEach((p, i) => tl.to(p, { strokeDashoffset: 0, duration: .8, ease: 'power2.inOut' }, t0 + .25 + i * .08));
+      if (b.bold) words(el(S, { left: '60px', top: '1095px', width: (W - 120) + 'px', textAlign: 'center', fontSize: '66px', fontWeight: 800, lineHeight: 1.1 }, ''), b.bold);
+      if (b.turn) { const turn = el(S, { left: '0', top: (b.turnTop || 1285) + 'px', width: W + 'px', textAlign: 'center' }, `<span class="box" style="opacity:0;font-size:${b.turnSize || 100}px">${b.turn[0]}</span>`);
+        const tw = turn.firstChild, at2 = ta(b.turn[1]); cue(at2, 'punch'); tl.set(tw, { opacity: 1 }, at2); tl.fromTo(tw, { scale: 1.35 }, { scale: 1, duration: .18, ease: 'back.out(3)' }, at2); }
+    }
+
+    if (b.type === 'number') {
+      if (b.label) words(el(S, { left: '60px', top: '390px', width: (W - 120) + 'px', textAlign: 'center', fontSize: '64px' }, '', 'a kicker'), b.label);
+      const n = b.count, numEl = el(S, { left: '0', top: (b.numTop || 500) + 'px', width: W + 'px', textAlign: 'center', fontSize: (n.size || 250) + 'px', fontWeight: 800, whiteSpace: 'nowrap', letterSpacing: '-.04em', lineHeight: 1, color: '#C0522D', opacity: 0 }, '');
+      const fmt = v => (n.prefix || '') + Math.round(v).toLocaleString('en-US') + (n.suffix || '');
+      const ca = n.show === 'start' ? t0 + .15 : ta(n.at), ga = n.go ? ta(n.go) : (n.show === 'start' ? ta(n.at) : ca), cd = n.dur || 1.2; cue(ca, 'hit'); if (n.from !== n.to) cue(ga + .1, 'count');
+      tl.fromTo(numEl, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .25, ease: 'back.out(2)' }, ca);
+      LIVE.push(t => { const p = Math.min(1, Math.max(0, (t - ga) / cd)), e = 1 - Math.pow(1 - p, 3); numEl.textContent = fmt(n.from + (n.to - n.from) * e); });
+      if (b.unit) words(el(S, { left: '60px', top: ((b.numTop || 500) + (n.size || 250) + 20) + 'px', width: (W - 120) + 'px', textAlign: 'center', fontSize: '72px', fontWeight: 600, lineHeight: 1.1 }, ''), b.unit);
+      if (b.art) { const ah = el(S, { left: (540 - b.art.w / 2) + 'px', top: (b.art.top || 1060) + 'px', width: b.art.w + 'px' }, `<div>${ART[b.art.art](b.art)}</div>`);
+        tl.fromTo(ah.firstChild, { y: 120, opacity: 0, rotation: -6 }, { y: 0, opacity: 1, rotation: 0, duration: .6, ease: 'back.out(1.5)' }, t0 + .15); tl.to(ah.firstChild, { y: -16, duration: Math.max(.1, t1 - t0 - .8), ease: 'none' }, t0 + .75); }
+      if (b.dots) { // a field of small figures; the ones past `keep` fade out at `at`
+        const g = el(S, { left: '190px', top: (b.dotsTop || 1000) + 'px', width: '700px', height: '400px' }); const ds = [];
+        for (let i = 0; i < b.dots.n; i++) { const d = el(g, { left: (i % 20) * 35 + 'px', top: Math.floor(i / 20) * 70 + 'px', width: '22px', height: '50px' }, '<svg width="22" height="50" viewBox="0 0 22 50"><circle cx="11" cy="8" r="7" fill="#2A1A12"/><rect x="3" y="18" width="16" height="30" rx="7" fill="#2A1A12"/></svg>'); ds.push(d); }
+        tl.fromTo(g, { opacity: 0 }, { opacity: 1, duration: .3 }, t0 + .1); const da = ta(b.dots.at);
+        ds.forEach((d, i) => { if (i >= b.dots.keep) tl.to(d, { opacity: .1, y: 16, duration: .35, ease: 'power2.in' }, da + (i - b.dots.keep) * .008); });
+      }
+      if (b.bars) { // two bars: before and after
+        const g = el(S, { left: '200px', top: (b.barsTop || 1060) + 'px', width: '680px', height: '380px' }); const mx = Math.max(...b.bars.map(x => x.v));
+        b.bars.forEach((x, i) => { const bh = 330 * x.v / mx, bar = el(g, { left: (90 + i * 320) + 'px', bottom: '50px', width: '180px', height: bh + 'px', background: i ? '#C0522D' : '#8C7E74', borderRadius: '14px 14px 4px 4px', transformOrigin: '50% 100%' });
+          el(g, { left: (60 + i * 320) + 'px', bottom: '0px', width: '240px', textAlign: 'center', font: '600 38px Archivo', color: '#2A1A12' }, x.label);
+          const ba = x.at ? ta(x.at) : t0 + .3; tl.fromTo(bar, { scaleY: 0 }, { scaleY: 1, duration: .7, ease: 'power3.out' }, ba); });
+      }
+    }
+
+    if (b.type === 'quote') {
+      if (b.label) words(el(S, { left: '60px', top: '380px', width: (W - 120) + 'px', textAlign: 'center', fontSize: '64px' }, '', 'a kicker'), b.label);
+      b.bubbles.forEach((q, i) => { const left = i % 2 === 0; const bb = el(S, { [left ? 'left' : 'right']: '120px', top: (560 + i * 230) + 'px', maxWidth: '760px', padding: '34px 46px', fontSize: '66px', fontWeight: 600, borderRadius: left ? '40px 40px 40px 8px' : '40px 40px 8px 40px', background: left ? '#FBF6F0' : '#2E1610', color: left ? '#2A1A12' : '#fff', border: '3px solid #2A1A12', boxShadow: '0 16px 30px rgba(60,35,20,.18)', opacity: 0 }, q[0]);
+        const qa = ta(q[1]); cue(qa, 'pop'); tl.fromTo(bb, { opacity: 0, scale: .6, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: .35, ease: 'back.out(2)' }, qa); });
+      if (b.example) ex(S, 760, 560 + b.bubbles.length * 230);
+    }
+
+    if (b.type === 'acro') {
+      if (b.label) words(el(S, { left: '60px', top: '360px', width: (W - 120) + 'px', textAlign: 'center', fontSize: '64px' }, '', 'a kicker'), b.label);
+      b.lines.forEach((ln, i) => { const row = el(S, { left: '150px', top: (500 + i * 175) + 'px', fontSize: '112px', fontWeight: 800, letterSpacing: '-.02em', whiteSpace: 'nowrap', opacity: 0 }, `<span class="rust" style="font-size:150px">${ln[0][0]}</span>${ln[0].slice(1)}`);
+        const la = ta(ln[1]); cue(la, 'tick'); tl.fromTo(row, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: .3, ease: 'back.out(1.6)' }, la); });
+    }
+
+    if (b.type === 'payoff') {
+      const vf = [[110, 300, 1, 1], [W - 110, 300, -1, 1], [110, 1560, 1, -1], [W - 110, 1560, -1, -1]].map(([x, y, sx, sy]) => el(S, { left: x + 'px', top: y + 'px', width: '0', height: '0' }, `<i style="position:absolute;left:${sx < 0 ? -78 : 0}px;top:${sy < 0 ? -6 : 0}px;width:78px;height:6px;background:#2A1A12"></i><i style="position:absolute;left:${sx < 0 ? -6 : 0}px;top:${sy < 0 ? -78 : 0}px;width:6px;height:78px;background:#2A1A12"></i>`));
+      cue(t0 + .03, 'swish');
+      vf.forEach((v, i) => { const [x, y] = [[-90, -90], [90, -90], [-90, 90], [90, 90]][i]; tl.fromTo(v, { x, y, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: .45, ease: 'power3.out' }, t0 + .03); });
+      words(el(S, { left: '60px', top: '390px', width: (W - 120) + 'px', textAlign: 'center', fontSize: '72px', fontWeight: 400 }, ''), b.top);
+      const ring = el(S, { left: '270px', top: '530px', width: '540px', height: '540px' }, `<svg width="540" height="540" viewBox="0 0 360 360"><circle cx="180" cy="180" r="164" fill="none" stroke="#2A1A12" stroke-width="6" stroke-linecap="round" stroke-dasharray="0.1 19" /></svg>`);
+      tl.fromTo(ring, { rotation: 0, opacity: 0, scale: .9 }, { rotation: 140, opacity: 1, scale: 1, duration: t1 - t0, ease: 'none' }, t0);
+      const o = b.obj, holder = el(S, { left: (540 - o.w / 2) + 'px', top: '800px', width: o.w + 'px', transform: 'translateY(-50%)' }, pic(o));
+      const c = cursor, oa = ta(b.objAt); cursor = c;
+      cue(oa - .1, 'drop'); tl.fromTo(holder.firstChild, { y: -620, rotation: -28, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: .6, ease: 'back.out(1.5)' }, oa - .1);
+      words(el(S, { left: '60px', top: '1150px', width: (W - 120) + 'px', textAlign: 'center', fontSize: '70px', fontWeight: 500 }, ''), b.last);
+      words(el(S, { left: '40px', top: '1245px', width: (W - 80) + 'px', textAlign: 'center', fontSize: (b.paySize || 150) + 'px', fontWeight: 800, fontStyle: 'italic', letterSpacing: '-.03em', whiteSpace: 'nowrap' }, '', 'a rust'), b.pay, true);
+    }
+
+    if (b.type === 'lesson') {
+      const lab = el(S, { left: '0', top: '330px', width: W + 'px', textAlign: 'center' }, `<span class="box" style="opacity:0;font-size:64px;letter-spacing:.06em">YOUR MOVE</span>`);
+      const la = T(firsts[k]); cue(la, 'punch'); tl.set(lab.firstChild, { opacity: 1 }, la); tl.fromTo(lab.firstChild, { scale: 1.4 }, { scale: 1, duration: .18, ease: 'back.out(3)' }, la);
+      words(el(S, { left: '80px', top: '480px', width: (W - 160) + 'px', textAlign: 'center', fontSize: (b.headSize || 76) + 'px', fontWeight: 800, lineHeight: 1.12, letterSpacing: '-.02em' }, ''), b.head);
+      (b.items || []).forEach((it, i) => { const cd = el(S, { left: '80px', top: ((b.itemsTop || 820) + i * 205) + 'px', width: '920px', minHeight: '160px', display: 'flex', alignItems: 'center', gap: '34px', padding: '0 40px', boxSizing: 'border-box', opacity: 0 }, `<div style="flex:none;width:96px;height:96px;border-radius:50%;background:#C0522D;color:#fff;font:800 56px Archivo;display:flex;align-items:center;justify-content:center">${it.n ?? i + 1}</div><div style="font:600 64px/1.1 Archivo">${it.t}</div>`, 'a card');
+        const ia = ta(it.at); cue(ia, 'tick'); tl.fromTo(cd, { opacity: 0, x: 80, scale: .9 }, { opacity: 1, x: 0, scale: 1, duration: .35, ease: 'back.out(1.8)' }, ia); });
+    }
+
+    if (b.type === 'cta') {
+      const f = el(S, { left: '0', top: '520px', width: W + 'px', textAlign: 'center' }, `<span class="box" style="opacity:0;font-size:120px">${b.follow || 'Follow'}</span>`);
+      const fa = T(firsts[k]); cue(fa, 'punch'); tl.set(f.firstChild, { opacity: 1 }, fa); tl.fromTo(f.firstChild, { scale: 1.4 }, { scale: 1, duration: .2, ease: 'back.out(3)' }, fa);
+      words(el(S, { left: '60px', top: '790px', width: (W - 120) + 'px', textAlign: 'center', fontSize: '72px' }, '', 'a serif'), b.tomorrow || 'Tomorrow:');
+      words(el(S, { left: '70px', top: '900px', width: (W - 140) + 'px', textAlign: 'center', fontSize: (b.size || 104) + 'px', fontWeight: 800, lineHeight: 1.05, letterSpacing: '-.025em' }, ''), b.text);
+    }
+  });
+  tl.to({}, { duration: .01 }, END);
+  window.CUES = CUES.sort((a, b) => a[0] - b[0]); window.TL = tl; window.MARKS = { starts, end: END };
+  window.VIDEO = { w: W, h: H, duration: END };
+  window.seek = t => { t = Math.min(t, END); tl.seek(t, false); LIVE.forEach(f => f(t)); };
+  await document.fonts.ready; await Promise.all(['800 70px Archivo', 'italic 300 40px Archivo', '400 37px Serif4', '900 50px Archivo'].map(f => document.fonts.load(f)));
+  await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
+  await Promise.all([...new Set(JSON.stringify(SP).match(/[\w.-]+\.(?:jpg|jpeg|png)/gi) || [])].map(f => new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = IMG(f); })));
+  window.seek(+(Q.get('t') || 0));
+}
+main().catch(e => { document.body.innerHTML = '<pre style="color:#fff;font-size:28px;white-space:pre-wrap">' + e.stack + '</pre>'; console.error(e); });
+</script></body></html>

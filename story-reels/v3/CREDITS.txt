@@ -1,0 +1,18 @@
+Story reels v3 (01 Nvidia, 02 WhatsApp, 03 Mailchimp, 04 Slack, 05 Shopify) · 2026-11-25
+VOICE: Zejd Hadžić, ElevenLabs ("Lucan Rook – Energetic Male"). MUSIC: none.
+FACTS: Wikipedia (Nvidia, WhatsApp, Brian Acton, Mailchimp, Slack (software), Glitch (video game), Shopify, Tobias Lütke), checked 2026-11-25. Sources per script in ../SCRIPTS-v3.md.
+IMAGES
+- Drawn illustrations (chip, phone, envelope, greeting card, gamepad, laptop, snowboard): made for these reels (art.js). Not photos of the real objects.
+- 01 Nvidia: Sega Dreamcast console photo by Evan-Amos, public domain (Wikimedia Commons, File:Sega-Dreamcast-Console-FL.jpg).
+- 02 WhatsApp: photo of Jan Koum by afromusing, CC BY 2.0 (Wikimedia Commons, File:Jan Koum.jpg), cropped. https://creativecommons.org/licenses/by/2.0/
+- 01, 02, 03, 04 payoff: gold coin, The Metropolitan Museum of Art, Open Access CC0 (object 243088).
+- Interface mock-ups (status list, notifications, chat window, code) are examples, labelled "Example" on screen.
+- People without a free photo are shown as initials (Jensen Huang, Ben Chestnut, Stewart Butterfield, Tobias Lütke).
+SOUND EFFECTS (CC0 1.0): .claude/skills/sound-effects/sfx (Freesound CC0, Kenney) and .claude/skills/editing-videos/library/sfx (Kenney, OpenGameArt). Cue lists: v3/*/cues.json.
+FONTS: Archivo, Source Serif 4 (SIL OFL).
+LEVELS (measured on the final MP4 after AAC, ffmpeg ebur128; voice loudness-normalised, effects 20–30 dB under it):
+- 01-nvidia.mp4 (46.1 s): -16.0 LUFS integrated, true peak -4.6 dBFS
+- 02-whatsapp.mp4 (47.4 s): -16.2 LUFS integrated, true peak -4.5 dBFS
+- 03-mailchimp.mp4 (43.6 s): -16.1 LUFS integrated, true peak -4.8 dBFS
+- 04-slack.mp4 (44.2 s): -15.8 LUFS integrated, true peak -4.7 dBFS
+- 05-shopify.mp4 (45.5 s): -15.9 LUFS integrated, true peak -4.6 dBFS

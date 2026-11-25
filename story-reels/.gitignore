@@ -14,3 +14,9 @@ cut2_sheet.png
 assets/**/*.jpg
 */guide/*.wav
 */qc.png
+**/mix.wav
+**/render.log
+**/sheet*.png
+**/vo16k.wav
+out/**/*_silent.mp4
+out/**/*_seg*.mp4

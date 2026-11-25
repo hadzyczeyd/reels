@@ -217,3 +217,4 @@ Every video now also follows `.claude/skills/hook-generator/references/hook-syst
   Exact numbers for the four videos: to be added when Zejd sends them.
 - 2026-11-25: Zejd: none of the silent reels did well. New direction from reference.mp4: story reels for growth (story-reels/). Built 01-nike, 02-instagram, 03-vera-wang previews with a guide voice; waiting for his VO.
 - 2026-11-25: v2 story scripts (12–16 s) rejected by Zejd: too short, no story, no applicable value. v3: 6 stories of 35–45 s with a 'your move' lesson and a tomorrow teaser (story-reels/SCRIPTS-v3.md).
+- 2026-11-25: v3 built from Zejd's ElevenLabs VO: 5 full-frame reels (story-reels/out/v3), engine story3.html, quieter SFX (mix3.py). Wikimedia blocked downloads (robot policy), so most objects are drawn (art.js) and people without free photos are shown as initials.
