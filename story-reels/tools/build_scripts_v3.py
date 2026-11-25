@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""Builds SCRIPTS-v3.md and VO-SCRIPTS-v3.txt from the beat lists below. Times are estimated at 2.7 words/s
+(ElevenLabs, calm narrator); the real timing comes from the recorded VO."""
+WPS = 2.7
+S = [
+ dict(id='01', name='NVIDIA', title='Thirty days from closing', hook='Proof/Story #44 (humble start → today), number in the first sentence',
+  lesson='When money is tight, do one thing.', tease='the app that was never meant for chatting',
+  caption='Nvidia had money for one more month of payroll.', q="What's the one thing your customers actually pay you for?",
+  src='Wikipedia "Nvidia": NV1 failed to gain traction; Sega chose another vendor for the Dreamcast; 1996 layoffs from 100 to 40 and all resources on the RIVA 128; at its August 1997 release only enough money for one month\'s payroll; motto "Our company is thirty days from going out of business"; about a million RIVA 128 units in four months; 2025 first company over US$5 trillion.',
+  beats=[
+  ('HOOK', 'Nvidia was thirty days from going out of business.', 'Nvidia was **30 DAYS** from closing', 'Nvidia HQ photo rises from the bottom; ghost word NVIDIA drifts'),
+  ('FACT', 'Their first chip, the NV1, flopped.', '*1995* · **NV1** · *their first chip* · **flopped** (rust)', 'old graphics card on a dot grid, a red ✕ stamps in'),
+  ('FACT', 'Then Sega picked another company for its next console.', '*then* · **SEGA** · *picked someone else*', 'game console photo slides in, turns grey'),
+  ('PERSON', 'Jensen Huang had to choose.', 'Jensen Huang · **had to choose**', 'Jensen Huang photo (Wikimedia Commons), push-in'),
+  ('NUMBER', 'In nineteen ninety-six, he laid off more than half the company, from one hundred people to forty,', '**100 → 40** people', 'counter rolls 100 → 40, 60 small figures fade out'),
+  ('FACT', 'and put everything left into one chip.', '*everything into* · **ONE CHIP**', 'single chip on the dot grid, ring closes around it'),
+  ('NUMBER', 'When the RIVA one twenty-eight came out, Nvidia had money for one more month of payroll.', '*money left for* · **1 month** of payroll', 'calendar page with one month left, payroll paper'),
+  ('NUMBER', 'It sold about a million units in four months.', '**~1,000,000** units · *in 4 months*', 'counter rolls up; boxes stack'),
+  ('PAYOFF', 'In twenty twenty-five, Nvidia became the first company worth five trillion dollars.', '2025 · first company worth ***$5 trillion***', 'chip drops into the dotted ring'),
+  ('LESSON', "So when money gets tight, don't do ten things. Find the one thing people pay for, and put everything behind it.", '**YOUR MOVE** · ~~10 things~~ → **1 thing** people pay for', 'ten small cards, nine fall away, one stays and grows'),
+  ('CTA', 'Follow. Tomorrow, the app that was never meant for chatting.', 'Tomorrow: **the app never meant for chatting**', 'phone silhouette with a question mark'),
+ ]),
+ dict(id='02', name='WHATSAPP', title='Never meant to be a chat app', hook='Curiosity #9 ("There\'s a reason [odd detail]")',
+  lesson='Your customers show you the real product.', tease='how Mailchimp got five times bigger in one year',
+  caption='WhatsApp started as a status app. Users turned it into chat.', q='What do your customers keep asking you for?',
+  src='Wikipedia "WhatsApp": an app that displayed statuses in Contacts (at work, on a call); early versions kept crashing and Koum considered giving up and looking for a job; downloaded by only a handful of people when Apple launched push notifications in June 2009; users pinged each other with statuses like "I woke up late" or "I\'m on my way"; WhatsApp 2.0 (August 2009) with messaging, active users rose to 250,000; February 2014, Facebook, US$19 billion. "Brian Acton": both founders had tried to get jobs at Facebook and were not hired.',
+  beats=[
+  ('HOOK', 'WhatsApp was never meant to be a chat app.', 'WhatsApp was **never** meant for chat', 'old iPhone photo rises; ghost word WHATSAPP'),
+  ('FACT', 'In two thousand nine, Jan Koum built an app that only showed your status. At work. On a call.', '*2009* · **STATUS APP** · `At work` `On a call`', 'contact list mock with status pills (Example UI)'),
+  ('FACT', 'Almost nobody downloaded it.', '*downloads* · **a handful**', 'download counter stuck near zero'),
+  ('PERSON', 'It kept crashing, and Koum thought about quitting to find a job.', 'Jan Koum · **thought about quitting**', 'Jan Koum photo (Commons); crash dialog flickers (Example UI)'),
+  ('FACT', 'Then Apple added push notifications, and people did something he didn\'t expect.', '*then* · **PUSH NOTIFICATIONS**', 'notification banners slide in'),
+  ('QUOTE', "They used their status to talk to each other. I'm on my way. I woke up late.", '"I\'m on my way." · "I woke up late."', 'status bubbles turn into chat bubbles'),
+  ('NUMBER', 'So Koum rebuilt the app around messages, and active users jumped to two hundred fifty thousand.', 'rebuilt around **messages** · **250,000** users', 'counter rolls to 250,000'),
+  ('PAYOFF', 'Five years later, Facebook paid nineteen billion dollars for it.', '5 years later · Facebook paid ***$19 billion***', 'coin drops into the ring; small note: "Facebook had turned both founders down for jobs"'),
+  ('LESSON', 'So read your last twenty customer messages. What people keep asking for is your real product.', '**YOUR MOVE** · read your last **20** messages', '20 message cards fan out, the repeated question lights up rust'),
+  ('CTA', 'Follow. Tomorrow, how Mailchimp got five times bigger in one year.', 'Tomorrow: **5× bigger in one year**', 'envelope icon'),
+ ]),
+ dict(id='03', name='MAILCHIMP', title='Five times bigger by going free', hook='Proof #31 ("This is [result]. Without [the shortcut people expect]")',
+  lesson='Make the first step free and easy.', tease='the video game that became Slack',
+  caption='Mailchimp added a free plan. Users went from 85,000 to 450,000 in a year.', q='What could you let people try for free?',
+  src='Wikipedia "Mailchimp": founded 2001 by Ben Chestnut and Mark Armstrong; named after one of their most popular e-greeting card characters; began as a paid service and added a freemium option in 2009; within a year, users grew from 85,000 to 450,000; no outside funding, never any outside investors; turned down acquisition offers for 20 years; September 2021, Intuit, about $12 billion.',
+  beats=[
+  ('HOOK', 'Mailchimp got five times bigger in one year by giving its product away.', 'Mailchimp grew **5×** in one year', 'envelope photo rises; ghost word MAILCHIMP'),
+  ('FACT', 'It launched in two thousand one, as a paid email tool.', '*2001* · **MAILCHIMP** · *a paid email tool*', 'old email screen (Example UI) on a dot grid'),
+  ('FACT', "The name came from a character on one of the founders' e-greeting cards.", '*the name?* · **an e-card character**', 'greeting card flips open'),
+  ('FACT', 'In two thousand nine, they added a free plan.', '*2009* · **FREE PLAN**', 'price tag flips to FREE'),
+  ('NUMBER', 'Within a year, users went from eighty-five thousand to four hundred fifty thousand.', '**85,000 → 450,000** users', 'bar grows 5×, counter rolls'),
+  ('PERSON', 'They never took money from investors, and they turned down buyers for twenty years.', 'Ben Chestnut · **turned down buyers** · `20 years`', 'Ben Chestnut photo (Commons, if available)'),
+  ('PAYOFF', 'In twenty twenty-one, Intuit bought Mailchimp for about twelve billion dollars.', '2021 · Intuit paid ***~$12 billion***', 'coin drops into the ring'),
+  ('LESSON', 'So let people try you before they pay. A free check. A free quote. A free first lesson. Make the first step easy.', '**YOUR MOVE** · free check · free quote · free first lesson', 'three cards pop in one by one with ticks'),
+  ('CTA', 'Follow. Tomorrow, the video game that became Slack.', 'Tomorrow: **the game that became Slack**', 'game controller icon'),
+ ]),
+ dict(id='04', name='SLACK', title='The failed game', hook='Story #45 (almost quit) turned into a pivot',
+  lesson='The tool you built for yourself can be the product.', tease='the snowboard shop that became Shopify',
+  caption='The game failed. The chat tool the team built for itself sold for $27.7 billion.', q='What did you build just for yourself?',
+  src='Wikipedia "Slack (software)": began as an internal tool at Tiny Speck while building the online game Glitch; by October 2012 Butterfield realised Glitch was not going to be profitable and repurposed the tools; name from "Searchable Log of All Conversation and Knowledge"; launched to the public in August 2013; Salesforce, about $27.7 billion, completed July 2021. "Glitch (video game)": shut down December 9, 2012.',
+  beats=[
+  ('HOOK', 'Slack came from a video game that failed.', 'Slack came from a **failed game**', 'old game controller photo rises; ghost word GLITCH'),
+  ('PERSON', "Stewart Butterfield's company was building an online game called Glitch.", 'Stewart Butterfield · **building a game** · `Glitch`', 'Butterfield photo (Commons)'),
+  ('FACT', 'To work together, the team built their own chat tool.', '*for the team* · **THEIR OWN CHAT**', 'chat window (Example UI) on a dot grid'),
+  ('FACT', 'By October twenty twelve, Butterfield knew the game would never make money.', '*October 2012* · **GLITCH** · *profit* · **0**', 'game screen fades to grey'),
+  ('FACT', 'So he shut it down, and kept the tool his team used every day.', 'shut the game · **kept the tool**', 'game card falls away, chat card stays'),
+  ('QUOTE', 'He called it Slack, short for Searchable Log of All Conversation and Knowledge.', '**S**earchable **L**og of **A**ll **C**onversation and **K**nowledge', 'letters S L A C K light up rust'),
+  ('FACT', 'It launched in twenty thirteen.', '*August 2013* · **SLACK** launches', 'logo-free launch card'),
+  ('PAYOFF', 'Eight years later, Salesforce bought it for about twenty-seven point seven billion dollars.', '8 years later · ***$27.7 billion***', 'coin drops into the ring'),
+  ('LESSON', 'So look at the tools you made for yourself. The checklist. The template. The way you onboard a client. Someone out there needs it too.', '**YOUR MOVE** · checklist · template · onboarding', 'three of your own tools become three price tags'),
+  ('CTA', 'Follow. Tomorrow, the snowboard shop that became Shopify.', 'Tomorrow: **the snowboard shop**', 'snowboard icon'),
+ ]),
+ dict(id='05', name='SHOPIFY', title='He didn\'t like his store software', hook='Story #47 ("This is the reason I became …")',
+  lesson='Your frustration is someone else\'s problem too.', tease='the ten days that built the web',
+  caption='He wanted to sell snowboards. He ended up selling the store.', q='What annoys you most in your work?',
+  src='Wikipedia "Shopify" and "Tobias Lütke": Snowdevil, an online snowboard store, 2004, with Daniel Weinand and Scott Lake; dissatisfied with the existing e-commerce products, Lütke, a programmer, built his own with Ruby on Rails and launched it after two months; the founders shifted from snowboards to e-commerce and launched Shopify in 2006.',
+  beats=[
+  ('HOOK', "Shopify exists because one programmer didn't like his store software.", 'Shopify exists because of **one annoyance**', 'snowboard photo rises; ghost word SNOWDEVIL'),
+  ('FACT', 'In two thousand four, Tobias Lütke and two friends opened Snowdevil, an online snowboard shop.', '*2004* · **SNOWDEVIL** · *an online* · **snowboard shop**', 'snowboard on a dot grid'),
+  ('PERSON', "Lütke looked at the e-commerce tools on the market and didn't like any of them.", 'Tobias Lütke · **didn\'t like any of them**', 'Lütke photo (Commons); three old shop screens get a ✕'),
+  ('FACT', 'So he built his own, with Ruby on Rails. Two months later, the store was live.', '*he built his own* · **2 months** to launch', 'code lines type in, then a shop page appears (Example UI)'),
+  ('FACT', 'Soon after, the friends stopped focusing on snowboards and started selling the store software itself.', 'stopped selling **snowboards** · started selling **the store**', 'snowboard slides out, shop window slides in'),
+  ('PAYOFF', 'In two thousand six, they called it Shopify. The snowboards were never the business. The store was.', '2006 · it was never the snowboards · ***the store***', 'shopping bag drops into the ring'),
+  ('LESSON', "So write down what annoys you most in your own work. If it annoys you, it annoys others too. That's your next offer.", '**YOUR MOVE** · write down **3 annoyances**', 'notepad with three lines, the third becomes a price tag'),
+  ('CTA', 'Follow. Tomorrow, the ten days that built the web.', 'Tomorrow: **10 days that built the web**', 'old monitor icon'),
+ ]),
+ dict(id='06', name='JAVASCRIPT', title='Ten days', hook='Behind the scenes #23 ("[N] hours of work in [N] seconds")',
+  lesson='Ship the first version.', tease='', caption='Every browser runs a language built in 10 days.', q='What are you still waiting to launch?',
+  src='Wikipedia "JavaScript": in 1995 web pages were static; Netscape decided to add a language, hiring Brendan Eich; management wanted Java-like syntax; shipped as LiveScript in a September 1995 beta, renamed JavaScript in December; Eich considered the name a marketing ploy; browsers have a dedicated JavaScript engine; in 2025 the most widely used language on GitHub (with TypeScript). "Brendan Eich": first version completed in ten days for the Navigator 2.0 Beta schedule.',
+  beats=[
+  ('HOOK', 'Every web browser runs a language that was built in ten days.', 'built in **10 DAYS**', '90s computer photo rises; ghost word JAVASCRIPT'),
+  ('FACT', "In nineteen ninety-five, web pages couldn't do anything after they loaded.", '*1995* · **STATIC PAGES**', 'grey static web page (Example UI) on a dot grid'),
+  ('FACT', 'Netscape wanted to change that, fast.', '*Netscape wanted* · **a language, fast**', 'old browser window'),
+  ('PERSON', 'They hired Brendan Eich, and management told him to make it look like Java, the popular new language.', 'Brendan Eich · **make it look like Java**', 'Eich photo (Commons)'),
+  ('NUMBER', 'Eich built the first version in ten days.', '**10 days**', 'ten calendar squares tick off fast'),
+  ('FACT', 'It shipped as LiveScript. Three months later, it was renamed JavaScript, and Eich thought the name was a marketing ploy.', '**LiveScript** → **JavaScript** · *"a marketing ploy"*', 'name tag gets crossed out and rewritten'),
+  ('PAYOFF', 'In twenty twenty-five, it was the most used language on GitHub.', '2025 · ***#1*** on GitHub', 'keyboard drops into the ring'),
+  ('LESSON', "So stop waiting for the perfect website. Ship the first version this week. Fix it while it's live.", '**YOUR MOVE** · ship v1 **this week**', 'a page goes from draft to LIVE badge'),
+  ('CTA', 'Follow for one business story like this every day.', '**Follow** · one story every day', 'stack of story cards'),
+ ]),
+]
+md = ["# Story reels v3: 6 full stories with a lesson (35–45 s)", "",
+ "Written 2026-11-25 after Zejd's feedback on v2 (too short, no story, no value). Every fact is checked on Wikipedia (sources under each script).",
+ "Format: full-frame card style (no sand frame, no CTA panel), real photos allowed (free licences, credited), quieter SFX, VO by Zejd in ElevenLabs.", "",
+ "## The shape of every script", "",
+ "1. **Hook (0–3 s):** a famous name + a contradiction or number, in one sentence.",
+ "2. **Story (3–25 s):** where it started, what went wrong, the decision. Concrete names, years and numbers; a new picture every 2–4 s.",
+ "3. **Result (25–30 s):** the big number.",
+ "4. **Your move (30–40 s):** one thing the viewer can do today in their own business.",
+ "5. **Follow + tomorrow (last 3 s):** names the next story, so following has a reason. Post them in this order.", "",
+ "Times below are estimates at 2.7 words per second; the real ones come from your recording.", ""]
+vo = ["VO scripts v3 (English, one plain paragraph each, for ElevenLabs). Facts checked on Wikipedia, 2026-11-25.",
+      "Post in this order: each video names the next one at the end.", ""]
+for s in S:
+    t = 0.0; rows = []
+    words_all = []
+    for typ, say, text, shot in s['beats']:
+        n = len(say.split()); d = n / WPS; rows.append(f"| {t:0.1f}–{t+d:0.1f} s | {typ} | {say} | {text} | {shot} |"); t += d; words_all.append(say)
+    para = ' '.join(words_all); nw = len(para.split())
+    md += [f"---", "", f"## {s['id']} · {s['name']} · {s['title']}", "",
+           f"- LENGTH: ~{round(t)} s ({nw} words)", f"- STRUCTURE: {s['hook']}", f"- LESSON: {s['lesson']}", "",
+           "**VO (ElevenLabs):**", "", f"> {para}", "",
+           "| Time | Scene | Spoken | On screen | Picture and motion |", "|---|---|---|---|---|", *rows, "",
+           f"- Caption, first line: \"{s['caption']}\"", f"- Question for comments: \"{s['q']}\"", f"- Sources: {s['src']}", ""]
+    vo += [f"{s['id']} {s['name']} (~{round(t)} s, {nw} words)", para, ""]
+md += ["---", "", "## Recording in ElevenLabs", "",
+ "- Calm narrator voice. Stability about 45–55 %, Style low.",
+ "- Read the quotes (\"I'm on my way.\" / \"I woke up late.\") slightly lighter, as if someone else says them.",
+ "- Numbers are written as words on purpose, so the voice reads them correctly.",
+ "- Small pause after the hook and before \"So…\" (the lesson). That pause is where the scene changes.",
+ "- Send one MP3 or WAV per video. I transcribe it and every animation lands on your words."]
+open('SCRIPTS-v3.md', 'w').write('\n'.join(md) + '\n'); open('VO-SCRIPTS-v3.txt', 'w').write('\n'.join(vo))
+print('\n'.join(l for l in vo if l[:2].isdigit()))

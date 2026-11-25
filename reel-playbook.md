@@ -216,3 +216,4 @@ Every video now also follows `.claude/skills/hook-generator/references/hook-syst
   visuals and sound effects only (no voice, no music), 5–16 s, in the style of four reference reels. Rules v4 and ideas: reel-styles-v4.md.
   Exact numbers for the four videos: to be added when Zejd sends them.
 - 2026-11-25: Zejd: none of the silent reels did well. New direction from reference.mp4: story reels for growth (story-reels/). Built 01-nike, 02-instagram, 03-vera-wang previews with a guide voice; waiting for his VO.
+- 2026-11-25: v2 story scripts (12–16 s) rejected by Zejd: too short, no story, no applicable value. v3: 6 stories of 35–45 s with a 'your move' lesson and a tomorrow teaser (story-reels/SCRIPTS-v3.md).
