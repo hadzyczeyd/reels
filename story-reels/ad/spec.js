@@ -1,29 +1,29 @@
-// Z-One direct ad · "Your website closes at four". Claims checked against z-one.dev (2026-11-26):
-// full website in 48–72 hours; inquiries in one inbox with their source; the assistant drafts the reply in your tone, you send;
-// customers book free slots themselves; websites from €500; platform free for the first 6 months.
-// Images: real Z-One platform screens (z-one.dev demo video, example data), The Met Open Access CC0 (daguerreotype 291820, pocket watch 206812).
+// Z-One direct ad v2 · "Three months for a website? We do it in 72 hours." Claims checked against z-one.dev (2026-11-26):
+// full website in 48–72 hours after the content is in; built for the business; Z-One platform with assistant, content/marketing
+// (weekly post ideas), tasks, team, Monday report; websites from €500; platform free for the first 6 months.
+// Images: real Z-One platform screens from the z-one.dev demo video (example data); The Met Open Access CC0 pocket watch (206812).
 const Z = '<svg width="300" height="287" viewBox="175 188 649 622"><polygon fill="#C0522D" points="192,188 824,188 824,445 700,578 483,578 735,326 432,326"/><polygon fill="#C0522D" points="298,421 516,421 264,673 567,673 808,810 175,810 175,553"/></svg>';
-const CONTACT = `<div style="filter:drop-shadow(0 24px 24px rgba(60,35,20,.3))"><div style="background:#FBF8F2;padding:44px 50px;clip-path:polygon(0 2%,30% 0,60% 1.5%,100% 0,99% 40%,100% 100%,62% 98%,28% 100%,0 98%,1% 50%);font:600 50px/1.5 Archivo;color:#2A1A12">
-  <div style="font:800 62px Archivo">Contact us</div><div>☎ 033 000 000</div><div style="color:#C0522D">Mon–Fri · 8:00–16:00</div><div style="color:#8C7E74;font-size:40px">No online booking</div></div></div>`;
+const QUOTE = `<div style="filter:drop-shadow(0 24px 24px rgba(60,35,20,.3))"><div style="background:#FBF8F2;padding:46px 54px;clip-path:polygon(0 2%,30% 0,60% 1.5%,100% 0,99% 40%,100% 100%,62% 98%,28% 100%,0 98%,1% 50%);font:600 46px/1.5 Archivo;color:#2A1A12">
+  <div style="font:900 70px Archivo;letter-spacing:.06em">QUOTE</div><div style="color:#8C7E74">Website · draft 3</div><div style="color:#8C7E74">Meeting next week?</div><div style="height:14px;background:#E6CDB6;border-radius:7px;margin:18px 0 10px;width:90%"></div><div style="height:14px;background:#E6CDB6;border-radius:7px;width:70%"></div></div></div>`;
+const shot = (img, w, rot) => ({ img, paper: true, mode: 'photo', w: Math.min(w * 1.15, 740), top: 880, rot });
+const NOTE = 'Real Z-One screen · example data';
 window.SPEC = { tail: 1.4, beats: [
-  { type: 'hook', at: 'Your', ghost: 'CLOSED', line: 'Your website closes at', big: '*4*@four *P.M.*@+', bigSize: 210,
-    sign: { text: 'CLOSED', at: 'closes', x: 560, y: 700 }, hero: { img: 'watch_cut.png', paper: true, h: 900, drop: 120, rot: -8 } },
-  { type: 'punch', at: 'Your customers', text: 'Your@Your customers@customers / *don\'t.*@don\'t', size: 150, top: 470,
-    img: { img: 'watch_cut.png', paper: true, w: 420, top: 900, rot: 12 } },
-  { type: 'person', at: 'This', name: '11:00@eleven PM@night', photo: { img: 'man_sq.jpg', paper: true }, turn: ['Ready to book', 'ready'], turnTop: 1250 },
-  { type: 'fact', at: 'He got', kicker: 'He got', title: 'a@a phone@phone number@number', obj: { html: CONTACT, w: 760, top: 830, exampleDy: 230 }, number: 'and *office*@office *hours.*@hours', numberSize: 90 },
-  { type: 'punch', at: 'So he', text: 'So he booked / *someone*@someone *else.*@else', size: 112, top: 330,
-    img: { img: 'man_sq.jpg', paper: true, mode: 'photo', w: 540, top: 640, rot: 4, grey: 'booked' }, stamp: { text: 'Booked elsewhere', at: 'someone', top: 1000 } },
-  { type: 'punch', at: 'Z-One', text: '*Z-One*@Z-One fixes@fixes that.@that', size: 108, top: 380, logo: Z, logoTop: 700 },
-  { type: 'number', at: 'We build', label: 'We build your full website in', count: { from: 0, to: 72, at: 'forty-eight', dur: 1.3, size: 230, suffix: ' h' }, unit: '*48–72*@+ hours@hours', numTop: 500,
-    shot: { img: 'site.png', w: 880, top: 1010, rot: -3, note: 'Real Z-One build · example business' } },
-  { type: 'fact', at: 'Every', kicker: 'Every inquiry', title: 'one@one inbox@inbox', obj: { img: 'leads.png', paper: true, mode: 'photo', w: 800, top: 820, rot: -2 },
-    note: 'Real Z-One screen · example data', noteTop: 1140, number: 'you see *where*@where it@it came@came from@from', numberSize: 80 },
-  { type: 'fact', at: 'The assistant', kicker: 'The assistant', title: 'drafts@drafts the@the reply@reply', obj: { img: 'reply.png', paper: true, mode: 'photo', w: 780, top: 820, rot: 2 },
-    note: 'Real Z-One screen · example data', noteTop: 1150, setup: 'in your tone.', number: 'You just press *send.*@send', numberSize: 88 },
-  { type: 'fact', at: 'Customers', kicker: 'Customers pick a free slot', title: 'book@book themselves@themselves', titleSize: 64, obj: { img: 'booking.png', paper: true, mode: 'photo', w: 480, top: 840, rot: -3 },
-    note: 'Real Z-One screen · example data', noteTop: 1215, number: 'even at *midnight.*@midnight', numberSize: 96 },
-  { type: 'number', at: 'Websites', label: 'Websites start at', count: { from: 0, to: 500, at: 'five', dur: .9, size: 260, prefix: '€' }, unit: 'platform *free*@free for *6*@six *months*@months', numTop: 520,
-    shot: { img: 'site.png', w: 700, top: 1080, rot: 4, tape: true } },
-  { type: 'cta', at: 'Start your', follow: 'z-one.dev', tomorrow: 'Start@Start your project at', text: 'Your@z-one full@+ website@+ in@+ *48–72*@+ *hours*@+', size: 84 },
+  { type: 'punch', at: 'Three months', text: '*3*@Three MONTHS@months / for@for a@a website?@website', size: 190, top: 330,
+    img: { img: 'watch_cut.png', paper: true, w: 360, top: 1190, rot: -10 }, stamp: { text: 'Too slow', at: 'website', top: 880 } },
+  { type: 'number', at: 'We do', label: 'We do it in', count: { from: 0, to: 72, at: '72', dur: .9, size: 300, suffix: ' h' }, unit: '*hours.*@hours', numTop: 470,
+    shot: { img: 'site.png', w: 860, top: 1060, rot: -3, note: 'after we have your texts, photos and logo', noteTop: 1500 } },
+  { type: 'punch', at: 'Not a', text: 'Not@Not a@a ~template.~@template', size: 150, top: 380, img: { img: 'site.png', paper: true, mode: 'photo', w: 900, top: 760, rot: 3 } },
+  { type: 'fact', at: 'live while', kicker: 'Live, while others are still sending', title: 'quotes@quotes', titleSize: 110, obj: { html: QUOTE, w: 640, top: 830, exampleDy: 260, grey: 'quotes' } },
+  { type: 'punch', at: 'And we', text: "And we don't stop / at the *website.*@website", size: 112, top: 520 },
+  { type: 'punch', at: 'You get', text: 'You@You get@get *Z-One*@Z1', size: 140, top: 360, logo: Z, logoTop: 720 },
+  { type: 'fact', at: 'your whole', kicker: 'Your whole business', title: 'in@in one@one place@place', obj: shot('dashboard.png', 700, -2), note: NOTE, noteTop: 1400 },
+  { type: 'fact', at: 'an assistant', kicker: 'An assistant that', title: 'writes@writes with@with you@you', obj: shot('reply.png', 780, 2), note: NOTE, noteTop: 1230 },
+  { type: 'fact', at: 'a marketing', kicker: 'A marketing advisor', title: 'plans@plans your@your posts@posts', obj: shot('marketing.png', 700, -2), note: NOTE, noteTop: 1490 },
+  { type: 'fact', at: 'a task', kicker: 'A task manager', title: 'for@for your@your team@team', obj: shot('tasks.png', 800, 2), note: NOTE, noteTop: 1230 },
+  { type: 'fact', at: 'and a report', kicker: 'And a report', title: 'every@every Monday@Monday', obj: shot('report.png', 560, -3), note: NOTE, noteTop: 1440 },
+  { type: 'number', at: 'Websites from', label: 'Websites from', count: { from: 0, to: 500, at: 'five', dur: .8, size: 280, prefix: '€' }, unit: 'platform *free*@free for *6*@six *months*@months', numTop: 500,
+    shot: { img: 'dashboard.png', w: 560, top: 1050, rot: 4 } },
+  { type: 'punch', at: 'You can', text: 'You can / keep *waiting.*@waiting', size: 150, top: 560 },
+  { type: 'punch', at: 'Your competitors', text: 'Your competitors / *won\'t.*@won\'t', size: 150, top: 480, img: { img: 'watch_cut.png', paper: true, w: 380, top: 980, rot: 14 } },
+  { type: 'cta', at: 'Z one', follow: 'z-one.dev', tomorrow: 'Start@Z your@+ project@+ at@+', text: 'Your website in *72*@dot *hours*@+', size: 96 },
 ] };

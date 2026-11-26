@@ -1,0 +1,10 @@
+Z-One ad · "Three months for a website?" · 2026-11-26
+VOICE: Zejd Hadžić, ElevenLabs ("Lucan Rook – Energetic Male"). MUSIC: none.
+CLAIMS: taken from z-one.dev (checked 2026-11-26): full website in 48–72 hours after the content is in (shown on screen), built for the business,
+Z-One platform (assistant, content/marketing ideas, tasks, team, Monday report), websites from €500, platform free for the first 6 months.
+IMAGES: real Z-One platform screens and the example business site from the z-one.dev demo video (example data, labelled on screen);
+pocket watch, The Metropolitan Museum of Art, Open Access CC0 (object 206812). The quote sheet is an example, labelled "Example".
+PAPER-CUTOUT LOOK: torn edges, tape and sticker borders made in CSS (story3.html).
+SOUND EFFECTS (CC0 1.0): .claude/skills/sound-effects/sfx and .claude/skills/editing-videos/library/sfx. Cue list: ad/cues.json.
+FONTS: Archivo, Source Serif 4 (SIL OFL).
+LEVEL (measured on the MP4 after AAC): zone-ad.mp4 (34.1 s): -16.4 LUFS integrated, true peak -4.6 dBFS.
