@@ -20,3 +20,5 @@ assets/**/*.jpg
 **/vo16k.wav
 out/**/*_silent.mp4
 out/**/*_seg*.mp4
+story-reels/ad/src/
+story-reels/ad/guide/*.wav

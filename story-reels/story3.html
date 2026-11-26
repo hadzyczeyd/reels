@@ -29,6 +29,8 @@ html, body { margin: 0; background: #000; overflow: hidden; }
 .box { display: inline-block; background: #2E1610; color: #fff; font-weight: 800; padding: .02em .32em .1em; box-shadow: 0 14px 28px rgba(40,15,5,.3); }
 .card { background: #FBF6F0; border: 3px solid #2A1A12; border-radius: 26px; box-shadow: 0 16px 30px rgba(60,35,20,.18); }
 .ex { font: italic 300 30px Archivo; color: #8C7E74; letter-spacing: .02em; }
+.tape { position: absolute; width: 170px; height: 54px; background: rgba(226,206,170,.78); box-shadow: 0 2px 4px rgba(60,35,20,.15); z-index: 3; }
+.stampbox { display: inline-block; white-space: nowrap; border: 9px solid #C0522D; color: #C0522D; font: 900 66px Archivo; font-stretch: 110%; letter-spacing: .04em; padding: 6px 26px; border-radius: 14px; text-transform: uppercase; mix-blend-mode: multiply; }
 </style>
 <script src="node_modules/gsap/dist/gsap.min.js"></script>
 <script src="art.js"></script>
@@ -36,7 +38,6 @@ html, body { margin: 0; background: #000; overflow: hidden; }
 <body><div id="stage">
   <div id="light"></div><canvas id="grain" width="540" height="960"></canvas><div id="vig"></div>
   <div id="content"></div>
-  <div id="brTL" class="bracket"></div><div id="brBR" class="bracket"></div>
 </div>
 <script>
 /* Story reel engine v3: full frame (no sand frame, no CTA panel). Same visual language as reference.mp4: cream paper,
@@ -62,12 +63,7 @@ async function main() {
   const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
   const CUES = []; const cue = (t, k, g = 0) => CUES.push([+t.toFixed(3), k, g]);
   const LIVE = []; // functions(t) run on every seek (counters, sway)
-  // brackets (reference motif) at the frame corners, swaying
-  const brTL = $('brTL'), brBR = $('brBR');
-  Object.assign(brTL.style, { left: '96px', top: '150px' }); Object.assign(brBR.style, { left: '990px', top: '1560px' });
-  brTL.innerHTML = '<i style="left:-8px;top:-8px;width:34px;height:210px;transform:rotate(-5deg);transform-origin:17px 10px"></i><i style="left:-8px;top:-8px;width:170px;height:34px;transform:rotate(31deg);transform-origin:10px 17px"></i>';
-  brBR.innerHTML = '<i style="left:-8px;top:-84px;width:30px;height:96px;transform:rotate(18deg);transform-origin:15px 88px"></i><i style="left:-92px;top:-12px;width:96px;height:30px;transform:rotate(30deg);transform-origin:88px 15px"></i>';
-  LIVE.push(t => { brTL.style.transform = `rotate(${(Math.sin(t * 2.1) * 2.2).toFixed(2)}deg) translate(${(Math.sin(t * 1.3) * 3).toFixed(1)}px,0)`; brBR.style.transform = `rotate(${(Math.sin(t * 2.4 + 1) * 3).toFixed(2)}deg)`; });
+  // no corner brackets (Zejd, 2026-11-26: never in videos)
   LIVE.push(t => { $('light').style.transform = `translate(${(t * 2.2).toFixed(1)}px,${(t * 1.1).toFixed(1)}px)`; });
 
   const C = $('content');
@@ -90,7 +86,15 @@ async function main() {
     const s = document.createElement('span'); s.className = 'w ' + tok.cls; s.textContent = tok.t; s.style.display = 'none'; s.style.opacity = 0; parent.appendChild(s);
     pop(s, timeOf(tok), loud && tok.cls === 'rust' ? 'hit' : null); return s; }).filter(Boolean);
   const clear = (scene, at) => { cue(at - .05, 'whoosh'); tl.to(scene, { opacity: 0, y: -30, scale: .985, duration: .18, ease: 'power2.in' }, at); tl.set(scene, { display: 'none' }, at + .19); };
-  const pic = (o, extra = '') => o.art ? `<div>${ART[o.art](o)}</div>` : o.mode === 'photo'
+  let tseed = 7; const rnd = () => (tseed = (tseed * 16807) % 2147483647) / 2147483647;
+  const torn = (amp = 1.1, n = 14) => { const P = []; for (let i = 0; i <= n; i++) P.push(`${(i / n * 100).toFixed(1)}% ${(rnd() * amp).toFixed(2)}%`);
+    for (let i = 1; i <= n; i++) P.push(`${(100 - rnd() * amp * .6).toFixed(2)}% ${(i / n * 100).toFixed(1)}%`);
+    for (let i = n - 1; i >= 0; i--) P.push(`${(i / n * 100).toFixed(1)}% ${(100 - rnd() * amp).toFixed(2)}%`);
+    for (let i = n - 1; i >= 1; i--) P.push(`${(rnd() * amp * .6).toFixed(2)}% ${(i / n * 100).toFixed(1)}%`); return `polygon(${P.join(',')})`; };
+  const STICK = 'drop-shadow(6px 0 0 #FBF8F2) drop-shadow(-6px 0 0 #FBF8F2) drop-shadow(0 6px 0 #FBF8F2) drop-shadow(0 -6px 0 #FBF8F2) drop-shadow(0 24px 22px rgba(60,35,20,.30))';
+  const tape = (x, y, r) => `<div class="tape" style="left:${x};top:${y};transform:rotate(${r}deg);clip-path:${torn(4, 6)}"></div>`;
+  const paperPhoto = o => `<div style="position:relative;filter:drop-shadow(0 26px 26px rgba(60,35,20,.30))"><div style="background:#FBF8F2;padding:${o.pad ?? 18}px;clip-path:${torn(o.amp || 1.2)}"><img src="${IMG(o.img)}" style="width:100%;display:block;${o.filter ? 'filter:' + o.filter : ''}"></div>${o.tape === false ? '' : tape('8%', '-22px', -8) + tape('68%', 'calc(100% - 30px)', 6)}</div>`;
+  const pic = (o, extra = '') => o.paper && o.mode === 'photo' ? paperPhoto(o) : o.paper ? `<img src="${IMG(o.img)}" style="width:100%;display:block;filter:${o.filter ? o.filter + ' ' : ''}${STICK}">` : o.art ? `<div>${ART[o.art](o)}</div>` : o.mode === 'photo'
     ? `<div style="width:100%;aspect-ratio:${o.ratio || '4/3'};background:url(${IMG(o.img)}) ${o.pos || '50% 50%'}/cover;border:14px solid #FBF6F0;box-shadow:0 0 0 2px #E6CDB6,0 24px 44px rgba(60,35,20,.28);${o.filter ? 'filter:' + o.filter : ''}"></div>`
     : `<img src="${IMG(o.img)}" style="width:100%;display:block;filter:${o.filter || 'contrast(1.03)'} drop-shadow(0 22px 22px rgba(60,35,20,.25));${extra}">`;
   const dotgrid = (S, x, y, w, h) => el(S, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px', backgroundImage: 'radial-gradient(circle, rgba(60,40,30,.28) 2.2px, transparent 2.8px)', backgroundSize: '34px 34px', WebkitMaskImage: 'radial-gradient(ellipse at center, #000 40%, transparent 75%)' });
@@ -126,13 +130,17 @@ async function main() {
         const hero = el(S, { left: ((W - h.w) / 2) + 'px', top: (h.top || 860) + 'px', width: h.w + 'px', transform: `rotate(${h.rot ?? -4}deg)` }, `<div>${ART[h.art](h)}</div>`);
         cue(t0 + .05, 'rise'); tl.fromTo(hero, { y: 1000 }, { y: 0, duration: .9, ease: 'back.out(1.15)' }, t0 + .05); tl.to(hero, { y: -24, scale: 1.04, duration: t1 - t0 - .95, ease: 'none' }, t0 + .95);
       } else if (h) {
-        const hero = el(S, { left: '50%', bottom: (h.bottom ?? 0) + 'px', height: h.h + 'px', width: 'auto' }, `<img src="${IMG(h.img)}" style="height:100%;display:block;filter:${h.filter || 'contrast(1.03)'} drop-shadow(0 20px 30px rgba(60,35,20,.25));transform:translateX(-50%)">`);
+        const hero = el(S, { left: '50%', bottom: (h.bottom ?? 0) + 'px', height: h.h + 'px', width: 'auto' }, `<img src="${IMG(h.img)}" style="height:100%;display:block;filter:${h.paper ? STICK : (h.filter || 'contrast(1.03)') + ' drop-shadow(0 20px 30px rgba(60,35,20,.25))'};transform:translateX(-50%) rotate(${h.rot || 0}deg)">`);
         cue(t0 + .05, 'rise'); tl.fromTo(hero, { y: h.h }, { y: h.drop || 0, duration: .9, ease: 'back.out(1.1)' }, t0 + .05); tl.to(hero, { y: (h.drop || 0) - 20, duration: t1 - t0 - .95, ease: 'none' }, t0 + .95);
       }
       const line = el(S, { left: '90px', top: (b.lineTop || 400) + 'px', zIndex: 5, width: (W - 180) + 'px', textAlign: 'center', fontSize: '58px', lineHeight: '1.2' }, '', 'a serif');
       words(line, b.line);
       const big = el(S, { left: '40px', top: (b.bigTop || 480) + 'px', width: (W - 80) + 'px', textAlign: 'center', fontSize: (b.bigSize || 190) + 'px', lineHeight: '.95', zIndex: 5 }, '', 'a heavy');
       words(big, b.big, true);
+      if (b.sign) { const sg = el(S, { left: (b.sign.x || 620) + 'px', top: (b.sign.y || 760) + 'px', width: '380px', transformOrigin: '50% 0', zIndex: 6 },
+          `<svg width="380" height="90" style="display:block"><path d="M190 4 L60 86 M190 4 L320 86" stroke="#2A1A12" stroke-width="4" fill="none"/><circle cx="190" cy="6" r="7" fill="#2A1A12"/></svg><div style="margin-top:-6px;background:#FBF8F2;clip-path:${torn(2.2, 10)};padding:26px 0 30px;text-align:center;font:900 96px Archivo;font-stretch:112%;letter-spacing:.06em;color:#C0522D;filter:drop-shadow(0 18px 16px rgba(60,35,20,.3))">${b.sign.text}</div>`);
+        const svs = cursor; cursor = firsts[k]; const sa = ta(b.sign.at); cursor = svs; cue(sa, 'punch'); tl.fromTo(sg, { y: -700, rotation: 0 }, { y: 0, duration: .5, ease: 'bounce.out' }, sa);
+        LIVE.push(t => { if (t > sa) sg.style.transform = `rotate(${(Math.sin((t - sa) * 3.2) * 7 * Math.exp(-(t - sa) * .5)).toFixed(2)}deg)`; }); }
       if (b.sub) { const sub = el(S, { left: '90px', top: (b.subTop || 690) + 'px', zIndex: 5, width: (W - 180) + 'px', textAlign: 'center', fontSize: '64px' }, '', 'a plain'); words(sub, b.sub); }
     }
 
@@ -149,6 +157,7 @@ async function main() {
           const sv = cursor; cursor = firsts[k]; const sa = ta(o.stamp); cursor = sv; cue(sa, 'hit'); tl.fromTo(st, { scale: 2, opacity: 0, rotation: -20 }, { scale: 1, opacity: 1, rotation: 0, duration: .22, ease: 'back.out(2)' }, sa); }
         if (o.grey) { const sv = cursor; cursor = firsts[k]; const ga = ta(o.grey); cursor = sv; tl.to(holder.firstChild, { filter: 'grayscale(1) opacity(.45)', duration: .5 }, ga); }
       }
+      if (b.note) el(S, { left: '0', top: (b.noteTop || 1150) + 'px', width: W + 'px', textAlign: 'center' }, b.note, 'a ex');
       if (b.scraps) { cue(t0 + .1, 'paper');
         [[-120, 160, 170, 104, -30], [1100, 380, 100, 74, 40], [-90, 1100, 130, 200, 15], [1120, 1250, 92, 92, -20], [450, -110, 84, 58, 60]].forEach(([x, y, w, h2, r], i) => {
           const p = el(S, { left: x + 'px', top: y + 'px', width: w + 'px', height: h2 + 'px', background: ['#8E6A55', '#A07A62', '#7A5844'][i % 3], clipPath: 'polygon(6% 0, 100% 12%, 92% 100%, 0 86%)', filter: 'blur(2px)', opacity: .8 });
@@ -160,7 +169,7 @@ async function main() {
     if (b.type === 'person') {
       const name = el(S, { left: '0', top: '330px', width: W + 'px', textAlign: 'center', fontSize: '70px' }, '', 'a plain');
       const nw = words(name, b.name); const nl = nw[nw.length - 1]; nl.classList.add('grey'); tl.to(nl, { color: '#2A1A12', duration: .5 }, lastT + .25);
-      const ph = b.photo.img ? el(S, { left: '240px', top: '440px', width: '600px', height: '600px', background: `#1A0600 url(${IMG(b.photo.img)}) ${b.photo.pos || '50% 30%'}/${b.photo.zoom || 'cover'}`, boxShadow: '0 40px 70px rgba(40,15,5,.45)', filter: b.photo.filter || 'sepia(.25) saturate(.85) contrast(1.06)' })
+      const ph = b.photo.paper ? el(S, { left: '250px', top: '440px', width: '580px', transform: 'rotate(-3deg)' }, paperPhoto({ img: b.photo.img, pad: 20 })) : b.photo.img ? el(S, { left: '240px', top: '440px', width: '600px', height: '600px', background: `#1A0600 url(${IMG(b.photo.img)}) ${b.photo.pos || '50% 30%'}/${b.photo.zoom || 'cover'}`, boxShadow: '0 40px 70px rgba(40,15,5,.45)', filter: b.photo.filter || 'sepia(.25) saturate(.85) contrast(1.06)' })
         : el(S, { left: '240px', top: '440px', width: '600px', height: '600px', background: 'radial-gradient(ellipse at 55% 40%, #3A1A10 0%, #1A0600 75%)', boxShadow: '0 40px 70px rgba(40,15,5,.45)', display: 'flex', alignItems: 'center', justifyContent: 'center' },
           `<div style="width:380px;height:380px;border-radius:50%;border:5px solid #C0522D;display:flex;align-items:center;justify-content:center;font:italic 600 170px Serif4;color:#F4EBE2;letter-spacing:-.02em">${b.photo.initials}</div>`);
       tl.fromTo(ph, { scale: .86, opacity: 0 }, { scale: 1, opacity: 1, duration: .45, ease: 'back.out(1.4)' }, t0 + .02); tl.to(ph, { scale: 1.05, duration: t1 - t0 - .45, ease: 'none' }, t0 + .47);
@@ -181,6 +190,8 @@ async function main() {
       if (b.unit) words(el(S, { left: '60px', top: ((b.numTop || 500) + (n.size || 250) + 20) + 'px', width: (W - 120) + 'px', textAlign: 'center', fontSize: '72px', fontWeight: 600, lineHeight: 1.1 }, ''), b.unit);
       if (b.art) { const ah = el(S, { left: (540 - b.art.w / 2) + 'px', top: (b.art.top || 1060) + 'px', width: b.art.w + 'px' }, `<div>${ART[b.art.art](b.art)}</div>`);
         tl.fromTo(ah.firstChild, { y: 120, opacity: 0, rotation: -6 }, { y: 0, opacity: 1, rotation: 0, duration: .6, ease: 'back.out(1.5)' }, t0 + .15); tl.to(ah.firstChild, { y: -16, duration: Math.max(.1, t1 - t0 - .8), ease: 'none' }, t0 + .75); }
+      if (b.shot) { const sh = el(S, { left: (540 - b.shot.w / 2) + 'px', top: (b.shot.top || 1040) + 'px', width: b.shot.w + 'px', transform: `rotate(${b.shot.rot || -3}deg)` }, pic({ paper: true, mode: 'photo', ...b.shot }));
+        tl.fromTo(sh.firstChild, { y: 160, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: 'back.out(1.4)' }, t0 + .2); if (b.shot.note) el(S, { left: '0', top: (b.shot.noteTop || 1560) + 'px', width: W + 'px', textAlign: 'center' }, b.shot.note, 'a ex'); }
       if (b.dots) { // a field of small figures; the ones past `keep` fade out at `at`
         const g = el(S, { left: '190px', top: (b.dotsTop || 1000) + 'px', width: '700px', height: '400px' }); const ds = [];
         for (let i = 0; i < b.dots.n; i++) { const d = el(g, { left: (i % 20) * 35 + 'px', top: Math.floor(i / 20) * 70 + 'px', width: '22px', height: '50px' }, '<svg width="22" height="50" viewBox="0 0 22 50"><circle cx="11" cy="8" r="7" fill="#2A1A12"/><rect x="3" y="18" width="16" height="30" rx="7" fill="#2A1A12"/></svg>'); ds.push(d); }
@@ -206,6 +217,19 @@ async function main() {
       if (b.label) words(el(S, { left: '60px', top: '360px', width: (W - 120) + 'px', textAlign: 'center', fontSize: '64px' }, '', 'a kicker'), b.label);
       b.lines.forEach((ln, i) => { const row = el(S, { left: '150px', top: (500 + i * 175) + 'px', fontSize: '112px', fontWeight: 800, letterSpacing: '-.02em', whiteSpace: 'nowrap', opacity: 0 }, `<span class="rust" style="font-size:150px">${ln[0][0]}</span>${ln[0].slice(1)}`);
         const la = ta(ln[1]); cue(la, 'tick'); tl.fromTo(row, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: .3, ease: 'back.out(1.6)' }, la); });
+    }
+
+    if (b.type === 'punch') {
+      if (b.img) { const o = b.img, im = el(S, { left: (o.x ?? (540 - o.w / 2)) + 'px', top: (o.top || 820) + 'px', width: o.w + 'px', transform: `rotate(${o.rot || 0}deg)` }, o.html || pic(o));
+        tl.fromTo(im.firstChild, { y: 300, opacity: 0, rotation: -8 }, { y: 0, opacity: 1, rotation: 0, duration: .55, ease: 'back.out(1.5)' }, t0 + .05); tl.to(im.firstChild, { scale: 1.04, duration: Math.max(.1, t1 - t0 - .6), ease: 'none' }, t0 + .6);
+        if (o.grey) { const sv = cursor; cursor = firsts[k]; const ga = ta(o.grey); cursor = sv; tl.to(im.firstChild, { filter: 'grayscale(1) brightness(1.05)', duration: .4 }, ga); } }
+      const pl = el(S, { left: '50px', top: (b.top || 400) + 'px', width: (W - 100) + 'px', textAlign: 'center', fontSize: (b.size || 130) + 'px', fontWeight: 800, lineHeight: 1.02, letterSpacing: '-.03em', zIndex: 5 }, '');
+      words(pl, b.text, true);
+      if (b.stamp) { const st = el(S, { left: '0', top: (b.stamp.top || 1060) + 'px', width: W + 'px', textAlign: 'center', zIndex: 7 }, `<span class="stampbox" style="opacity:0;transform:rotate(-9deg)">${b.stamp.text}</span>`);
+        const sv = cursor; cursor = firsts[k]; const sa = ta(b.stamp.at); cursor = sv; cue(sa, 'punch'); const sp = st.firstChild;
+        tl.fromTo(sp, { opacity: 0, scale: 2.4, rotation: -20 }, { opacity: .92, scale: 1, rotation: -9, duration: .2, ease: 'power3.in' }, sa); }
+      if (b.logo) { const lg = el(S, { left: '0', top: (b.logoTop || 760) + 'px', width: W + 'px', textAlign: 'center' }, `<div style="display:inline-block;background:#FBF8F2;padding:50px 60px;clip-path:${torn(2, 10)};filter:drop-shadow(0 26px 26px rgba(60,35,20,.3))">${b.logo}</div>`);
+        const la = T(firsts[k]); cue(la, 'hit'); tl.fromTo(lg.firstChild, { scale: 0, rotation: -25 }, { scale: 1, rotation: -4, duration: .5, ease: 'back.out(2)' }, la); }
     }
 
     if (b.type === 'payoff') {

@@ -19,6 +19,6 @@
   Zejd records the VO; it is transcribed for word timing. SFX from the CC0 library, no music. Ideas and series: `story-reels/IDEAS.md`.
 - From 2026-11-25 (Zejd, after the first story previews): story reels are **full-frame** (the card content is the whole video; no sand frame,
   no logo tile, no "Follow For A New STORY" panel). Real photos are allowed (Wikimedia Commons / free licences, credit in caption + CREDITS.txt).
-  Voice: Zejd's ElevenLabs. Sound effects quieter and fewer (scene whoosh, rust hit, box punch, payoff drop; no per-word ticks).
+  Voice: Zejd's ElevenLabs. Sound effects quieter and fewer (scene whoosh, rust hit, box punch, payoff drop; no per-word ticks). No corner bracket arrows (from 2026-11-26).
   Topics: web dev, AI, Claude, business. v2 scripts (12–16 s) rejected as too short with no story or value. Current: `story-reels/SCRIPTS-v3.md`
   (35–45 s: hook → story with a setback and a decision → big number → "your move" the viewer can apply today → follow + tomorrow teaser).
