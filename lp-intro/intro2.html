@@ -1,0 +1,72 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Lovačke priče intro v2</title>
+<style>
+@font-face { font-family: LPFont; src: url(fonts/BAUHS93.ttf); }
+@font-face { font-family: LPFallback; src: url(fonts/Righteous-Regular.ttf); }
+html, body { margin: 0; background: #000; overflow: hidden; }
+#stage { position: relative; overflow: hidden; background: radial-gradient(ellipse 70% 80% at 50% 50%, #FBF8F3 0%, #EFE9E0 70%, #E6DED2 100%); }
+#grain { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: multiply; opacity: .07; }
+.glow { position: absolute; width: 640px; height: 640px; border-radius: 50%; filter: blur(120px); opacity: .09; }
+#rings, #glows { position: absolute; inset: 0; }
+#cam { position: absolute; left: 0; top: 0; }
+#logo { position: absolute; width: 1024px; height: 1024px; }
+#logo > * { position: absolute; }
+</style></head>
+<body><div id="stage">
+  <div id="glows"></div><svg id="rings"></svg><canvas id="grain" width="540" height="960"></canvas>
+  <div id="cam"><div id="logo">
+    <div id="shadow" style="left:170px;top:190px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle, rgba(60,40,20,.22) 0%, rgba(60,40,20,0) 70%);filter:blur(26px)"></div>
+    <svg id="ring" width="1024" height="1024" viewBox="0 0 1024 1024" style="left:0;top:0"></svg>
+    <div id="disc" style="left:215px;top:215px;width:594px;height:594px;border-radius:50%;background:#050505;box-shadow:0 0 0 12px #fff"></div>
+    <div id="slashBox" style="left:215px;top:215px;width:594px;height:594px;border-radius:50%;overflow:hidden">
+      <div style="position:absolute;left:-60px;top:278px;width:714px;height:38px;transform:rotate(-45deg)"><div id="slash" style="width:100%;height:100%;background:#fff;transform-origin:0 50%"></div></div></div>
+  </div></div>
+</div>
+<script>
+/* Lovačke priče intro v2 · perfect loop. A plain black circle -> the heads burst out -> a white cut slices it -> hold with
+   zoom moves -> the cut heals and the heads go back in -> plain circle again (frame 0 == frame T). */
+const Q = new URLSearchParams(location.search), VERT = Q.get('v') === '1';
+const W = VERT ? 1080 : 1920, H = VERT ? 1920 : 1080, T = 7, TAU = Math.PI * 2;
+const $ = id => document.getElementById(id);
+Object.assign($('stage').style, { width: W + 'px', height: H + 'px' }); $('rings').setAttribute('width', W); $('rings').setAttribute('height', H);
+const BASE = VERT ? .8 : .95;                                   // logo size (1024 logo units -> px)
+{ const g = $('grain').getContext('2d'), d = g.createImageData(540, 960); let s = 7; for (let i = 0; i < d.data.length; i += 4) { s = (s * 16807) % 2147483647; const v = 140 + (s % 115); d.data[i] = v; d.data[i + 1] = v * .97; d.data[i + 2] = v * .93; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); }
+const COLS = ['#FF2A1A', '#38F21A', '#00C2FF', '#FFE600'];
+const glows = COLS.map(c => { const e = document.createElement('div'); e.className = 'glow'; e.style.background = c; $('glows').appendChild(e); return e; });
+const RN = 10, D = 130, rings = [...Array(RN)].map(() => { const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('cx', W / 2); c.setAttribute('cy', H / 2); c.setAttribute('fill', 'none'); c.setAttribute('stroke', '#5A4632'); c.setAttribute('stroke-width', '1.5'); $('rings').appendChild(c); return c; });
+// text ring: LOVAČKE PRIČE three times, exactly 120° apart (so a 120° turn per loop is seamless)
+const R = 342, CIRC = TAU * R, THIRD = CIRC / 3, GAP = 56;
+const TXT = `<text font-family="LPFont, LPFallback" font-size="92" fill="#000"><textPath href="#circ" textLength="${THIRD - GAP}" lengthAdjust="spacing">LOVAČKE PRIČE</textPath></text>`;
+$('ring').innerHTML = `<defs><path id="circ" d="M512,${512 - R} a${R},${R} 0 1,1 -0.01,0"/></defs><g transform="rotate(${-GAP / 2 / CIRC * 360} 512 512)">${[0, 120, 240].map(a => `<g transform="rotate(${a} 512 512)">${TXT}</g>`).join('')}</g>`;
+// heads (white rim baked in), on top of the disc
+const HB = { red: [393, 98, 631, 409], green: [621, 393, 946, 630], blue: [393, 612, 631, 919], yellow: [98, 394, 405, 632] };
+const heads = ['red', 'green', 'blue', 'yellow'].map((k, i) => { const [x0, y0, x1, y1] = HB[k]; const im = document.createElement('img'); im.src = `head2_${k}.png`;
+  Object.assign(im.style, { left: x0 + 'px', top: y0 + 'px', width: (x1 - x0) + 'px', height: (y1 - y0) + 'px', transformOrigin: '50% 50%' }); $('logo').appendChild(im);
+  return { im, dx: 512 - (x0 + x1) / 2, dy: 512 - (y0 + y1) / 2, out: .55 + i * .16, back: 5.45 + (3 - i) * .12, wave: 2.75 + i * .22 }; });
+// easing helpers
+const clamp = x => Math.max(0, Math.min(1, x)), smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const backOut = x => { x = clamp(x); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const bump = x => x <= 0 || x >= 1 ? 0 : Math.sin(Math.PI * x) * (1 - .25 * x);
+// camera: keyframes (time, zoom), smooth between; first == last
+const CAM = [[0, 1.0], [.45, .94], [1.35, 1.12], [1.86, 1.12], [1.98, 1.30], [2.35, 1.08], [3.6, 1.16], [4.4, .98], [5.2, 1.06], [5.9, .92], [6.6, 1.0], [7, 1.0]];
+const cam = t => { for (let i = 0; i < CAM.length - 1; i++) { const [a, za] = CAM[i], [b, zb] = CAM[i + 1]; if (t >= a && t <= b) return za + (zb - za) * smooth((t - a) / (b - a)); } return 1; };
+const CUT = 1.88, CUTD = .2, HEAL = 5.25, HEALD = .35;
+window.CUES = [[.05, 'swoosh'], ...heads.map(h => [h.out, 'pop']), [CUT - .02, 'cut'], [CUT + .02, 'hit'], ...heads.map(h => [h.wave, 'tick']), [HEAL, 'swoosh2'], ...heads.map(h => [h.back, 'pop2'])];
+window.seek = t => {
+  t = ((t % T) + T) % T; const p = t / T;
+  glows.forEach((g, i) => { const a = TAU * p + i * TAU / 4; g.style.transform = `translate(${W / 2 - 320 + Math.cos(a) * 300}px,${H / 2 - 320 + Math.sin(a) * 220}px)`; });
+  rings.forEach((c, i) => { c.setAttribute('r', 260 + (i + p) * D); c.setAttribute('stroke-opacity', (.10 * Math.sin(Math.PI * (i + p) / RN)).toFixed(3)); });
+  $('ring').style.transform = `rotate(${120 * p}deg)`;
+  // disc pulse when the heads leave / return
+  const dp = 1 + .05 * bump((t - .45) / .5) + .04 * bump((t - 6.05) / .45); $('disc').style.transform = `scale(${dp})`;
+  // the cut: draws across in CUTD s, heals (shrinks back towards the far end) in HEALD s
+  const sc = t < CUT ? 0 : t < CUT + CUTD ? smooth((t - CUT) / CUTD) : t < HEAL ? 1 : t < HEAL + HEALD ? 1 - smooth((t - HEAL) / HEALD) : 0;
+  const sl = $('slash'); sl.style.transformOrigin = t < HEAL ? '0 50%' : '100% 50%'; sl.style.transform = `scaleX(${sc})`;
+  heads.forEach(h => { const o = t < 3 ? backOut((t - h.out) / .5) : 1 - smooth((t - h.back) / .38);
+    const w = bump((t - h.wave) / .5); const k = Math.max(0, o);
+    h.im.style.opacity = k > .001 ? 1 : 0;
+    h.im.style.transform = `translate(${(h.dx * (1 - k)).toFixed(2)}px,${(h.dy * (1 - k)).toFixed(2)}px) scale(${(Math.max(.001, k) * (1 + .12 * w)).toFixed(4)}) rotate(${(5 * w * Math.sin(TAU * 1.5 * ((t - h.wave) / .5))).toFixed(2)}deg)`; });
+  const z = cam(t) * BASE; $('logo').style.transform = `translate(${W / 2 - 512}px,${H / 2 - 512}px) scale(${z})`;
+};
+(async () => { await document.fonts.load('92px LPFont'); await document.fonts.ready; await Promise.all([...document.images].map(i => i.decode().catch(() => {}))); window.seek(+(Q.get('t') || 0)); window.VIDEO = { w: W, h: H, duration: T }; })();
+</script></body></html>

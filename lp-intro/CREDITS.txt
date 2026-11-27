@@ -1,6 +1,6 @@
-Lovačke priče intro · 6 s perfect loop, 1920x1080, 60 fps · 2026-11-27
+Lovačke priče intro v2 · 7 s perfect loop · 16:9 (1920x1080) and 9:16 (1080x1920), 60 fps · 2026-11-27
 LOGO: Lovačke priče artwork supplied by the client (logo.png; text ring rebuilt live so it can rotate).
 FONT: Bauhaus 93, supplied by the client (not committed to the repo; licensed font). Fallback in repo: Righteous (SIL OFL).
-SOUND EFFECTS (CC0 1.0): whoosh fs-169867-swoosh, pop fs-824189-pop-in-sfx (.claude/skills/sound-effects/sfx). No music.
-LEVEL (measured on the MP4 after AAC): -16.1 LUFS integrated, true peak -5.0 dBFS. Loop seam checked: last frame -> first frame
+SOUND EFFECTS (CC0 1.0): whooshes fs-169867, fs-264777, pop fs-824189 (sound-effects/sfx), impact-soft-2 (editing-videos/library/sfx). No music.
+LEVEL (measured on the MP4 after AAC): both versions -16.2 LUFS integrated, true peak -4.8 dBFS. Loop seam checked:
 changes no more than a normal frame step.
