@@ -1,0 +1,59 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Lovačke priče intro</title>
+<style>
+@font-face { font-family: LPFont; src: url(fonts/BAUHS93.ttf); }
+html, body { margin: 0; background: #000; overflow: hidden; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: radial-gradient(ellipse 70% 80% at 50% 50%, #FBF8F3 0%, #EFE9E0 70%, #E6DED2 100%); }
+.a { position: absolute; }
+#grain { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: multiply; opacity: .07; }
+.glow { position: absolute; width: 640px; height: 640px; border-radius: 50%; filter: blur(120px); opacity: .09; }
+#rings { position: absolute; inset: 0; }
+#logo { position: absolute; left: 520px; top: 100px; width: 880px; height: 880px; transform-origin: 50% 50%; }
+#wrap { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform: scale(1.13); transform-origin: 960px 540px; }
+#logo > * { position: absolute; }
+#shadow { left: 90px; top: 110px; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(60,40,20,.20) 0%, rgba(60,40,20,0) 70%); filter: blur(24px); }
+</style></head>
+<body><div id="stage">
+  <div id="glows"></div>
+  <svg id="rings" width="1920" height="1080"></svg>
+  <canvas id="grain" width="960" height="540"></canvas>
+  <div id="wrap"><div id="logo">
+    <div id="shadow"></div>
+    <svg id="ring" width="880" height="880" viewBox="0 0 1024 1024" style="left:0;top:0"></svg>
+    <img id="under" src="underlay.png" style="left:0;top:0;width:880px;height:880px">
+    <img id="base" src="logo.png" style="left:0;top:0;width:880px;height:880px">
+  </div></div>
+</div>
+<script>
+/* Lovačke priče · 6 s perfect loop, 1920x1080. Every motion is periodic in T (or finished inside it), so frame 0 == frame T. */
+const T = 6, S = 880 / 1024, TAU = Math.PI * 2;
+const $ = id => document.getElementById(id);
+{ const g = $('grain').getContext('2d'), d = g.createImageData(960, 540); let s = 7; for (let i = 0; i < d.data.length; i += 4) { s = (s * 16807) % 2147483647; const v = 140 + (s % 115); d.data[i] = v; d.data[i + 1] = v * .97; d.data[i + 2] = v * .93; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); }
+// four colour glows (the heads' colours) orbit the logo once per loop
+const COLS = ['#FF2A1A', '#38F21A', '#00C2FF', '#FFE600'];
+const glows = COLS.map(c => { const e = document.createElement('div'); e.className = 'glow'; e.style.background = c; $('glows').appendChild(e); return e; });
+// faint concentric rings drifting outwards (spacing D, one step per loop)
+const RN = 9, D = 120, rings = [...Array(RN)].map(() => { const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('cx', 960); c.setAttribute('cy', 540); c.setAttribute('fill', 'none'); c.setAttribute('stroke', '#5A4632'); c.setAttribute('stroke-width', '1.5'); $('rings').appendChild(c); return c; });
+// the text ring: LOVAČKE PRIČE twice around the circle (behind the heads, like the reference)
+const R = 342, CIRC = TAU * R;
+const HALF = CIRC / 2, GAP = 70, TXT = `<text font-family="LPFont" font-size="106" fill="#000"><textPath href="#circ" textLength="${HALF - GAP}" lengthAdjust="spacing">LOVAČKE PRIČE</textPath></text>`;
+$('ring').innerHTML = `<defs><path id="circ" d="M512,${512 - R} a${R},${R} 0 1,1 -0.01,0"/></defs><g transform="rotate(${-GAP / 2 / CIRC * 360} 512 512)">${TXT}<g transform="rotate(180 512 512)">${TXT}</g></g>`;
+// head layers on top of the full logo; they only ever scale up (>= 1), so the original under them never shows
+const HEADS = { red: [405, 101, 620, 397], green: [632, 405, 943, 619], blue: [405, 624, 620, 916], yellow: [101, 398, 394, 626] };
+const ORDER = ['red', 'green', 'blue', 'yellow'];
+const heads = ORDER.map((k, i) => { const [x0, y0, x1, y1] = HEADS[k]; const im = document.createElement('img'); im.src = `head_${k}.png`;
+  Object.assign(im.style, { left: x0 * S + 'px', top: y0 * S + 'px', width: (x1 - x0) * S + 'px', height: (y1 - y0) * S + 'px', transformOrigin: '50% 50%' });
+  $('logo').appendChild(im); const cx = (x0 + x1) / 2 - 512, cy = (y0 + y1) / 2 - 512, L = Math.hypot(cx, cy); return { im, ux: cx / L, uy: cy / L, t0: .32 + i * .3 }; });
+const bump = x => x <= 0 || x >= 1 ? 0 : Math.sin(Math.PI * x) * (1 - .25 * x);
+window.CUES = [[0.02, 'whoosh', 0], ...heads.map(h => [h.t0, 'pop', 0])];
+window.seek = t => {
+  t = ((t % T) + T) % T; const p = t / T;
+  glows.forEach((g, i) => { const a = TAU * p + i * TAU / 4; g.style.transform = `translate(${960 - 320 + Math.cos(a) * 300}px,${540 - 320 + Math.sin(a) * 210}px)`; });
+  rings.forEach((c, i) => { const r = 300 + (i + p) * D; c.setAttribute('r', r); c.setAttribute('stroke-opacity', (.10 * Math.sin(Math.PI * (i + p) / RN)).toFixed(3)); });
+  $('ring').style.transform = `rotate(${180 * p}deg)`;           // text repeats every 180°, so half a turn per loop is seamless
+  const br = 1 + .012 * Math.sin(TAU * p); $('logo').style.transform = `scale(${br})`;
+  heads.forEach((h, i) => { const b = bump((t - h.t0) / .55);
+    h.im.style.transform = `translate(${(h.ux * 7 * b).toFixed(2)}px,${(h.uy * 7 * b).toFixed(2)}px) scale(${(1.004 + .12 * b).toFixed(4)}) rotate(${(4 * b * Math.sin(TAU * 1.5 * ((t - h.t0) / .55))).toFixed(2)}deg)`; });
+};
+(async () => { await document.fonts.load('78px LPFont'); await document.fonts.ready; await Promise.all([...document.images].map(i => i.decode().catch(() => {}))); window.seek(+(new URLSearchParams(location.search).get('t') || 0)); window.VIDEO = { w: 1920, h: 1080, duration: T }; })();
+</script></body></html>
