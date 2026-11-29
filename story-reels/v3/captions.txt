@@ -63,3 +63,16 @@ What annoys you most in your work?
 Alt text: Animated story card with a drawn snowboard, a code window and a laptop showing an online shop.
 
 No emoji, no link. Follow CTA is spoken at the end of each video.
+
+06 JAVASCRIPT (black-and-white theme)
+Every browser runs a language built in 10 days.
+
+1995. Netscape needed it fast. Brendan Eich wrote the first version in ten days. It shipped as LiveScript, then got renamed JavaScript.
+In 2025 it was the most used language on GitHub (GitHub Octoverse, with TypeScript).
+
+Your website doesn't need to be perfect. It needs to be live.
+
+What are you still waiting to launch?
+
+#webdevelopment #javascript #businessstory #smallbusiness #startupstory
+Alt text: Black-and-white story card: an old CRT computer under the words "10 days", then a stopwatch, a desk calendar and a laptop.

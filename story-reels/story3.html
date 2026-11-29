@@ -29,6 +29,13 @@ html, body { margin: 0; background: #000; overflow: hidden; }
 .box { display: inline-block; background: #2E1610; color: #fff; font-weight: 800; padding: .02em .32em .1em; box-shadow: 0 14px 28px rgba(40,15,5,.3); }
 .card { background: #FBF6F0; border: 3px solid #2A1A12; border-radius: 26px; box-shadow: 0 16px 30px rgba(60,35,20,.18); }
 .ex { font: italic 300 30px Archivo; color: #8C7E74; letter-spacing: .02em; }
+/* black-and-white theme (from 2026-11-29): same style, no colour */
+body.bw #stage { background: #F3F3F1; filter: grayscale(1) contrast(1.04); }
+body.bw { --accent: #000; }
+body.bw .rust { color: #000 !important; }
+body.bw .grey { color: #8E8E8E; }
+body.bw .box { background: #111; }
+body.bw .stampbox { border-color: #111; color: #111; }
 .tape { position: absolute; width: 170px; height: 54px; background: rgba(226,206,170,.78); box-shadow: 0 2px 4px rgba(60,35,20,.15); z-index: 3; }
 .stampbox { display: inline-block; white-space: nowrap; border: 9px solid #C0522D; color: #C0522D; font: 900 66px Archivo; font-stretch: 110%; letter-spacing: .04em; padding: 6px 26px; border-radius: 14px; text-transform: uppercase; mix-blend-mode: multiply; }
 </style>
@@ -54,6 +61,7 @@ const IMG = f => `${STORY}/img/${f}`;
 async function main() {
   await load(`${STORY}/words.js`); await load(`${STORY}/spec.js`);
   const SP = window.SPEC, WD = window.WORDS;
+  if (SP.theme === 'bw') document.body.classList.add('bw');
   const norm = s => s.toLowerCase().replace(/[^a-z0-9$]/g, '');
   let cursor = 0;
   const find = (txt, from) => { const n = norm(txt); for (let i = from ?? cursor; i < WD.length; i++) if (norm(WD[i].w).startsWith(n) && n) { cursor = i + 1; return i; } throw new Error('word not found: ' + txt + ' after ' + (WD[from ?? cursor] || {}).w); };
@@ -138,7 +146,7 @@ async function main() {
       const big = el(S, { left: '40px', top: (b.bigTop || 480) + 'px', width: (W - 80) + 'px', textAlign: 'center', fontSize: (b.bigSize || 190) + 'px', lineHeight: '.95', zIndex: 5 }, '', 'a heavy');
       words(big, b.big, true);
       if (b.sign) { const sg = el(S, { left: (b.sign.x || 620) + 'px', top: (b.sign.y || 760) + 'px', width: '380px', transformOrigin: '50% 0', zIndex: 6 },
-          `<svg width="380" height="90" style="display:block"><path d="M190 4 L60 86 M190 4 L320 86" stroke="#2A1A12" stroke-width="4" fill="none"/><circle cx="190" cy="6" r="7" fill="#2A1A12"/></svg><div style="margin-top:-6px;background:#FBF8F2;clip-path:${torn(2.2, 10)};padding:26px 0 30px;text-align:center;font:900 96px Archivo;font-stretch:112%;letter-spacing:.06em;color:#C0522D;filter:drop-shadow(0 18px 16px rgba(60,35,20,.3))">${b.sign.text}</div>`);
+          `<svg width="380" height="90" style="display:block"><path d="M190 4 L60 86 M190 4 L320 86" stroke="#2A1A12" stroke-width="4" fill="none"/><circle cx="190" cy="6" r="7" fill="#2A1A12"/></svg><div style="margin-top:-6px;background:#FBF8F2;clip-path:${torn(2.2, 10)};padding:26px 0 30px;text-align:center;font:900 96px Archivo;font-stretch:112%;letter-spacing:.06em;color:var(--accent,#C0522D);filter:drop-shadow(0 18px 16px rgba(60,35,20,.3))">${b.sign.text}</div>`);
         const svs = cursor; cursor = firsts[k]; const sa = ta(b.sign.at); cursor = svs; cue(sa, 'punch'); tl.fromTo(sg, { y: -700, rotation: 0 }, { y: 0, duration: .5, ease: 'bounce.out' }, sa);
         LIVE.push(t => { if (t > sa) sg.style.transform = `rotate(${(Math.sin((t - sa) * 3.2) * 7 * Math.exp(-(t - sa) * .5)).toFixed(2)}deg)`; }); }
       if (b.sub) { const sub = el(S, { left: '90px', top: (b.subTop || 690) + 'px', zIndex: 5, width: (W - 180) + 'px', textAlign: 'center', fontSize: '64px' }, '', 'a plain'); words(sub, b.sub); }
@@ -182,7 +190,7 @@ async function main() {
 
     if (b.type === 'number') {
       if (b.label) words(el(S, { left: '60px', top: '390px', width: (W - 120) + 'px', textAlign: 'center', fontSize: '64px' }, '', 'a kicker'), b.label);
-      const n = b.count, numEl = el(S, { left: '0', top: (b.numTop || 500) + 'px', width: W + 'px', textAlign: 'center', fontSize: (n.size || 250) + 'px', fontWeight: 800, whiteSpace: 'nowrap', letterSpacing: '-.04em', lineHeight: 1, color: '#C0522D', opacity: 0 }, '');
+      const n = b.count, numEl = el(S, { left: '0', top: (b.numTop || 500) + 'px', width: W + 'px', textAlign: 'center', fontSize: (n.size || 250) + 'px', fontWeight: 800, whiteSpace: 'nowrap', letterSpacing: '-.04em', lineHeight: 1, color: 'var(--accent, #C0522D)', opacity: 0 }, '');
       const fmt = v => (n.prefix || '') + Math.round(v).toLocaleString('en-US') + (n.suffix || '');
       const ca = n.show === 'start' ? t0 + .15 : ta(n.at), ga = n.go ? ta(n.go) : (n.show === 'start' ? ta(n.at) : ca), cd = n.dur || 1.2; cue(ca, 'hit'); if (n.from !== n.to) cue(ga + .1, 'count');
       tl.fromTo(numEl, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .25, ease: 'back.out(2)' }, ca);
@@ -192,6 +200,8 @@ async function main() {
         tl.fromTo(ah.firstChild, { y: 120, opacity: 0, rotation: -6 }, { y: 0, opacity: 1, rotation: 0, duration: .6, ease: 'back.out(1.5)' }, t0 + .15); tl.to(ah.firstChild, { y: -16, duration: Math.max(.1, t1 - t0 - .8), ease: 'none' }, t0 + .75); }
       if (b.shot) { const sh = el(S, { left: (540 - b.shot.w / 2) + 'px', top: (b.shot.top || 1040) + 'px', width: b.shot.w + 'px', transform: `rotate(${b.shot.rot || -3}deg)` }, pic({ paper: true, mode: 'photo', ...b.shot }));
         tl.fromTo(sh.firstChild, { y: 160, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: 'back.out(1.4)' }, t0 + .2); if (b.shot.note) el(S, { left: '0', top: (b.shot.noteTop || 1560) + 'px', width: W + 'px', textAlign: 'center' }, b.shot.note, 'a ex'); }
+      if (b.img) { const o = b.img, im = el(S, { left: (540 - o.w / 2) + 'px', top: (o.top || 1040) + 'px', width: o.w + 'px', transform: `rotate(${o.rot || 0}deg)` }, pic({ paper: true, ...o }));
+        tl.fromTo(im.firstChild, { y: 200, opacity: 0, rotation: -10 }, { y: 0, opacity: 1, rotation: 0, duration: .6, ease: 'back.out(1.5)' }, t0 + .15); tl.to(im.firstChild, { y: -14, duration: Math.max(.1, t1 - t0 - .8), ease: 'none' }, t0 + .75); }
       if (b.dots) { // a field of small figures; the ones past `keep` fade out at `at`
         const g = el(S, { left: '190px', top: (b.dotsTop || 1000) + 'px', width: '700px', height: '400px' }); const ds = [];
         for (let i = 0; i < b.dots.n; i++) { const d = el(g, { left: (i % 20) * 35 + 'px', top: Math.floor(i / 20) * 70 + 'px', width: '22px', height: '50px' }, '<svg width="22" height="50" viewBox="0 0 22 50"><circle cx="11" cy="8" r="7" fill="#2A1A12"/><rect x="3" y="18" width="16" height="30" rx="7" fill="#2A1A12"/></svg>'); ds.push(d); }
@@ -250,7 +260,7 @@ async function main() {
       const lab = el(S, { left: '0', top: '330px', width: W + 'px', textAlign: 'center' }, `<span class="box" style="opacity:0;font-size:64px;letter-spacing:.06em">YOUR MOVE</span>`);
       const la = T(firsts[k]); cue(la, 'punch'); tl.set(lab.firstChild, { opacity: 1 }, la); tl.fromTo(lab.firstChild, { scale: 1.4 }, { scale: 1, duration: .18, ease: 'back.out(3)' }, la);
       words(el(S, { left: '80px', top: '480px', width: (W - 160) + 'px', textAlign: 'center', fontSize: (b.headSize || 76) + 'px', fontWeight: 800, lineHeight: 1.12, letterSpacing: '-.02em' }, ''), b.head);
-      (b.items || []).forEach((it, i) => { const cd = el(S, { left: '80px', top: ((b.itemsTop || 820) + i * 205) + 'px', width: '920px', minHeight: '160px', display: 'flex', alignItems: 'center', gap: '34px', padding: '0 40px', boxSizing: 'border-box', opacity: 0 }, `<div style="flex:none;width:96px;height:96px;border-radius:50%;background:#C0522D;color:#fff;font:800 56px Archivo;display:flex;align-items:center;justify-content:center">${it.n ?? i + 1}</div><div style="font:600 64px/1.1 Archivo">${it.t}</div>`, 'a card');
+      (b.items || []).forEach((it, i) => { const cd = el(S, { left: '80px', top: ((b.itemsTop || 820) + i * 205) + 'px', width: '920px', minHeight: '160px', display: 'flex', alignItems: 'center', gap: '34px', padding: '0 40px', boxSizing: 'border-box', opacity: 0 }, `<div style="flex:none;width:96px;height:96px;border-radius:50%;background:var(--accent,#C0522D);color:#fff;font:800 56px Archivo;display:flex;align-items:center;justify-content:center">${it.n ?? i + 1}</div><div style="font:600 64px/1.1 Archivo">${it.t}</div>`, 'a card');
         const ia = ta(it.at); cue(ia, 'tick'); tl.fromTo(cd, { opacity: 0, x: 80, scale: .9 }, { opacity: 1, x: 0, scale: 1, duration: .35, ease: 'back.out(1.8)' }, ia); });
     }
 

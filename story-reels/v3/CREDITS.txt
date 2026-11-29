@@ -16,3 +16,6 @@ LEVELS (measured on the final MP4 after AAC, ffmpeg ebur128; voice loudness-norm
 - 03-mailchimp.mp4 (43.6 s): -16.1 LUFS integrated, true peak -4.8 dBFS
 - 04-slack.mp4 (44.2 s): -15.8 LUFS integrated, true peak -4.7 dBFS
 - 05-shopify.mp4 (45.5 s): -15.9 LUFS integrated, true peak -4.6 dBFS
+06-javascript.mp4 (black-and-white theme): VO generated with ElevenLabs (Lucan Rook – Energetic Male, eleven_v4).
+Images: AI-generated objects with Krea (GPT Image 2.6 Flare): CRT computer, stopwatch, desk calendar, laptop. No real person is depicted (Brendan Eich shown as initials).
+LEVEL: 06-javascript.mp4 (40.2 s): -15.9 LUFS integrated, true peak -4.7 dBFS.

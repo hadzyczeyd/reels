@@ -24,3 +24,4 @@
   (35–45 s: hook → story with a setback and a decision → big number → "your move" the viewer can apply today → follow + tomorrow teaser).
 - From 2026-11-29: use Krea (MCP, plan Individual Basic) for any image or clip a reel needs (generate_image / generate_video / remove_background / enhance); quote with preflight before expensive jobs. Wikimedia downloads are blocked.
 - From 2026-11-29: ElevenLabs connector works. Default VO voice: "Lucan Rook – Energetic Male" (voice_id 15CVCzDByBinCIoCblXo), model eleven_v4, similarity ~75 %, stability 50–74 % (from Zejd's file names). Show the script before generating; each generation spends his credits.
+- From 2026-11-29: story reels are black and white (same style). story3.html: SPEC.theme = 'bw'.
