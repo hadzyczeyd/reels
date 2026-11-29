@@ -219,3 +219,4 @@ Every video now also follows `.claude/skills/hook-generator/references/hook-syst
 - 2026-11-25: v2 story scripts (12–16 s) rejected by Zejd: too short, no story, no applicable value. v3: 6 stories of 35–45 s with a 'your move' lesson and a tomorrow teaser (story-reels/SCRIPTS-v3.md).
 - 2026-11-25: v3 built from Zejd's ElevenLabs VO: 5 full-frame reels (story-reels/out/v3), engine story3.html, quieter SFX (mix3.py). Wikimedia blocked downloads (robot policy), so most objects are drawn (art.js) and people without free photos are shown as initials.
 - 2026-11-26: Zejd: no corner bracket arrows (top-left / bottom-right) in any video from now on. Removed from story3.html.
+- 2026-11-29: v3 story reels (6 posted) all under 150 views (worst 50). New direction v4: viewer self-test + mechanism + fix + comment keyword, written with the viral-reel-generator skill (anti-slop rules). story-reels/SCRIPTS-v4.md.
