@@ -22,3 +22,4 @@
   Voice: Zejd's ElevenLabs. Sound effects quieter and fewer (scene whoosh, rust hit, box punch, payoff drop; no per-word ticks). No corner bracket arrows (from 2026-11-26).
   Topics: web dev, AI, Claude, business. v2 scripts (12–16 s) rejected as too short with no story or value. Current: `story-reels/SCRIPTS-v3.md`
   (35–45 s: hook → story with a setback and a decision → big number → "your move" the viewer can apply today → follow + tomorrow teaser).
+- From 2026-11-29: use Krea (MCP, plan Individual Basic) for any image or clip a reel needs (generate_image / generate_video / remove_background / enhance); quote with preflight before expensive jobs. Wikimedia downloads are blocked.
