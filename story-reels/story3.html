@@ -134,6 +134,9 @@ async function main() {
       if (h && h.mode === 'photo') {
         const hero = el(S, { left: ((W - h.w) / 2) + 'px', top: (h.top || 820) + 'px', width: h.w + 'px', transform: `rotate(${h.rot ?? -3}deg)` }, pic(h));
         cue(t0 + .05, 'rise'); tl.fromTo(hero, { y: 900 }, { y: 0, duration: .9, ease: 'back.out(1.15)' }, t0 + .05); tl.to(hero, { y: -24, scale: 1.04, duration: t1 - t0 - .95, ease: 'none' }, t0 + .95);
+      } else if (h && h.html) {
+        const hero = el(S, { left: ((W - h.w) / 2) + 'px', top: (h.top || 860) + 'px', width: h.w + 'px', transform: `rotate(${h.rot ?? -4}deg)` }, h.html);
+        cue(t0 + .05, 'rise'); tl.fromTo(hero, { y: 1000 }, { y: 0, duration: .9, ease: 'back.out(1.15)' }, t0 + .05); tl.to(hero, { y: -24, scale: 1.04, duration: t1 - t0 - .95, ease: 'none' }, t0 + .95);
       } else if (h && h.art) {
         const hero = el(S, { left: ((W - h.w) / 2) + 'px', top: (h.top || 860) + 'px', width: h.w + 'px', transform: `rotate(${h.rot ?? -4}deg)` }, `<div>${ART[h.art](h)}</div>`);
         cue(t0 + .05, 'rise'); tl.fromTo(hero, { y: 1000 }, { y: 0, duration: .9, ease: 'back.out(1.15)' }, t0 + .05); tl.to(hero, { y: -24, scale: 1.04, duration: t1 - t0 - .95, ease: 'none' }, t0 + .95);
@@ -257,7 +260,7 @@ async function main() {
     }
 
     if (b.type === 'lesson') {
-      const lab = el(S, { left: '0', top: '330px', width: W + 'px', textAlign: 'center' }, `<span class="box" style="opacity:0;font-size:64px;letter-spacing:.06em">YOUR MOVE</span>`);
+      const lab = el(S, { left: '0', top: '330px', width: W + 'px', textAlign: 'center' }, `<span class="box" style="opacity:0;font-size:64px;letter-spacing:.06em">${b.badge || 'YOUR MOVE'}</span>`); if (b.badge === false) lab.style.display = 'none';
       const la = T(firsts[k]); cue(la, 'punch'); tl.set(lab.firstChild, { opacity: 1 }, la); tl.fromTo(lab.firstChild, { scale: 1.4 }, { scale: 1, duration: .18, ease: 'back.out(3)' }, la);
       words(el(S, { left: '80px', top: '480px', width: (W - 160) + 'px', textAlign: 'center', fontSize: (b.headSize || 76) + 'px', fontWeight: 800, lineHeight: 1.12, letterSpacing: '-.02em' }, ''), b.head);
       (b.items || []).forEach((it, i) => { const cd = el(S, { left: '80px', top: ((b.itemsTop || 820) + i * 205) + 'px', width: '920px', minHeight: '160px', display: 'flex', alignItems: 'center', gap: '34px', padding: '0 40px', boxSizing: 'border-box', opacity: 0 }, `<div style="flex:none;width:96px;height:96px;border-radius:50%;background:var(--accent,#C0522D);color:#fff;font:800 56px Archivo;display:flex;align-items:center;justify-content:center">${it.n ?? i + 1}</div><div style="font:600 64px/1.1 Archivo">${it.t}</div>`, 'a card');
@@ -265,7 +268,7 @@ async function main() {
     }
 
     if (b.type === 'cta') {
-      const f = el(S, { left: '0', top: '520px', width: W + 'px', textAlign: 'center' }, `<span class="box" style="opacity:0;font-size:120px">${b.follow || 'Follow'}</span>`);
+      const f = el(S, { left: '0', top: '520px', width: W + 'px', textAlign: 'center' }, `<span class="box" style="opacity:0;font-size:${b.followSize || 120}px">${b.follow || 'Follow'}</span>`);
       const fa = T(firsts[k]); cue(fa, 'punch'); tl.set(f.firstChild, { opacity: 1 }, fa); tl.fromTo(f.firstChild, { scale: 1.4 }, { scale: 1, duration: .2, ease: 'back.out(3)' }, fa);
       words(el(S, { left: '60px', top: '790px', width: (W - 120) + 'px', textAlign: 'center', fontSize: '72px' }, '', 'a serif'), b.tomorrow || 'Tomorrow:');
       words(el(S, { left: '70px', top: '900px', width: (W - 140) + 'px', textAlign: 'center', fontSize: (b.size || 104) + 'px', fontWeight: 800, lineHeight: 1.05, letterSpacing: '-.025em' }, ''), b.text);

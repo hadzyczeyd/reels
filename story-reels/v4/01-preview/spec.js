@@ -1,0 +1,20 @@
+// v4 · 01 WhatsApp preview (Open Graph). Facts: Wikipedia "Open Graph protocol" (checked 2026-11-29). Black-and-white theme.
+// Images: Krea (smartphone, laptop), the Z-One demo example site (site.png). Chat and code mock-ups are labelled "Example".
+const P = 'v4/01-preview/img/';
+const bare = (w = 560, f = 40) => `<div style="background:#DADADA;border-radius:28px 28px 8px 28px;padding:24px 30px;font:500 ${f}px Archivo;color:#111;width:${w}px;box-sizing:border-box"><div style="text-decoration:underline">yourbusiness.com</div><div style="text-align:right;font-size:${f * .6}px;color:#666">20:14 ✓✓</div></div>`;
+const rich = (w = 620) => `<div style="background:#DADADA;border-radius:28px;padding:14px;width:${w}px;box-sizing:border-box"><div style="height:${w * .48}px;border-radius:18px;background:#999 url(${P}site.png) 20% 30%/cover"></div><div style="padding:18px 16px 8px"><div style="font:800 40px Archivo">City Auto Care · Sarajevo</div><div style="font:500 32px Archivo;color:#555">Book a car service in two minutes.</div><div style="font:500 28px Archivo;color:#888;margin-top:6px">cityautocare.ba</div></div></div>`;
+const PHONE = `<div style="position:relative;filter:drop-shadow(0 24px 24px rgba(0,0,0,.25))"><img src="${P}phone.png" style="width:100%;display:block"><div style="position:absolute;left:21%;top:46%">${bare(290, 24)}</div></div>`;
+const CODE = `<div style="filter:drop-shadow(0 24px 24px rgba(0,0,0,.25))"><div style="background:#111;color:#bbb;border-radius:22px;padding:30px 34px;font:500 29px/1.65 ui-monospace,Menlo,monospace">
+  <div>&lt;head&gt;</div><div>&nbsp;&nbsp;&lt;meta property="<b style="color:#fff">og:title</b>" …&gt;</div><div>&nbsp;&nbsp;&lt;meta property="<b style="color:#fff">og:description</b>" …&gt;</div><div>&nbsp;&nbsp;&lt;meta property="<b style="color:#fff">og:image</b>" …&gt;</div><div>&lt;/head&gt;</div></div></div>`;
+window.SPEC = { theme: 'bw', tail: 1.3, beats: [
+  { type: 'hook', at: 'Send your', ghost: 'PREVIEW', line: 'Send your website link to yourself on', big: '*WhatsApp.*@WhatsApp', bigSize: 170, bigTop: 560, sub: 'Look at the preview.', subTop: 760,
+    hero: { html: PHONE, w: 500, top: 880, rot: -5 } },
+  { type: 'fact', at: 'If you', kicker: 'If you see', title: 'a@a plain@plain link@link', obj: { html: bare(620, 42), w: 620, top: 830, exampleDy: 120 }, setup: 'your site is', number: 'missing@missing a@a few@few *lines*@lines', numberSize: 84 },
+  { type: 'fact', at: 'See, WhatsApp', kicker: 'WhatsApp reads', title: 'hidden@hidden tags@tags', obj: { html: CODE, w: 760, top: 830, exampleDy: 210 }, number: 'called@called *Open*@Open *Graph*@Graph', numberSize: 90 },
+  { type: 'lesson', at: 'OG title', badge: false, head: 'Three@OG tags@+ build@+ the@+ *card*@+', items: [ { n: '1', t: '<b>og:title</b> · the bold line', at: 'title' }, { n: '2', t: '<b>og:description</b> · the grey text', at: 'description' }, { n: '3', t: '<b>og:image</b> · the picture', at: 'image' } ], itemsTop: 720 },
+  { type: 'punch', at: 'meaning the', text: 'The@the card@card is@is whatever@whatever those@those *tags*@tags *say.*@say', size: 104, top: 380, img: { html: rich(640), w: 640, top: 820 } },
+  { type: 'fact', at: 'The site looks', kicker: 'In@+ a@+ browser@+ it@+', title: 'looks@looks fine@fine', obj: { img: 'laptop.png', paper: true, w: 560, top: 840 }, number: 'nobody@nobody *notices*@notices', numberSize: 96 },
+  { type: 'punch', at: 'But every', text: 'Your@+ customer@customer shares@shares it. / The friend@friend gets@gets an@+ *empty*@empty *card.*@card', size: 96, top: 360, img: { html: bare(600, 42), w: 600, top: 900, rot: -3 } },
+  { type: 'fact', at: 'Send it to', kicker: 'After@+ the@+ fix,@+', title: 'send@Send it@it again@again', obj: { html: rich(600), w: 600, top: 830, exampleDy: 330 }, setup: 'the first thing their', number: '*friend*@friend *sees*@sees', numberSize: 96 },
+  { type: 'cta', at: 'Comment', follow: 'Comment “PREVIEW”', followSize: 86, tomorrow: "and@and I'll@I'll send@send you@you", text: 'the@the *tags*@tags to@to copy@copy', size: 110 },
+] };

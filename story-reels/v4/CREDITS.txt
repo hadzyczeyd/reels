@@ -1,0 +1,9 @@
+v4 self-test reels (01 WhatsApp preview, 02 noindex, 03 contact form in spam) · 2026-11-29 · black-and-white theme
+SCRIPTS: written with the viral-reel-generator skill (BeerSpitNight, MIT licence), see ../SCRIPTS-v4.md.
+VOICE: ElevenLabs, "Lucan Rook – Energetic Male", eleven_v4. MUSIC: none.
+FACTS: Wikipedia "Open Graph protocol", "Noindex", "DMARC" (checked 2026-11-29).
+IMAGES: AI-generated objects with Krea (GPT Image 2.6 Flare): smartphone, laptop, magnifying glass, desk calendar, envelope, rubber stamp.
+The example business site in 01 is from the Z-One demo video (example data). Chat, code, page, form and email mock-ups are examples, labelled "Example".
+SOUND EFFECTS (CC0 1.0): .claude/skills/sound-effects/sfx and .claude/skills/editing-videos/library/sfx.
+RESOURCES: resources/Link preview tags - copy and paste.pdf (CTA PREVIEW), resources/Contact form spam test.pdf (CTA SPAM).
+06-javascript and v4: LEVELS 01-preview 43.8 s -16.1 LUFS / -4.6 dBFS; 02-noindex 42.6 s -16.1 / -4.5; 03-spam 42.9 s -15.8 / -4.5 (measured on the MP4 after AAC).

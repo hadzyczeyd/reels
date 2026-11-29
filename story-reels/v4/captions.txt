@@ -1,0 +1,33 @@
+Instagram captions · v4 self-test reels (black-and-white). Hashtag volumes not verified: check them in Instagram search before posting.
+
+01 WHATSAPP PREVIEW · CTA keyword PREVIEW → send "Link preview tags - copy and paste.pdf"
+Your website has a WhatsApp version. Have you seen it?
+
+Send your own link to yourself and look at the card. WhatsApp builds it from Open Graph tags in your page's head: og:title, og:description, og:image. If they're missing, the card has nothing to show.
+
+Comment PREVIEW and I'll send you the tags to copy.
+
+#websitetips #smallbusiness #webdesign #whatsappbusiness
+Alt text: Black-and-white story card: a phone with a plain link in a WhatsApp chat, then the code tags and a full link preview card.
+
+02 NOINDEX · share CTA, no keyword
+Ctrl+F, type noindex. 10 seconds.
+
+If it sits inside a robots tag, your page is asking search engines to leave it out. Developers add it while a site is being built. Sometimes nobody removes it on launch day.
+
+Send this to someone who just launched a website.
+
+#seo #websitetips #smallbusiness #googleranking
+Alt text: Black-and-white story card: a magnifying glass, the words Ctrl F type noindex, and the robots meta tag in code.
+
+03 CONTACT FORM IN SPAM · CTA keyword SPAM → send "Contact form spam test.pdf"
+"Message sent" doesn't mean you got it.
+
+Many websites send form messages from the web server with your address in the From line. SPF and DKIM are checked, and your DMARC record tells the receiver what to do when they fail: deliver, spam or reject.
+
+Comment SPAM and I'll send you the two-minute test.
+
+#emailmarketing #smallbusiness #websitetips #contactform
+Alt text: Black-and-white story card: a contact form with a "Message sent" tick, an email header, a rubber stamp and an envelope falling into spam.
+
+No emoji, no link.

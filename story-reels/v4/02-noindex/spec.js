@@ -1,0 +1,15 @@
+// v4 · 02 noindex. Facts: Wikipedia "Noindex" (robots meta tag value "noindex" asks bots not to index a page; used for pages under development). Black-and-white theme.
+// Images: Krea (magnifying glass, laptop, desk calendar, smartphone). Code and page mock-ups are labelled "Example".
+const META = `<div style="filter:drop-shadow(0 24px 24px rgba(0,0,0,.25))"><div style="background:#111;color:#bbb;border-radius:22px;padding:34px 36px;font:500 34px/1.6 ui-monospace,Menlo,monospace">&lt;meta name="robots"<br>&nbsp;&nbsp;content="<b style="color:#fff;background:#555;padding:0 8px">noindex</b>"&gt;</div></div>`;
+const BUILD = `<div style="filter:drop-shadow(0 24px 24px rgba(0,0,0,.25))"><div style="background:#FBFBFA;border:3px solid #111;border-radius:14px;padding:40px 44px;text-align:center"><div style="font:900 64px Archivo;letter-spacing:.04em">UNDER</div><div style="font:900 64px Archivo;letter-spacing:.04em">CONSTRUCTION</div><div style="font:500 32px Archivo;color:#666;margin-top:12px">our new website is coming soon</div></div></div>`;
+window.SPEC = { theme: 'bw', tail: 1.3, beats: [
+  { type: 'hook', at: 'One word', ghost: 'NOINDEX', line: "One word in your website's code can", big: '*hide*@hide it@it from@from *Google.*@Google', bigSize: 150, bigTop: 560, sub: 'Check yours in 10 seconds.', subTop: 900,
+    hero: { img: 'magnifier.png', paper: true, h: 620, drop: 60, rot: -18 } },
+  { type: 'fact', at: 'Open your', kicker: 'Open your site on a computer', title: 'right-click@Right', titleSize: 96, obj: { img: 'laptop.png', paper: true, w: 560, top: 860 }, number: '“View@view page@page *source”*@source', numberSize: 88 },
+  { type: 'punch', at: 'Press Control', text: 'Ctrl@Control ＋@+ *F*@F / type@type *noindex*@no', size: 150, top: 480, img: { img: 'magnifier.png', paper: true, w: 380, top: 1040, rot: 12 } },
+  { type: 'fact', at: 'If it shows', kicker: 'Inside@inside a@a tag@tag called@called', title: 'robots@Robots', titleSize: 110, obj: { html: META, w: 760, top: 830, exampleDy: 170 }, setup: 'your page is asking search engines', number: 'to@to *leave*@leave *it*@it *out.*@out', numberSize: 90 },
+  { type: 'fact', at: 'See, developers', kicker: 'Developers add it', title: 'while@while building@built', obj: { html: BUILD, w: 700, top: 830, exampleDy: 190 }, setup: 'so half-finished pages', number: 'stay@stay *out*@out of@of search@search', numberSize: 86 },
+  { type: 'fact', at: 'Meaning, if', kicker: 'If@if nobody@nobody removes@removes it@it on', title: 'launch@launch day@day', titleSize: 96, obj: { img: 'calendar.png', paper: true, w: 420, top: 850, rot: -5 }, setup: 'the finished site keeps asking', number: 'to@to stay@stay *hidden.*@hidden', numberSize: 96 },
+  { type: 'fact', at: 'The site still', kicker: 'The site still loads', title: 'nobody@nobody notices@notices', obj: { img: 'phone.png', paper: true, w: 300, top: 860, rot: 6 } },
+  { type: 'lesson', at: 'If you find', head: 'Found@find *noindex?*@+', items: [ { n: '1', t: 'Found it: ask your web person to remove it', at: 'ask' }, { n: '2', t: 'Not there: share this with a new site owner', at: 'send' } ], itemsTop: 760 },
+] };
