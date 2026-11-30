@@ -1,0 +1,149 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>editorial reel</title>
+<style>
+@font-face { font-family: Archivo; src: url(fonts/Archivo[wdth,wght].ttf); font-weight: 100 900; font-stretch: 62% 125%; }
+@font-face { font-family: Archivo; src: url(fonts/Archivo-Italic[wdth,wght].ttf); font-weight: 100 900; font-stretch: 62% 125%; font-style: italic; }
+@font-face { font-family: Serif4; src: url(fonts/SourceSerif4[opsz,wght].ttf); font-weight: 200 900; }
+@font-face { font-family: Serif4; src: url(fonts/SourceSerif4-Italic[opsz,wght].ttf); font-weight: 200 900; font-style: italic; }
+html, body { margin: 0; background: #000; overflow: hidden; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: radial-gradient(ellipse 80% 65% at 50% 48%, #FAFAF8 0%, #EFEEEA 70%, #E4E3DE 100%); font-family: Archivo; color: #111; -webkit-font-smoothing: antialiased; }
+#grain { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: multiply; opacity: .08; }
+.a { position: absolute; }
+.cond { font-weight: 900; font-stretch: 62%; text-transform: uppercase; letter-spacing: -.01em; line-height: .86; }
+.red { color: #B5121B; }
+.serif { font-family: Serif4; font-weight: 400; }
+.it { font-family: Serif4; font-style: italic; font-weight: 400; }
+.def { font: 500 21px/1.35 Archivo; color: #6a6a6a; }
+.def b { color: #111; }
+.lbl { font: 600 22px ui-monospace, Menlo, monospace; color: #8a8a8a; letter-spacing: .08em; }
+.w { display: inline-block; opacity: 0; }
+.stick { filter: drop-shadow(6px 0 0 #fff) drop-shadow(-6px 0 0 #fff) drop-shadow(0 6px 0 #fff) drop-shadow(0 -6px 0 #fff) drop-shadow(0 30px 30px rgba(0,0,0,.28)); }
+</style>
+<script src="node_modules/gsap/dist/gsap.min.js"></script>
+</head>
+<body><div id="stage"><svg id="bp" class="a" width="1080" height="1920" style="left:0;top:0"></svg><canvas id="grain" width="540" height="960"></canvas><div id="content" class="a" style="inset:0"></div></div>
+<script>
+/* Editorial reel engine (after a reference Zejd liked): white paper, blueprint lines, one object per beat that acts on the words,
+   heavy condensed red type + serif italic, tiny dictionary text. One paused GSAP timeline + per-frame LIVE functions. */
+const Q = new URLSearchParams(location.search), STORY = Q.get('s');
+const load = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+const $ = id => document.getElementById(id), W = 1080, H = 1920, RED = '#B5121B';
+const el = (p, css, html = '', cls = 'a') => { const d = document.createElement('div'); d.className = cls; Object.assign(d.style, css); d.innerHTML = html; p.appendChild(d); return d; };
+const IMG = f => `${STORY}/img/${f}`;
+async function main() {
+  await load(`${STORY}/words.js`);
+  const WD = window.WORDS, norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+  let cur = 0; const at = (w, from) => { const n = norm(w); for (let i = from ?? cur; i < WD.length; i++) if (norm(WD[i].w).startsWith(n)) { cur = i + 1; return WD[i].s; } throw new Error('word ' + w); };
+  const END = WD[WD.length - 1].e + 1.3;
+  { const g = $('grain').getContext('2d'), d = g.createImageData(540, 960); let s = 7; for (let i = 0; i < d.data.length; i += 4) { s = (s * 16807) % 2147483647; const v = 140 + (s % 115); d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); }
+  const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } }), CUES = [], LIVE = [];
+  const cue = (t, k, g = 0) => CUES.push([+t.toFixed(3), k, g]);
+  // blueprint layer: faint construction lines + labels, drifting slowly
+  $('bp').innerHTML = `<g stroke="#9a9a9a" stroke-width="1.2" fill="none" opacity=".55">
+    <path d="M120 300 H420 M120 290 v20 M420 290 v20 M660 1580 H960 M660 1570 v20 M960 1570 v20"/><path d="M90 980 V1380 M80 980 h20 M80 1380 h20"/>
+    <circle cx="960" cy="420" r="6"/><path d="M940 420 h40 M960 400 v40"/><path d="M150 1700 l40 -40 M150 1660 l40 40"/></g>
+    <g font-family="ui-monospace,Menlo,monospace" font-size="20" fill="#9a9a9a" letter-spacing="3"><text x="440" y="306">XZ · 12</text><text x="560" y="1588">X4 / 03</text><text x="104" y="1170" transform="rotate(-90 104 1170)">FIG. 01</text></g>`;
+  LIVE.push(t => { $('bp').style.transform = `translate(${(-t * 3).toFixed(1)}px,${(-t * 1.5).toFixed(1)}px)`; });
+  const C = $('content');
+  const scenes = [];
+  // a scene: [startWord, endTime] -> container; previous scene leaves with a fast blur-push
+  const scene = (t0, t1) => { const S = el(C, { left: 0, top: 0, width: W + 'px', height: H + 'px' }); tl.set(S, { autoAlpha: 0 }, 0); tl.set(S, { autoAlpha: 1 }, Math.max(0, t0 - .001));
+    if (t1 < END - .01) { cue(t1 - .08, 'whoosh'); tl.to(S, { y: -160, scale: 1.06, filter: 'blur(14px)', autoAlpha: 0, duration: .22, ease: 'power2.in' }, t1 - .2); }
+    tl.fromTo(S, { scale: 1.0 }, { scale: 1.035, duration: t1 - t0, ease: 'none' }, t0); scenes.push(S); return S; };
+  const pop = (e, t, k) => { if (k) cue(t, k); tl.fromTo(e, { autoAlpha: 0, y: 26, scale: .9 }, { autoAlpha: 1, y: 0, scale: 1, duration: .22, ease: 'back.out(2.2)' }, t); };
+  const words = (p, txt, t0s, k) => txt.split(' ').map((w, i) => { const s = document.createElement('span'); s.className = 'w'; s.textContent = w; s.style.marginRight = '.22em'; p.appendChild(s); pop(s, t0s[i] ?? t0s[t0s.length - 1], i === 0 ? k : null); return s; });
+  const slam = (e, t) => { cue(t, 'hit'); tl.fromTo(e, { autoAlpha: 0, scale: 1.6, filter: 'blur(10px)' }, { autoAlpha: 1, scale: 1, filter: 'blur(0px)', duration: .26, ease: 'power4.out' }, t); };
+  const imgIn = (e, t, from = { y: 260, rotation: -14 }) => { cue(t, 'swish'); tl.fromTo(e, { autoAlpha: 0, ...from }, { autoAlpha: 1, x: 0, y: 0, rotation: 0, duration: .55, ease: 'back.out(1.4)' }, t); };
+  const def = (p, x, y, w, term, text) => el(p, { left: x + 'px', top: y + 'px', width: w + 'px' }, `<b>${term} –</b> ${text}`, 'a def');
+  const redLine = (p, x, y, w, t) => { const l = el(p, { left: x + 'px', top: y + 'px', width: w + 'px', height: '7px', background: RED, boxShadow: '0 0 18px 3px rgba(181,18,27,.55)', transformOrigin: '0 50%', zIndex: 6 }); cue(t, 'tick'); tl.fromTo(l, { scaleX: 0 }, { scaleX: 1, duration: .35, ease: 'power4.inOut' }, t); return l; };
+  const circle = (p, x, y, w, h, t) => { const s = el(p, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px', zIndex: 6 }, `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><path d="M${w * .52} ${h * .06} C ${w * .95} ${h * .02}, ${w * 1.0} ${h * .9}, ${w * .5} ${h * .95} C ${w * .02} ${h * .98}, ${-w * .01} ${h * .15}, ${w * .58} ${h * .1}" fill="none" stroke="${RED}" stroke-width="9" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>`);
+    cue(t, 'tick'); tl.to(s.querySelector('path'), { strokeDashoffset: 0, duration: .45, ease: 'power2.inOut' }, t); return s; };
+  const shards = (p, cx, cy, t, n = 9) => { cue(t, 'hit', -2); for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2 + .4, r = 260 + (i % 3) * 120, s = 40 + (i * 37) % 70;
+      const sh = el(p, { left: cx + 'px', top: cy + 'px', width: s + 'px', height: s * 1.3 + 'px', background: 'linear-gradient(135deg, rgba(255,255,255,.95), rgba(170,170,170,.55))', border: '2px solid rgba(60,60,60,.55)', clipPath: 'polygon(50% 0, 100% 70%, 20% 100%)', zIndex: 7 });
+      tl.fromTo(sh, { x: 0, y: 0, rotation: 0, autoAlpha: 0 }, { x: Math.cos(a) * r, y: Math.sin(a) * r, rotation: 160 + i * 40, autoAlpha: 1, duration: .7, ease: 'power3.out' }, t); tl.to(sh, { autoAlpha: 0, duration: .5 }, t + 1.2); } };
+
+  // ---------------- beats (story-specific) ----------------
+  const T = { your: at('Your'), inv: at('invisible'), chat: at('ChatGPT'), not: at("It's"), design: at('design'), prob1: at('problem'), js0: at("It's"), js: at('JavaScript'), prob2: at('problem'),
+    crawl0: at('Chat'), crawler: at('crawler'), doesnt: at("doesn't"), run: at('run'), js2: at('JavaScript'), so: at('So'), ai: at('AI-built'), empty: at('empty'), real: at('Real'), html: at('HTML'), fixes: at('fixes'),
+    want: at('Want'), prompt: at('prompt'), comment: at('Comment'), html2: at('HTML') };
+  // 1 · INVISIBLE seen only through the lens
+  { const S = scene(0, T.not - .05);
+    def(S, 120, 250, 470, 'Invisible', 'not able to be seen; in search, a page a crawler reads but finds nothing on.');
+    const top = el(S, { left: '0', top: '520px', width: W + 'px', textAlign: 'center', fontSize: '78px' }, '', 'a serif'); words(top, 'Your website might be', [T.your, T.your + .24, T.your + .8, T.your + 1.04], 'tick');
+    const big = el(S, { left: '0', top: '650px', width: W + 'px', textAlign: 'center', fontSize: '270px', filter: 'blur(14px)', opacity: .3 }, 'INVISIBLE', 'a cond red');
+    const lens = [0, 1].map(() => { const w = el(S, { left: 0, top: 0, width: W + 'px', height: H + 'px', zIndex: 4, clipPath: 'circle(0)' }); el(w, { left: '0', top: '650px', width: W + 'px', textAlign: 'center', fontSize: '270px' }, 'INVISIBLE', 'a cond red'); return w; });
+    cue(T.inv, 'hit'); tl.fromTo(big, { autoAlpha: 0, scale: 1.5 }, { autoAlpha: .3, scale: 1, duration: .26, ease: 'power4.out' }, T.inv);
+    const gw = 760, gs = gw / 1248, G = el(S, { left: 0, top: 0, width: gw + 'px', zIndex: 5 }, `<img class="stick" src="${IMG('glasses.png')}" style="width:100%;display:block">`);
+    cue(T.your + .05, 'swish');
+    // glasses glide across the word; the lens shows the sharp letters (circle clip follows the lens)
+    const path = t => { const p = Math.min(1, Math.max(0, (t - .05) / (T.not - .3))), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      return { x: 900 - e * 1180, y: 525 - Math.sin(p * Math.PI) * 15, r: -6 + p * 10 }; };
+    LIVE.push(t => { const { x, y, r } = path(t); G.style.transform = `translate(${x}px,${y}px) rotate(${r}deg)`;
+      const lx = x + 352 * gs, ly = y + 468 * gs, rx = x + 894 * gs, rad = 182 * gs, on = t >= T.inv ? 1 : 0;
+      lens[0].style.clipPath = on ? `circle(${rad}px at ${lx}px ${ly}px)` : 'circle(0)'; lens[1].style.clipPath = on ? `circle(${rad}px at ${rx}px ${ly}px)` : 'circle(0)'; });
+    redLine(S, 80, 880, 920, T.inv + .25);
+    const bot = el(S, { left: '0', top: '1000px', width: W + 'px', textAlign: 'center', fontSize: '96px' }, '', 'a it'); words(bot, 'to ChatGPT', [T.chat - .16, T.chat], 'tick');
+    el(S, { left: '130px', top: '1420px' }, '&lt;div id="root"&gt;&lt;/div&gt;', 'a lbl'); }
+  // 2 · not a DESIGN problem (brush strikes it)
+  { const S = scene(T.not - .05, T.js0 - .05);
+    const a = el(S, { left: '0', top: '520px', width: W + 'px', textAlign: 'center', fontSize: '84px' }, '', 'a it'); words(a, "It's not a", [T.not, T.not + .32, T.not + .48], 'tick');
+    const d = el(S, { left: '0', top: '640px', width: W + 'px', textAlign: 'center', fontSize: '300px' }, 'DESIGN', 'a cond'); slam(d, T.design);
+    redLine(S, 150, 770, 780, T.prob1 - .05);
+    const b = el(S, { left: '0', top: '930px', width: W + 'px', textAlign: 'center', fontSize: '96px' }, '', 'a it'); words(b, 'problem.', [T.prob1]);
+    const br = el(S, { left: '560px', top: '1080px', width: '420px', zIndex: 5 }, `<img class="stick" src="${IMG('brush.png')}" style="width:100%;display:block">`); imgIn(br, T.not + .1, { x: 400, y: 120, rotation: 30 });
+    tl.to(br, { x: -380, y: -330, rotation: -18, duration: .35, ease: 'power3.inOut' }, T.prob1 - .1);
+    def(S, 120, 1500, 420, 'Design', 'how a page looks. Crawlers never see it.'); }
+  // 3 · JAVASCRIPT problem (letters drop, code labels, # marks)
+  { const S = scene(T.js0 - .05, T.crawl0 - .05);
+    const a = el(S, { left: '0', top: '500px', width: W + 'px', textAlign: 'center', fontSize: '84px' }, '', 'a it'); words(a, "It's a", [T.js0, T.js0 + .24], 'tick');
+    const big = el(S, { left: '0', top: '620px', width: W + 'px', textAlign: 'center', fontSize: '205px', whiteSpace: 'nowrap' }, '', 'a cond red');
+    'JAVASCRIPT'.split('').forEach((ch, i) => { const s = document.createElement('span'); s.textContent = ch; s.style.display = 'inline-block'; big.appendChild(s);
+      tl.fromTo(s, { y: -420, autoAlpha: 0, rotation: (i % 2 ? 14 : -14) }, { y: 0, autoAlpha: 1, rotation: 0, duration: .32, ease: 'back.out(2)' }, T.js + i * .03); }); cue(T.js, 'hit');
+    const b = el(S, { left: '0', top: '880px', width: W + 'px', textAlign: 'center', fontSize: '110px' }, '', 'a it'); words(b, 'problem.', [T.prob2]);
+    const hash = el(S, { left: '760px', top: '210px', fontSize: '330px', fontWeight: 900, color: '#111' }, '#'); tl.fromTo(hash, { x: 300, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: .35 }, T.js0);
+    const hash2 = el(S, { left: '60px', top: '1260px', fontSize: '330px', fontWeight: 900, color: '#111' }, '#'); tl.fromTo(hash2, { x: -300, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: .35 }, T.js0 + .1);
+    el(S, { left: '600px', top: '1180px', width: '380px' }, 'document.getElementById(<br>&nbsp;"root").render(app)', 'a lbl');
+    def(S, 560, 1340, 400, 'JavaScript', 'code that builds the page in your browser, after it loads.'); }
+  // 4 · crawler doesn't run JavaScript (robot, red circle)
+  { const S = scene(T.crawl0 - .05, T.so - .05);
+    const a = el(S, { left: '0', top: '420px', width: W + 'px', textAlign: 'center', fontSize: '86px', fontWeight: 600 }, '', 'a'); words(a, "ChatGPT's crawler", [T.crawl0, T.crawler], 'tick');
+    const d = el(S, { left: '0', top: '560px', width: W + 'px', textAlign: 'center', fontSize: '175px', whiteSpace: 'nowrap' }, "DOESN'T RUN", 'a cond'); slam(d, T.doesnt);
+    circle(S, 80, 530, 600, 240, T.doesnt + .2);
+    const j = el(S, { left: '0', top: '760px', width: W + 'px', textAlign: 'center', fontSize: '110px' }, '', 'a it red'); words(j, 'JavaScript.', [T.js2]);
+    const r = el(S, { left: '390px', top: '1020px', width: '300px', zIndex: 5 }, `<img class="stick" src="${IMG('robot.png')}" style="width:100%;display:block">`); imgIn(r, T.crawl0 + .05, { y: 400 });
+    LIVE.push(t => { if (t > T.crawl0 + .6 && t < T.so) r.firstChild.style.transform = `rotate(${(Math.sin(t * 9) * 3).toFixed(2)}deg)`; });
+    def(S, 120, 1600, 420, 'Crawler', 'a program that reads web pages for a search engine or an AI.'); }
+  // 5 · many AI-built sites look EMPTY (laptop screen cracks)
+  { const S = scene(T.so - .05, T.real - .05);
+    const a = el(S, { left: '0', top: '420px', width: W + 'px', textAlign: 'center', fontSize: '84px' }, '', 'a it'); words(a, 'So many AI-built sites look', [T.so, T.so + .16, T.ai, T.ai + .8, T.ai + 1.1], 'tick');
+    const lp = el(S, { left: '170px', top: '760px', width: '740px', zIndex: 3 }, `<img class="stick" src="${IMG('laptop.png')}" style="width:100%;display:block">`); imgIn(lp, T.so + .05, { y: 320 });
+    const e = el(S, { left: '0', top: '1320px', width: W + 'px', textAlign: 'center', fontSize: '330px', zIndex: 6 }, 'EMPTY', 'a cond red'); slam(e, T.empty);
+    shards(S, 540, 960, T.empty + .05);
+    const b = el(S, { left: '0', top: '1650px', width: W + 'px', textAlign: 'center', fontSize: '84px' }, '', 'a it'); words(b, 'to it.', [T.empty + .4, T.empty + .56]); }
+  // 6 · REAL HTML fixes it (key turns)
+  { const S = scene(T.real - .05, T.want - .05);
+    const big = el(S, { left: '0', top: '480px', width: W + 'px', textAlign: 'center', fontSize: '230px', whiteSpace: 'nowrap' }, 'REAL <span class="red">HTML</span>', 'a cond'); slam(big, T.real);
+    const b = el(S, { left: '0', top: '720px', width: W + 'px', textAlign: 'center', fontSize: '120px' }, '', 'a it'); words(b, 'fixes it.', [T.fixes, T.fixes + .45], 'tick');
+    const k = el(S, { left: '330px', top: '980px', width: '420px', zIndex: 5 }, `<img class="stick" src="${IMG('key.png')}" style="width:100%;display:block">`); imgIn(k, T.real + .1, { x: -400, rotation: -60 });
+    tl.to(k.firstChild, { rotation: 90, duration: .35, ease: 'back.out(2)' }, T.fixes); cue(T.fixes, 'punch');
+    def(S, 560, 1560, 400, 'HTML', 'the page as text, readable before any code runs.'); }
+  // 7 · CTA: Want the prompt? Comment HTML (paper in a dashed ring, pill)
+  { const S = scene(T.want - .05, END);
+    const a = el(S, { left: '0', top: '300px', width: W + 'px', textAlign: 'center', fontSize: '90px', fontWeight: 600 }, '', 'a'); words(a, 'Want the prompt?', [T.want, T.want + .32, T.prompt], 'tick');
+    const ring = el(S, { left: '140px', top: '480px', width: '800px', height: '800px' }, `<svg width="800" height="800"><circle cx="400" cy="400" r="380" fill="none" stroke="#bbb" stroke-width="2"/><circle cx="400" cy="400" r="320" fill="none" stroke="#999" stroke-width="3" stroke-dasharray="26 22"/></svg>`);
+    tl.fromTo(ring, { scale: .6, autoAlpha: 0, rotation: 0 }, { scale: 1, autoAlpha: 1, rotation: 40, duration: END - T.want, ease: 'none' }, T.want);
+    const paper = el(S, { left: '340px', top: '560px', width: '400px', zIndex: 5 }, `<div style="position:relative"><img class="stick" src="${IMG('paper.png')}" style="width:100%;display:block"><div style="position:absolute;left:0;right:0;top:34%;text-align:center"><div class="cond red" style="font-size:120px">THE PROMPT</div><div class="it" style="font-size:52px;margin-top:6px">HTML fix</div></div></div>`);
+    imgIn(paper, T.want + .05, { y: -500, rotation: -16 }); cue(T.want + .05, 'drop');
+    const pill = el(S, { left: '290px', top: '1360px', width: '500px', height: '120px', borderRadius: '60px', background: '#fff', boxShadow: '0 18px 30px rgba(0,0,0,.14), inset 0 0 0 2px #ddd', display: 'flex', alignItems: 'center', justifyContent: 'center', font: '600 62px Serif4' }, '“HTML”');
+    const c = el(S, { left: '0', top: '1250px', width: W + 'px', textAlign: 'center', fontSize: '58px', fontWeight: 600 }, 'Comment', 'a'); pop(c, T.comment, 'tick');
+    tl.fromTo(pill, { autoAlpha: 0, scale: .5 }, { autoAlpha: 1, scale: 1, duration: .3, ease: 'back.out(2.5)' }, T.html2); cue(T.html2, 'punch'); }
+
+  tl.to({}, { duration: .01 }, END);
+  window.CUES = CUES.sort((a, b) => a[0] - b[0]); window.MARKS = { starts: [0, T.not, T.js0, T.crawl0, T.so, T.real, T.want], end: END };
+  window.seek = t => { t = Math.min(t, END); tl.seek(t, false); LIVE.forEach(f => f(t)); };
+  await document.fonts.ready; await Promise.all(['900 100px Archivo', 'italic 400 40px Serif4', '400 40px Serif4'].map(f => document.fonts.load(f)));
+  await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
+  window.seek(+(Q.get('t') || 0)); window.VIDEO = { w: W, h: H, duration: END };
+}
+main().catch(e => { document.body.innerHTML = '<pre style="color:#fff;font-size:28px;white-space:pre-wrap">' + e.stack + '</pre>'; console.error(e); });
+</script></body></html>

@@ -1,0 +1,7 @@
+v6 · 01 Invisible to AI (editorial style test) · 2026-11-30
+VOICE: ElevenLabs, "Lucan Rook – Energetic Male", eleven_v4 (231 credits). MUSIC: none.
+SOURCE: Vercel + MERJ, "The rise of the AI crawler" (17 Dec 2024): the crawlers behind ChatGPT (and Claude, Perplexity) don't render JavaScript.
+IMAGES: AI-generated with Krea (GPT Image 2.6 Flare): eyeglasses, paint brush, tin robot, laptop, skeleton key, paper sheet.
+SOUND EFFECTS (CC0 1.0): .claude/skills/sound-effects/sfx and .claude/skills/editing-videos/library/sfx.
+CTA resource: resources/Make AI crawlers see your site - prompt.pdf (keyword HTML).
+LEVEL: 01-invisible.mp4 (18.7 s): -16.1 LUFS integrated, true peak -4.7 dBFS.
