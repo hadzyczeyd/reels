@@ -1,0 +1,33 @@
+Instagram captions · v5 (vibe-coded sites and Claude, black-and-white). Hashtag volumes not verified: check them in Instagram search before posting.
+
+01 THE EMPTY PAGE · CTA keyword HTML → send "Make AI crawlers see your site - prompt.pdf"
+Your site looks full. ChatGPT may see it empty.
+
+Right-click your AI-built site, View page source. If all you find is <div id="root">, the content only exists after JavaScript runs. A 2024 Vercel study found the crawlers behind ChatGPT, Claude and Perplexity don't run JavaScript. Google's does.
+
+Comment HTML and I'll send you the prompt that fixes it.
+
+#vibecoding #aiwebsite #websitetips #chatgpt #smallbusiness
+Alt text: Black-and-white story card: View page source showing one empty div, a tin robot reading the raw file, and the fix "render the main text as real HTML".
+
+02 ONE SWITCH · share CTA
+One switch between your customer list and everyone.
+
+Lovable and Bolt can connect your app to Supabase, using a public key in the page code. That's fine only with Row Level Security on. Supabase's docs: a table without RLS is readable and writable by any role with a grant on it.
+
+Send this to someone who just vibe-coded their first app.
+
+#vibecoding #supabase #lovable #appsecurity #nocode
+Alt text: Black-and-white story card: a light switch, a public key in code, a toggle "RLS on" and a quote from the Supabase docs.
+
+03 PASTE THIS INTO CLAUDE · CTA keyword AUDIT → send "Pre-launch check - Claude prompt.pdf"
+Your AI builder won't check this. Claude will.
+
+Copy your page source into Claude and ask for five checks: noindex, link preview tags, a form that sends nowhere, images without alt text, text that only exists in JavaScript.
+
+Comment AUDIT and I'll send you the full prompt.
+
+#claudeai #vibecoding #websitetips #aitools #smallbusiness
+Alt text: Black-and-white story card: a prompt card "Check this page for launch problems", a magnifying glass over code, and five numbered checks.
+
+No emoji, no link.

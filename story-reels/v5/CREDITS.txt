@@ -1,0 +1,9 @@
+v5 reels (01 empty page, 02 one switch, 03 paste this into Claude) · 2026-11-30 · black-and-white theme
+SCRIPTS: viral-reel-generator skill (BeerSpitNight, MIT), see ../SCRIPTS-v5.md.
+VOICE: ElevenLabs, "Lucan Rook – Energetic Male", eleven_v4. MUSIC: none.
+SOURCES: Vercel + MERJ, "The rise of the AI crawler" (17 Dec 2024); Supabase docs, "Row Level Security" (updated 25 Nov 2026).
+IMAGES: AI-generated objects with Krea (GPT Image 2.6 Flare): laptop, tin robot, light switch, rubber stamp, magnifying glass.
+Code, table, toggle and prompt mock-ups are examples, labelled "Example" where they show a site or app.
+SOUND EFFECTS (CC0 1.0): .claude/skills/sound-effects/sfx and .claude/skills/editing-videos/library/sfx.
+RESOURCES: resources/Make AI crawlers see your site - prompt.pdf (CTA HTML), resources/Pre-launch check - Claude prompt.pdf (CTA AUDIT).
+LEVELS (measured on the MP4 after AAC): 01-html 46.6 s -15.9 LUFS / -4.7 dBFS; 02-rls 43.1 s -16.0 / -4.5; 03-audit 37.6 s -15.9 / -4.6.
