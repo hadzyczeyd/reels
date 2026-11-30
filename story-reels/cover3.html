@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><title>cover</title>
+<style>
+@font-face { font-family: Archivo; src: url(fonts/Archivo[wdth,wght].ttf); font-weight: 100 900; font-stretch: 62% 125%; }
+html,body{margin:0}
+#c{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(ellipse 75% 60% at 50% 50%,#FBFBFA 0%,#EDEDEA 70%,#E2E2DE 100%);font-family:Archivo;color:#111;-webkit-font-smoothing:antialiased}
+#g{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply;opacity:.08}
+.t{position:absolute;left:60px;width:960px;text-align:center;font-weight:900;font-stretch:112%;letter-spacing:-.01em;line-height:.95;text-transform:uppercase}
+.k{position:absolute;left:0;width:1080px;text-align:center;font:italic 300 46px Archivo;color:#555}
+.img{position:absolute;left:50%;transform:translateX(-50%);filter:drop-shadow(7px 0 0 #fff) drop-shadow(-7px 0 0 #fff) drop-shadow(0 7px 0 #fff) drop-shadow(0 -7px 0 #fff) drop-shadow(0 30px 30px rgba(0,0,0,.28))}
+</style></head><body><div id="c"><canvas id="g" width="540" height="960"></canvas></div>
+<script>
+{ const g = document.getElementById('g').getContext('2d'), d = g.createImageData(540, 960); let s = 7; for (let i = 0; i < d.data.length; i += 4) { s = (s * 16807) % 2147483647; const v = 140 + (s % 115); d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); }
+const Q = new URLSearchParams(location.search), C = document.getElementById('c');
+const t = Q.get('t').split('|'), size = +(Q.get('size') || 150);
+// everything important inside y 240-1680 (Instagram grid crops 3:4 from the centre)
+C.insertAdjacentHTML('beforeend', `<div class="t" style="top:${+(Q.get('top') || 300)}px;font-size:${size}px">${t.map((x, i) => i === t.length - 1 ? `<span style="background:#111;color:#F3F3F1;padding:0 .12em">${x}</span>` : x).join('<br>')}</div>
+  <img class="img" src="${Q.get('img')}" style="top:${+(Q.get('it') || 760)}px;width:${+(Q.get('w') || 520)}px;transform:translateX(-50%) rotate(${+(Q.get('rot') || 0)}deg)">`);
+if (Q.get('k')) C.insertAdjacentHTML('beforeend', `<div class="k" style="top:${+(Q.get('kt') || 1500)}px">${Q.get('k')}</div>`);
+</script></body></html>
