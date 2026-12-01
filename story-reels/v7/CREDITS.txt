@@ -1,0 +1,7 @@
+v7 reels (01 Google yourself, 02 Ask Claude, 03 robots.txt, 04 Check your hours, 05 Tap your number, 06 WhatsApp button) · 2026-12-01 · black-and-white
+VOICE: ElevenLabs, "Lucan Rook – Energetic Male", eleven_v4 (3,210 credits in total). MUSIC: none.
+SOURCES: see ../SCRIPTS-v7.md (Wikipedia: Meta element, Claude (AI), Robots.txt, Google Maps business listings; tel:/mailto: links; WhatsApp wa.me links).
+IMAGES: AI-generated with Krea (GPT Image 2.6 Flare): typewriter, instant camera, rotary telephone, alarm clock (new); phone, laptop, tin robot, magnifying glass, rubber stamp, envelope (reused).
+All businesses, numbers, results and screens shown are examples.
+SOUND EFFECTS (CC0 1.0): .claude/skills/sound-effects/sfx and .claude/skills/editing-videos/library/sfx.
+LEVELS (on the MP4 after AAC): 01 31.0 s -16.0 LUFS / -4.2 dBFS · 02 35.7 s -15.7 / -4.3 · 03 36.6 s -15.7 / -4.4 · 04 32.4 s -15.7 / -4.3 · 05 32.7 s -16.1 / -4.2 · 06 33.6 s -16.5 / -4.5.

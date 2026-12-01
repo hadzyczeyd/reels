@@ -59,7 +59,7 @@ function noise(cv, seed) { const g = cv.getContext('2d'), id = g.createImageData
 const IMG = f => `${STORY}/img/${f}`;
 
 async function main() {
-  await load(`${STORY}/words.js`); await load(`${STORY}/spec.js`);
+  await load(`${STORY}/words.js`); if (Q.get('mk')) await load(Q.get('mk')); await load(`${STORY}/spec.js`);
   const SP = window.SPEC, WD = window.WORDS;
   if (SP.theme === 'bw') document.body.classList.add('bw');
   const norm = s => s.toLowerCase().replace(/[^a-z0-9$]/g, '');

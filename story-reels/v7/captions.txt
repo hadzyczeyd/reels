@@ -1,0 +1,64 @@
+Instagram captions · v7 (3 days × 2). Hashtag volumes not verified: check them in Instagram search before posting.
+Resources for the comment keywords are in resources/ (send the link, e.g. from Google Drive, in the Meta Business Suite "Comment to message" automation).
+
+DAY 1 · MORNING · 01 GOOGLE YOURSELF · keyword GOOGLE → "Google title and description - template.pdf"
+Google your business. Read the blue line.
+
+If it says "Home", that's the first thing every customer reads about you. That line usually comes from your page title, and the grey text often comes from your meta description. You can write both.
+
+Comment GOOGLE and I'll send you the template.
+
+#websitetips #seo #smallbusiness #googlesearch
+Alt text: Black-and-white story card: a Google result whose blue line says "Home", then the title tag in code and a typewriter.
+
+DAY 1 · EVENING · 02 ASK CLAUDE · keyword CLAUDE → "Homepage check with Claude - 3 prompts.pdf"
+Screenshot your homepage. Send it to Claude.
+
+Ask: what does this business do, and who is it for? If the answer is vague, your homepage is vague. Then ask what would stop you from booking.
+
+Comment CLAUDE and I'll send you the three prompts.
+
+#claudeai #websitetips #aitools #smallbusiness
+Alt text: Black-and-white story card: an instant camera, a phone screenshot of a homepage and two questions for Claude.
+
+DAY 2 · MORNING · 03 ROBOTS.TXT · share CTA
+yourwebsite.com/robots.txt — 10 seconds.
+
+If you see "User-agent: *" and under it "Disallow: /", your site is asking every crawler to stay out, Google included.
+
+Send this to someone who just launched a website.
+
+#seo #websitetips #smallbusiness #googleranking
+Alt text: Black-and-white story card: a browser bar with /robots.txt, a tin robot and the lines User-agent star, Disallow slash.
+
+DAY 2 · EVENING · 04 CHECK YOUR HOURS · keyword PROFILE → "Google Business Profile - checklist.pdf"
+Google your business. Are those your hours?
+
+Google builds that box from many sources and can merge details from different businesses. Claim and verify your listing in Google Business Profile and set the details yourself.
+
+Comment PROFILE and I'll send you the checklist.
+
+#googlebusinessprofile #localbusiness #smallbusiness #googlemaps
+Alt text: Black-and-white story card: a Google business box showing "Closed today", an alarm clock and a three-step checklist.
+
+DAY 3 · MORNING · 05 TAP YOUR NUMBER · share CTA
+Tap your phone number on your website. Does it call?
+
+If nothing happens, it's just text. A phone only dials a tel: link. Same for email with mailto:. One line to fix.
+
+Send this to someone whose number you can't tap.
+
+#websitetips #smallbusiness #mobilefriendly #webdesign
+Alt text: Black-and-white story card: a phone with a contact number, a rotary telephone and a tel: link in code.
+
+DAY 3 · EVENING · 06 WHATSAPP BUTTON · keyword WHATSAPP → "WhatsApp link - ready to copy.pdf"
+Tap the WhatsApp button on your website.
+
+Does a chat open with a message already typed? wa.me/your-number opens the chat. Add ?text= and the first message is written for the customer.
+
+Comment WHATSAPP and I'll send you the link, ready to copy.
+
+#whatsappbusiness #websitetips #smallbusiness #customerservice
+Alt text: Black-and-white story card: a phone with a WhatsApp chat and a prefilled message, and the wa.me link in code.
+
+No emoji, no link.

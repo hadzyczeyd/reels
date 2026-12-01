@@ -1,0 +1,14 @@
+const BAR = MK.card(`<div style="display:flex;align-items:center;gap:16px;font:600 40px Archivo"><span style="width:26px;height:26px;border-radius:50%;border:3px solid #111"></span>yourbusiness.com<b>/robots.txt</b></div>`, '26px 34px');
+const RULE = MK.code('User-agent: <b style="color:#fff">*</b>\nDisallow: <b style="color:#fff;background:#555;padding:0 8px">/</b>');
+const BUILD = MK.card(`<div style="text-align:center;font:900 60px Archivo;letter-spacing:.04em">UNDER<br>CONSTRUCTION</div>`, '40px 44px');
+window.SPEC = { theme: 'bw', tail: 1.3, beats: [
+  { type: 'hook', at: 'Type your', ghost: 'ROBOTS', line: 'Type your website address, then', big: '*/robots.txt*@robots.txt', bigSize: 140, bigTop: 560, hero: { img: 'laptop.png', paper: true, h: 520, drop: 40, rot: -5 } },
+  { type: 'fact', at: 'Most sites', kicker: 'Most sites have', title: 'one@one small@small file@file', obj: { html: BAR, w: 840, top: 840, exampleDy: 110 } },
+  { type: 'fact', at: "See? It's", kicker: "It's a note for", title: 'crawlers@crawlers', titleSize: 120, obj: { img: 'robot.png', paper: true, w: 340, top: 860, rot: -4 }, setup: 'programs@programs that read your site', number: 'for@for *search*@search and@and *AI*@AI', numberSize: 90 },
+  { type: 'punch', at: 'If you see', text: 'If@If you@you see@see this@user', size: 120, top: 400, img: { html: RULE, w: 640, top: 760 } },
+  { type: 'punch', at: 'Every crawler', text: 'Every@Every crawler@crawler / *stays*@stay *out.*@out / Google@Google included@included', size: 108, top: 360, img: { img: 'robot.png', paper: true, w: 300, top: 1100, rot: 8, grey: 'out' } },
+  { type: 'fact', at: 'That line', kicker: 'Often left over from', title: 'the@the build@built', titleSize: 100, obj: { html: BUILD, w: 620, top: 840, exampleDy: 180 } },
+  { type: 'fact', at: 'If the file', kicker: 'No file at all?', title: "that's@that's fine@fine", titleSize: 100, setup: 'crawlers@Crawlers assume they can', number: 'read@read *everything*@everything', numberSize: 96 },
+  { type: 'lesson', at: 'Found that', badge: 'THE FIX', head: 'Found@Found that@that *line?*@line', items: [ { n: '1', t: 'Ask whoever built your site to delete it', at: 'Ask' } ], itemsTop: 760 },
+  { type: 'cta', at: 'Send this', follow: 'Send this', followSize: 110, tomorrow: 'to@to someone@someone who@who just', text: 'launched@launched a@a *website*@website', size: 110 },
+] };

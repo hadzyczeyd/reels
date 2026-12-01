@@ -1,0 +1,457 @@
+[
+{
+"w": "Google",
+"start": 0.0,
+"end": 0.48
+},
+{
+"w": "your",
+"start": 0.48,
+"end": 0.64
+},
+{
+"w": "business",
+"start": 0.64,
+"end": 0.96
+},
+{
+"w": "on",
+"start": 0.96,
+"end": 1.2
+},
+{
+"w": "your",
+"start": 1.2,
+"end": 1.36
+},
+{
+"w": "phone.",
+"start": 1.36,
+"end": 1.92
+},
+{
+"w": "Check",
+"start": 1.92,
+"end": 2.16
+},
+{
+"w": "the",
+"start": 2.16,
+"end": 2.32
+},
+{
+"w": "opening",
+"start": 2.32,
+"end": 2.72
+},
+{
+"w": "hours",
+"start": 2.72,
+"end": 3.04
+},
+{
+"w": "in",
+"start": 3.04,
+"end": 3.2
+},
+{
+"w": "your",
+"start": 3.2,
+"end": 3.36
+},
+{
+"w": "business",
+"start": 3.36,
+"end": 3.76
+},
+{
+"w": "box,",
+"start": 3.76,
+"end": 4.4
+},
+{
+"w": "then",
+"start": 4.4,
+"end": 4.64
+},
+{
+"w": "the",
+"start": 4.64,
+"end": 4.8
+},
+{
+"w": "phone",
+"start": 4.8,
+"end": 5.12
+},
+{
+"w": "number.",
+"start": 5.12,
+"end": 5.68
+},
+{
+"w": "See,",
+"start": 5.68,
+"end": 6.08
+},
+{
+"w": "Google",
+"start": 6.08,
+"end": 6.56
+},
+{
+"w": "builds",
+"start": 6.56,
+"end": 6.88
+},
+{
+"w": "that",
+"start": 6.88,
+"end": 7.12
+},
+{
+"w": "box",
+"start": 7.12,
+"end": 7.44
+},
+{
+"w": "from",
+"start": 7.44,
+"end": 7.68
+},
+{
+"w": "many",
+"start": 7.68,
+"end": 7.92
+},
+{
+"w": "sources,",
+"start": 7.92,
+"end": 8.72
+},
+{
+"w": "not",
+"start": 8.72,
+"end": 8.88
+},
+{
+"w": "just",
+"start": 8.88,
+"end": 9.04
+},
+{
+"w": "from",
+"start": 9.04,
+"end": 9.28
+},
+{
+"w": "you.",
+"start": 9.28,
+"end": 9.84
+},
+{
+"w": "Sometimes",
+"start": 9.84,
+"end": 10.4
+},
+{
+"w": "it",
+"start": 10.4,
+"end": 10.56
+},
+{
+"w": "even",
+"start": 10.56,
+"end": 10.8
+},
+{
+"w": "merges",
+"start": 10.8,
+"end": 11.28
+},
+{
+"w": "details",
+"start": 11.28,
+"end": 11.76
+},
+{
+"w": "from",
+"start": 11.76,
+"end": 12.0
+},
+{
+"w": "different",
+"start": 12.0,
+"end": 12.24
+},
+{
+"w": "businesses",
+"start": 12.24,
+"end": 12.96
+},
+{
+"w": "into",
+"start": 12.96,
+"end": 13.2
+},
+{
+"w": "one",
+"start": 13.2,
+"end": 13.44
+},
+{
+"w": "listing,",
+"start": 13.44,
+"end": 14.24
+},
+{
+"w": "meaning",
+"start": 14.24,
+"end": 14.64
+},
+{
+"w": "the",
+"start": 14.64,
+"end": 14.8
+},
+{
+"w": "hours",
+"start": 14.8,
+"end": 15.28
+},
+{
+"w": "a",
+"start": 15.28,
+"end": 15.36
+},
+{
+"w": "customer",
+"start": 15.36,
+"end": 15.92
+},
+{
+"w": "sees",
+"start": 15.92,
+"end": 16.4
+},
+{
+"w": "might",
+"start": 16.4,
+"end": 16.64
+},
+{
+"w": "not",
+"start": 16.64,
+"end": 16.88
+},
+{
+"w": "be",
+"start": 16.88,
+"end": 17.12
+},
+{
+"w": "yours.",
+"start": 17.12,
+"end": 17.84
+},
+{
+"w": "You",
+"start": 17.84,
+"end": 18.0
+},
+{
+"w": "can",
+"start": 18.0,
+"end": 18.24
+},
+{
+"w": "take",
+"start": 18.24,
+"end": 18.4
+},
+{
+"w": "it",
+"start": 18.4,
+"end": 18.56
+},
+{
+"w": "over.",
+"start": 18.56,
+"end": 18.965
+},
+{
+"w": "Claim",
+"start": 18.965,
+"end": 19.445
+},
+{
+"w": "the",
+"start": 19.445,
+"end": 19.525
+},
+{
+"w": "listing",
+"start": 19.525,
+"end": 19.845
+},
+{
+"w": "in",
+"start": 19.845,
+"end": 20.005
+},
+{
+"w": "Google",
+"start": 20.005,
+"end": 20.485
+},
+{
+"w": "Business",
+"start": 20.485,
+"end": 20.885
+},
+{
+"w": "Profile,",
+"start": 20.885,
+"end": 21.605
+},
+{
+"w": "verify",
+"start": 21.605,
+"end": 22.085
+},
+{
+"w": "it",
+"start": 22.085,
+"end": 22.405
+},
+{
+"w": "and",
+"start": 22.405,
+"end": 22.565
+},
+{
+"w": "add",
+"start": 22.565,
+"end": 22.805
+},
+{
+"w": "your",
+"start": 22.805,
+"end": 23.045
+},
+{
+"w": "own",
+"start": 23.045,
+"end": 23.285
+},
+{
+"w": "hours,",
+"start": 23.285,
+"end": 23.845
+},
+{
+"w": "phone",
+"start": 23.845,
+"end": 24.165
+},
+{
+"w": "number,",
+"start": 24.165,
+"end": 24.565
+},
+{
+"w": "category",
+"start": 24.565,
+"end": 25.205
+},
+{
+"w": "and",
+"start": 25.205,
+"end": 25.365
+},
+{
+"w": "photos.",
+"start": 25.365,
+"end": 26.085
+},
+{
+"w": "Then",
+"start": 26.085,
+"end": 26.405
+},
+{
+"w": "search",
+"start": 26.405,
+"end": 26.725
+},
+{
+"w": "for",
+"start": 26.725,
+"end": 26.885
+},
+{
+"w": "yourself",
+"start": 26.885,
+"end": 27.365
+},
+{
+"w": "again",
+"start": 27.365,
+"end": 27.685
+},
+{
+"w": "on",
+"start": 27.685,
+"end": 27.845
+},
+{
+"w": "your",
+"start": 27.845,
+"end": 28.005
+},
+{
+"w": "phone.",
+"start": 28.005,
+"end": 28.485
+},
+{
+"w": "Comment",
+"start": 28.485,
+"end": 29.045
+},
+{
+"w": "Profile",
+"start": 29.045,
+"end": 29.685
+},
+{
+"w": "and",
+"start": 29.685,
+"end": 29.845
+},
+{
+"w": "I'll",
+"start": 29.845,
+"end": 30.085
+},
+{
+"w": "send",
+"start": 30.085,
+"end": 30.245
+},
+{
+"w": "you",
+"start": 30.245,
+"end": 30.325
+},
+{
+"w": "the",
+"start": 30.325,
+"end": 30.405
+},
+{
+"w": "checklist.",
+"start": 30.405,
+"end": 31.12
+}
+]
