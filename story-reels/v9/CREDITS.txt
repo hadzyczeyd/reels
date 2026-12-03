@@ -1,0 +1,8 @@
+v9 reels (04 tab icon, 05 Supabase secret key, 06 .env) · 2026-12-03 · black-and-white
+VOICE: ElevenLabs, "Lucan Rook – Energetic Male", eleven_v4 (438+516+447 = 1,401 credits). MUSIC: none.
+SOURCES: vitejs/vite packages/create-vite templates (<link rel="icon" href="/favicon.svg">, checked 2026-12-03); Google Search Central "Define a favicon to show in search results";
+Supabase docs "API keys" (secret key bypasses every Row Level Security policy); GitHub docs "Removing sensitive data from a repository" ("any sensitive data in the commit should be considered compromised").
+IMAGES: reused Krea objects (laptop, key, magnifying glass). Code, tab, file list, search result mock-ups are examples, labelled "Example".
+SOUND EFFECTS (CC0 1.0): .claude/skills/sound-effects/sfx and .claude/skills/editing-videos/library/sfx.
+LEVELS (MP4): 04 26.8 s -15.7 LUFS / -4.4 dBFS · 05 32.6 s -16.2 / -4.1 · 06 29.3 s -16.1 / -4.6.
+POSTING: out/*/post/*.mp4 = video + 0.3 s cover at the end (tools/withcover.sh); Buffer thumbnailOffset points at it.
