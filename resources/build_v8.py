@@ -15,6 +15,7 @@ P = '''You are reviewing my app before I share it. It was built with an AI tool.
 2. Database tables a visitor can read or change without logging in (for Supabase: tables without Row Level Security or with policies that allow everyone).
 3. Passwords, tokens or customer data printed in logs, error messages or API responses.
 4. API routes that do something important (send email, charge money, call an AI model) without checking who is calling.
+5. A .env file or any other file with keys that is committed to Git. If the repository is or was public, treat those keys as exposed, even if the file was deleted later: it stays in the commit history.
 
 For each problem give: the file and line, why it matters in one plain sentence, and the exact fix. Then list the keys I should rotate (create new ones) because they were exposed. Start with the most serious problem.'''
 doc = (f'<!doctype html><html><head><meta charset="utf-8"><title>Vibe-coded app safety check</title><style>{CSS}{PRE}</style></head><body><div class="page">'

@@ -1,0 +1,31 @@
+Instagram captions · v9. No emoji, no link. Hashtag volumes not verified.
+
+04 LOOK AT YOUR TAB ICON · keyword ICON → "Favicon - replace the starter icon - prompt.pdf"
+Built your website with AI? Look at the tiny icon in your browser tab.
+
+If it's a purple lightning bolt, that's the default icon from the Vite starter template, not your logo. Google can show your site's icon next to your name in search results.
+
+Comment ICON and I'll send you the prompt.
+
+#vibecoding #aiwebsite #webdevelopment #seo #lovable
+Alt text: Black-and-white story card: a browser tab with a lightning bolt icon and a Google result with the same icon.
+
+05 CHECK YOUR SUPABASE KEY · share CTA
+Vibe-coded an app with Supabase? Search your code for "service role".
+
+Supabase gives you two keys. The publishable one is meant for the browser. Supabase's own docs say the secret key bypasses every Row Level Security policy you have. If it's in your frontend, anyone who finds it can read and change your whole database.
+
+Send this to someone who builds with Lovable.
+
+#vibecoding #supabase #lovable #appsecurity #nocode
+Alt text: Black-and-white story card: code that creates a Supabase client with SERVICE_ROLE_KEY and the quote "A secret key bypasses every Row Level Security policy you have."
+
+06 LOOK FOR .ENV · keyword SAFE → "Vibe-coded app safety check - Claude prompt.pdf"
+Vibe-coded an app and put it on GitHub? Look for a file called .env.
+
+If the repo is public, every key in it is public too. Deleting the file doesn't fix it: it stays in your commit history. GitHub's own docs say sensitive data in a commit should be considered compromised. Make new keys, add .env to .gitignore and keep secrets in your host's settings.
+
+Comment SAFE and I'll send you the full check.
+
+#vibecoding #github #appsecurity #webdevelopment #aitools
+Alt text: Black-and-white story card: a repository file list with .env highlighted, a commit history and the quote "Any sensitive data in the commit should be considered compromised."
