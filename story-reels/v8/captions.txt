@@ -1,0 +1,33 @@
+Instagram captions · v8. Post ONE a day (two a day may split reach). Hashtag volumes not verified.
+
+01 LOOK AT YOUR TAB · keyword TITLE → "Google title and description - template.pdf"
+Built your site with AI? Look at the browser tab.
+
+If it says "Vite + React + TS", nobody changed the title. That's the starter template's placeholder, and Google usually shows your title as the blue link in search.
+
+Comment TITLE and I'll send you the prompt.
+
+#vibecoding #aiwebsite #webdevelopment #seo #react
+Alt text: Black-and-white story card: a browser tab that says "Vite + React + TS" and a Google result with the same title.
+
+02 SEARCH FOR "KEY" · share CTA
+Built an app with AI that uses ChatGPT? Search your page source for "key".
+
+Everything in the page source is public. OpenAI's own help center says never to put your API key in a browser app: anyone who copies it can make requests on your account. Move the call to a server function and create a new key.
+
+Send this to someone who just shipped their first AI app.
+
+#vibecoding #aiapp #openai #appsecurity #webdevelopment
+Alt text: Black-and-white story card: code with an API key in the browser, a magnifying glass and the quote "Never deploy your key in client-side environments like browsers."
+
+03 PASTE THIS INTO CLAUDE (SAFETY) · keyword SAFE → "Vibe-coded app safety check - Claude prompt.pdf"
+Vibe-coded an app? Paste this into Claude before you share the link.
+
+Ask where a visitor could see a secret key, a password or customer data. Claude points at the file and the line.
+
+Comment SAFE and I'll send you the full prompt.
+
+#vibecoding #claudeai #appsecurity #aitools #lovable
+Alt text: Black-and-white story card: a Claude prompt card, a laptop and code with a key and a customers table highlighted.
+
+No emoji, no link.

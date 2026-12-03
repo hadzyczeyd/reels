@@ -76,7 +76,8 @@ async function main() {
 
   const C = $('content');
   // pop: 0 -> 1.08 -> 1 on the word
-  const pop = (e, at, sound) => { if (sound) cue(at, sound); tl.set(e, { opacity: 1, display: 'inline-block' }, at); tl.fromTo(e, { scale: 0 }, { scale: 1.08, duration: .11, ease: 'power2.out' }, at).to(e, { scale: 1, duration: .1, ease: 'power1.inOut' }, at + .11); return at; };
+  let FORCE = null; // instant hook: everything of the hook scene is on screen from frame 0
+  const pop = (e, at, sound) => { if (FORCE !== null) { tl.set(e, { opacity: 1, display: 'inline-block', scale: 1 }, 0); return 0; } if (sound) cue(at, sound); tl.set(e, { opacity: 1, display: 'inline-block' }, at); tl.fromTo(e, { scale: 0 }, { scale: 1.08, duration: .11, ease: 'power2.out' }, at).to(e, { scale: 1, duration: .1, ease: 'power1.inOut' }, at + .11); return at; };
   // text tokens: *rust* _grey_ ~strike~ word@spoken (timed at that spoken word), word@+ (same time as previous), / (line break)
   const parse = txt => txt.split(' ').filter(Boolean).map(raw => { if (raw === '/') return { br: 1 };
     let [t, at] = raw.split('@'); let cls = '';
@@ -121,7 +122,7 @@ async function main() {
     tl.fromTo(S, { y: 8 }, { y: -8, duration: t1 - t0, ease: 'none' }, t0);
     const ta = w => T(find(w));
 
-    if (b.type === 'hook') {
+    if (b.type === 'hook') { if (b.instant) FORCE = 0;
       const ghost = el(S, { left: '0', top: '200px', whiteSpace: 'nowrap', font: '900 300px Archivo', fontStretch: '120%', color: 'rgba(120,90,70,.07)', letterSpacing: '.02em' }, b.ghost || '');
       tl.fromTo(ghost, { x: 160 }, { x: -420, duration: t1 - t0, ease: 'none' }, t0);
       const hl = el(S, { left: '985px', top: '250px', width: '2px', height: '0px', background: 'rgba(60,35,25,.7)' });
@@ -136,10 +137,10 @@ async function main() {
         cue(t0 + .05, 'rise'); tl.fromTo(hero, { y: 900 }, { y: 0, duration: .9, ease: 'back.out(1.15)' }, t0 + .05); tl.to(hero, { y: -24, scale: 1.04, duration: t1 - t0 - .95, ease: 'none' }, t0 + .95);
       } else if (h && h.html) {
         const hero = el(S, { left: ((W - h.w) / 2) + 'px', top: (h.top || 860) + 'px', width: h.w + 'px', transform: `rotate(${h.rot ?? -4}deg)` }, h.html);
-        cue(t0 + .05, 'rise'); tl.fromTo(hero, { y: 1000 }, { y: 0, duration: .9, ease: 'back.out(1.15)' }, t0 + .05); tl.to(hero, { y: -24, scale: 1.04, duration: t1 - t0 - .95, ease: 'none' }, t0 + .95);
+        if (b.instant) tl.fromTo(hero, { scale: 1.06 }, { scale: 1, duration: .6 }, 0); else { cue(t0 + .05, 'rise'); tl.fromTo(hero, { y: 1000 }, { y: 0, duration: .9, ease: 'back.out(1.15)' }, t0 + .05); } tl.to(hero, { y: -24, scale: 1.04, duration: t1 - t0 - .95, ease: 'none' }, t0 + .95);
       } else if (h && h.art) {
         const hero = el(S, { left: ((W - h.w) / 2) + 'px', top: (h.top || 860) + 'px', width: h.w + 'px', transform: `rotate(${h.rot ?? -4}deg)` }, `<div>${ART[h.art](h)}</div>`);
-        cue(t0 + .05, 'rise'); tl.fromTo(hero, { y: 1000 }, { y: 0, duration: .9, ease: 'back.out(1.15)' }, t0 + .05); tl.to(hero, { y: -24, scale: 1.04, duration: t1 - t0 - .95, ease: 'none' }, t0 + .95);
+        if (b.instant) tl.fromTo(hero, { scale: 1.06 }, { scale: 1, duration: .6 }, 0); else { cue(t0 + .05, 'rise'); tl.fromTo(hero, { y: 1000 }, { y: 0, duration: .9, ease: 'back.out(1.15)' }, t0 + .05); } tl.to(hero, { y: -24, scale: 1.04, duration: t1 - t0 - .95, ease: 'none' }, t0 + .95);
       } else if (h) {
         const hero = el(S, { left: '50%', bottom: (h.bottom ?? 0) + 'px', height: h.h + 'px', width: 'auto' }, `<img src="${IMG(h.img)}" style="height:100%;display:block;filter:${h.paper ? STICK : (h.filter || 'contrast(1.03)') + ' drop-shadow(0 20px 30px rgba(60,35,20,.25))'};transform:translateX(-50%) rotate(${h.rot || 0}deg)">`);
         cue(t0 + .05, 'rise'); tl.fromTo(hero, { y: h.h }, { y: h.drop || 0, duration: .9, ease: 'back.out(1.1)' }, t0 + .05); tl.to(hero, { y: (h.drop || 0) - 20, duration: t1 - t0 - .95, ease: 'none' }, t0 + .95);
@@ -155,6 +156,7 @@ async function main() {
       if (b.sub) { const sub = el(S, { left: '90px', top: (b.subTop || 690) + 'px', zIndex: 5, width: (W - 180) + 'px', textAlign: 'center', fontSize: '64px' }, '', 'a plain'); words(sub, b.sub); }
     }
 
+    FORCE = null;
     if (b.type === 'fact') {
       if (b.kicker) words(el(S, { right: '110px', top: '410px', fontSize: '62px', textAlign: 'right' }, '', 'a kicker'), b.kicker);
       if (b.title) words(el(S, { right: '96px', top: '485px', fontSize: (b.titleSize || 78) + 'px', textAlign: 'right', whiteSpace: 'nowrap' }, '', 'a caps'), b.title, true);

@@ -1,0 +1,7 @@
+v8 reels (01 Look at your tab, 02 Search for "key", 03 Paste this into Claude · safety) · 2026-12-03 · black-and-white
+VOICE: ElevenLabs, "Lucan Rook – Energetic Male", eleven_v4 (1,372 credits). MUSIC: none.
+SOURCES: vitejs/vite packages/create-vite templates (<title>Vite + React + TS</title>); Wikipedia "Meta element" (titles shown in search results);
+OpenAI Help Center "Best practices for API key safety" (help.openai.com/en/articles/5112595).
+IMAGES: reused Krea objects (laptop, magnifying glass, tin robot). Code, tab, search result and prompt mock-ups are examples, labelled "Example".
+SOUND EFFECTS (CC0 1.0): .claude/skills/sound-effects/sfx and .claude/skills/editing-videos/library/sfx.
+LEVELS (on the MP4 after AAC): 01 28.3 s -16.0 LUFS / -4.6 dBFS · 02 32.2 s -15.8 / -4.7 · 03 27.2 s -15.9 / -4.1.
