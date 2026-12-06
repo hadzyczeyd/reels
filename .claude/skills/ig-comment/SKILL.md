@@ -82,7 +82,7 @@ Post the first. It concedes something and it has a number in it.
 
 For an engagement round, ask for the 5 to 10 posts as pasted text in one
 message, return one comment each in a single block, and keep a running note in
-`~/.claude/instagram/log.md` of who has been commented on this week.
+`~/.instagram-agent/log.md` of who has been commented on this week.
 Commenting on the same three accounts every day is visible and it looks like
 exactly what it is.
 
@@ -92,3 +92,8 @@ Do not auto-post, do not automate comments, and do not use a browser tool to
 publish on the user's behalf. Automated engagement violates Instagram's Terms
 of Use and gets accounts action-blocked. This skill writes the comment. The
 user posts it.
+
+That stays true with PostZen connected. PostZen's comment tools work on the
+user's own posts only; the API does not comment on other people's posts, and
+automated engagement on other accounts is exactly what gets an account
+blocked. Commenting on someone else's post is a manual act, every time.

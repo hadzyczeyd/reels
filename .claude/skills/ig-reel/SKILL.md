@@ -24,11 +24,12 @@ python3 beats.py script.txt --target 30     # timed beat sheet before you shoot
 
 ## Before you write
 
-1. Read `~/.claude/instagram/voice.md` if it exists. That is the user's voice
-   profile: how they talk on camera, what they never say, who they are talking
-   to. If it does not exist, ask for **three of their own reels**, transcribe or
-   read them, infer the voice, and write the file. A script in the wrong voice
-   is unusable, because they have to say it out loud.
+1. Read `~/.instagram-agent/voice.md` if it exists. Older installs kept it in
+   `~/.claude/instagram/`; read it from there if the new folder is missing.
+   That is the user's voice profile: how they talk on camera, what they never
+   say, who they are talking to. If it does not exist, ask for **three of their
+   own reels**, transcribe or read them, infer the voice, and write the file. A
+   script in the wrong voice is unusable, because they have to say it out loud.
 2. Read `hooks.json` in this folder. 26 formulas, each with a template, a filled
    example, the on-screen version, what it is for, and how it gets ruined.
    Four of them are in there because they kept turning up in real hooks, not
@@ -36,7 +37,7 @@ python3 beats.py script.txt --target 30     # timed beat sheet before you shoot
 3. If the idea is thin, do not pad it. Ask one batched question: what happened,
    to whom, and what did it cost or return. A Reel needs one specific true
    thing. Get it before writing.
-4. If `~/.claude/instagram/swipe.md` exists, read it. `/ig-viral` writes that
+4. If `~/.instagram-agent/swipe.md` exists, read it. `/ig-viral` writes that
    file, and it is the user's own evidence about which formulas are working in
    their niche right now. It beats the defaults in this file.
 
@@ -92,9 +93,24 @@ caption:    run /ig-caption next
 Reply "yes" to log it, or tell me what to change.
 ```
 
-**7. Never publish.** This skill produces a script. The user shoots it and
-posts it. On "yes", append to `~/.claude/instagram/log.md` with the date, the
-hook formula used and the first line, so `/ig-audit` has a history later.
+**7. Then the gate.** This skill produces a script. The user shoots it. On
+"yes", append one line to `~/.instagram-agent/log.md` with the date, the
+hook formula used and the first line, so `/ig-audit` has a history later:
+
+```
+2026-10-07  REEL  #3 Nobody Tells You  "Nobody tells you that your first 30 reels are supposed to flop."
+```
+
+`/ig-publish` adds the PostZen post id and the permalink to the same line
+when the reel goes out.
+
+Once the video exists, there are two ways out. If the PostZen MCP tools are
+in this session (`listAccounts`, `createPost`), offer `/ig-publish`: it takes
+the file, the caption from `/ig-caption`, `postType: "reel"`, and publishes,
+schedules or queues it after one more explicit yes to the exact caption,
+account and time. If PostZen is not connected, the user posts by hand from
+the copy-ready block, which is how this always worked. Either way, nothing
+goes out from this skill.
 
 ## On-screen text is a separate script
 
