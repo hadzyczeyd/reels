@@ -282,15 +282,24 @@ async function main() {
     const ball = el(C, { left: '0', top: '0', width: 2 * R + 'px', height: 2 * R + 'px', borderRadius: '50%', background: '#111', zIndex: 30, boxShadow: '0 16px 18px rgba(0,0,0,.30)', opacity: 0 });
     const ring = el(C, { left: '0', top: '0', width: '0', height: '0', zIndex: 29 }, '<div style="position:absolute;left:-70px;top:-70px;width:140px;height:140px;border-radius:50%;border:6px solid #111"></div>');
     let bc = 0; const WP = SP.ball.map(w => { let t; if (w.t !== undefined) t = w.t; else { const i = findPhrase(w.at, bc); bc = i + 1; t = T(i) + (w.dt || 0); } return { ...w, t }; });
+    // at every scene change with no waypoint near it, hop to the scene's first word so the ball never hangs over the old spot
+    if (SP.ballAuto !== false) starts.forEach((st, k) => { if (k === 0) return; const t = st + .15; if (!WP.some(w => Math.abs(w.t - t) < .7)) WP.push({ t, target: 'auto', sound: false, soft: true }); });
+    WP.sort((a, b) => a.t - b.t);
     WP.forEach(w => { if (w.sound !== false) cue(w.t, w.sound || 'tick'); });
     // resolve targets: 'w:word' = a caption word on screen, '#id' = [data-b=id] in a mock-up; ball sits on its top edge
     const cr = () => C.getBoundingClientRect();
     WP.forEach(w => { if (!w.target) return; tl.seek(w.t + (w.look ?? .45), false); LIVE.forEach(fn => fn(w.t + .45)); const sc = cr().width / W;
-      const vis = sel => [...C.querySelectorAll(sel)].filter(e => e.getBoundingClientRect().width > 0);
-      let els = w.target.startsWith('w:') ? vis('span.w').filter(e => norm(e.textContent) === norm(w.target.slice(2))) : w.target.startsWith('card:') ? [vis('.card')[+w.target.slice(5)]].filter(Boolean) : w.target.startsWith('#') ? vis(`[data-b="${w.target.slice(1)}"]`) : vis(w.target);
-      const r = els.map(e => e.getBoundingClientRect())[0]; if (!r) throw new Error('ball target not visible: ' + w.target + ' at ' + w.t.toFixed(2));
-      w.x = (r.left + r.width / 2 - cr().left) / sc + (w.dx || 0); w.y = w.on === 'center' ? (r.top + r.height / 2 - cr().top) / sc + (w.dy || 0) : (r.top - cr().top) / sc - R - 8 + (w.dy || 0); });
+      const shown = e => { for (let n = e; n && n !== C; n = n.parentElement) { const cs = getComputedStyle(n); if (+cs.opacity < .05 || cs.visibility === 'hidden' || cs.display === 'none') return false; } return true; };
+      const vis = sel => [...C.querySelectorAll(sel)].filter(e => e.getBoundingClientRect().width > 0 && shown(e));
+      let els = w.target === 'auto' ? vis('span.w') : w.target.startsWith('w:') ? vis('span.w').filter(e => norm(e.textContent) === norm(w.target.slice(2))) : w.target.startsWith('card:') ? [vis('.card')[+w.target.slice(5)]].filter(Boolean) : w.target.startsWith('#') ? vis(`[data-b="${w.target.slice(1)}"]`) : vis(w.target);
+      const r = els.map(e => e.getBoundingClientRect())[0]; if (!r && w.soft) { w.drop = true; return; } if (!r) throw new Error('ball target not visible: ' + w.target + ' at ' + w.t.toFixed(2));
+      w.x = (r.left + r.width / 2 - cr().left) / sc + (w.dx || 0);
+      // lift the ball above any text sitting right above the target, so it never lands on a line of copy
+      let top = r.top; if (w.on !== 'center' && w.lift !== false) { const bx = r.left + r.width / 2 + (w.dx || 0) * sc, rr = (R + 6) * sc, others = vis('span.w, .box').map(e => e.getBoundingClientRect());
+        for (let g = 0; g < 8; g++) { const hit = others.filter(o => o.right > bx - rr && o.left < bx + rr && o.top < top - 2 && o.bottom > top - (2 * R + 14) * sc); if (!hit.length) break; top = Math.min(...hit.map(o => o.top)); } }
+      w.y = w.on === 'center' ? (r.top + r.height / 2 - cr().top) / sc + (w.dy || 0) : (top - cr().top) / sc - R - 8 + (w.dy || 0); });
     // (no seek back to 0: the renderer seeks forward from .001)
+    for (let i = WP.length - 1; i >= 0; i--) if (WP[i].drop) WP.splice(i, 1);
     const arcY = (a, b, k, h) => a + (b - a) * k - h * 4 * k * (1 - k);
     LIVE.push(t => {
       const f = WP[0]; let x, y, sx = 1, sy = 1, op = 1, land = null;
