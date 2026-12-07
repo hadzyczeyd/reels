@@ -276,10 +276,46 @@ async function main() {
       words(el(S, { left: '70px', top: '900px', width: (W - 140) + 'px', textAlign: 'center', fontSize: (b.size || 104) + 'px', fontWeight: 800, lineHeight: 1.05, letterSpacing: '-.025em' }, ''), b.text);
     }
   });
+  // v10: a black ball that hops from word to element on the voice (Zejd, 2026-12-07: "loptica koja se prati")
+  if (SP.ball) {
+    const R = SP.ballSize || 24;
+    const ball = el(C, { left: '0', top: '0', width: 2 * R + 'px', height: 2 * R + 'px', borderRadius: '50%', background: '#111', zIndex: 30, boxShadow: '0 16px 18px rgba(0,0,0,.30)', opacity: 0 });
+    const ring = el(C, { left: '0', top: '0', width: '0', height: '0', zIndex: 29 }, '<div style="position:absolute;left:-70px;top:-70px;width:140px;height:140px;border-radius:50%;border:6px solid #111"></div>');
+    let bc = 0; const WP = SP.ball.map(w => { let t; if (w.t !== undefined) t = w.t; else { const i = findPhrase(w.at, bc); bc = i + 1; t = T(i) + (w.dt || 0); } return { ...w, t }; });
+    WP.forEach(w => { if (w.sound !== false) cue(w.t, w.sound || 'tick'); });
+    // resolve targets: 'w:word' = a caption word on screen, '#id' = [data-b=id] in a mock-up; ball sits on its top edge
+    const cr = () => C.getBoundingClientRect();
+    WP.forEach(w => { if (!w.target) return; tl.seek(w.t + (w.look ?? .45), false); LIVE.forEach(fn => fn(w.t + .45)); const sc = cr().width / W;
+      const vis = sel => [...C.querySelectorAll(sel)].filter(e => e.getBoundingClientRect().width > 0);
+      let els = w.target.startsWith('w:') ? vis('span.w').filter(e => norm(e.textContent) === norm(w.target.slice(2))) : w.target.startsWith('card:') ? [vis('.card')[+w.target.slice(5)]].filter(Boolean) : w.target.startsWith('#') ? vis(`[data-b="${w.target.slice(1)}"]`) : vis(w.target);
+      const r = els.map(e => e.getBoundingClientRect())[0]; if (!r) throw new Error('ball target not visible: ' + w.target + ' at ' + w.t.toFixed(2));
+      w.x = (r.left + r.width / 2 - cr().left) / sc + (w.dx || 0); w.y = w.on === 'center' ? (r.top + r.height / 2 - cr().top) / sc + (w.dy || 0) : (r.top - cr().top) / sc - R - 8 + (w.dy || 0); });
+    // (no seek back to 0: the renderer seeks forward from .001)
+    const arcY = (a, b, k, h) => a + (b - a) * k - h * 4 * k * (1 - k);
+    LIVE.push(t => {
+      const f = WP[0]; let x, y, sx = 1, sy = 1, op = 1, land = null;
+      if (t < f.t) { const d = f.fall ?? .55, k = Math.max(0, 1 - (f.t - t) / d); x = f.x; y = -2 * R + (f.y + 2 * R) * k * k; if (t < f.t - d) op = 0; }
+      else { let j = WP.findIndex(w => w.t > t); const p = WP[j < 0 ? WP.length - 1 : j - 1], n = j < 0 ? null : WP[j];
+        x = p.x; y = p.y; land = p; if (p.hide) op = 0;
+        if (n) { const d = Math.min(n.dur || .5, (n.t - p.t) * .85), k = Math.max(0, (t - (n.t - d)) / d);
+          if (k > 0) { const e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; x = p.x + (n.x - p.x) * e; y = n.roll ? p.y + (n.y - p.y) * e : arcY(p.y, n.y, e, n.arc ?? 240); op = 1; land = null; const st = Math.sin(k * Math.PI) * .18; sx = 1 - st; sy = 1 + st; } }
+        if (land) { const lt = t - p.t, q = Math.exp(-lt * 9) * Math.cos(lt * 28) * .38; sx = 1 + q; sy = 1 - q; y += Math.sin((t - p.t) * 3.4) * 5 * (1 - Math.exp(-lt * 3)); }
+      }
+      ball.style.opacity = op; ball.style.transform = `translate(${x - R}px,${y - R * (2 - sy)}px) scale(${sx},${sy})`; ball.style.transformOrigin = '50% 100%';
+      const lp = land || (t >= f.t ? null : null); const lt = land ? t - land.t : 9;
+      if (land && lt < .55 && !land.hide && land.ring !== false) { const k = lt / .55; ring.style.opacity = (1 - k).toFixed(3); ring.style.transform = `translate(${land.x}px,${land.y + R}px) scale(${.3 + 1.4 * k}, ${(.3 + 1.4 * k) * .45})`; } else ring.style.opacity = 0;
+    });
+  }
+  // v10: [data-type] text types in, [data-shake] wobbles (times in seconds)
+  C.querySelectorAll('[data-type]').forEach(e => { const full = e.textContent, [a, d] = e.dataset.type.split(',').map(Number); e.textContent = ''; const caret = '<span style="display:inline-block;width:4px;height:1em;background:#111;vertical-align:-.12em;margin-left:2px"></span>';
+    for (let i = 0; i < full.length; i += 3) cue(a + d * i / full.length, 'tick');
+    LIVE.push(t => { const n = Math.round(full.length * Math.min(1, Math.max(0, (t - a) / d))); e.innerHTML = full.slice(0, n).replace(/</g, '&lt;') + (t < a + d + .6 && Math.floor(t * 3) % 2 === 0 ? caret : ''); }); });
+  C.querySelectorAll('[data-shake]').forEach(e => { const ts = e.dataset.shake.split(',').map(Number); if (getComputedStyle(e).display === 'inline') e.style.display = 'inline-block';
+    LIVE.push(t => { let r = 0, s = 0; ts.forEach(a => { const l = t - a; if (l >= 0 && l < 1) { r += Math.exp(-l * 7) * Math.sin(l * 40) * 4; s += Math.exp(-l * 9) * .12; } }); e.style.transform = `rotate(${r.toFixed(2)}deg) scale(${(1 + s).toFixed(3)})`; }); });
   tl.to({}, { duration: .01 }, END);
   window.CUES = CUES.sort((a, b) => a[0] - b[0]); window.TL = tl; window.MARKS = { starts, end: END };
   window.VIDEO = { w: W, h: H, duration: END };
-  window.seek = t => { t = Math.min(t, END); tl.seek(t, false); LIVE.forEach(f => f(t)); };
+  window.seek = t => { t = Math.max(.001, Math.min(t, END)); tl.seek(t, false); LIVE.forEach(f => f(t)); };
   await document.fonts.ready; await Promise.all(['800 70px Archivo', 'italic 300 40px Archivo', '400 37px Serif4', '900 50px Archivo'].map(f => document.fonts.load(f)));
   await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
   await Promise.all([...new Set(JSON.stringify(SP).match(/[\w.-]+\.(?:jpg|jpeg|png)/gi) || [])].map(f => new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = IMG(f); })));

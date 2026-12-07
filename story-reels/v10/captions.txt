@@ -1,0 +1,44 @@
+=== 01-facebook (Dec 8) ===
+Your website has a Facebook version too.
+
+Paste your link into a new post, don't publish, and look at the card. Facebook builds it from Open Graph tags in your page's head: og:title, og:description, og:image. Missing tags, empty card. After you add them, run the link through Facebook's Sharing Debugger so it reads them again.
+
+Comment PREVIEW and I'll send you the tags to copy.
+
+#websitetips #smallbusiness #facebookmarketing
+
+=== 02-secure (Dec 9) ===
+Type http:// before your website. 5 seconds.
+
+Since Chrome 68 (2018), every page that loads without HTTPS gets a "Not secure" label. If the old http address doesn't redirect to https, old links, flyers and business cards still land on that version. The fix is one redirect at your host.
+
+Send this to someone who still prints their website on business cards.
+
+#websitetips #smallbusiness #webdesign
+
+=== 03-snippet (Dec 10) ===
+Google wrote a sentence about your business.
+
+Search your business name and read the grey text under your link. Google's docs say snippets come mostly from the page itself, and sometimes from your meta description if it describes the page better. Write one, and make your first paragraph say what you do and where.
+
+Comment GOOGLE and I'll send you the template.
+
+#seo #websitetips #smallbusiness
+
+=== 05-maps (Dec 11) ===
+Open your own Google Maps listing.
+
+Directions, Call, Share and no Website? Then people who find you on Maps can't reach your site from there. If the button is there, tap it: an old domain or a dead page is worse. The link comes from your Google Business Profile, and you can edit it yourself.
+
+Comment PROFILE and I'll send you the checklist.
+
+#googlemaps #googlebusinessprofile #smallbusiness
+
+=== 04-site (Dec 12) ===
+site:yourwebsite.com. 5 seconds.
+
+That search shows pages Google has indexed for your domain. Google says it won't list every page, but zero results means your site isn't in search yet. Add it to Google Search Console and submit your sitemap.
+
+Send this to someone who just launched a website.
+
+#seo #websitetips #googlesearch

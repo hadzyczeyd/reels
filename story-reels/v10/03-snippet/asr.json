@@ -1,0 +1,452 @@
+[
+{
+"w": "Google",
+"start": 0.0,
+"end": 0.48
+},
+{
+"w": "wrote",
+"start": 0.48,
+"end": 0.72
+},
+{
+"w": "a",
+"start": 0.72,
+"end": 0.8
+},
+{
+"w": "sentence",
+"start": 0.8,
+"end": 1.2
+},
+{
+"w": "about",
+"start": 1.2,
+"end": 1.44
+},
+{
+"w": "your",
+"start": 1.44,
+"end": 1.6
+},
+{
+"w": "business.",
+"start": 1.6,
+"end": 2.48
+},
+{
+"w": "You",
+"start": 2.48,
+"end": 2.64
+},
+{
+"w": "never",
+"start": 2.64,
+"end": 2.88
+},
+{
+"w": "approved",
+"start": 2.88,
+"end": 3.36
+},
+{
+"w": "it.",
+"start": 3.36,
+"end": 3.84
+},
+{
+"w": "Search",
+"start": 3.84,
+"end": 4.16
+},
+{
+"w": "your",
+"start": 4.16,
+"end": 4.32
+},
+{
+"w": "business",
+"start": 4.32,
+"end": 4.72
+},
+{
+"w": "name",
+"start": 4.72,
+"end": 5.04
+},
+{
+"w": "and",
+"start": 5.04,
+"end": 5.2
+},
+{
+"w": "read",
+"start": 5.2,
+"end": 5.44
+},
+{
+"w": "the",
+"start": 5.44,
+"end": 5.6
+},
+{
+"w": "gray",
+"start": 5.6,
+"end": 6.0
+},
+{
+"w": "text",
+"start": 6.0,
+"end": 6.32
+},
+{
+"w": "under",
+"start": 6.32,
+"end": 6.56
+},
+{
+"w": "your",
+"start": 6.56,
+"end": 6.72
+},
+{
+"w": "link.",
+"start": 6.72,
+"end": 7.28
+},
+{
+"w": "Google",
+"start": 7.28,
+"end": 7.76
+},
+{
+"w": "mostly",
+"start": 7.76,
+"end": 8.16
+},
+{
+"w": "takes",
+"start": 8.16,
+"end": 8.4
+},
+{
+"w": "that",
+"start": 8.4,
+"end": 8.64
+},
+{
+"w": "text",
+"start": 8.64,
+"end": 8.96
+},
+{
+"w": "from",
+"start": 8.96,
+"end": 9.12
+},
+{
+"w": "your",
+"start": 9.12,
+"end": 9.28
+},
+{
+"w": "page",
+"start": 9.28,
+"end": 9.68
+},
+{
+"w": "itself.",
+"start": 9.68,
+"end": 10.32
+},
+{
+"w": "Sometimes",
+"start": 10.32,
+"end": 10.96
+},
+{
+"w": "it",
+"start": 10.96,
+"end": 11.12
+},
+{
+"w": "uses",
+"start": 11.12,
+"end": 11.44
+},
+{
+"w": "a",
+"start": 11.44,
+"end": 11.6
+},
+{
+"w": "description",
+"start": 11.6,
+"end": 12.16
+},
+{
+"w": "you",
+"start": 12.16,
+"end": 12.32
+},
+{
+"w": "wrote",
+"start": 12.32,
+"end": 12.64
+},
+{
+"w": "if",
+"start": 12.64,
+"end": 12.8
+},
+{
+"w": "it",
+"start": 12.8,
+"end": 12.96
+},
+{
+"w": "fits",
+"start": 12.96,
+"end": 13.28
+},
+{
+"w": "better.",
+"start": 13.28,
+"end": 13.76
+},
+{
+"w": "No",
+"start": 13.76,
+"end": 14.0
+},
+{
+"w": "description",
+"start": 14.0,
+"end": 14.64
+},
+{
+"w": "and",
+"start": 14.64,
+"end": 14.88
+},
+{
+"w": "a",
+"start": 14.88,
+"end": 14.96
+},
+{
+"w": "home",
+"start": 14.96,
+"end": 15.2
+},
+{
+"w": "page",
+"start": 15.2,
+"end": 15.52
+},
+{
+"w": "that",
+"start": 15.52,
+"end": 15.68
+},
+{
+"w": "starts",
+"start": 15.68,
+"end": 15.92
+},
+{
+"w": "with",
+"start": 15.92,
+"end": 16.08
+},
+{
+"w": "a",
+"start": 16.08,
+"end": 16.16
+},
+{
+"w": "cookie",
+"start": 16.16,
+"end": 16.56
+},
+{
+"w": "notice?",
+"start": 16.56,
+"end": 17.2
+},
+{
+"w": "That's",
+"start": 17.2,
+"end": 17.52
+},
+{
+"w": "your",
+"start": 17.52,
+"end": 17.76
+},
+{
+"w": "sentence.",
+"start": 17.76,
+"end": 18.64
+},
+{
+"w": "The",
+"start": 18.64,
+"end": 18.88
+},
+{
+"w": "fix.",
+"start": 18.88,
+"end": 19.645
+},
+{
+"w": "Write",
+"start": 19.645,
+"end": 19.965
+},
+{
+"w": "a",
+"start": 19.965,
+"end": 20.045
+},
+{
+"w": "meta",
+"start": 20.045,
+"end": 20.445
+},
+{
+"w": "description",
+"start": 20.445,
+"end": 21.005
+},
+{
+"w": "and",
+"start": 21.005,
+"end": 21.165
+},
+{
+"w": "make",
+"start": 21.165,
+"end": 21.405
+},
+{
+"w": "your",
+"start": 21.405,
+"end": 21.565
+},
+{
+"w": "first",
+"start": 21.565,
+"end": 21.805
+},
+{
+"w": "paragraph",
+"start": 21.805,
+"end": 22.525
+},
+{
+"w": "say",
+"start": 22.525,
+"end": 22.765
+},
+{
+"w": "what",
+"start": 22.765,
+"end": 23.005
+},
+{
+"w": "you",
+"start": 23.005,
+"end": 23.245
+},
+{
+"w": "do",
+"start": 23.245,
+"end": 23.485
+},
+{
+"w": "and",
+"start": 23.485,
+"end": 23.725
+},
+{
+"w": "where.",
+"start": 23.725,
+"end": 24.365
+},
+{
+"w": "Then",
+"start": 24.365,
+"end": 24.685
+},
+{
+"w": "Google",
+"start": 24.685,
+"end": 25.165
+},
+{
+"w": "has",
+"start": 25.165,
+"end": 25.325
+},
+{
+"w": "something",
+"start": 25.325,
+"end": 25.565
+},
+{
+"w": "better",
+"start": 25.565,
+"end": 25.805
+},
+{
+"w": "to",
+"start": 25.805,
+"end": 25.965
+},
+{
+"w": "pick.",
+"start": 25.965,
+"end": 26.445
+},
+{
+"w": "Comment",
+"start": 26.445,
+"end": 26.925
+},
+{
+"w": "Google",
+"start": 26.925,
+"end": 27.405
+},
+{
+"w": "and",
+"start": 27.405,
+"end": 27.485
+},
+{
+"w": "I'll",
+"start": 27.485,
+"end": 27.725
+},
+{
+"w": "send",
+"start": 27.725,
+"end": 27.885
+},
+{
+"w": "you",
+"start": 27.885,
+"end": 27.965
+},
+{
+"w": "the",
+"start": 27.965,
+"end": 28.045
+},
+{
+"w": "template.",
+"start": 28.045,
+"end": 28.64
+}
+]

@@ -1,0 +1,7 @@
+v10 reels (01 Facebook card, 02 Not secure, 03 Google snippet, 04 site:, 05 Maps button) · 2026-12-07 · black-and-white + hopping ball
+VOICE: ElevenLabs "Lucan Rook - Energetic Male", eleven_v4 (513+524+516+497+443 = 2,493 credits). MUSIC: none.
+SOURCES: Wikipedia "Open Graph protocol" (introduced by Facebook, 2010); Google blog 2018-07-24 "A milestone for Chrome security: marking HTTP as not secure" (Chrome 68);
+Google Search Central "Control your snippets in search results" (snippets primarily from page content, sometimes the meta description); Google Search Central "site: search operator" (doesn't necessarily return all indexed URLs).
+IMAGES: reused Krea objects (laptop, phone, magnifying glass). Facebook post, Chrome bar, search results, Maps listing, Search Console and Business Profile are drawn mock-ups labelled "Example"; City Bakery / citybakery.ba is an example name.
+ENGINE: story3.html gained SPEC.ball (black ball hopping between words and mock-up parts on the voice), [data-type] typing and [data-shake] wobble.
+SOUND EFFECTS (CC0 1.0): .claude/skills/sound-effects/sfx and .claude/skills/editing-videos/library/sfx.
