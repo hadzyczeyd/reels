@@ -1,0 +1,96 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Šeher Karton · C · Isti poklon. Druga kutija.</title>
+<link rel="stylesheet" href="../fonts.css">
+<style>
+html, body { margin: 0; background: #1c1611; overflow: hidden; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: Archivo, sans-serif; -webkit-font-smoothing: antialiased; }
+canvas { position: absolute; left: 0; top: 0; z-index: 10; }
+</style></head>
+<body><div id="stage"></div>
+<script src="../lib.js"></script>
+<script src="../vendor/box3d.js"></script>
+<script>
+/* C · PRIJE / POSLIJE · "Isti poklon. Druga kutija." · 13 s, no voice, no music (cues.py).
+   Left: an illustrated plastic bag (labelled Example). Right: the client's real gift box photo. */
+const DUR = 13.0;
+const T = { prije: 2.2, poslije: 3.6, d3: 4.55, prozor: 6.0, preg: 8.2, end: 10.0 };
+backdrop();
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; stage.appendChild(cv);
+const S = B3.studio(cv), { THREE } = S;
+topShade(640, .85);
+const TX = '../assets/tex', MK = B3.makeMaterials(TX, 'kraft');
+const box = B3.lidBox(MK, { L: 30, W: 30, H: 6, lidH: 3, lift: 16 }); S.scene.add(box);
+const div = B3.dividers(MK, { L: 29, W: 29, h: 5 }); box.add(div);
+// nine glowing cells for "svaki komad na svom mjestu"
+const cells = [];
+for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(8.6, 8.6), new THREE.MeshBasicMaterial({ color: 0xd4854a, transparent: true, opacity: 0, depthWrite: false }));
+  m.rotation.x = -Math.PI / 2; m.position.set(-29 / 3 + c * 29 / 3, .45, -29 / 3 + r * 29 / 3); box.add(m); cells.push(m);
+}
+
+// ---- split screen (shots 1–2)
+const divider = el({ left: '539px', top: '600px', width: '2px', height: '1000px', background: K.pepeo + '55', zIndex: 20 });
+const bagWrap = el({ left: '20px', top: '760px', width: '500px', height: '700px', zIndex: 20 });
+bagWrap.innerHTML = `<svg viewBox="0 0 500 700" width="500" height="700">
+ <defs><linearGradient id="bg" x1="0" x2="1"><stop offset="0" stop-color="#d9d6d0" stop-opacity=".82"/><stop offset=".55" stop-color="#f3f1ec" stop-opacity=".9"/><stop offset="1" stop-color="#bdb9b2" stop-opacity=".8"/></linearGradient></defs>
+ <path d="M150 170 C150 60 230 40 250 40 C270 40 350 60 350 170" fill="none" stroke="#cfcbc4" stroke-width="22" opacity=".9"/>
+ <path d="M120 175 L380 175 C405 300 430 470 440 640 C330 668 170 668 60 640 C70 470 95 300 120 175 Z" fill="url(#bg)"/>
+ <path d="M175 240 C205 330 168 450 196 600 M305 230 C285 340 330 470 302 610 M150 250 C200 300 250 310 330 280" fill="none" stroke="#a59f96" stroke-width="4" opacity=".35"/>
+ <path d="M130 300 C150 420 140 520 120 610" fill="none" stroke="#fff" stroke-width="14" opacity=".45"/>
+ <ellipse cx="250" cy="560" rx="120" ry="40" fill="#8e877d" opacity=".35"/>
+</svg>`;
+const exTag = el({ left: '150px', top: '1480px', fontSize: '26px', fontWeight: 700, letterSpacing: '.1em', color: K.pepeo, border: `2px solid ${K.pepeo}66`, borderRadius: '30px', padding: '6px 18px', zIndex: 21 }, 'EXAMPLE');
+const gift = img('../assets/cut/poklon-kraft.webp', { width: '520px', left: '545px', top: '870px', zIndex: 20, filter: 'drop-shadow(0 30px 30px rgba(0,0,0,.55))' });
+const lab1 = el({ left: '0', top: '1560px', width: '540px', textAlign: 'center', fontSize: '56px', fontWeight: 800, color: K.pepeo, zIndex: 21 }, 'Prije');
+const lab2 = el({ left: '540px', top: '1560px', width: '540px', textAlign: 'center', fontSize: '56px', fontWeight: 800, color: K.bakarZ, zIndex: 21 }, 'Poslije');
+const giftBig = img('../assets/cut/poklon-kraft.webp', { width: '940px', left: '70px', top: '700px', zIndex: 20, filter: 'drop-shadow(0 40px 40px rgba(0,0,0,.6))' });
+
+const HL = (lines, out) => headline(lines, { top: 250, out });
+const h1 = HL([{ t: -.4, text: 'Isti poklon.' }, { t: -.25, text: 'Druga *kutija.*', size: 124 }], T.prije - .15);
+const h2 = HL([{ t: T.prije, text: 'Prije.', size: 130 }], T.poslije - .15);
+const h3 = HL([{ t: T.poslije, text: '*Poslije.*', size: 130 }], T.prozor - .2);
+const h4 = HL([{ t: T.prozor, text: 'Sadržaj se vidi' }, { t: T.prozor + .25, text: 'kroz *prozor.*', size: 124 }], T.preg - .2);
+const h5 = HL([{ t: T.preg, text: 'Svaki komad' }, { t: T.preg + .25, text: 'na svom *mjestu.*', size: 116 }], T.end);
+const heads = [h1, h2, h3, h4, h5];
+const t3d = tag('3D prikaz');
+const end = endCard(T.end);
+const gr = grain(.045); vignette(.35);
+
+function seek(t) {
+  heads.forEach(h => h.upd(t)); gr(t); end(t);
+  // split screen: parallax from frame one, then "Prije" (bag focus + crumple), then "Poslije"
+  const split = t < T.poslije + .3 || t >= T.end;
+  const out = ein(seg(t, T.poslije - .1, T.poslije + .3));
+  [divider, lab1, lab2, exTag].forEach(e => e.style.opacity = split ? 1 - out : 0);
+  gift.style.opacity = split ? 1 : 0;
+  gift.style.transform = `translate(${-out * 420 + Math.sin(t * 1.3) * 6}px, ${-t * 8}px) scale(${1 + t * .015 + out * .6})`;
+  // bag: wobble, then crumples and falls out of frame
+  const cr = ease(seg(t, T.prije + .45, T.prije + 1.0)), fall = ein(seg(t, T.prije + .9, T.poslije));
+  bagWrap.style.opacity = split ? 1 : 0;
+  bagWrap.style.transform = `translate(${-fall * 120}px, ${fall * 1300}px) rotate(${Math.sin(t * 2.2) * 2 - cr * 14 - fall * 40}deg) scale(${1 - cr * .25}, ${1 - cr * .45})`;
+  bagWrap.style.transformOrigin = '50% 100%';
+  bagWrap.style.filter = t > T.poslije - .5 || t < T.prije ? 'none' : `saturate(${1 - cr})`;
+  lab1.style.transform = `scale(${1 + .15 * Math.exp(-Math.max(0, t - T.prije) * 5) * (t > T.prije ? 1 : 0)})`;
+  // the big real photo (Poslije, then the window)
+  const showBig = (t >= T.poslije + .1 && t < T.d3) || (t >= T.prozor - .1 && t < T.preg);
+  giftBig.style.opacity = showBig ? clamp(Math.min((t - T.poslije - .1) / .2, t < T.d3 ? (T.d3 - t) / .15 : 1)) * (t < T.prozor - .1 ? 1 : clamp((t - T.prozor + .1) / .2)) * (t >= T.preg - .15 ? clamp((T.preg - t) / .15) : 1) : 0;
+  const z = t < T.d3 ? lerp(.92, 1.0, seg(t, T.poslije, T.d3)) : lerp(1.0, 1.18, ease(seg(t, T.prozor, T.preg)));
+  giftBig.style.transform = `scale(${z})`;
+  // 3D: lid lowers onto the box (Poslije) ; dividers + cells light (Svaki komad)
+  const d3a = t >= T.d3 - .1 && t < T.prozor, d3b = t >= T.preg - .15 && t < T.end + .35;
+  box.visible = d3a || d3b; t3d.style.opacity = box.visible ? .9 : 0;
+  if (d3a) {
+    box.setLift(1 - ease(seg(t, T.d3, T.d3 + .9))); box.userData.lid.visible = true;
+    box.rotation.y = lerp(-.7, -.45, seg(t, T.d3 - .1, T.prozor));
+    S.look([0, 118, 140], [0, 6, -4]);
+  }
+  if (d3b) {
+    const k = ease(seg(t, T.preg - .15, T.preg + .5));
+    box.userData.lid.visible = false; box.rotation.y = lerp(-.25, 0, seg(t, T.preg, T.end));
+    S.look([0, lerp(118, 150, k), lerp(125, 62, k)], [0, 0, -9]);
+  }
+  cells.forEach((c, i) => { const t0 = T.preg + .55 + i * .12; c.material.opacity = d3b ? .75 * clamp((t - t0) / .1) * (1 - .45 * clamp((t - t0 - .15) / .3)) : 0; });
+  S.render();
+}
+ready(DUR, seek, [B3.loaded()]);
+</script></body></html>

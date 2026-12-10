@@ -1,0 +1,8 @@
+node_modules/
+out/*_seg*
+out/*.frames/
+**/__pycache__/
+out/*_silent.mp4
+out/*stills*.png
+out/*.log
+**/mix.wav

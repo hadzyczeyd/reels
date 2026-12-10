@@ -1,0 +1,16 @@
+Šeher Karton · silent ads A, C, D · 2026-12-10
+VOICE: none. MUSIC: none.
+PHOTOS: the client's own product photos (seherkarton repo, originali/studio), cut out with rembg (isnet-general-use,
+  u2net, birefnet-general-lite models). Textures for the 3D boxes are taken from the same photos (assets/tex).
+No bouncing ball (removed on request, v2).
+3D: three.js 0.170 (MIT), bundled in vendor/box3d.js from src/box3d.mjs. 3D shots are labelled "3D prikaz".
+ILLUSTRATION: the plastic bag in C is drawn in SVG and labelled "Example".
+FONT: Archivo (SIL OFL 1.1, assets/OFL-Archivo.txt). LOGO: the client's stamp (pečat) from seherkarton/src/img.
+FACTS: seherkarton.z-one.dev (llms.txt, FAQ): no minimum order; lid boxes with/without window; one-piece mailer boxes
+  with tuck closure, kraft inside; dividers (nine cells); kraft/white/black; 35 × 25 × 4 cm for art and photos; made to measure.
+SOUND EFFECTS (CC0 1.0): .claude/skills/sound-effects/sfx (Freesound CC0 recordings, Kenney) and
+  .claude/skills/editing-videos/library/sfx (Kenney, OpenGameArt). Cue lists: */cues.py, mixer: mix.py.
+LEVELS (measured on the MP4 after AAC, ffmpeg ebur128):
+- A-20-kutija.mp4 (15.0 s): -15.9 LUFS integrated, true peak -5.4 dBFS
+- C-isti-poklon.mp4 (13.0 s): -16.0 LUFS integrated, true peak -5.0 dBFS
+- D-vas-proizvod.mp4 (13.2 s): -16.0 LUFS integrated, true peak -5.5 dBFS
