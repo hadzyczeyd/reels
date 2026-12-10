@@ -55,17 +55,9 @@ const heads = [h1, h2, h3, h4, h5];
 const t3d = tag('3D prikaz');
 const end = endCard(T.end);
 const gr = grain(.045); vignette(.35);
-let bal = () => {};
-function setupBall() {
-  const P = (h, i, t) => ({ ...wordPoint(h.words[i]), t });
-  // lands on "kutija", "Poslije", then on the window of the real gift box, then "mjestu"
-  const winPt = { x: 70 + 940 * .5, y: 700 + 940 * (715 / 837) * .34, t: T.prozor + .45 };
-  const a = [P(h1, 3, .5), P(h3, 0, T.poslije + .05), P(h4, 4, T.prozor + .3 - .25), winPt, P(h5, 4, T.preg + .4)];
-  bal = ball(a.map((p, i) => ({ ...p, tEnd: a[i + 1] ? a[i + 1].t : T.end - .2 })));
-}
 
 function seek(t) {
-  heads.forEach(h => h.upd(t)); bal(t); gr(t); end(t);
+  heads.forEach(h => h.upd(t)); gr(t); end(t);
   // split screen: parallax from frame one, then "Prije" (bag focus + crumple), then "Poslije"
   const split = t < T.poslije + .3 || t >= T.end;
   const out = ein(seg(t, T.poslije - .1, T.poslije + .3));
@@ -100,5 +92,5 @@ function seek(t) {
   cells.forEach((c, i) => { const t0 = T.preg + .55 + i * .12; c.material.opacity = d3b ? .75 * clamp((t - t0) / .1) * (1 - .45 * clamp((t - t0 - .15) / .3)) : 0; });
   S.render();
 }
-ready(DUR, seek, [B3.loaded()], setupBall);
+ready(DUR, seek, [B3.loaded()]);
 </script></body></html>

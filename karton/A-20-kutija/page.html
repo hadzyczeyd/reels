@@ -62,12 +62,6 @@ const dimSvg = el({ left: '0', top: '0', width: W + 'px', height: H + 'px', zInd
 const end = endCard(T.end);
 const gr = grain(.045); vignette(.35);
 
-// ball targets are measured from the laid-out words after fonts load
-let bal = () => {};
-function setupBall() {
-  const P = (h, i, t, tEnd) => ({ ...wordPoint(h.words[i]), t, tEnd });
-  bal = ball([P(h1, 3, .55), P(h3, 0, T.bez + .05), P(h7, 0, T.kraft + .02), P(h7, 1, T.bijela + .02), P(h7, 2, T.crna + .02, T.mjera - .25)].map((p, i, a) => ({ ...p, tEnd: p.tEnd ?? (a[i + 1] ? a[i + 1].t : 99) })));
-}
 
 function dims(t) {
   const g = document.getElementById('dims'), tx = document.getElementById('dimt');
@@ -96,7 +90,7 @@ function dims(t) {
 
 function seek(t) {
   heads.forEach(h => h.upd(t));
-  bal(t); gr(t); end(t);
+  gr(t); end(t);
   // ---------- 3D
   const showPile = t < T.row + .35 || t >= T.end;
   pile.visible = showPile; lidB.visible = t >= T.lid - .2 && t < T.mail; mailer.visible = t >= T.mail - .1 && t < T.end;
@@ -154,5 +148,5 @@ function seek(t) {
   h3.words[0].s.style.translate = `${shake(t, T.bez + .1, 12, .5)}px 0`;
   t3d.style.opacity = ((t < T.row) || (t >= T.lid - .2 && t < T.preg) || (t >= T.col - .3 && t < T.end)) ? .9 : 0;
 }
-ready(DUR, seek, [B3.loaded()], setupBall);
+ready(DUR, seek, [B3.loaded()]);
 </script></body></html>

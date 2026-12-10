@@ -43,12 +43,6 @@ const dimSvg = el({ left: '0', top: '0', width: W + 'px', height: H + 'px', zInd
   `<svg width="${W}" height="${H}" style="overflow:visible"><g id="dims" stroke="${K.papir}" stroke-width="4" fill="none" stroke-linecap="round"></g><g id="dimt" fill="${K.papir}" font-family="Archivo" font-weight="700" font-size="44" text-anchor="middle"></g></svg>`);
 const end = endCard(T.end);
 const gr = grain(.045); vignette(.35);
-let bal = () => {};
-function setupBall() {
-  const P = (h, i, t) => ({ ...wordPoint(h.words[i]), t });
-  const a = [P(h1, 3, .5), P(h2, 1, T.pok + .1), P(h3, 2, T.onl + .3), P(h4, 2, T.umj + .3), P(h5, 3, T.mj + .35)];
-  bal = ball(a.map((p, i) => ({ ...p, tEnd: a[i + 1] ? a[i + 1].t : T.end - .2 })));
-}
 function dims(t, box, t0, t1) {
   const g = document.getElementById('dims'), tx = document.getElementById('dimt');
   g.innerHTML = ''; tx.innerHTML = '';
@@ -66,7 +60,7 @@ function dims(t, box, t0, t1) {
 }
 
 function seek(t) {
-  heads.forEach(h => h.upd(t)); bal(t); gr(t); end(t);
+  heads.forEach(h => h.upd(t)); gr(t); end(t);
   // conveyor (moves from frame one, loops back under the end card)
   const beltOn = t < T.pok + .2 || t >= T.end;
   const bOut = ein(seg(t, T.pok - .1, T.pok + .2));
@@ -108,5 +102,5 @@ function seek(t) {
   S.render();
   dims(t, mB, T.mj + .5, T.end + .3);
 }
-ready(DUR, seek, [B3.loaded()], setupBall);
+ready(DUR, seek, [B3.loaded()]);
 </script></body></html>
