@@ -1,0 +1,397 @@
+[
+{
+"w": "One",
+"start": 0.16,
+"end": 0.4
+},
+{
+"w": "Facebook",
+"start": 0.4,
+"end": 0.96
+},
+{
+"w": "ad,",
+"start": 0.96,
+"end": 1.6
+},
+{
+"w": "six",
+"start": 1.6,
+"end": 2.08
+},
+{
+"w": "hours,",
+"start": 2.08,
+"end": 2.88
+},
+{
+"w": "an",
+"start": 2.88,
+"end": 3.04
+},
+{
+"w": "inquiry",
+"start": 3.04,
+"end": 3.68
+},
+{
+"w": "worth",
+"start": 3.68,
+"end": 4.0
+},
+{
+"w": "five",
+"start": 4.0,
+"end": 4.4
+},
+{
+"w": "times",
+"start": 4.4,
+"end": 4.8
+},
+{
+"w": "what",
+"start": 4.8,
+"end": 4.96
+},
+{
+"w": "the",
+"start": 4.96,
+"end": 5.12
+},
+{
+"w": "ad",
+"start": 5.12,
+"end": 5.44
+},
+{
+"w": "cost.",
+"start": 5.44,
+"end": 6.08
+},
+{
+"w": "Not",
+"start": 6.08,
+"end": 6.32
+},
+{
+"w": "a",
+"start": 6.32,
+"end": 6.48
+},
+{
+"w": "meta",
+"start": 6.48,
+"end": 6.88
+},
+{
+"w": "business",
+"start": 6.88,
+"end": 7.28
+},
+{
+"w": "campaign,",
+"start": 7.28,
+"end": 7.92
+},
+{
+"w": "just",
+"start": 7.92,
+"end": 8.16
+},
+{
+"w": "the",
+"start": 8.16,
+"end": 8.24
+},
+{
+"w": "regular",
+"start": 8.24,
+"end": 8.64
+},
+{
+"w": "ads",
+"start": 8.64,
+"end": 9.04
+},
+{
+"w": "manager.",
+"start": 9.04,
+"end": 9.76
+},
+{
+"w": "This",
+"start": 9.76,
+"end": 9.92
+},
+{
+"w": "is",
+"start": 9.92,
+"end": 10.16
+},
+{
+"w": "Schaher",
+"start": 10.16,
+"end": 10.8
+},
+{
+"w": "Carton.",
+"start": 10.8,
+"end": 11.44
+},
+{
+"w": "They",
+"start": 11.44,
+"end": 11.6
+},
+{
+"w": "make",
+"start": 11.6,
+"end": 11.76
+},
+{
+"w": "cardboard",
+"start": 11.76,
+"end": 12.32
+},
+{
+"w": "boxes",
+"start": 12.32,
+"end": 12.72
+},
+{
+"w": "to",
+"start": 12.72,
+"end": 12.88
+},
+{
+"w": "measure.",
+"start": 12.88,
+"end": 13.52
+},
+{
+"w": "The",
+"start": 13.52,
+"end": 13.76
+},
+{
+"w": "ad",
+"start": 13.76,
+"end": 14.08
+},
+{
+"w": "had",
+"start": 14.08,
+"end": 14.4
+},
+{
+"w": "something",
+"start": 14.4,
+"end": 14.64
+},
+{
+"w": "to",
+"start": 14.64,
+"end": 14.8
+},
+{
+"w": "point",
+"start": 14.8,
+"end": 15.12
+},
+{
+"w": "to,",
+"start": 15.12,
+"end": 15.52
+},
+{
+"w": "a",
+"start": 15.52,
+"end": 15.76
+},
+{
+"w": "simple",
+"start": 15.76,
+"end": 16.08
+},
+{
+"w": "website",
+"start": 16.08,
+"end": 16.64
+},
+{
+"w": "that",
+"start": 16.64,
+"end": 16.8
+},
+{
+"w": "answers",
+"start": 16.8,
+"end": 17.36
+},
+{
+"w": "every",
+"start": 17.36,
+"end": 17.6
+},
+{
+"w": "question.",
+"start": 17.6,
+"end": 18.405
+},
+{
+"w": "Three",
+"start": 18.405,
+"end": 18.725
+},
+{
+"w": "animated",
+"start": 18.725,
+"end": 19.285
+},
+{
+"w": "ads",
+"start": 19.285,
+"end": 19.765
+},
+{
+"w": "made",
+"start": 19.765,
+"end": 20.005
+},
+{
+"w": "from",
+"start": 20.005,
+"end": 20.165
+},
+{
+"w": "their",
+"start": 20.165,
+"end": 20.325
+},
+{
+"w": "own",
+"start": 20.325,
+"end": 20.565
+},
+{
+"w": "product",
+"start": 20.565,
+"end": 20.965
+},
+{
+"w": "photos",
+"start": 20.965,
+"end": 21.605
+},
+{
+"w": "and",
+"start": 21.605,
+"end": 21.845
+},
+{
+"w": "one",
+"start": 21.845,
+"end": 22.165
+},
+{
+"w": "clear",
+"start": 22.165,
+"end": 22.565
+},
+{
+"w": "offer.",
+"start": 22.565,
+"end": 23.285
+},
+{
+"w": "No",
+"start": 23.285,
+"end": 23.525
+},
+{
+"w": "minimum",
+"start": 23.525,
+"end": 23.925
+},
+{
+"w": "order,",
+"start": 23.925,
+"end": 24.485
+},
+{
+"w": "send",
+"start": 24.485,
+"end": 24.725
+},
+{
+"w": "your",
+"start": 24.725,
+"end": 24.885
+},
+{
+"w": "measurements.",
+"start": 24.885,
+"end": 25.685
+},
+{
+"w": "Want",
+"start": 25.685,
+"end": 26.005
+},
+{
+"w": "the",
+"start": 26.005,
+"end": 26.085
+},
+{
+"w": "same",
+"start": 26.085,
+"end": 26.325
+},
+{
+"w": "for",
+"start": 26.325,
+"end": 26.405
+},
+{
+"w": "your",
+"start": 26.405,
+"end": 26.645
+},
+{
+"w": "business?",
+"start": 26.645,
+"end": 27.285
+},
+{
+"w": "Comment",
+"start": 27.285,
+"end": 27.765
+},
+{
+"w": "zone",
+"start": 27.765,
+"end": 28.325
+},
+{
+"w": "and",
+"start": 28.325,
+"end": 28.405
+},
+{
+"w": "I'll",
+"start": 28.405,
+"end": 28.645
+},
+{
+"w": "message",
+"start": 28.645,
+"end": 28.885
+},
+{
+"w": "you.",
+"start": 28.885,
+"end": 29.28
+}
+]

@@ -1,0 +1,14 @@
+window.SPEC = { theme: 'bwp', tail: 1.3, beats: [
+  { type: 'hook', instant: true, at: 'These three', ghost: 'CASE STUDY', line: 'These three ads took', big: '*Zero*@zero photoshoots@photo', bigSize: 130, bigTop: 450, hero: { html: PHONES3(0), w: 980, top: 820, rot: 0 } },
+  { type: 'punch', at: 'Shaher Carton', text: 'Just@shaher product@product photos@photos / no@no studio,@studio no@no *crew*@crew', size: 92, top: 300, img: { img: 'poklopci-prozor-kraft-bijela.jpg', mode: 'photo', paper: true, w: 820, top: 860, rot: -3 } },
+  { type: 'lesson', at: 'I cut', badge: 'THE PROCESS', head: 'Photo@+ → *ad*@+', headSize: 100, items: [ { n: '1', t: 'Cut the boxes out', at: 'cut' }, { n: '2', t: 'Rebuilt them in 3D', at: 'rebuilt' }, { n: '3', t: 'Animated', at: 'animated' } ], itemsTop: 720, itemSize: 60 },
+  { type: 'punch', at: 'Add one', text: 'Ad@add *1*@one / “Only@only 20@20 boxes?”@boxes', size: 80, top: 200, img: { html: PHONE('A-20-kutija', 0), w: 520, top: 500, rot: -2 } },
+  { type: 'punch', at: 'Add two', text: 'Ad@add *2*@two / “Same@same gift,@gift new@different box”@box', size: 80, top: 200, img: { html: PHONE('C-isti-poklon', 0), w: 520, top: 500, rot: 2 } },
+  { type: 'punch', at: 'Ad 3', text: 'Ad@ad *3*@3 / “Your@your product,@product your@your size”@size', size: 80, top: 200, img: { html: PHONE('D-vas-proizvod', 0, 60), w: 520, top: 500, rot: -2 } },
+  { type: 'punch', at: 'Every ad', text: 'One@one *ask*@ask / send@send measurements@measurements', size: 88, top: 230, img: { html: PHONE('D-vas-proizvod', 0, 300), w: 460, top: 560, rot: 2 } },
+  { type: 'number', at: 'The first', label: 'First@first inquiry@inquiry 6@six hours@hours in,@launch worth@worth', count: { from: 1, to: 5, suffix: 'x', at: 'five', dur: .6, size: 300 }, numTop: 480, unit: 'the@the ad@ad spend@spend', img: { img: 'pregrade-kraft.jpg', mode: 'photo', w: 680, top: 1180, rot: 3 } },
+  { type: 'cta', at: 'Want ads', follow: 'Comment “ZONE”', followSize: 100, tomorrow: 'want@want ads@ads like@like these?@these', text: 'I’ll@I\'ll *message*@message you@you', size: 110 },
+] };
+SPEC.ball = [ { t: .5, target: 'w:Zero' }, { at: 'photo', target: '#pc', dy: -10 }, { at: 'product', target: 'w:product' }, { at: 'studio', target: 'w:studio,' }, { at: 'crew', target: 'w:crew' }, { at: 'cut', target: 'card:0', dx: -372 }, { at: 'rebuilt', target: 'card:1', dx: -372 }, { at: 'animated', target: 'card:2', dx: -372 },
+  { at: 'one', target: 'w:1' }, { at: '20', target: 'w:20' }, { at: 'two', target: 'w:2' }, { at: 'different', target: 'w:new' }, { at: '3', target: 'w:3' }, { at: 'size', target: 'w:size”' },
+  { at: 'ask', target: 'w:ask' }, { at: 'measurements', target: 'w:measurements' }, { at: 'inquiry', target: 'w:inquiry' }, { at: 'spend', target: 'w:spend' }, { at: 'want', target: 'w:want' }, { at: 'zone', target: '.box', dx: 330 }, { at: 'message', target: 'w:message' } ];

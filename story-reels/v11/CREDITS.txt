@@ -1,0 +1,11 @@
+Z-One case study reels about Šeher Karton (v11) · 2026-12-10
+VOICE (EN only): ElevenLabs eleven_v4, voice Lucan Rook (15CVCzDByBinCIoCblXo), one generation each (second script version). BS versions: no voice.
+WORD TIMES: EN from Parakeet TDT ASR (sherpa-onnx); BS from tools/synthwords.py (reading pace) on v11/bs*/read.txt.
+SCREENS: the client's site (seherkarton repo, local build) recorded with Playwright at 390×844 (tools/recform.mjs, tools/recscroll.mjs).
+ADS: karton/out A-20-kutija, C-isti-poklon, D-vas-proizvod (our own work), shown as frame sequences in a phone frame.
+PHOTOS AND LOGO: the client's own product photos (seherkarton/originali) and stamp (pečat); cut-outs from karton/assets/cut.
+CODE CARD: an excerpt of the site's real JSON-LD (FAQPage), so it carries no "Example" label.
+SOUND EFFECTS (CC0): .claude/skills/sound-effects/sfx and .claude/skills/editing-videos/library/sfx via mix3.py. No music.
+FONTS: Archivo, Source Serif 4 (SIL OFL).
+FACTS (from Zejd): first inquiry within 6 hours, worth 5x the ad spend. Shown as "5x", no money amounts, not called ROAS or sales.
+THEME: black and white with a minimal pink accent (#FF3D8B), story3 theme "bwp". CTA: comment ZONE (PostZen DM).

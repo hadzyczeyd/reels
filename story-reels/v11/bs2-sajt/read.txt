@@ -1,0 +1,8 @@
+[3.2] Ova stranica prodaje kutije, a nema shopa.
+[2.4] Namjerno.
+[3.6] Svaka kutija se pravi po narudžbi, pa stranica ima jedan posao: mjere.
+[4.8] Izaberete vrstu i boju. Upišete unutrašnje mjere, a crtež se mijenja s njima.
+[3.4] Jedan dodir i poruka za Messenger je spremna.
+[4.4] Pitanja koja ljudi postavljaju prije kupovine već imaju odgovor.
+[3.4] A Google i AI alati čitaju iste odgovore.
+[3.6] Želite stranicu koja ovako dobro radi svoj posao? Komentarišite ZONE i javiću vam se u poruci.

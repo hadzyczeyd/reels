@@ -1,0 +1,23 @@
+// v11 shared helpers (Šeher Karton case study). Phone frames play real frame sequences (v11/seq/*).
+const SQ = { form: [229, 780, 1688], scroll: [204, 780, 1688], 'A-20-kutija': [450, 480, 854], 'C-isti-poklon': [390, 480, 854], 'D-vas-proizvod': [396, 480, 854] };
+const PHONE = (seq, off = 0, from = 0, id = '') => { const [n, w, h] = SQ[seq]; return `<div ${id ? `data-b="${id}"` : ''} style="filter:drop-shadow(0 30px 30px rgba(0,0,0,.30))"><div style="background:#111;border-radius:64px;padding:16px;border:3px solid #111"><div style="border-radius:50px;overflow:hidden;background:#000;line-height:0"><canvas data-seq="v11/seq/${seq}" data-n="${n}" data-off="${off}" data-from="${from}" width="${w}" height="${h}" style="width:100%;display:block"></canvas></div></div></div>`; };
+const PHONES3 = (off = 0) => `<div style="display:flex;gap:26px;align-items:center"><div style="flex:1;transform:rotate(-5deg) translateY(40px)">${PHONE('A-20-kutija', off, 0, 'pa')}</div><div style="flex:1">${PHONE('C-isti-poklon', off, 0, 'pc')}</div><div style="flex:1;transform:rotate(5deg) translateY(40px)">${PHONE('D-vas-proizvod', off, 0, 'pd')}</div></div>`;
+const PECAT = `<img src="v11/img/pecat.webp" style="width:340px;display:block">`;
+const PHOTO = (f, w = '100%') => `<div style="filter:drop-shadow(0 26px 26px rgba(60,35,20,.30))"><div style="background:#FBF8F2;padding:18px;transform:rotate(-2deg)"><img src="v11/img/${f}" style="width:${w};display:block"></div></div>`;
+const CUT = f => `<img src="v11/img/${f}" style="width:100%;display:block;filter:drop-shadow(0 28px 24px rgba(60,35,20,.35))">`;
+const CODE = (lines) => `<div style="filter:drop-shadow(0 24px 24px rgba(60,35,20,.25))"><div style="background:#111;color:#bbb;border-radius:22px;padding:30px 34px;font:500 34px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap">${lines}</div></div>`;
+const LD = CODE(`{ "@type": "<b style="color:#fff">FAQPage</b>",\n  "mainEntity": [{\n    "@type": "<b style="color:#fff">Question</b>",\n    "name": "Koliko košta\n      kartonska kutija?" }]}`);
+window.SPEC = { theme: 'bwp', tail: 1.4, beats: [
+  { type: 'hook', instant: true, at: 'Ova stranica', ghost: 'CASE STUDY', line: 'Ova stranica prodaje kutije.', big: 'Nema@nema *shopa.*@shopa', bigSize: 170, bigTop: 450, hero: { html: PHONE('scroll', 0), w: 440, top: 840, rot: -3 } },
+  { type: 'punch', at: 'Namjerno', text: 'Namjerno.@namjerno', size: 150, top: 520, stamp: { text: 'Po narudžbi', at: 'namjerno', top: 860 } },
+  { type: 'fact', at: 'Svaka kutija', kicker: 'Svaka@svaka kutija@kutija po@po narudžbi@narudžbi', title: 'Jedan@jedan *posao:*@posao / mjere@mjere', titleSize: 96, obj: { img: 'slanje-bijela-otvorena.webp', paper: true, w: 560, top: 960 } },
+  { type: 'punch', at: 'Izaberete vrstu', text: 'Vrsta,@vrstu boja,@boju / *mjere*@mjere → crtež@crtež', size: 84, top: 230, img: { html: PHONE('form', 0, 30), w: 460, top: 470, rot: -2 } },
+  { type: 'punch', at: 'Jedan dodir', text: 'Jedan@jedan *dodir*@dodir / poruka@poruka spremna@spremna', size: 96, top: 250, img: { html: PHONE('form', 0, 175), w: 460, top: 520, rot: 2 } },
+  { type: 'lesson', at: 'Pitanja koja', badge: 'ČESTA PITANJA', head: 'Odgovor@+ prije@+ *pitanja*@+', headSize: 72, items: [ { n: '1', t: 'Koliko košta kartonska kutija?', at: 'ljudi' }, { n: '2', t: 'Postoji li minimalna količina?', at: 'kupovine' }, { n: '3', t: 'U kojim bojama su kutije?', at: 'odgovor' } ], itemsTop: 700, itemSize: 50 },
+  { type: 'fact', at: 'A Google', kicker: 'Google@google &@+ AI@ai alati@alati čitaju', title: 'iste@iste / *odgovore*@odgovore', titleSize: 100, obj: { html: LD, w: 760, top: 930, example: false } },
+  { type: 'cta', at: 'Želite stranicu', follow: 'Komentarišite “ZONE”', followSize: 84, tomorrow: 'želite@želite ovakvu@stranicu stranicu?@+', text: 'javiću@javiću vam@vam se@se u@u *poruci*@poruci', size: 100 },
+] };
+SPEC.ball = [ { t: .5, target: 'w:shopa.' }, { at: 'namjerno', target: 'w:Namjerno.' }, { at: 'svaka', target: 'w:Svaka' }, { at: 'posao', target: 'w:posao:' }, { at: 'mjere.', target: 'w:mjere' },
+  { at: 'vrstu', target: 'w:Vrsta,' }, { at: 'boju', target: 'w:boja,' }, { at: 'mjere', target: 'w:mjere' }, { at: 'crtež', target: 'w:crtež' }, { at: 'dodir', target: 'w:dodir' }, { at: 'spremna', target: 'w:spremna' },
+  { at: 'ljudi', target: 'card:0', dx: -372 }, { at: 'kupovine', target: 'card:1', dx: -372 }, { at: 'odgovor.', target: 'card:2', dx: -372 }, { at: 'google', target: 'w:Google' }, { at: 'odgovore', target: 'w:odgovore' },
+  { at: 'stranicu', target: 'w:ovakvu' }, { at: 'zone', target: '.box', dx: 330 }, { at: 'poruci', target: 'w:poruci' } ];

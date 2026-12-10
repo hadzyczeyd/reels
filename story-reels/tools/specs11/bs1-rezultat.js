@@ -1,0 +1,12 @@
+window.SPEC = { theme: 'bwp', tail: 1.4, beats: [
+  { type: 'hook', instant: true, at: 'Jedna Facebook', ghost: 'CASE STUDY', line: 'Jedna Facebook reklama.', big: '6@6 *sati.*@sati', bigSize: 170, bigTop: 450, hero: { html: PHONE('A-20-kutija', 0), w: 450, top: 820, rot: -3 } },
+  { type: 'number', at: 'Upit vrijedan', label: 'Upit@upit vrijedan@vrijedan', count: { from: 1, to: 5, suffix: 'x', at: '5x', dur: .6, size: 300 }, numTop: 480, unit: 'više@više od@od cijene@cijene reklame@reklame', img: { img: 'poklopci-prozor-kraft-bijela.jpg', mode: 'photo', w: 720, top: 1180, rot: -3 } },
+  { type: 'punch', at: 'Nije Meta', text: '~Meta+Business~@meta / ~kampanja~@kampanja / običan@običan *Ads+Manager*@ads', size: 104, top: 440 },
+  { type: 'punch', at: 'Ovo je', text: 'Šeher@šeher Karton@karton / kartonske@kartonske kutije@kutije / po@po *mjeri*@mjeri', size: 96, top: 330, logo: PECAT.replace('340px', '420px'), logoTop: 860 },
+  { type: 'lesson', at: 'Reklama je', badge: 'IZA REKLAME', head: 'Imala@imala je@+ na@na šta@šta da@da *pokaže*@pokaže', headSize: 72, items: [ { n: '1', t: 'Jednostavna web stranica', at: 'stranicu' }, { n: '2', t: '3 animirane reklame', at: 'animirane' }, { n: '3', t: 'Jedna jasna ponuda', at: 'ponudu' } ], itemsTop: 720, itemSize: 58 },
+  { type: 'punch', at: 'Bez minimalne', text: '*Bez+minimuma*@bez / pošaljite@pošaljite mjere@mjere', size: 88, top: 260, img: { html: PHONE('A-20-kutija', 0, 330), w: 420, top: 600, rot: 3 } },
+  { type: 'cta', at: 'Želite isto', follow: 'Komentarišite “ZONE”', followSize: 84, tomorrow: 'želite@želite isto@isto za@za svoj@svoj biznis?@biznis', text: 'javiću@javiću vam@vam se@se u@u *poruci*@poruci', size: 100 },
+] };
+SPEC.ball = [ { t: .5, target: 'w:sati.' }, { at: 'upit', target: 'w:Upit' }, { at: 'reklame.', target: 'w:reklame' }, { at: 'meta', target: 'w:Meta Business' }, { at: 'kampanja', target: 'w:kampanja' }, { at: 'ads', target: 'w:Ads Manager' },
+  { at: 'šeher', target: 'w:Šeher' }, { at: 'mjeri', target: 'w:mjeri' }, { at: 'pokaže', target: 'w:pokaže' }, { at: 'stranicu', target: 'card:0', dx: -372 }, { at: 'animirane', target: 'card:1', dx: -372 }, { at: 'ponudu', target: 'card:2', dx: -372 },
+  { at: 'bez', target: 'w:Bez minimuma' }, { at: 'mjere', target: 'w:mjere' }, { at: 'želite', target: 'w:želite' }, { at: 'zone', target: '.box', dx: 330 }, { at: 'poruci', target: 'w:poruci' } ];

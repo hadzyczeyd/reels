@@ -36,3 +36,6 @@ BIO -> Instagram bio in 4 lines - template and 10 examples.pdf
 
 Mapping source: the captions/scripts of each reel (story-reels/v4-v10/captions.txt, */script.md, */caption.txt).
 New reel with a new keyword: add the file to resources/, push, then create a per-post automation once the reel is live.
+
+Added 2026-12-10 (Šeher Karton case study reels, v11):
+ZONE (account-wide, word, no typo tolerance) -> no file; DM (BS + EN) asks what they need: website, ads or both, and what their business does. Comment reply: "Poslao sam ti poruku / Sent you a DM". PostZen id qs792zdeb5prwat0myd9a1nd6n8kvmtp.
