@@ -4,11 +4,11 @@ Kopiraj sve ispod linije u novi chat (repo: hadzyczeyd/reels).
 
 ---
 
-Radiš sa mnom na Instagram reelovima, ovaj put kao **reklame za klijenta: firmu koja proizvodi kartonske kutije**. Repo je `hadzyczeyd/reels`. Sav rad ide u novi folder `karton/` u repou, a sve commitaj i pushaj na radnu granu koju ti sesija dodijeli. Prije početka pročitaj ovaj prompt do kraja, pa `NEW_CHAT_PROMPT.md`, `reel-playbook.md` i `story-reels/SCRIPTS-v10.md` (to je moj zadnji, najbolji proces), i pogledaj `.claude/skills/`.
+Radiš sa mnom na Instagram reelovima, ovaj put kao **reklame za klijenta: firmu koja proizvodi kartonske kutije**. **Reklame idu BEZ GLASA (bez voiceovera):** priču nose tekst na ekranu, animacija i pravi snimci, uz zvučne efekte. Repo je `hadzyczeyd/reels`. Sav rad ide u novi folder `karton/` u repou, a sve commitaj i pushaj na radnu granu koju ti sesija dodijeli. Prije početka pročitaj ovaj prompt do kraja, pa `NEW_CHAT_PROMPT.md`, `reel-playbook.md`, `story-reels/SCRIPTS-v10.md` (moji podaci o tome šta radi) i `silent-reels/` (moji reelovi bez glasa: `01-brochure`, `02-hi-website`, `03-pov-2300`), i pogledaj `.claude/skills/`.
 
 ## Ko sam
 - Zejd Hadžić, Z-One (z-one.dev, Instagram @tryzone.dev). Pričaj sa mnom na bosanskom.
-- Ovo je posao za klijenta, ne za Z-One. Brend, ton i jezik videa su klijentovi. Ako ne kažem drugačije, tekst u videu i voiceover su na **bosanskom**. Prije pisanja me pitaj da li je publika lokalna (BiH/regija) ili strani kupci; ako je strana, sve ide na engleskom.
+- Ovo je posao za klijenta, ne za Z-One. Brend, ton i jezik videa su klijentovi. Ako ne kažem drugačije, tekst u videu je na **bosanskom**. Nema voiceovera i ne koristi ElevenLabs. Prije pisanja me pitaj da li je publika lokalna (BiH/regija) ili strani kupci; ako je strana, sve ide na engleskom.
 
 ## Šta mi treba od klijenta (pitaj me prije nego išta napraviš)
 Ne pravi ništa dok ovo nemaš. Ono što ne znam, ne izmišljaj.
@@ -39,40 +39,32 @@ Ovo su podaci iz mojih 29 reelova (`story-reels/SCRIPTS-v10.md`).
   - "Ovako izgleda 1.000 kutija prije nego postanu kutije."
   - "Zašto se vaši paketi lome u transportu?"
   - Svaka nova reklama ima drugačiju prvu riječ i drugačiji tip prve rečenice.
-- **Oko 25–35 s, 70–90 riječi**, mehanizam u 2 koraka, kraj koji se vraća na hook, jedan CTA.
+- **Bez glasa je kraće: oko 10–20 s**, jedna misao po kadru, najviše 3–6 riječi na ekranu odjednom. Svaki red mora stajati dovoljno dugo da se pročita (provjeri na stillsima), kraj se vraća na hook i ima jedan CTA.
+- **Ljudi gledaju bez zvuka**, pa sve bitno mora biti u tekstu i slici. Zvučni efekti su dodatak, ne nose poruku.
 - **Animacija drži pažnju**: crna loptica koja skače po ključnim riječima i dijelovima slike, tipkanje teksta, "shake" na bitnom elementu. Gole slike bez pokreta su gubile gledaoce.
 - Jedan reel dnevno, ne više objava isti dan.
 
 ## Alati i pipeline (već postoje u repou)
-**Engine:** `story-reels/story3.html`, GSAP timeline koji se renderuje sa `silent-reels/render.mjs`.
-- **Spec:** `story-reels/tools/specs10/_mk.js` daje pomoćne funkcije za mockupe (`EXW` dodaje "Example", `BAR`, `GSEARCH`, `BIZCARD`). Jedan spec po reelu, kao `tools/specs10/01-facebook.js`.
-- **Tipovi scena:** hook, fact, punch, quote, lesson, cta. Tokeni: `riječ@izgovorena`, `@+`, `*bold*`.
-- **`SPEC.ball` (loptica):** lista tačaka `{at:'riječ', target:'w:riječ' | '#id' | 'card:N' | '.selektor', dx, dy, on:'center'}`.
-  - Engine je sam podiže iznad teksta, preskače sakrivene elemente i skače na novu scenu kad se scena promijeni.
-- **`data-type="start,dur"`** tipka tekst, a **`data-shake="t1,t2"`** trese element.
-
-**Koraci za jedan reel** (iz `story-reels/`, primjer za folder `$d`):
-1. **Voiceover:**
-   - Daješ mi tekst kao **jedan paragraf, bez tagova**.
-   - Generisanje: ElevenLabs MCP (`creative_generate_speech`). Zadnji glas je bio "Lucan Rook" (voice_id `15CVCzDByBinCIoCblXo`, model `eleven_v4`), ali za klijenta biraj glas na jeziku reklame preko `creative_list_voices` i pitaj me.
-   - Kredit troši moj nalog: nikad ne ponavljaj generisanje, `generations_count` ostaje 1.
-2. **Transkripcija riječi s vremenima (Parakeet):**
-   - `python3 ../zone-check/tools/asr.py <model dir> vo16k.wav asr.json` daje `words.js`.
-   - Model je `sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8`. Ako ga nema u scratchpadu, preuzmi ga sa sherpa-onnx GitHub releases.
-   - Model je engleski. Za bosanski VO prvo provjeri da li radi; ako ne radi, traži od mene drugo rješenje i ne pogađaj vremena.
-3. **Spec:** `{ sed "s#IMG/#<folder>/img/#" v7/mocks.js; cat tools/specs10/_mk.js <spec>.js; } > <folder>/spec.js`
-4. **Cues i zvuk:**
-   - `node cues.mjs <folder> story3.html`
-   - `python3 mix3.py <folder> <folder>/vo.mp3`
-5. **Stills:** `bash tools/stills.sh <folder>`, ili `node ../silent-reels/render.mjs "story3.html?s=<folder>" out.png --stills 1.0,2.5,...`. Pregledaj, popravi, pa ponovo.
-6. **Render:** `node ../silent-reels/render.mjs "story3.html?s=<folder>" out/<ime>.mp4 30 2 4`
-7. **Master zvuka:** ffmpeg `volume=2.2dB,alimiter=limit=0.56:level=disabled:attack=1:release=60`, AAC 192k. Mjeri sa `ebur128=peak=true`.
-8. **Cover:**
-   - Napravi ga sa `node tools/cover.mjs "t=..|..&..." cover.jpg`.
-   - Sve bitno drži između y 330 i 1620, zbog 3:4 grida.
-   - `bash tools/withcover.sh in.mp4 cover.jpg out.mp4` doda cover kao zadnjih 0,3 s, da ga Buffer `thumbnailOffset` izabere.
+**Osnova: `silent-reels/`**, moji reelovi bez glasa (pravila v4, 2026-11-23).
+- **Stranica:** svaki reel je jedna `page.html` sa `seek(t)` funkcijom, 1080x1920, i učitava zajednički `lib.js`.
+  - Pomoćne funkcije u `lib.js`: `el`, easing (`ease`, `eout`, `expo`, `spring`), `grain`, `vignette`, `ready(DUR, seek)`.
+  - Paleta i logo u `lib.js` su Z-One. Za klijenta napravi `karton/lib.js` (kopija) s njihovim bojama, fontom i logom.
+- **Zvuk:** `<dir>/cues.py` sadrži `DUR` i listu `CUES` (vrijeme, zvuk, dB, pitch, pan, trim). Udarac ide na svaku riječ i rez, a jači `thud` ili `boom` na bitne riječi i logo.
+  - `python3 mix.py <dir>` pravi `<dir>/mix.wav`. Zvukovi su iz CC0 biblioteka, a spisak ključeva je u `mix.py`.
+- **Render:** `node render.mjs "<dir>/page.html" out/<dir>_silent.mp4 30 2 4`. Stills se prave dodavanjem `--stills 0.5,2,4,...` na istu komandu.
+- **Master:**
+  - `bash master.sh <dir> <gain dB>` stavlja zvuk na video, limitira ga na AAC i mjeri na MP4.
+  - Cilj je oko −16 LUFS i true peak ispod −4 dBFS. Ako ne pogodiš, podesi gain i ponovi.
+- **Cover i caption:** `silent-reels/cover.html` i `shoot_covers.mjs` prave cover, a `captions.txt` i `CREDITS.txt` su primjeri formata.
+- **Loptica i animacija iz story enginea:** `story-reels/story3.html` ima crnu lopticu (`SP.ball`) koja skače po riječima i elementima, `data-type` tipkanje i `data-shake`. Ako ih želiš, prenesi tu logiku u `page.html` ili koristi `story3` s ručno zadatim vremenima. Story3 inače vremena uzima iz glasa, a glasa ovdje nema.
+- **Pravi snimci:** za reklame sa snimcima pogona i kutija pogledaj skillove:
+  - `business-motion-film`: reklama za firmu, AI i pravi snimci, kvaliteta;
+  - `video-shotcraft`;
+  - `explainer-engaging`: jedan objekat putuje kroz proces, npr. kutija od kartona do kamiona;
+  - `breakdown`: kutija rastavljena u slojeve (val, liner, print);
+  - `object-separation`.
+- **Cover u Bufferu:** `story-reels/tools/withcover.sh in.mp4 cover.jpg out.mp4` doda cover kao zadnjih 0,3 s, da ga Buffer `thumbnailOffset` izabere.
 - Playwright i Chromium su već instalirani: `require('playwright')`, `chromium.launch()`.
-- Za reklamu s pravim snimcima pogledaj i skillove `business-motion-film`, `video-shotcraft`, `explainer-engaging` (jedan junak-objekat putuje kroz proces, npr. kutija od kartona do kamiona) i `breakdown` (kutija rastavljena u slojeve: val, liner, print).
 
 ## Objava (samo ako klijent to traži)
 - **Buffer** (organizacija "My organization") i **PostZen** sada imaju samo moj @tryzone.dev. Za klijenta treba povezati njihov nalog. To radi klijent ili ja, ti ne unosiš njihove pristupne podatke.
@@ -83,7 +75,9 @@ Ovo su podaci iz mojih 29 reelova (`story-reels/SCRIPTS-v10.md`).
 
 ## Prvi korak u novoj sesiji
 Postavi mi pitanja iz "Šta mi treba od klijenta" (kratko, na bosanskom). Kad odgovorim:
-1. Napravi 8–10 hookova kroz `hook-generator` i izaberi top 3.
-2. Skripte za 3 reklame (`story-reel-scriptwriter`), svaka s drugim pravcem: proces, problem/rješenje, prije/poslije.
-3. Za svaku daj VO kao jedan paragraf i opis prvog kadra.
-4. Čekaj moje odobrenje prije generisanja glasa.
+1. Napravi 8–10 hookova (tekst za prvi kadar, najviše 6 riječi) kroz `hook-generator` i izaberi top 3.
+2. Skripte za 3 reklame bez glasa (`story-reel-scriptwriter`), svaka s drugim pravcem: proces, problem/rješenje, prije/poslije. Za svaku daj:
+   - kadar po kadar: vrijeme, tekst na ekranu, šta se vidi i koji zvučni efekat ide;
+   - opis prvog kadra;
+   - caption.
+3. Čekaj moje odobrenje, pa tek onda pravi stranice, stills i render.
