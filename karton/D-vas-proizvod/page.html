@@ -1,0 +1,112 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Šeher Karton · D · Ambalaža za vaš proizvod?</title>
+<link rel="stylesheet" href="../fonts.css">
+<style>
+html, body { margin: 0; background: #1c1611; overflow: hidden; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: Archivo, sans-serif; -webkit-font-smoothing: antialiased; }
+canvas { position: absolute; left: 0; top: 0; z-index: 10; }
+</style></head>
+<body><div id="stage"></div>
+<script src="../lib.js"></script>
+<script src="../vendor/box3d.js"></script>
+<script>
+/* D · CALLOUT · "Ambalaža za vaš proizvod?" · 13.2 s, no voice, no music (cues.py).
+   Uses: pokloni / online prodaja / umjetnička djela and the listed sizes, all from seherkarton.z-one.dev. */
+const DUR = 13.2;
+const T = { pok: 2.2, onl: 4.2, umj: 6.25, mj: 8.3, end: 10.2 };
+backdrop();
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; stage.appendChild(cv);
+const S = B3.studio(cv), { THREE } = S;
+topShade(640, .85);
+const TX = '../assets/tex';
+const MW = B3.makeMaterials(TX, 'white'), MB = B3.makeMaterials(TX, 'black');
+const mW = B3.mailerBox(MW, { L: 30, W: 22, H: 10 }); S.scene.add(mW);
+const mB = B3.mailerBox(MB, { L: 30, W: 22, H: 10 }); S.scene.add(mB);
+
+// shot 1: a conveyor of the client's real boxes
+const belt = ['poklopac-prozor-kraft', 'slanje-bijela', 'slanje-crna-prozor', 'poklopac-prozor-bijela', 'slanje-kraft-prozor', 'slanje-crna', 'pregrade-kraft'];
+const beltImgs = belt.map(n => img(`../assets/cut/${n}.webp`, { height: '300px', left: '0', top: '0', zIndex: 20, filter: 'drop-shadow(0 26px 26px rgba(0,0,0,.55))' }));
+const gift = img('../assets/cut/poklon-kraft.webp', { width: '880px', left: '100px', top: '760px', zIndex: 20, filter: 'drop-shadow(0 40px 40px rgba(0,0,0,.6))' });
+const flat = img('../assets/cut/poklopci-prozor-kraft-bijela.webp', { width: '980px', left: '50px', top: '820px', zIndex: 20, filter: 'drop-shadow(0 40px 40px rgba(0,0,0,.6))' });
+const chip = el({ left: '0', top: '1500px', width: W + 'px', textAlign: 'center', zIndex: 30 });
+const chipTxt = (s) => `<span style="display:inline-block;border:3px solid ${K.kraft}88;color:${K.papir};border-radius:60px;padding:16px 36px;font-size:46px;font-weight:700;letter-spacing:-.005em">${s}</span>`;
+
+const HL = (lines, out) => headline(lines, { top: 250, out });
+const h1 = HL([{ t: -.4, text: 'Ambalaža za' }, { t: -.25, text: '*vaš* *proizvod?*', size: 128 }], T.pok - .15);
+const h2 = HL([{ t: T.pok, text: 'Za *poklone.*', size: 128 }], T.onl - .15);
+const h3 = HL([{ t: T.onl, text: 'Za online' }, { t: T.onl + .2, text: '*prodaju.*', size: 128 }], T.umj - .15);
+const h4 = HL([{ t: T.umj, text: 'Za umjetnička' }, { t: T.umj + .2, text: '*djela.*', size: 128 }], T.mj - .15);
+const h5 = HL([{ t: T.mj, text: 'Ili po vašoj' }, { t: T.mj + .2, text: '*mjeri.*', size: 128 }], T.end);
+const heads = [h1, h2, h3, h4, h5];
+const t3d = tag('3D prikaz');
+const dimSvg = el({ left: '0', top: '0', width: W + 'px', height: H + 'px', zIndex: 25 },
+  `<svg width="${W}" height="${H}" style="overflow:visible"><g id="dims" stroke="${K.papir}" stroke-width="4" fill="none" stroke-linecap="round"></g><g id="dimt" fill="${K.papir}" font-family="Archivo" font-weight="700" font-size="44" text-anchor="middle"></g></svg>`);
+const end = endCard(T.end);
+const gr = grain(.045); vignette(.35);
+let bal = () => {};
+function setupBall() {
+  const P = (h, i, t) => ({ ...wordPoint(h.words[i]), t });
+  const a = [P(h1, 3, .5), P(h2, 1, T.pok + .1), P(h3, 2, T.onl + .3), P(h4, 2, T.umj + .3), P(h5, 3, T.mj + .35)];
+  bal = ball(a.map((p, i) => ({ ...p, tEnd: a[i + 1] ? a[i + 1].t : T.end - .2 })));
+}
+function dims(t, box, t0, t1) {
+  const g = document.getElementById('dims'), tx = document.getElementById('dimt');
+  g.innerHTML = ''; tx.innerHTML = '';
+  if (t < t0 || t >= t1) return;
+  const k = seg(t, t0 + .1, t0 + .7), { L, W: Wd, H: Hh } = box.userData, o = 3.5;
+  const P = (x, y, z) => { const v = new THREE.Vector3(x, y, z).applyMatrix4(box.matrixWorld); return S.project(v.x, v.y, v.z); };
+  const c = P(0, Hh / 2, 0);
+  [[P(-L / 2, 0, Wd / 2 + o), P(L / 2, 0, Wd / 2 + o), 'D'], [P(L / 2 + o, 0, Wd / 2), P(L / 2 + o, 0, -Wd / 2), 'Š'], [P(L / 2 + o, 0, -Wd / 2 - o), P(L / 2 + o, Hh, -Wd / 2 - o), 'V']]
+    .forEach(([a, b, lab], i) => {
+      const kk = clamp(k * 3 - i), x2 = lerp(a[0], b[0], kk), y2 = lerp(a[1], b[1], kk);
+      const n = [b[0] - a[0], b[1] - a[1]], len = Math.hypot(...n), px = -n[1] / len * 14, py = n[0] / len * 14;
+      g.innerHTML += `<line x1="${a[0]}" y1="${a[1]}" x2="${x2}" y2="${y2}"/><line x1="${a[0] - px}" y1="${a[1] - py}" x2="${a[0] + px}" y2="${a[1] + py}"/>` + (kk >= 1 ? `<line x1="${b[0] - px}" y1="${b[1] - py}" x2="${b[0] + px}" y2="${b[1] + py}"/>` : '');
+      if (kk >= 1) { const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, side = Math.sign((mx - c[0]) * px + (my - c[1]) * py) || 1; tx.innerHTML += `<text x="${mx + side * px * 3.6}" y="${my + side * py * 3.6 + 16}">${lab}</text>`; }
+    });
+}
+
+function seek(t) {
+  heads.forEach(h => h.upd(t)); bal(t); gr(t); end(t);
+  // conveyor (moves from frame one, loops back under the end card)
+  const beltOn = t < T.pok + .2 || t >= T.end;
+  const bOut = ein(seg(t, T.pok - .1, T.pok + .2));
+  const ws = beltImgs.map(im => im.naturalWidth / im.naturalHeight * 300 + 60), tot = ws.reduce((a, b) => a + b, 0);
+  let acc = 0;
+  beltImgs.forEach((im, i) => {
+    const x0 = acc; acc += ws[i];
+    const x = ((x0 - t * 560) % tot + tot) % tot - 700;
+    im.style.opacity = beltOn ? 1 : 0;
+    im.style.transform = `translate(${x}px, ${900 + Math.sin(i * 1.7) * 60 + bOut * 900}px)`;
+  });
+  // gift (Za poklone) + chip
+  const gk = spring(t - T.pok, 14, .7);
+  gift.style.opacity = t >= T.pok && t < T.onl ? 1 : 0;
+  gift.style.transform = `translateY(${(1 - gk) * 500}px) scale(${.94 + .06 * seg(t, T.pok, T.onl)}) rotate(${(1 - gk) * -8}deg)`;
+  const fk = spring(t - T.umj, 14, .7);
+  flat.style.opacity = t >= T.umj && t < T.mj ? 1 : 0;
+  flat.style.transform = `translateY(${(1 - fk) * 500}px) scale(${.95 + .07 * seg(t, T.umj, T.mj)})`;
+  let ch = '';
+  if (t >= T.pok + .4 && t < T.onl) ch = chipTxt('s prozorom na poklopcu');
+  else if (t >= T.onl + .4 && t < T.umj) ch = chipTxt('kutija za slanje');
+  else if (t >= T.umj + .4 && t < T.mj) ch = chipTxt('npr. 35 × 25 × 4 cm');
+  if (chip._c !== ch) { chip.innerHTML = ch; chip._c = ch; }
+  const ct = [T.pok + .4, T.onl + .4, T.umj + .4].filter(x => t >= x).pop() || 0;
+  chip.style.transform = `scale(${.8 + .2 * spring(t - ct, 18, .6)})`;
+  // 3D: white mailer closes (Za online prodaju) ; black mailer with dimensions (po mjeri)
+  mW.visible = t >= T.onl - .1 && t < T.umj; mB.visible = t >= T.mj - .1 && t < T.end;
+  t3d.style.opacity = (mW.visible || mB.visible) ? .9 : 0;
+  if (mW.visible) {
+    mW.setOpen(1 - ease(seg(t, T.onl + .5, T.onl + 1.4)));
+    mW.rotation.y = lerp(-.45, -.25, seg(t, T.onl, T.umj));
+    S.look([0, 125, 175], [0, 17, -7]);
+  }
+  if (mB.visible) {
+    mB.setOpen(0); mB.rotation.y = lerp(-1.2, -.5, ease(seg(t, T.mj - .1, T.mj + .7))) + seg(t, T.mj + .7, T.end) * .1;
+    mB.position.x = -2; S.look([0, 78, 165], [0, 9, 0]);
+  }
+  mB.updateMatrixWorld(true);
+  S.render();
+  dims(t, mB, T.mj + .5, T.end + .3);
+}
+ready(DUR, seek, [B3.loaded()], setupBall);
+</script></body></html>

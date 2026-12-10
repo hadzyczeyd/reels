@@ -1,5 +1,8 @@
 # Šeher Karton · reklame bez glasa · v1 (2026-12-10)
 
+Status: A i C odobreni i napravljeni. B (proces) zamijenjen reklamom D ("Ambalaža za vaš proizvod?", na kraju fajla).
+Platforma: samo Facebook, organski. Fajlovi: A-20-kutija/, C-isti-poklon/, D-vas-proizvod/, out/.
+
 Facebook reels, organski, 1080x1920, bosanski, bez muzike, samo CC0 SFX.
 Vizuali: izrezane prave fotografije kutija (seherkarton/originali/studio) + 3D kutija (three.js) s teksturama
 uzetim s tih fotografija (kraft, bijela, crna), da liči na original. 3D kadrovi nose malu oznaku "3D prikaz".
@@ -116,4 +119,20 @@ seherkarton.z-one.dev
 - Tekst na ekranu ima najviše 5 riječi odjednom, a svaki red stoji najmanje 1,2 s (provjera na stillsima).
 - Pečat se pojavljuje samo na kraju. Novi Šeher se ne spominje.
 - Ako budu pravi snimci (ruke koje sklapaju kutiju), mogu zamijeniti 3D kadar u B.
-- Redoslijed objave (1 dnevno): A → B → C.
+- Redoslijed objave (1 dnevno): A → D → C.
+
+---
+
+## Reklama D · CALLOUT · "Ambalaža za vaš proizvod?" (~13 s)
+Struktura: Bojić callout (#36/#39) | prva riječ drugačija od A ("Treba")
+
+| Vrijeme | Tekst na ekranu | Šta se vidi | SFX |
+|---|---|---|---|
+| 0.0–2.2 | **Ambalaža za** / **vaš proizvod?** | Traka pravih izrezanih kutija klizi s desna na lijevo | `wsoft`, `tick` |
+| 2.2–4.2 | **Za poklone.** + čip "s prozorom na poklopcu" | Prava fotografija kraft poklon-kutije s prozorom | `paper`, `pop` |
+| 4.2–6.25 | **Za online prodaju.** + čip "kutija za slanje" | 3D bijela kutija za slanje se zatvara | `bclose` |
+| 6.25–8.3 | **Za umjetnička djela.** + čip "npr. 35 × 25 × 4 cm" | Prava fotografija plitkih kutija s prozorom (kraft i bijela) | `paper2`, `pop` |
+| 8.3–10.2 | **Ili po vašoj mjeri.** | 3D crna kutija, iscrtaju se D, Š, V | `pencil` |
+| 10.2–13.2 | Pečat + **Pošaljite mjere u poruci.** + Messenger + link | Završni kadar, traka kutija u pozadini | `riser`, `stamp`, `boom`, `pop` |
+
+Činjenice: "pokloni" i "umjetnička djela, fotografije" (35 × 25 × 4 cm) su sa sajta (llms.txt).

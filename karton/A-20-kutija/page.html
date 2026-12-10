@@ -1,0 +1,158 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Šeher Karton · A · Treba vam samo 20 kutija?</title>
+<link rel="stylesheet" href="../fonts.css">
+<style>
+html, body { margin: 0; background: #1c1611; overflow: hidden; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: Archivo, sans-serif; -webkit-font-smoothing: antialiased; }
+canvas { position: absolute; left: 0; top: 0; z-index: 10; }
+</style></head>
+<body><div id="stage"></div>
+<script src="../lib.js"></script>
+<script src="../vendor/box3d.js"></script>
+<script>
+/* A · PROBLEM / RJEŠENJE · "Treba vam samo 20 kutija?" · 15 s, no voice, no music (cues.py).
+   3D boxes use textures from the client's own photos; real photo cut-outs in the middle. */
+const DUR = 15.0;
+const T = { naruc: 2.45, bez: 4.0, row: 4.0, lid: 5.9, mail: 6.95, preg: 8.0, col: 9.05, kraft: 9.1, bijela: 9.65, crna: 10.2, mjera: 10.95, end: 12.45 };
+backdrop();
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; stage.appendChild(cv);
+const S = B3.studio(cv), { THREE } = S;
+topShade();
+const TX = '../assets/tex';
+const MK = { kraft: B3.makeMaterials(TX, 'kraft'), white: B3.makeMaterials(TX, 'white'), black: B3.makeMaterials(TX, 'black') };
+
+// --- shot 1: 20 mailer boxes drop into four stacks
+const pile = new THREE.Group(); S.scene.add(pile);
+const FIN = ['kraft', 'white', 'black', 'kraft'];
+const stacks = [[-17, -13, .06], [17, -13, -.05], [-17, 13, -.04], [17, 13, .07]];
+const pileBoxes = [];
+for (let layer = 0; layer < 5; layer++) for (let s = 0; s < 4; s++) {
+  const i = layer * 4 + s, fin = FIN[(s + layer) % 4];
+  const b = B3.mailerBox(MK[fin], { L: 30, W: 22, H: 10 });
+  const [x, z, r] = stacks[s];
+  b.userData.base = { x: x + Math.sin(i * 2.3) * .8, y: layer * 10.02, z: z + Math.cos(i * 1.7) * .8, r: r + Math.sin(i * 3.1) * .05 };
+  b.userData.t = -.45 + i * .088;
+  pile.add(b); pileBoxes.push(b);
+}
+// --- shots 4–6: one lid box with window, one mailer that opens / changes colour
+const lidB = B3.lidBox(MK.kraft, { L: 30, W: 28, H: 7, lidH: 3, lift: 13 }); S.scene.add(lidB);
+const div = B3.dividers(MK.kraft, { L: 29, W: 27, h: 5.5 }); lidB.add(div);
+const mailerMat = B3.makeMaterials(TX, 'white');
+const mailer = B3.mailerBox(mailerMat, { L: 30, W: 22, H: 10 }); S.scene.add(mailer);
+
+// --- DOM layers
+const HL = (lines, out) => headline(lines, { top: 250, out });
+const h1 = HL([{ t: -.4, text: 'Treba vam samo' }, { t: -.25, text: '*20* kutija?', size: 150 }], T.naruc - .2);
+const h2 = HL([{ t: T.naruc, text: 'Naručite *20.*', size: 130 }], T.bez - .2);
+const h3 = HL([{ t: T.bez, text: 'Bez minimalne', step: .12 }, { t: T.bez + .22, text: '*količine.*', size: 130 }], T.lid - .2);
+const h4 = HL([{ t: T.lid, text: 'S poklopcem.', size: 120 }], T.mail - .12);
+const h5 = HL([{ t: T.mail, text: 'Za slanje.', size: 120 }], T.preg - .12);
+const h6 = HL([{ t: T.preg, text: 'S pregradama.', size: 120 }], T.col - .2);
+const h7 = HL([{ t: T.kraft, text: 'Kraft. Bijela. Crna.', size: 112, step: .55 }], T.mjera - .2);
+const h8 = HL([{ t: T.mjera, text: 'Po vašoj *mjeri.*', size: 124 }], T.end);
+const heads = [h1, h2, h3, h4, h5, h6, h7, h8];
+const counter = el({ left: '0', top: '1500px', width: W + 'px', textAlign: 'center', zIndex: 30, fontSize: '64px', fontWeight: 700, color: K.kraft, letterSpacing: '.02em' });
+// real photo row (shot 3) and dividers photo (shot 4c)
+const row = [['slanje-bijela', 430], ['poklopac-prozor-kraft', 400], ['slanje-crna', 430]].map(([n, w], i) =>
+  img(`../assets/cut/${n}.webp`, { width: w + 'px', left: '0', top: '0', zIndex: 20, filter: 'drop-shadow(0 30px 30px rgba(0,0,0,.55))' }));
+const pregImg = img('../assets/cut/pregrade-kraft.webp', { width: '900px', left: '90px', top: '760px', zIndex: 20, filter: 'drop-shadow(0 30px 34px rgba(0,0,0,.55))' });
+const t3d = tag('3D prikaz');
+const dimSvg = el({ left: '0', top: '0', width: W + 'px', height: H + 'px', zIndex: 25 },
+  `<svg width="${W}" height="${H}" style="overflow:visible"><g id="dims" stroke="${K.papir}" stroke-width="4" fill="none" stroke-linecap="round"></g><g id="dimt" fill="${K.papir}" font-family="Archivo" font-weight="700" font-size="44" text-anchor="middle"></g></svg>`);
+const end = endCard(T.end);
+const gr = grain(.045); vignette(.35);
+
+// ball targets are measured from the laid-out words after fonts load
+let bal = () => {};
+function setupBall() {
+  const P = (h, i, t, tEnd) => ({ ...wordPoint(h.words[i]), t, tEnd });
+  bal = ball([P(h1, 3, .55), P(h3, 0, T.bez + .05), P(h7, 0, T.kraft + .02), P(h7, 1, T.bijela + .02), P(h7, 2, T.crna + .02, T.mjera - .25)].map((p, i, a) => ({ ...p, tEnd: p.tEnd ?? (a[i + 1] ? a[i + 1].t : 99) })));
+}
+
+function dims(t) {
+  const g = document.getElementById('dims'), tx = document.getElementById('dimt');
+  const k = seg(t, T.mjera + .1, T.mjera + .7), vis = t >= T.mjera && t < T.end + .3;
+  if (!vis) { g.innerHTML = ''; tx.innerHTML = ''; return; }
+  const { L, W: Wd, H: Hh } = mailer.userData, o = 3.5;
+  const P = (x, y, z) => { const v = new THREE.Vector3(x, y, z).applyMatrix4(mailer.matrixWorld); return S.project(v.x, v.y, v.z); };
+  const lines = [
+    [P(-L / 2, 0, Wd / 2 + o), P(L / 2, 0, Wd / 2 + o), 'D'],
+    [P(L / 2 + o, 0, Wd / 2), P(L / 2 + o, 0, -Wd / 2), 'Š'],
+    [P(L / 2 + o, 0, -Wd / 2 - o), P(L / 2 + o, Hh, -Wd / 2 - o), 'V'],
+  ];
+  g.innerHTML = ''; tx.innerHTML = '';
+  lines.forEach(([a, b, lab], i) => {
+    const kk = clamp(k * 3 - i), x2 = lerp(a[0], b[0], kk), y2 = lerp(a[1], b[1], kk);
+    g.innerHTML += `<line x1="${a[0]}" y1="${a[1]}" x2="${x2}" y2="${y2}"/>`;
+    const n = [b[0] - a[0], b[1] - a[1]], len = Math.hypot(...n), px = -n[1] / len * 14, py = n[0] / len * 14;
+    g.innerHTML += `<line x1="${a[0] - px}" y1="${a[1] - py}" x2="${a[0] + px}" y2="${a[1] + py}"/>` + (kk >= 1 ? `<line x1="${b[0] - px}" y1="${b[1] - py}" x2="${b[0] + px}" y2="${b[1] + py}"/>` : '');
+    if (kk >= 1) {
+      const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, c = P(0, Hh / 2, 0);
+      const side = Math.sign((mx - c[0]) * px + (my - c[1]) * py) || 1;
+      tx.innerHTML += `<text x="${mx + side * px * 3.6}" y="${my + side * py * 3.6 + 16}">${lab}</text>`;
+    }
+  });
+}
+
+function seek(t) {
+  heads.forEach(h => h.upd(t));
+  bal(t); gr(t); end(t);
+  // ---------- 3D
+  const showPile = t < T.row + .35 || t >= T.end;
+  pile.visible = showPile; lidB.visible = t >= T.lid - .2 && t < T.mail; mailer.visible = t >= T.mail - .1 && t < T.end;
+  if (pile.visible) {
+    for (const b of pileBoxes) {
+      const u = b.userData, d = drop(t - u.t, .42);
+      b.visible = t >= u.t - .3 || t >= T.end;
+      b.position.set(u.base.x, u.base.y + (1 - (t >= T.end ? 1 : d)) * 80, u.base.z); b.rotation.y = u.base.r + (1 - d) * .4;
+    }
+    const orb = t >= T.end ? .9 : lerp(-.2, .2, ease(seg(t, 0, T.row)));
+    const r = lerp(330, 300, ease(seg(t, 0, T.row))), hgt = 120;
+    S.look([Math.sin(orb) * r, hgt, Math.cos(orb) * r], [0, 30, 0]);
+    // pile slides away for the photo row
+    pile.position.x = t >= T.end ? 0 : -ein(seg(t, T.row, T.row + .35)) * 120;
+  }
+  if (lidB.visible) {
+    const k = seg(t, T.lid, T.mail);
+    lidB.setLift(ease(seg(t, T.lid + .15, T.lid + .8)) * 1);
+    lidB.rotation.y = lerp(-.5, -.25, k); lidB.position.set(0, 0, 0);
+    S.look([0, 100, 118], [0, 12, 0]);
+  }
+  if (mailer.visible) {
+    const open = t < T.col ? ease(seg(t, T.mail + .1, T.mail + .8)) : 1 - ease(seg(t, T.col - .25, T.col + .1));
+    mailer.setOpen(t < T.preg + .2 ? open : 1 - ease(seg(t, T.preg - .05, T.preg + .25)) * (t < T.col ? 1 : 1));
+    mailer.setOpen(t < T.col - .3 ? (t < T.preg ? open : 1 - ease(seg(t, T.preg, T.preg + .35))) : 0);
+    const fin = t < T.bijela ? 'kraft' : t < T.crna ? 'white' : 'black';
+    if (t < T.col - .3) { if (mailerMat.finish !== 'white') mailerMat.setFinish('white'); }
+    else if (mailerMat.finish !== fin) mailerMat.setFinish(fin);
+    const spin = t < T.col - .3 ? lerp(-.55, -.35, seg(t, T.mail, T.preg)) : t < T.mjera ? -.6 + ease(seg(t, T.col - .3, T.mjera)) * Math.PI * 2 : -.6 + Math.PI * 2 + seg(t, T.mjera, T.end) * .15;
+    mailer.rotation.y = spin;
+    const camR = t < T.col - .3 ? 125 : 165;
+    S.look([0, t < T.col - .3 ? 92 : 78, camR], [0, t < T.col - .3 ? 12 : 9, 0]);
+    // dividers shot: the mailer slides out while the photo is on screen
+    mailer.position.x = (t >= T.preg && t < T.col - .3) ? 200 : t >= T.col - .3 ? -2 : 0;
+    mailer.position.y = 0;
+  }
+  mailer.updateMatrixWorld(true);
+  S.render();
+  dims(t);
+  // ---------- photo row (shot 3)
+  row.forEach((im, i) => {
+    const t0 = T.row + .1 + i * .12, k = spring(t - t0, 15, .62), out = ein(seg(t, T.lid - .25, T.lid));
+    const xs = [40, 340, 620][i], ys = [980, 830, 1130][i];
+    im.style.opacity = t < t0 || t > T.lid ? 0 : 1;
+    im.style.transform = `translate(${xs + (1 - k) * (i - 1) * 600 + out * 1200}px, ${ys + (1 - k) * 300}px) rotate(${(1 - k) * (i - 1) * 14}deg)`;
+  });
+  // ---------- dividers photo (shot 4c)
+  { const k = spring(t - T.preg, 15, .65), o = t >= T.preg && t < T.col - .15;
+    pregImg.style.opacity = o ? 1 : 0; pregImg.style.transform = `translateY(${(1 - k) * 500}px) scale(${.9 + .1 * k + seg(t, T.preg, T.col) * .04})`; }
+  // counter 1..20 while the pile drops
+  const n = pileBoxes.filter(b => t >= b.userData.t + .3).length;
+  counter.textContent = n ? `${n} / 20` : ''; counter.style.opacity = (t < T.row ? 1 : 0) * clamp(t / .3);
+  counter.style.transform = `scale(${n === 20 ? 1 + .25 * Math.exp(-(t - (pileBoxes[19].userData.t + .3)) * 6) : 1})`;
+  // shake on "Bez" (minimum)
+  h3.words[0].s.style.translate = `${shake(t, T.bez + .1, 12, .5)}px 0`;
+  t3d.style.opacity = ((t < T.row) || (t >= T.lid - .2 && t < T.preg) || (t >= T.col - .3 && t < T.end)) ? .9 : 0;
+}
+ready(DUR, seek, [B3.loaded()], setupBall);
+</script></body></html>

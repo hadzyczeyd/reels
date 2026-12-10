@@ -1,0 +1,7 @@
+{
+  "name": "karton-reels",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "esbuild src/box3d.mjs --bundle --format=iife --global-name=B3 --minify --outfile=vendor/box3d.js" },
+  "devDependencies": { "three": "0.170.0", "esbuild": "^0.24.0" }
+}
