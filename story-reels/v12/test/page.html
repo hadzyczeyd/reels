@@ -1,0 +1,153 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>v12 style test · Šeher Karton</title>
+<link rel="stylesheet" href="../../../silent-reels/fonts.css">
+<style>
+@font-face { font-family: Archivo; src: url('../../fonts/Archivo[wdth,wght].ttf') format('truetype'); font-weight: 100 900; font-stretch: 62% 125%; }
+html, body { margin: 0; background: #000; overflow: hidden; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: Geist, sans-serif; -webkit-font-smoothing: antialiased; }
+.mono { font-family: 'Geist Mono', monospace; letter-spacing: .12em; text-transform: uppercase; }
+</style></head>
+<body><div id="stage"></div>
+<script src="../zm.js"></script>
+<script>
+/* STYLE TEST · 15 s · one camera over a canvas of stations, the ball carries the story and every transition. */
+const DUR = 15.0, IMG = '../../v11/img', SITE = '../../v11/seq/scroll';
+BGS.push({ t: -1, color: C.ink });
+const ST = { A: [540, 960], B: [540, 3150], C: [540, 5350], D: [540, 7550], F: [540, 9750] };
+const P = (s, dx = 0, dy = 0) => [ST[s][0] - 540 + dx, ST[s][1] - 960 + dy];   // station-local -> world top-left offset
+
+// map panels (only visible when the camera pulls back)
+const panels = Object.entries({ A: C.ink, B: C.ink, C: C.paper, D: C.ink }).map(([k, col]) => {
+  const [x, y] = P(k); const d = el({ left: x + 'px', top: y + 'px', width: '1080px', height: '1920px', background: col, borderRadius: '70px', zIndex: 0,
+    boxShadow: col === C.ink ? '0 0 0 8px #2b2b2f' : '0 0 0 8px #d8d8d4', opacity: 0 }, '', world); return d; });
+UPD.push(t => { const z = CUR.z, o = clamp((0.85 - z) / .3); panels.forEach(p => p.style.opacity = o); });
+
+// ---------- A · "6 sati." (dark) ----------
+{
+  const [x, y] = P('A');
+  const six = el({ left: x + 'px', top: y + 470 + 'px', width: '1080px', textAlign: 'center', fontFamily: 'Archivo', fontWeight: 900, fontSize: '980px', lineHeight: 1, color: C.paper, zIndex: 10 }, '6', world);
+  UPD.push(t => { const k = spring(t + .25, 7, .5); six.style.fontVariationSettings = `'wdth' ${lerp(62, 112, k)}`; six.style.display = t > 3.4 && t < 11 ? 'none' : ''; six.style.transform = `scale(${1 + .03 * Math.sin(t * 2)})`; });
+  const ring = el({ left: x + 'px', top: y + 'px', width: '1080px', height: '1920px', zIndex: 11 }, '', world);
+  const cx = 540, cy = 1020, R = 430;
+  let ticks = ''; for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; ticks += `<line x1="${cx + Math.sin(a) * (R + 30)}" y1="${cy - Math.cos(a) * (R + 30)}" x2="${cx + Math.sin(a) * (R + (i % 3 ? 52 : 74))}" y2="${cy - Math.cos(a) * (R + (i % 3 ? 52 : 74))}"/>`; }
+  ring.innerHTML = `<svg width="1080" height="1920" style="overflow:visible"><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="14"/>
+    <circle id="arc" cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${C.pink}" stroke-width="14" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-90 ${cx} ${cy})"/>
+    <g stroke="rgba(255,255,255,.5)" stroke-width="6" stroke-linecap="round">${ticks}</g></svg>`;
+  const arc = ring.querySelector('#arc');
+  const ringK = t => expoIO(seg(t, 0, 1.7)) * .5 + eio(seg(t, 0, 1.7)) * .5;
+  UPD.push(t => { arc.setAttribute('stroke-dashoffset', 1 - ringK(t)); ring.style.display = t > 3.4 && t < 11 ? 'none' : ''; });
+  for (let i = 0; i < 6; i++) cue(i * .28, 'clock', -14, 1 + i * .03);
+  kt(world, 'Jedna Facebook reklama.', { x, y: y + 250, size: 92, color: C.paper, t: .55, step: .11, weight: 800 });
+  const sati = kt(world, '*sati.*', { x, y: y + 1555, size: 150, color: C.paper, t: .2, mode: 'wdth', wdth: 118 });
+  // ball = the hand of the clock, then hops onto "reklama."
+  ballKey(0, t => { const a = ringK(t) * Math.PI * 2; return toScreen(x + cx + Math.sin(a) * R, y + cy - Math.cos(a) * R); }, { silent: true });
+  ballKey(1.72, t => { const a = Math.PI * 2; return toScreen(x + cx, y + cy - R); }, { silent: true, fly: .01 });
+  window._A = { sati };
+}
+// ---------- B · carousel ad in a phone (dark) ----------
+let linkBtn, cardsRow, swipeAt = [3.75, 4.45];
+{
+  const [x, y] = P('B');
+  const head = kt(world, 'Karusel.', { x, y: y + 200, size: 168, color: C.paper, t: 2.75, mode: 'wdth', wdth: 108 });
+  kt(world, 'slike kutija i link na stranicu', { x, y: y + 400, size: 44, font: 'Geist', weight: 500, color: C.grey, t: 3.05, step: .06, ls: '0', db: -22 });
+  const ph = phone(world, x + 250, y + 540, 580);
+  const s = ph.scr; s.style.background = '#fff';
+  el({ left: '0', top: '0', width: '100%', height: '120px', background: '#fff' }, '', s);
+  el({ left: '30px', top: '110px', width: '78px', height: '78px', borderRadius: '50%', background: `#fff url(${IMG}/pecat.webp) center/cover`, boxShadow: '0 0 0 2px #eee' }, '', s);
+  el({ left: '124px', top: '116px', fontWeight: 700, fontSize: '30px', color: '#111' }, 'Šeher Karton', s);
+  el({ left: '124px', top: '154px', fontSize: '24px', color: '#777' }, 'Sponzorisano', s);
+  for (let i = 0; i < 3; i++) el({ left: '28px', top: 222 + i * 30 + 'px', width: (i === 2 ? 260 : 460) + 'px', height: '16px', borderRadius: '8px', background: '#e9e9e9' }, '', s);
+  cardsRow = el({ left: '28px', top: '330px', width: '2000px', height: '560px' }, '', s);
+  ['poklon-kraft.webp', 'poklopci-prozor-kraft-bijela.jpg', 'pregrade-kraft.jpg', 'slanje-crna-otvorena.jpg'].forEach((f, i) => {
+    const c = el({ left: i * 400 + 'px', top: '0', width: '384px', height: '560px', borderRadius: '18px', overflow: 'hidden', background: '#f2f2f2', boxShadow: '0 0 0 2px #e6e6e6' }, '', cardsRow);
+    el({ left: 0, top: 0, width: '384px', height: '384px', background: `url(${IMG}/${f}) center/cover`, filter: 'grayscale(1) contrast(1.05)' }, '', c);
+    el({ left: '18px', top: '400px', fontSize: '19px', color: '#888', letterSpacing: '.04em' }, 'SEHERKARTON.Z-ONE.DEV', c);
+    el({ left: '18px', top: '432px', width: '230px', height: '18px', borderRadius: '9px', background: '#ddd' }, '', c);
+    const b = el({ left: '18px', top: '484px', padding: '14px 22px', borderRadius: '10px', background: '#e8e8e8', fontWeight: 600, fontSize: '22px', color: '#111' }, 'Saznajte više', c);
+    if (i === 2) linkBtn = b;
+  });
+  UPD.push(t => { const k = (spring(t - swipeAt[0], 12, .7) + spring(t - swipeAt[1], 12, .7)); cardsRow.style.transform = `translateX(${-k * 400}px)`;
+    linkBtn.style.background = t > 5.05 && t < 5.4 ? C.pink : '#e8e8e8'; linkBtn.style.color = t > 5.05 && t < 5.4 ? '#fff' : '#111'; });
+  const lab = el({ left: x + 'px', top: y + 1780 + 'px', width: '1080px', textAlign: 'center', fontSize: '22px', color: 'rgba(255,255,255,.45)', zIndex: 12 }, 'ILUSTRACIJA', world, 'mono');
+  show(ph.p, 2.55, 99, { from: .9 });
+  swipeAt.forEach(t => cue(t, 'swipe', -16, 1.15, .2));
+  ballKey(2.95, head.words[0].s, { fly: .55, hop: 300 });
+  ballKey(3.7, () => { const r = cardsRow.parentNode.getBoundingClientRect(); return [r.right - 70, r.top + 560]; }, { snd: 'tap' });
+  ballKey(4.4, () => { const r = cardsRow.parentNode.getBoundingClientRect(); return [r.right - 70, r.top + 560]; }, { hop: 120 });
+  ballKey(5.05, linkBtn, { hop: 160 });
+}
+wipe(5.4, C.paper, .6);
+// ---------- C · the website (light) ----------
+let notif;
+{
+  const [x, y] = P('C');
+  kt(world, 'Link vodi na|*stranicu.*', { x, y: y + 170, size: 104, color: C.ink, t: 6.0, step: .1 });
+  const ph = phone(world, x + 270, y + 560, 540, { dark: false });
+  seq(ph.scr, SITE, 204, { left: '0', top: '0', width: Math.round(ph.w) + 'px', height: Math.round(ph.h) + 'px' }, { fps: 34, t0: 6.0 });
+  el({ left: x + 'px', top: y + 1712 + 'px', width: '1080px', textAlign: 'center', fontSize: '26px', color: C.mid, zIndex: 12 }, 'seherkarton.z-one.dev', world, 'mono');
+  notif = el({ left: x + 150 + 'px', top: y + 520 + 'px', width: '780px', height: '150px', borderRadius: '36px', background: '#fff', zIndex: 15,
+    boxShadow: '0 30px 70px rgba(0,0,0,.25), 0 0 0 2px rgba(0,0,0,.05)' }, `
+    <div style="position:absolute;left:28px;top:30px;width:90px;height:90px;border-radius:50%;background:${C.pink}"></div>
+    <div style="position:absolute;left:46px;top:50px;width:54px;height:40px;border-radius:20px 20px 20px 6px;background:#fff"></div>
+    <div style="position:absolute;left:142px;top:34px;font-weight:700;font-size:34px;color:#111">Novi upit</div>
+    <div style="position:absolute;left:142px;top:84px;font-size:28px;color:#777">Messenger · Šeher Karton</div>
+    <div style="position:absolute;right:30px;top:36px;font-size:24px;color:#999" class="mono">sada</div>`, world);
+  UPD.push(t => { const a = t - 7.65, vis = a > 0 && t < 9.3;
+    notif.style.visibility = vis ? 'visible' : 'hidden';
+    const k = spring(a, 14, .5), sh = a > .35 && a < .75 ? Math.sin(a * 70) * 10 * (1 - (a - .35) / .4) : 0;
+    notif.style.transform = `translate(${sh}px, ${(1 - k) * -260}px) scale(${.9 + .1 * k})`; notif.style.opacity = clamp(a / .12); });
+  cue(7.65, 'notif', -12); cue(8.0, 'error', -26, 1.6);
+  ballKey(5.95, t => toScreen(x + 540, y + 470), { fly: .01, silent: true });
+  ballKey(8.05, () => { const r = notif.getBoundingClientRect(); return [r.left + 74, r.top - BR - 8]; }, { snd: 'pop' });
+}
+wipe(8.75, C.ink, .6);
+// ---------- D · 5x (dark) ----------
+let five;
+{
+  const [x, y] = P('D');
+  ballKey(9.35, t => toScreen(x + 540, y + 250), { fly: .01, silent: true });
+  kt(world, 'Upit vrijedan', { x, y: y + 330, size: 96, color: C.paper, t: 9.35, step: .12 });
+  const box = el({ left: x + 'px', top: y + 520 + 'px', width: '1080px', height: '760px', textAlign: 'center', zIndex: 12, overflow: 'hidden' }, '', world);
+  const col = el({ left: '0', top: '0', width: '1080px' }, '', box);
+  for (let i = 1; i <= 5; i++) el({ position: 'relative', left: 0, top: 0, width: '1080px', height: '760px', fontFamily: 'Archivo', fontWeight: 900, fontSize: '640px', lineHeight: '760px', whiteSpace: 'nowrap', color: C.paper },
+    `<span style="display:inline-block">${i}</span><span style="color:${C.pink}">x</span>`, col).style.position = 'relative';
+  five = col.lastChild.firstChild;
+  UPD.push(t => { const k = t < 9.5 ? 0 : 4 * eio(seg(t, 9.5, 10.35)) + .0; const step = Math.min(4, k); col.style.transform = `translateY(${-step * 760}px)`;
+    col.style.filter = t > 9.5 && t < 10.3 ? 'blur(3px)' : 'none';
+    [...col.children].forEach(c => c.style.fontVariationSettings = `'wdth' ${lerp(70, 104, spring(t - 10.35, 10, .45))}`); });
+  [9.55, 9.75, 9.95, 10.15].forEach((t, i) => cue(t, 'clock', -13, 1.1 + i * .08)); cue(10.38, 'boom', -14, 1, 0, 1.8);
+  kt(world, '_više_ od reklame.', { x, y: y + 1340, size: 96, color: C.paper, t: 10.55, step: .12 });
+  ballKey(10.4, () => { const r = five.getBoundingClientRect(); return [r.left + r.width * .5, Math.max(r.top + 60, 300) - BR]; }, { fly: .5, hop: 360, snd: 'thud' });
+}
+// ---------- E · pull back: the whole case on one canvas ----------
+cam(0, 0, { x: 540, y: 960, z: 1 });
+cam(2.3, 3.1, { y: ST.B[1] });
+cam(5.89, 5.99, { y: ST.C[1] }, x => x);          // under the wipe
+cam(9.24, 9.34, { y: ST.D[1] }, x => x);        // under the wipe
+cam(11.75, 12.75, { y: 4255, z: .218 });
+cam(13.35, 14.1, { y: ST.F[1], z: 1 });
+{
+  const path = el({ left: 0, top: 0, width: '1px', height: '1px', zIndex: 2 }, `<svg width="2" height="2" style="overflow:visible"><path id="pth" d="M540 ${ST.A[1] + 60} C 1400 ${ST.A[1] + 900}, -320 ${ST.B[1] - 900}, 540 ${ST.B[1]} S 1400 ${ST.C[1] - 900}, 540 ${ST.C[1]} S -320 ${ST.D[1] - 900}, 540 ${ST.D[1]}" fill="none" stroke="${C.pink}" stroke-width="26" stroke-dasharray="1" pathLength="1" stroke-dashoffset="1" stroke-linecap="round"/></svg>`, world);
+  const pth = path.querySelector('#pth');
+  UPD.push(t => pth.setAttribute('stroke-dashoffset', 1 - eio(seg(t, 12.0, 12.9))));
+  const labels = ['01  OGLAS', '02  KARUSEL', '03  STRANICA', '04  UPIT'];
+  ['A', 'B', 'C', 'D'].forEach((s, i) => { const [x, y] = P(s); const l = el({ left: x - 900 + 'px', top: y + 860 + 'px', width: '820px', textAlign: 'right', fontSize: '110px', fontWeight: 600, color: C.paper, zIndex: 3 }, labels[i], world, 'mono');
+    UPD.push(t => l.style.opacity = clamp((0.6 - CUR.z) / .2) * clamp((t - 12.2 - i * .12) / .2)); cue(12.2 + i * .12, 'tick3', -18, 1 + i * .1); });
+  cue(11.75, 'riser', -17);
+}
+// ---------- F · end card ----------
+{
+  const [x, y] = P('F');
+  const z = el({ left: x + 470 + 'px', top: y + 420 + 'px', zIndex: 12 }, ZMARK(140, C.pink), world); show(z, 13.6, 99, { from: .5 });
+  kt(world, 'Želite isto?', { x, y: y + 700, size: 130, color: C.paper, t: 13.75, step: .14 });
+  const pill = el({ left: x + 80 + 'px', top: y + 960 + 'px', width: '920px', height: '170px', borderRadius: '85px', background: C.pink, zIndex: 12, textAlign: 'center',
+    lineHeight: '170px', fontFamily: 'Archivo', fontWeight: 800, fontSize: '66px', whiteSpace: 'nowrap', color: '#fff', letterSpacing: '-.01em' }, 'Komentarišite “ZONE”', world);
+  pill.dataset.ballOff = 14;
+  show(pill, 14.05, 99, { from: .6 }); cue(14.05, 'pop', -13);
+  el({ left: x + 'px', top: y + 1200 + 'px', width: '1080px', textAlign: 'center', fontSize: '40px', color: C.grey, zIndex: 12 }, 'i javiću vam se u poruci', world);
+  ballKey(14.4, pill, { fly: .5, hop: 260, snd: 'thud' });
+}
+hud(['Šeher Karton', 'Z-One · case 01']);
+grain(.07); vignette(.32);
+start(DUR);
+</script></body></html>
