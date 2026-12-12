@@ -1,0 +1,13 @@
+const L = { lang: 'en', dur: 35.0, hud: ['Šeher Karton', 'Z-One · case 01'],
+  card1: 'One ad', card2: 'Sales page', sponsored: 'Sponsored', roasSub: 'return on ad spend',
+  a2line: '*Five* *times* what|the ad cost.', bars: ['ad<br>cost', 'inquiry<br>value'],
+  title: 'Šeher Karton', sub: 'makes cardboard boxes|to *measure.*',
+  adline: 'The ad was a plain|Facebook *carousel.*', btn: 'Learn more', ilu: 'ILLUSTRATION',
+  ali: 'But that page isn’t there|to look ~nice~.', funnel: 'Sales *funnel.*',
+  tiers: ['What they sell', 'Answers before questions', 'One step: measurements'], notif: ['New inquiry', 'Messenger · Šeher Karton', 'now'],
+  map: ['5x ROAS', '5x', 'CLIENT', 'CAROUSEL', 'FUNNEL'],
+  eLine1: 'Websites that|don’t just work.', eLine2: 'They *sell.*',
+  want: 'Want the same?', pill: 'Comment “ZONE”', endSub: 'and we’ll message you.',
+  i: { card1: 2, card2: 7, collide: 12, roas: 13, a2line: [14, 19], vise: 14, title: [20, 21], sub: [22, 26], kutije: 24, mjeri: 26,
+    adline: [27, 33], karusel: 33, link: 36, page: 39, ali: [40, 47], funnel: [50, 51], t1: 52, t2: 59, t3: 68, send: 75, sendEnd: 77,
+    build: 78, eLine1: [80, 84], eLine2: [85, 86], want: [87, 89], comment: 90, zone: 91, endSub: [92, 95] } };

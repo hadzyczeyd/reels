@@ -155,13 +155,13 @@ function drawWipes(t, bp) {
 function img(src, css, parent) { const i = document.createElement('img'); i.src = src; i.style.position = 'absolute'; i.style.display = 'block'; Object.assign(i.style, css); (parent || stage).appendChild(i); return i; }
 // frame-sequence player on a canvas: frames dir with 0000.jpg ...
 const SEQ = [];
-function seq(parent, dir, n, css, { fps = 30, t0 = 0, loop = false } = {}) {
+function seq(parent, dir, n, css, { fps = 30, t0 = 0, loop = false, map = null } = {}) {
   const cv = document.createElement('canvas'); cv.width = parseInt(css.width); cv.height = parseInt(css.height);
   cv.style.position = 'absolute'; Object.assign(cv.style, css); parent.appendChild(cv);
   const g = cv.getContext('2d'), frames = [];
   for (let i = 0; i < n; i++) { const im = new Image(); im.src = `${dir}/${String(i).padStart(4, '0')}.jpg`; frames.push(im); SEQ.push(im); }
   let last = -1;
-  UPD.push(t => { let f = Math.floor((t - t0) * fps); f = loop ? ((f % n) + n) % n : clamp(f, 0, n - 1); if (f !== last && frames[f].complete) { g.drawImage(frames[f], 0, 0, cv.width, cv.height); last = f; } });
+  UPD.push(t => { let f = map ? Math.round(map(t)) : Math.floor((t - t0) * fps); f = loop ? ((f % n) + n) % n : clamp(f, 0, n - 1); if (f !== last && frames[f].complete) { g.drawImage(frames[f], 0, 0, cv.width, cv.height); last = f; } });
   return cv;
 }
 function phone(parent, x, y, w = 560, { dark = true } = {}) {

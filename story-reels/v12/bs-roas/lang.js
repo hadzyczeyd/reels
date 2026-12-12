@@ -1,0 +1,13 @@
+const L = { lang: 'bs', dur: 38.0, hud: ['Šeher Karton', 'Z-One · case 01'],
+  card1: 'Jedna reklama', card2: 'Sales stranica', sponsored: 'Sponzorisano', roasSub: 'povrat na uloženo u oglas',
+  a2line: 'Pet puta *više*|nego što je reklama koštala.', bars: ['cijena<br>reklame', 'vrijednost<br>upita'],
+  title: 'Šeher Karton', sub: 'pravi kartonske kutije|po *mjeri.*',
+  adline: 'Reklama je bila običan|Facebook *karusel.*', btn: 'Saznajte više', ilu: 'ILUSTRACIJA',
+  ali: 'Ali ta stranica nije tu|samo da ~lijepo~ izgleda.', funnel: 'Prodajni *lijevak.*',
+  tiers: ['Šta prodaju', 'Odgovori na pitanja', 'Jedan korak: mjere'], notif: ['Novi upit', 'Messenger · Šeher Karton', 'sada'],
+  map: ['5x ROAS', '5x', 'KLIJENT', 'KARUSEL', 'LIJEVAK'],
+  eLine1: 'Stranice koje|ne samo da rade,', eLine2: 'nego *prodaju.*',
+  want: 'Želite isto?', pill: 'Komentarišite “ZONE”', endSub: 'i javit ćemo vam se u poruci.',
+  i: { card1: 4, card2: 8, collide: 10, roas: 12, a2line: [13, 20], vise: 15, title: [21, 22], sub: [23, 27], kutije: 25, mjeri: 27,
+    adline: [28, 33], karusel: 33, link: 35, page: 37, ali: [38, 46], funnel: [49, 50], t1: 51, t2: 57, t3: 66, send: 73, sendEnd: 74,
+    build: 75, eLine1: [76, 81], eLine2: [82, 83], want: [84, 85], comment: 86, zone: 87, endSub: [88, 94] } };
