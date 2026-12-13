@@ -18,3 +18,77 @@ One ad and one simple sales page. 5x ROAS.
 We build websites that don't just work. They sell. Want the same? Comment ZONE and we'll message you.
 
 #webdesign #facebookads #smallbusiness
+
+=== sk-forma (BS, Adnan VO) ===
+Kako stranica sama skupi sve podatke za ponudu?
+
+Na stranici Šeher Kartona kupac izabere vrstu kutije, boju i dodatke, upiše unutrašnje mjere i količinu. Crtež kutije se mijenja s mjerama, a na kraju je poruka spremna za Messenger. Kupac ne mora ništa objašnjavati, a firma dobije sve što treba za ponudu.
+
+Želite ovakvu stranicu? Komentarišite ZONE i javit ćemo vam se u poruci.
+
+#webdizajn #malibiznis #prodaja
+
+=== sk-reels (BS, Adnan VO) ===
+Uz reklamu smo Šeher Kartonu ponudili i tri animirana reela.
+
+Ponuda je bila dodatna, ako žele testirati i tu vrstu oglašavanja. Bez fotografisanja: uzeli smo njihove slike proizvoda, izrezali kutije, napravili ih u 3D i animirali. Prvi reel: treba vam samo 20 kutija? Drugi: isti poklon, druga kutija. Treći: ambalaža za vaš proizvod. Svaki završava istim korakom: pošaljite mjere.
+
+Želite ovakve reelove? Komentarišite ZONE i javit ćemo vam se u poruci.
+
+#reels #animacija #malibiznis
+
+=== ENGAGEMENT (silent, SFX only; examples are labelled Ilustracija / Illustration) ===
+
+=== e1-prvi-ekran-bs ===
+Kupac ne čita vašu stranicu. Skenira je.
+
+Prvi ekran mora odgovoriti na tri pitanja: šta prodajete, kome, i šta da uradim sad. „Dobrodošli na našu stranicu“ ne odgovara ni na jedno.
+
+Prolazi li vaša stranica? Komentarišite ZONE i javit ćemo vam se u poruci.
+
+#webdizajn #malibiznis #marketing
+
+=== e1-prvi-ekran-en ===
+Visitors don't read your website. They scan it.
+
+Your first screen has to answer three questions: what do you sell, who is it for, and what do I do now. "Welcome to our website" answers none of them.
+
+Does your site pass? Comment ZONE and we'll message you.
+
+#webdesign #smallbusiness #marketing
+
+=== e2-jedan-korak-bs ===
+„Kontaktirajte nas“ je preslabo.
+
+Kupac ne zna šta da napiše, pa ne napiše ništa. Dajte mu jedan konkretan korak: pošaljite mjere, izaberite termin, pošaljite sliku prostora. Jedan korak, jasan i odmah vidljiv.
+
+Koji je vaš jedan korak? Komentarišite ZONE i javit ćemo vam se u poruci.
+
+#webdizajn #prodaja #malibiznis
+
+=== e2-jedan-korak-en ===
+"Contact us" is too weak.
+
+People don't know what to write, so they write nothing. Give them one clear step: send your measurements, pick a time, send a photo of the room. One step, clear and easy to see.
+
+What's your one step? Comment ZONE and we'll message you.
+
+#webdesign #sales #smallbusiness
+
+=== e3-bez-shopa-bs ===
+Možda vam ne treba web shop.
+
+Ako radite po narudžbi, cijena zavisi od mjere i količine. Korpa, cijene i zalihe tu samo smetaju. Bolje je jedna forma koja pita šta vam treba, koje mjere i koliko komada, i skupi sve za ponudu.
+
+Radite po narudžbi? Komentarišite ZONE i javit ćemo vam se u poruci.
+
+#webdizajn #malibiznis #webshop
+
+=== e3-bez-shopa-en ===
+You might not need a web shop.
+
+If you make to order, the price depends on size and quantity. A cart, prices and stock just get in the way. One form that asks what they need, what size and how many collects everything for a quote.
+
+Do you make to order? Comment ZONE and we'll message you.
+
+#webdesign #smallbusiness #ecommerce
