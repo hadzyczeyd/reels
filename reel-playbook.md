@@ -226,3 +226,16 @@ Every video now also follows `.claude/skills/hook-generator/references/hook-syst
 - 2026-12-03: v7 results: Google yourself 240, Ask Claude 286, robots.txt 368; Paste into Claude 1,153, Check this switch 728, WhatsApp 5k+. Re-analysis: hits speak to people who BUILD sites with AI/code (identity in the first words: 'Built your website with AI?', 'Vibe-coded an app?', 'AI-built', 'website's code') or a consequence; misses are bare instructions to local business owners. v8 (story-reels/SCRIPTS-v8.md): identity hook, instant first frame (SPEC hook instant:true), 26–32 s, one post a day. Advice: skip v7 04 and 05.
 - 2026-12-03: Posting goes through Buffer (Instagram tryzone.dev). Videos are linked from the public repo by commit SHA (raw.githubusercontent.com). v8 01/02/03 scheduled for Dec 4/5/6 at 19:00 Sarajevo time.
 - 2026-12-03 (later): Zejd wants 2 reels a day and covers set by Claude. Buffer can't take a custom video cover, so tools/withcover.sh appends the cover as the last 0.3 s and thumbnailOffset points at it. Schedule: Dec 4-6, 12:30 (v9 05, 04, 06) and 19:00 (v8 01, 02, 03). Comment-to-DM: Meta Business Suite account problems; suggested CreatorFlow / LinkDM free tiers (ManyChat free is 25 contacts).
+
+## Update 2026-12-16 (PostZen numbers, 40 reels) and Zejd's new rules
+
+- Winner by far: "WhatsApp version of your website" (Open Graph), 5,525 views, 188 saves, 50 shares, 33 comments, keyword PREVIEW with a real resource.
+  Next: robots.txt 2,217 · http:// 1,517 · noindex 1,369 · site: 1,232 · .env 1,229 · "AI builder won't check this" 1,165.
+- Losers: founder stories (64–158), Google Business topics (139–245), v12 motion case studies and lessons (6–132), all Bosnian posts (11–132).
+- Rules from now: English first. Bosnian only as a copy of an English reel that passed 1,500 views or 40 saves in 72 h.
+  Topics: AI and websites, not small-business advice. No #smallbusiness. A different comment keyword on every video.
+- Style: v13 (story-reels/v13): 3D desk with paper, halftone cut-outs, 3D phone, follow-ball that lands on what the voice names,
+  DOF camera. Every video has new Krea images, old Krea images in a new treatment, animation and internet images (CC0/PD).
+  No Krea credits for 3D: models are built in three.js, textures/HDR from CC0 sources.
+- Covers: no API sets an Instagram cover (PostZen only for TikTok/YouTube/Pinterest), so frame 0 is the cover.
+- Full plan: sales-plan.md.

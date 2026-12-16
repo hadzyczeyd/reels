@@ -1,0 +1,13 @@
+v13 engine
+- Style kit (paper, lamps, halftone, cut-outs, pop-ups, thread, headline, DOF print): adapted from claude-animation-skills /vox,
+  phone after /breakdown, ideas from /zach-d-films and /kurzgesagt. MIT License, (c) 2026 Artem Novitckii (lib/LICENSE-claude-animation-skills.txt).
+- three.js r170 (MIT). HDR venice_sunset_1k.hdr and royal_esplanade_1k.hdr: Poly Haven, CC0 (via three.js repo).
+- Fonts: Archivo Black, Newsreader, Inter (SIL OFL 1.1, fonts/OFL-*.txt).
+- Sound effects: CC0 (see silent-reels/mix.py).
+
+www-en / style-test
+- New Krea images (Krea 2 Large): bakery counter with bread, bakery storefront at night.
+- Old Krea images reused as halftone cut-outs: typewriter, magnifier (v7), laptop (v8).
+- Internet: Trade card, Lachaise, Paris, January 1835. The Metropolitan Museum of Art, Open Access (CC0), object 345220.
+- Voice (EN version): ElevenLabs, Lucan Rook.
+- "City Bakery" / citybakery.ba is a made-up example; screens are labelled "Illustration".
