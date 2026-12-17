@@ -37,7 +37,7 @@ Izvor brojeva je PostZen analitika za @tryzone.dev, 40 reelova od 8.11. do 15.12
 - **Trajanje:** 25 do 30 sekundi, s titlovima riječ po riječ.
 - **CTA:** "Comment [RIJEČ]" i stvaran resurs u DM-u. **Na svakom videu druga riječ** (WWW, SITEMAP, SPEED, FORM...). Ni jedna se ne ponavlja dok ne prođe cijela lista.
 - **Hashtagovi:** bez #smallbusiness. Koristiti teme: #websitetips #webdesign #seo #vibecoding #aitools #webdeveloper (najviše 3 do 5).
-- **Stil:** novi v13 (3D sto, papir, halftone, 3D telefon, loptica koja prati glas). U svakom videu su nove Krea slike, stare Krea slike obrađene na nov način, animacija i slike s interneta (Met, Wikimedia, CC0).
+- **Stil (od 17.12.2026):** v14 "poster motion": siva izrezana figura, pink akcent, parallax slojevi, kinetički tekst u dvije debljine, ogromna riječ u pozadini, 3D telefon iz breakdown skilla (može se i rastaviti s etiketama). Bez stola i bez loptice. U svakom videu su nove Krea slike, stare Krea slike obrađene na nov način, animacija i slike s interneta (Met, Wikimedia, CC0 / public domain). Alat: `story-reels/v14/` (`bash v14/make.sh <dir>`).
 - **Cover:** ni PostZen ni Buffer ne mogu postaviti Instagram cover preko API-ja (PostZen ga podržava samo za TikTok, YouTube i Pinterest). Zato je prvi kadar svakog videa ujedno i cover: hook kartica je vidljiva od 0. sekunde. Objavljujemo i dalje preko Buffera.
 
 ## 3. Lijevak: od reela do klijenta
@@ -68,14 +68,14 @@ Ponedjeljkom: povučem analitiku, upišem je u `reel-playbook.md` i biram sljede
 
 | # | Hook | Ključna riječ | Stub |
 |---|---|---|---|
-| 1 | Type your website with and without www. 5 seconds. *(urađen, čeka odobrenje stila)* | WWW | web |
-| 2 | Type yourwebsite.com/sitemap.xml. 5 seconds. | SITEMAP | web/SEO |
+| 1 | Type your website with and without www. 5 seconds. *(urađen, v14)* | WWW | web |
+| 2 | Type yourwebsite.com/sitemap.xml. 5 seconds. *(urađen, v14)* | SITEMAP | web/SEO |
 | 3 | Paste your site into PageSpeed Insights. Look at one number. | SPEED | web |
 | 4 | Fill in your own contact form. Did the email arrive? | FORM | web |
 | 5 | Type yourwebsite.com/anything. What does your 404 say? | LOST | web |
 | 6 | Built with Lovable or Bolt? View source, find the title tag. | TITLE | AI |
-| 7 | Vibe-coded app? Open the console. Red lines? | CONSOLE | AI |
-| 8 | Does your robots.txt block ChatGPT's crawler? | GPTBOT | AI/SEO |
+| 7 | Vibe-coded app? Open the console. Red lines? *(urađen, v14)* | CONSOLE | AI |
+| 8 | Does your robots.txt block ChatGPT's crawler? *(urađen, v14)* | GPTBOT | AI/SEO |
 | 9 | Paste your link into LinkedIn. What does the card show? | CARD | web |
 | 10 | Right-click your hero image. How heavy is it? | HEAVY | web |
 | 11 | Ask Claude to read your homepage like a customer. | READ | AI |

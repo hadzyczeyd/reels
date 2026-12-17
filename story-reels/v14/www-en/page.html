@@ -2,8 +2,12 @@
 @font-face{font-family:'Inter Tight';font-weight:300;src:url(../fonts/inter-tight-latin-300-normal.woff2) format('woff2')}
 @font-face{font-family:'Inter Tight';font-weight:600 900;src:url(../fonts/inter-tight-latin-800-normal.woff2) format('woff2')}
 *{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#050505}
-#v{position:absolute;inset:0;overflow:hidden}</style></head><body><div id="v"></div>
+#v{position:absolute;inset:0;overflow:hidden}</style>
+<script type="importmap">{"imports":{"three":"../../node_modules/three/build/three.module.js","three/addons/":"../../node_modules/three/examples/jsm/"}}</script></head><body><div id="v"></div>
 <script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+await document.fonts.load("800 40px 'Inter Tight'"); await document.fonts.load("300 40px 'Inter Tight'");
 const IMG = '../img/';
 const WORDS = [{"text": "Type", "start": 0, "end": 0.24}, {"text": "your", "start": 0.32, "end": 0.4}, {"text": "website", "start": 0.48, "end": 0.96}, {"text": "without", "start": 1.04, "end": 1.52}, {"text": "the", "start": 1.6, "end": 1.68}, {"text": "www.", "start": 1.84, "end": 2.8}, {"text": "Five", "start": 3.2, "end": 3.28}, {"text": "seconds.", "start": 3.44, "end": 4.08}, {"text": "Does", "start": 4.32, "end": 4.48}, {"text": "it", "start": 4.52, "end": 4.56}, {"text": "open?", "start": 4.64, "end": 4.96}, {"text": "Now", "start": 5.44, "end": 5.68}, {"text": "type", "start": 5.8, "end": 5.92}, {"text": "it", "start": 6, "end": 6.08}, {"text": "with", "start": 6.24, "end": 6.48}, {"text": "www.", "start": 6.64, "end": 7.84}, {"text": "Both", "start": 8.08, "end": 8.32}, {"text": "should", "start": 8.44, "end": 8.56}, {"text": "land", "start": 8.68, "end": 8.8}, {"text": "on", "start": 8.88, "end": 8.92}, {"text": "the", "start": 8.96, "end": 9.04}, {"text": "same", "start": 9.12, "end": 9.36}, {"text": "page.", "start": 9.44, "end": 10.04}, {"text": "If", "start": 10.24, "end": 10.4}, {"text": "one", "start": 10.48, "end": 10.56}, {"text": "of", "start": 10.6, "end": 10.64}, {"text": "them", "start": 10.68, "end": 10.72}, {"text": "shows", "start": 10.8, "end": 11.04}, {"text": "an", "start": 11.12, "end": 11.2}, {"text": "error,", "start": 11.28, "end": 11.84}, {"text": "everyone", "start": 11.92, "end": 12.24}, {"text": "who", "start": 12.32, "end": 12.4}, {"text": "types", "start": 12.48, "end": 12.72}, {"text": "it", "start": 12.76, "end": 12.8}, {"text": "that", "start": 12.88, "end": 13.04}, {"text": "way", "start": 13.12, "end": 13.2}, {"text": "finds", "start": 13.36, "end": 13.72}, {"text": "nothing.", "start": 13.84, "end": 14.56}, {"text": "And", "start": 14.64, "end": 14.72}, {"text": "people", "start": 14.8, "end": 15.04}, {"text": "type", "start": 15.16, "end": 15.28}, {"text": "it", "start": 15.36, "end": 15.52}, {"text": "both", "start": 15.64, "end": 15.76}, {"text": "ways.", "start": 15.84, "end": 16.48}, {"text": "From", "start": 16.56, "end": 16.64}, {"text": "a", "start": 16.72, "end": 16.8}, {"text": "flyer,", "start": 16.96, "end": 17.44}, {"text": "a", "start": 17.48, "end": 17.52}, {"text": "business", "start": 17.6, "end": 17.92}, {"text": "card,", "start": 18, "end": 18.48}, {"text": "from", "start": 18.56, "end": 18.64}, {"text": "memory.", "start": 18.72, "end": 19.52}, {"text": "The", "start": 19.56, "end": 19.6}, {"text": "fix", "start": 19.68, "end": 20}, {"text": "is", "start": 20.08, "end": 20.32}, {"text": "one", "start": 20.4, "end": 20.48}, {"text": "DNS", "start": 20.64, "end": 21.04}, {"text": "record", "start": 21.12, "end": 21.44}, {"text": "and", "start": 21.52, "end": 21.68}, {"text": "one", "start": 21.76, "end": 21.92}, {"text": "redirect,", "start": 22, "end": 22.8}, {"text": "at", "start": 22.92, "end": 23.04}, {"text": "your", "start": 23.12, "end": 23.2}, {"text": "host.", "start": 23.36, "end": 23.92}, {"text": "Comment", "start": 24.08, "end": 24.24}, {"text": "WWW,", "start": 24.4, "end": 25.52}, {"text": "and", "start": 25.56, "end": 25.6}, {"text": "I'll", "start": 25.68, "end": 25.76}, {"text": "send", "start": 25.84, "end": 26}, {"text": "you", "start": 26.04, "end": 26.08}, {"text": "the", "start": 26.12, "end": 26.16}, {"text": "steps.", "start": 26.24, "end": 26.8}];
 
@@ -182,35 +186,137 @@ window.seek = (t) => {
   vign.style.opacity = SCENES.find((S) => t >= S.t0 && t < S.t1)?.dark ? .6 : 1;
 };
 
+// phone3d.js: the 3D phone from claude-animation-skills/breakdown (MIT), rebuilt as a poster element.
+// A real three.js model (back, battery + board, titanium frame, display, cover glass) on its own transparent canvas,
+// standing upright facing the camera. Its screen is a live 2D canvas; it can turn, tilt and explode into layers.
+//   phone3D(S, z, x, y, w, h, { screen(ctx, W, H, t), pose(t) -> {ry, rx, rz, ex, s, dy}, labels: [[text, note, part, [x,y,z], at]] })
+const P3 = { PW: 3.6, PL: 7.5, PR: .62 };
+function p3rr(w, l, r, hole) {
+  const s = new THREE.Shape(), x = -w / 2, y = -l / 2;
+  s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -Math.PI / 2, 0);
+  s.lineTo(x + w, y + l - r); s.absarc(x + w - r, y + l - r, r, 0, Math.PI / 2);
+  s.lineTo(x + r, y + l); s.absarc(x + r, y + l - r, r, Math.PI / 2, Math.PI);
+  s.lineTo(x, y + r); s.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5);
+  if (hole) s.holes.push(hole); return s;
+}
+function p3path(w, l, r) {
+  const p = new THREE.Path(), x = -w / 2, y = -l / 2;
+  p.moveTo(x + r, y); p.lineTo(x + w - r, y); p.absarc(x + w - r, y + r, r, -Math.PI / 2, 0);
+  p.lineTo(x + w, y + l - r); p.absarc(x + w - r, y + l - r, r, 0, Math.PI / 2);
+  p.lineTo(x + r, y + l); p.absarc(x + r, y + l - r, r, Math.PI / 2, Math.PI);
+  p.lineTo(x, y + r); p.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5); return p;
+}
+function p3slab(w, l, r, t, mat, bevel = .025, hole) {
+  const g = new THREE.ExtrudeGeometry(p3rr(w, l, r, hole), { depth: t, bevelEnabled: bevel > 0, bevelSize: bevel, bevelThickness: bevel * .8, bevelSegments: 4, curveSegments: 24 });
+  g.rotateX(-Math.PI / 2); return new THREE.Mesh(g, mat);
+}
+function p3uv(mesh, w, l) { const g = mesh.geometry, p = g.attributes.position, uv = new Float32Array(p.count * 2); for (let i = 0; i < p.count; i++) { uv[i * 2] = p.getX(i) / w + .5; uv[i * 2 + 1] = -p.getZ(i) / l + .5; } g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); }
+function p3tex(cw, ch, draw) { const c = document.createElement('canvas'); c.width = cw; c.height = ch; if (draw) draw(c.getContext('2d'), cw, ch); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.userData.c = c; return t; }
+
+function phone3D(S, z, x, y, w, PH, o = {}) {
+  const { PW, PL, PR } = P3;
+  const cv = h('canvas', `position:absolute;left:${x - w / 2}px;top:${y - PH}px;width:${w}px;height:${PH}px`); cv.width = w; cv.height = PH;
+  const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, preserveDrawingBuffer: true });
+  R.setPixelRatio(1); R.setSize(w, PH, false); R.setClearColor(0, 0); R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
+  const sc = new THREE.Scene(), pm = new THREE.PMREMGenerator(R);
+  sc.environment = pm.fromScene(new RoomEnvironment(), .04).texture; sc.environmentIntensity = .8;
+  const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(-6, 10, 12); sc.add(key);
+  const rim = new THREE.DirectionalLight(0xffffff, 1.4); rim.position.set(8, 4, -6); sc.add(rim);
+  sc.add(new THREE.HemisphereLight(0xffffff, 0x202020, .45));
+  const cam = new THREE.PerspectiveCamera(o.fov || 20, w / PH, .5, 200); cam.position.set(0, 0, o.dist || 30); cam.lookAt(0, 0, 0);
+  const parts = [], phone = new THREE.Group(), tilt = new THREE.Group(); tilt.add(phone); sc.add(tilt);
+  phone.rotation.x = Math.PI / 2;   // model lies flat with the screen up; stand it up facing the camera
+  const part = (y1) => { const g = new THREE.Group(); g.userData.y1 = y1; phone.add(g); parts.push(g); return g; };
+  const back = part(0);
+  { const m = new THREE.MeshPhysicalMaterial({ color: o.body || 0x2b2c2f, roughness: .42, metalness: .15, clearcoat: .6, clearcoatRoughness: .5 }); back.add(p3slab(PW, PL, PR, .07, m));
+    const ringM = new THREE.MeshStandardMaterial({ color: 0xc4c8ce, metalness: 1, roughness: .35 });
+    const mag = new THREE.Mesh(new THREE.TorusGeometry(1.05, .07, 16, 96), ringM); mag.rotation.x = Math.PI / 2; mag.scale.z = .5; mag.position.set(0, .11, .35); back.add(mag);
+    const coil = new THREE.Mesh(new THREE.CylinderGeometry(.78, .78, .05, 64), new THREE.MeshStandardMaterial({ color: 0x8d8d8d, metalness: .9, roughness: .4 })); coil.position.set(0, .1, .35); back.add(coil); }
+  const inner = part(1.6);
+  { const batT = p3tex(520, 760, (c, W2, H2) => { c.fillStyle = '#202124'; c.fillRect(0, 0, W2, H2); c.strokeStyle = 'rgba(255,255,255,.08)'; c.lineWidth = 3; c.strokeRect(24, 24, W2 - 48, H2 - 48); c.fillStyle = '#ddd'; c.font = "800 46px 'Inter Tight'"; c.fillText('Li-ion', 60, 120); c.fillStyle = PINK; c.fillRect(60, H2 - 110, 70, 8); });
+    const bat = p3slab(2.7, 3.95, .28, .16, new THREE.MeshStandardMaterial({ map: batT, roughness: .55, metalness: .2 }), .02); p3uv(bat, 2.7, 3.95); bat.position.set(.18, 0, 1.25); inner.add(bat);
+    const pcbT = p3tex(600, 480, (c, W2, H2) => { c.fillStyle = '#1c1c1c'; c.fillRect(0, 0, W2, H2); c.strokeStyle = 'rgba(200,200,200,.45)'; c.lineWidth = 2; for (let i = 0; i < 26; i++) { const yy = 20 + i * 17; c.beginPath(); c.moveTo(10, yy); c.lineTo(150 + (i * 37) % 200, yy); c.lineTo(180 + (i * 37) % 200, yy + 14); c.lineTo(W2 - 20, yy + 14); c.stroke(); } });
+    const pcb = p3slab(3.05, 2.55, .3, .06, new THREE.MeshStandardMaterial({ map: pcbT, roughness: .6, metalness: .3 }), .015); p3uv(pcb, 3.05, 2.55); pcb.position.set(.05, 0, -2.25); inner.add(pcb);
+    const sh = new THREE.MeshStandardMaterial({ color: 0xb8bcc2, metalness: 1, roughness: .32 }), ch = new THREE.MeshStandardMaterial({ color: 0x16181b, metalness: .4, roughness: .35 });
+    const box = (a, b, c, m, px, py, pz) => { const bx = new THREE.Mesh(new THREE.BoxGeometry(a, b, c), m); bx.position.set(px, py, pz); inner.add(bx); };
+    box(1.05, .08, .95, sh, .55, .11, -2.35); box(.62, .05, .62, ch, .55, .165, -2.35); box(.55, .07, .4, sh, -.6, .1, -1.55); box(.7, .06, .3, sh, .6, .1, -1.35); }
+  const frame = part(3.05);
+  { const fm = new THREE.MeshStandardMaterial({ color: 0xa9adb3, metalness: 1, roughness: .3 });
+    frame.add(p3slab(PW + .06, PL + .06, PR + .03, .4, fm, .04, p3path(PW - .22, PL - .22, PR - .1)));
+    const btn = (zz, len, sx) => { const b = new THREE.Mesh(new THREE.BoxGeometry(.08, .12, len), fm); b.position.set(sx, .18, zz); frame.add(b); };
+    btn(-1.9, .45, -PW / 2 - .07); btn(-1.25, .7, -PW / 2 - .07); btn(-.45, .7, -PW / 2 - .07); btn(-1.3, 1.0, PW / 2 + .07); }
+  const disp = part(4.4);
+  const scrT = p3tex(720, 1500);
+  { disp.add(p3slab(PW - .12, PL - .12, PR - .06, .05, new THREE.MeshStandardMaterial({ color: 0x050506, roughness: .25, metalness: .2 }), .01));
+    const scr = p3slab(PW - .3, PL - .3, PR - .15, .01, new THREE.MeshBasicMaterial({ map: scrT, toneMapped: false }), 0);
+    p3uv(scr, PW - .3, PL - .3); scr.position.y = .055; disp.add(scr); }
+  const glass = part(5.65);
+  { const gm = new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: .14, roughness: .04, clearcoat: 1, clearcoatRoughness: .03, depthWrite: false });
+    glass.add(p3slab(PW - .04, PL - .04, PR - .02, .05, gm, .03));
+    glass.add(new THREE.LineSegments(new THREE.EdgesGeometry(glass.children[0].geometry, 30), new THREE.LineBasicMaterial({ color: 0xdddddd, transparent: true, opacity: .5 }))); }
+  const Y0 = [0, .07, 0, .38, .44], ORDER = [4, 3, 2, 1, 0];
+  // labels with leader lines for the exploded view
+  const lab = h('div', `position:absolute;left:${x - w / 2}px;top:${y - PH}px;width:${w}px;height:${PH}px;pointer-events:none`);
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('width', w); svg.setAttribute('height', PH); svg.style.cssText = 'position:absolute;inset:0;overflow:visible'; lab.appendChild(svg);
+  const L = (o.labels || []).map(([t1, t2, pi, an, at, lx, ly]) => {
+    const ln = document.createElementNS('http://www.w3.org/2000/svg', 'polyline'); ln.setAttribute('fill', 'none'); ln.setAttribute('stroke', S.dark ? '#fff' : '#111'); ln.setAttribute('stroke-width', 2); svg.appendChild(ln);
+    const dt = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); dt.setAttribute('r', 7); dt.setAttribute('fill', PINK); svg.appendChild(dt);
+    const d = h('div', `position:absolute;font-family:'Inter Tight';color:${S.dark ? '#fff' : '#111'};white-space:nowrap`, `<div style="font:800 30px/1 'Inter Tight';letter-spacing:-.02em">${t1}</div><div style="font:600 17px/1.5 'Inter Tight';letter-spacing:.08em;text-transform:uppercase;opacity:.7">${t2}</div>`); lab.appendChild(d);
+    return { ln, dt, d, pi, an, at, lx, ly };
+  });
+  const v3 = new THREE.Vector3();
+  const proj = (obj, p) => { v3.set(p[0], p[1], p[2]); obj.localToWorld(v3); v3.project(cam); return [(v3.x + 1) / 2 * w, (1 - v3.y) / 2 * PH]; };
+  const wrap = h('div', 'position:absolute;inset:0'); wrap.append(cv, lab);
+  add(S, z, wrap, (t) => {
+    if (o.screen) { const c = scrT.userData.c, g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height); o.screen(g, c.width, c.height, t); scrT.needsUpdate = true; }
+    const p = Object.assign({ ry: 0, rx: 0, rz: 0, ex: 0, s: 1, dy: 0 }, o.pose ? o.pose(t) : {});
+    parts.forEach((pt, i) => { const k = ORDER.indexOf(i), e = eio(clamp((p.ex * 1.35) - k * .07)); pt.position.y = Y0[i] + (pt.userData.y1 - Y0[i]) * e; });
+    tilt.rotation.set(p.rx * Math.PI / 180, p.ry * Math.PI / 180, p.rz * Math.PI / 180); tilt.scale.setScalar(p.s); tilt.position.y = p.dy;
+    sc.updateMatrixWorld(true); R.render(sc, cam);
+    L.forEach((l) => {
+      const a = eo((t - l.at) / .35), [ax, ay] = proj(parts[l.pi], l.an), ex2 = l.lx, ey = l.ly;
+      const mx = ex2 > ax ? Math.max(ax + 30, ex2 - 80) : Math.min(ax - 30, ex2 + 80);
+      const pts = [[ax, ay], [lerp(ax, mx, Math.min(1, a * 2)), lerp(ay, ey, Math.min(1, a * 2))]]; if (a > .5) pts.push([lerp(mx, ex2, (a - .5) * 2), ey]);
+      l.ln.setAttribute('points', pts.map((q) => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ')); l.ln.style.opacity = a > 0 ? .9 : 0;
+      l.dt.setAttribute('cx', ax); l.dt.setAttribute('cy', ay); l.dt.style.opacity = a > 0 ? 1 : 0;
+      l.d.style.opacity = clamp((a - .6) / .4); l.d.style.left = (ex2 > ax ? ex2 + 14 : ex2 - 14) + 'px'; l.d.style.top = (ey - 18) + 'px'; l.d.style.transform = ex2 > ax ? 'none' : 'translateX(-100%)'; l.d.style.textAlign = ex2 > ax ? 'left' : 'right';
+    });
+  });
+  return wrap;
+}
+// screen painters for the phone (720 x 1500 canvas)
+function scrBrowser(c, W2, H2, url, page, caret) {
+  c.fillStyle = page === 'dark' ? '#0b0b0c' : '#fafafa'; c.fillRect(0, 0, W2, H2);
+  c.fillStyle = '#000'; c.beginPath(); c.roundRect(W2 / 2 - 110, 36, 220, 64, 32); c.fill();
+  c.fillStyle = '#111'; c.font = "800 34px 'Inter Tight'"; c.fillText('9:41', 70, 80);
+  c.fillStyle = '#e8e8e8'; c.beginPath(); c.roundRect(40, 140, W2 - 80, 92, 46); c.fill();
+  c.fillStyle = '#111'; c.font = "700 36px 'Inter Tight'"; c.save(); c.beginPath(); c.rect(70, 140, W2 - 140, 92); c.clip(); c.fillText(url, 80, 199);
+  if (caret) { const mw = c.measureText(url).width; c.fillStyle = PINK; c.fillRect(84 + mw, 160, 5, 52); } c.restore();
+  if (page === 'err') {
+    c.fillStyle = '#111'; c.font = "800 120px 'Inter Tight'"; c.fillText(':(', 70, 560);
+    c.font = "800 70px 'Inter Tight'"; c.fillText("This site can't", 70, 720); c.fillText('be reached', 70, 800);
+    c.fillStyle = '#888'; c.font = "600 30px 'Inter Tight'"; c.fillText('DNS_PROBE_FINISHED_NXDOMAIN', 70, 880);
+  } else if (page === 'ok') {
+    c.fillStyle = '#111'; c.beginPath(); c.roundRect(40, 290, W2 - 80, 430, 26); c.fill();
+    c.font = "800 64px 'Inter Tight'"; c.fillText('Your Business', 60, 830);
+    c.fillStyle = '#ddd'; c.fillRect(60, 880, 480, 22); c.fillRect(60, 925, 380, 22);
+    c.fillStyle = PINK; c.beginPath(); c.roundRect(60, 1000, 300, 90, 45); c.fill();
+  } else if (typeof page === 'function') page(c, W2, H2);
+  else { c.fillStyle = '#e6e6e6'; c.fillRect(70, 360, 300, 26); }
+}
+
 // "www" reel in poster-motion style. Timings follow the voice-over word times in words.js.
 const DUR = 27.2;
 const URL0 = 'yourbusiness.com', URL1 = 'www.yourbusiness.com';
 
-// phone cut-out with a live screen, turned in real 3D perspective
+// 3D phone (breakdown model) with a live browser on its screen; w = phone width in px, y = where its bottom edge sits
 function phone(S, z, x, y, w, o) {
-  const hh = w * 1062 / 717;
-  const wrap = h('div', `position:absolute;left:${x - w / 2}px;top:${y - hh}px;width:${w}px;height:${hh}px;perspective:2200px`);
-  const body = h('div', `position:absolute;inset:0;transform-style:preserve-3d;filter:drop-shadow(0 40px 50px rgba(0,0,0,.45))`);
-  const im = h('div', `position:absolute;inset:0;border-radius:${w * .14}px;background:linear-gradient(135deg,#3a3a3a,#0d0d0d 40%,#262626 70%,#090909);box-shadow:inset 0 0 0 ${w * .006}px #555,inset 0 0 0 ${w * .012}px #111`);
-  const btn = h('div', `position:absolute;right:${-w * .012}px;top:22%;width:${w * .014}px;height:12%;border-radius:4px;background:#222`);
-  const isl = h('div', `position:absolute;left:37%;top:${w * .045}px;width:26%;height:${w * .055}px;border-radius:99px;background:#000;z-index:2`);
-  const scr = h('div', `position:absolute;left:${w * .035}px;top:${w * .035}px;right:${w * .035}px;bottom:${w * .035}px;border-radius:${w * .11}px;overflow:hidden;background:#fafafa;font-family:'Inter Tight'`);
-  body.append(btn); scr.appendChild(isl);
-  const bar = h('div', `position:absolute;left:6%;right:6%;top:${w * .11}px;height:${w * .085}px;border-radius:${w * .05}px;background:#e9e9e9;font:600 ${w * .038}px/${w * .085}px 'Inter Tight';padding-left:${w * .04}px;color:#111;white-space:nowrap;overflow:hidden`);
-  const body2 = h('div', `position:absolute;left:9%;right:9%;top:${w * .42}px;color:#111`);
-  scr.append(bar, body2); body.append(im, scr); wrap.appendChild(body);
-  add(S, z, wrap, (t) => {
-    const st = o.state(t);
-    bar.innerHTML = st.url + (st.caret && Math.floor(t * 3) % 2 === 0 ? '<span style="color:' + PINK + '">|</span>' : '');
-    body2.innerHTML = st.page === 'err'
-      ? `<div style="font:800 ${w * .07}px/1 'Inter Tight';letter-spacing:-.04em">:(</div><div style="font:800 ${w * .058}px/1.08 'Inter Tight';letter-spacing:-.03em;margin-top:${w * .05}px">This site can't<br>be reached</div><div style="font:600 ${w * .03}px/1.4 'Inter Tight';margin-top:${w * .04}px;color:#777">DNS_PROBE_FINISHED_NXDOMAIN</div>`
-      : st.page === 'ok'
-        ? `<div style="height:${w * .32}px;background:#111;border-radius:${w * .03}px"></div><div style="font:800 ${w * .06}px/1.05 'Inter Tight';letter-spacing:-.03em;margin-top:${w * .05}px">Your Business</div><div style="height:${w * .02}px;width:70%;background:#ddd;margin-top:${w * .04}px"></div><div style="height:${w * .02}px;width:55%;background:#ddd;margin-top:${w * .025}px"></div><div style="height:${w * .075}px;width:45%;background:${PINK};border-radius:99px;margin-top:${w * .06}px"></div>`
-        : `<div style="height:${w * .03}px;width:40%;background:#e6e6e6;margin-top:${w * .1}px"></div>`;
-    const u = (t - S.t0) / (S.t1 - S.t0);
-    body.style.transform = `rotateY(${lerp(o.ry0, o.ry1, eio(u))}deg) rotateX(${o.rx || 6}deg) rotateZ(${o.rz || 0}deg)`;
+  const ph = w * 7.5 / 3.6, PH = Math.round(ph / .71), CW = Math.round(PH * .8);
+  return phone3D(S, z, x, y + (PH - ph) / 2, CW, PH, {
+    screen: (c, W2, H2, t) => { const st = o.state(t); scrBrowser(c, W2, H2, st.url.replace('&nbsp;', ''), st.page, st.caret && Math.floor(t * 3) % 2 === 0); },
+    pose: (t) => { const u = (t - S.t0) / (S.t1 - S.t0); return { ry: lerp(o.ry0, o.ry1, eio(u)), rx: -(o.rx || 6), rz: -(o.rz || 0), ex: o.ex ? o.ex(t) : 0 }; },
+    labels: o.labels,
   });
-  return wrap;
 }
 // small UI card with a thin leader line (for the DNS / redirect diagram)
 function card(S, z, x, y, w, title, rows, at, o = {}) {
@@ -273,7 +379,7 @@ const typed = (str, a, b, t) => str.slice(0, Math.round(clamp((t - a) / (b - a))
   rect(S, .3, 300, 520, 520, 980, { stroke: PINK, sw: 3, at: 4.3, sfx: false });
   rect(S, .25, 220, 600, 520, 900, { at: 4.35, dur: .4 });
   bigWord(S, .05, 'open?', 1420, { x0: 0, x1: -260, size: 560 });
-  phone(S, .65, 560, 1600, 560, { ry0: -24, ry1: -12, rz: -3, state: (t) => ({ url: URL0, caret: false, page: t > 4.85 ? 'ok' : 'blank' }) });
+  phone(S, .65, 560, 1660, 470, { ry0: -24, ry1: -12, rz: -3, state: (t) => ({ url: URL0, caret: false, page: t > 4.85 ? 'ok' : 'blank' }) });
   label(S, .1, 70, 70, 'step 1', { size: 22, wt: 800 }); label(S, .1, 70, 100, 'no www', { size: 15 });
   label(S, .5, 830, 640, 'Illustration', { size: 14, ls: .14 });
   kinetic(S, .45, 70, 300, [{ a: 8, b: 10, size: 150, wt: 800 }]);
@@ -285,7 +391,7 @@ const typed = (str, a, b, t) => str.slice(0, Math.round(clamp((t - a) / (b - a))
   circle(S, .2, 700, 980, 330, { at: 5.44 });
   dottedRing(S, .3, 700, 980, 420, { color: '#111', spin: -8 });
   bigWord(S, .05, 'www.', 1450, { x0: -500, x1: 0, size: 560 });
-  phone(S, .65, 470, 1700, 620, { ry0: 22, ry1: 10, rz: 3, state: (t) => { const s = typed(URL1, 5.8, 6.9, t); return { url: s || '&nbsp;', caret: t < 7.0, page: t > 7.15 ? 'ok' : 'blank' }; } });
+  phone(S, .65, 480, 1720, 500, { ry0: 22, ry1: 10, rz: 3, state: (t) => { const s = typed(URL1, 5.8, 6.9, t); return { url: s || '&nbsp;', caret: t < 7.0, page: t > 7.15 ? 'ok' : 'blank' }; } });
   label(S, .1, 70, 70, 'step 2', { size: 22, wt: 800 }); label(S, .1, 70, 100, 'with www', { size: 15 });
   grid(S, .4, 920, 1760, 9, 7, 11);
   glitch(S, .9, 120, 900, 700, 600, { bursts: [[6.6, 6.9]] });
@@ -314,7 +420,7 @@ const typed = (str, a, b, t) => str.slice(0, Math.round(clamp((t - a) / (b - a))
   circle(S, .05, 900, -260, 520, { fill: 'none', stroke: 'rgba(255,255,255,.25)', instant: true });
   bigWord(S, .1, 'nothing.', 1240, { x0: 80, x1: -900, size: 380, color: '#232323' });
   circle(S, .4, 830, 610, 44, { at: 11.28 });
-  phone(S, .6, 540, 1380, 380, { ry0: 14, ry1: -14, rx: 4, state: () => ({ url: URL1, caret: false, page: 'err' }) });
+  phone(S, .6, 540, 1400, 360, { ry0: 14, ry1: -14, rx: 4, state: () => ({ url: URL1, caret: false, page: 'err' }) });
   label(S, .3, 70, 1800, 'Earth, Apollo 17, 1972 / NASA', { size: 14, ls: .1 });
   label(S, .3, 790, 70, 'error 404 of\nthe real world', { size: 15, css: 'text-align:right' });
   glitch(S, .9, 150, 500, 760, 900, { bursts: [[11.28, 11.6], [13.84, 14.2]] });

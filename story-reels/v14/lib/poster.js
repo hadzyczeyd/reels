@@ -117,10 +117,13 @@ function kinetic(S, z, x, y, lines, o = {}) {
   const words = [];
   lines.forEach((L) => {
     const ln = h('div', `font:${L.wt || 800} ${L.size}px/${L.lh || .92} 'Inter Tight';letter-spacing:${L.ls ?? (L.wt === 300 ? '-.03em' : '-.055em')};white-space:nowrap;margin-left:${L.indent || 0}px;margin-top:${L.mt || 0}px`);
-    for (let i = L.a; i <= L.b; i++) {
-      const raw = L.txt ? L.txt[i - L.a] : clean(WORDS[i].text); const tx = L.upper ? raw.toUpperCase() : (o.keep ? raw : raw.toLowerCase());
-      const s = h('span', `display:inline-block;transform-origin:50% 80%;margin-right:${L.size * .2}px${L.pink && L.pink.includes(i) ? ';color:' + PINK : ''}`, tx);
-      ln.appendChild(s); words.push({ s, t: L.times ? L.times[i - L.a] : WT(i), dim: L.dim ?? (o.dim ?? .22) });
+    const n = L.txt ? L.txt.length : L.b - L.a + 1;   // txt may hold a different number of words than a..b; each takes the time of word a+k (capped at b)
+    for (let k = 0; k < n; k++) {
+      const i = Math.min(L.a + k, L.b ?? L.a);
+      const raw = L.txt ? L.txt[k] : clean(WORDS[i].text); const tx = L.upper ? raw.toUpperCase() : (o.keep || L.keep ? raw : raw.toLowerCase());
+      const pk = L.pink && (L.pink === true || L.pink.includes(L.txt ? k : i));
+      const s = h('span', `display:inline-block;transform-origin:50% 80%;margin-right:${L.gap ?? L.size * .2}px${pk ? ';color:' + PINK : ''}`, tx);
+      ln.appendChild(s); words.push({ s, t: L.times ? L.times[k] : WT(i), dim: L.dim ?? (o.dim ?? .22) });
     }
     box.appendChild(ln);
   });

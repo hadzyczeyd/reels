@@ -6,3 +6,9 @@ v14 poster-motion assets
 - img/typewriter, clock, laptop, phone, envelope, magnifier, camera, robot .png, bread.jpg, night.jpg: earlier Krea images by Z-One, converted to greyscale.
 - fonts/inter-tight-*: Inter Tight, SIL Open Font License (fonts/OFL-inter-tight.txt).
 - Sound effects: CC0 (see silent-reels/mix.py).
+- img/map.jpg: Martin Waldseemüller, Universalis Cosmographia (world map), 1507. Library of Congress, public domain (via Wikimedia Commons, file Waldseemuller_map_2.jpg).
+- img/moth.jpg: "A Moth", Nicolaas Struyk, 18th century. The Metropolitan Museum of Art, object 400112, Open Access CC0.
+- img/turk.jpg: engraving of von Kempelen's chess automaton ("The Turk"), 1783, public domain (Wikimedia Commons, file Tuerkischer_schachspieler_windisch4.jpg).
+- img/scroll.png, leaving.png, bouncer.png: generated with Krea (gpt-image-2.6-flare), Z-One, Dec 2026.
+- lib/phone3d.js: phone model adapted from claude-animation-skills/breakdown (MIT, lib/LICENSE-claude-animation-skills.txt).
+- fonts/jetbrains-mono-*: JetBrains Mono, SIL Open Font License (fonts/OFL-jetbrains-mono.txt).

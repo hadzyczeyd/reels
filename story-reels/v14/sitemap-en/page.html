@@ -1,0 +1,502 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><style>
+@font-face{font-family:'Inter Tight';font-weight:300;src:url(../fonts/inter-tight-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-weight:600 900;src:url(../fonts/inter-tight-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'JB';font-weight:600;src:url(../fonts/jetbrains-mono-latin-600-normal.woff2) format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#050505}
+#v{position:absolute;inset:0;overflow:hidden}</style>
+<script type="importmap">{"imports":{"three":"../../node_modules/three/build/three.module.js","three/addons/":"../../node_modules/three/examples/jsm/"}}</script></head><body><div id="v"></div>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+await document.fonts.load("800 40px 'Inter Tight'"); await document.fonts.load("300 40px 'Inter Tight'"); await document.fonts.load("600 40px JB");
+const IMG = '../img/';
+const WORDS = [{"text": "Type", "start": 0.0, "end": 0.32}, {"text": "your", "start": 0.32, "end": 0.48}, {"text": "website,", "start": 0.48, "end": 1.2}, {"text": "then", "start": 1.2, "end": 1.68}, {"text": "slash", "start": 1.68, "end": 2.32}, {"text": "sitemap", "start": 2.32, "end": 3.04}, {"text": "dot", "start": 3.04, "end": 3.36}, {"text": "xml.", "start": 3.36, "end": 4.26}, {"text": "Five", "start": 4.4, "end": 4.64}, {"text": "seconds.", "start": 4.64, "end": 5.54}, {"text": "See", "start": 5.6, "end": 5.72}, {"text": "a", "start": 5.72, "end": 5.84}, {"text": "list", "start": 5.84, "end": 6.0}, {"text": "of", "start": 6.0, "end": 6.08}, {"text": "your", "start": 6.08, "end": 6.24}, {"text": "pages?", "start": 6.24, "end": 6.96}, {"text": "Good.", "start": 6.96, "end": 7.68}, {"text": "That", "start": 7.68, "end": 7.92}, {"text": "list", "start": 7.92, "end": 8.24}, {"text": "helps", "start": 8.24, "end": 8.56}, {"text": "Google", "start": 8.56, "end": 8.88}, {"text": "find", "start": 8.88, "end": 9.28}, {"text": "all", "start": 9.28, "end": 9.52}, {"text": "of", "start": 9.52, "end": 9.68}, {"text": "them.", "start": 9.68, "end": 10.16}, {"text": "Got", "start": 10.16, "end": 10.36}, {"text": "an", "start": 10.36, "end": 10.48}, {"text": "error?", "start": 10.48, "end": 11.2}, {"text": "Try", "start": 11.2, "end": 11.6}, {"text": "sitemap", "start": 11.6, "end": 12.16}, {"text": "underscore", "start": 12.16, "end": 12.8}, {"text": "index", "start": 12.8, "end": 13.44}, {"text": "dot", "start": 13.44, "end": 13.68}, {"text": "xml.", "start": 13.68, "end": 14.58}, {"text": "Still", "start": 14.64, "end": 14.96}, {"text": "nothing?", "start": 14.96, "end": 15.68}, {"text": "Then", "start": 15.68, "end": 15.84}, {"text": "Google", "start": 15.84, "end": 16.16}, {"text": "has", "start": 16.16, "end": 16.4}, {"text": "to", "start": 16.4, "end": 16.6}, {"text": "find", "start": 16.6, "end": 16.88}, {"text": "every", "start": 16.88, "end": 17.28}, {"text": "page", "start": 17.28, "end": 17.64}, {"text": "on", "start": 17.64, "end": 17.8}, {"text": "its", "start": 17.8, "end": 18.0}, {"text": "own,", "start": 18.0, "end": 18.48}, {"text": "and", "start": 18.48, "end": 18.64}, {"text": "new", "start": 18.64, "end": 18.8}, {"text": "pages", "start": 18.8, "end": 19.28}, {"text": "can", "start": 19.28, "end": 19.44}, {"text": "show", "start": 19.44, "end": 19.6}, {"text": "up", "start": 19.6, "end": 19.84}, {"text": "slower.", "start": 19.84, "end": 20.64}, {"text": "Most", "start": 20.64, "end": 21.08}, {"text": "website", "start": 21.08, "end": 21.36}, {"text": "builders", "start": 21.36, "end": 21.76}, {"text": "can", "start": 21.76, "end": 21.92}, {"text": "make", "start": 21.92, "end": 22.08}, {"text": "a", "start": 22.08, "end": 22.36}, {"text": "sitemap", "start": 22.36, "end": 22.64}, {"text": "for", "start": 22.64, "end": 22.88}, {"text": "you.", "start": 22.88, "end": 23.36}, {"text": "Then", "start": 23.36, "end": 23.68}, {"text": "you", "start": 23.68, "end": 23.84}, {"text": "submit", "start": 23.84, "end": 24.16}, {"text": "it", "start": 24.16, "end": 24.32}, {"text": "once,", "start": 24.32, "end": 24.773}, {"text": "in", "start": 24.773, "end": 24.96}, {"text": "Google", "start": 24.96, "end": 25.28}, {"text": "Search", "start": 25.28, "end": 25.52}, {"text": "Console.", "start": 25.52, "end": 26.42}, {"text": "Comment", "start": 26.48, "end": 26.88}, {"text": "SITEMAP,", "start": 26.88, "end": 27.56}, {"text": "and", "start": 27.56, "end": 27.68}, {"text": "I'll", "start": 27.68, "end": 27.84}, {"text": "send", "start": 27.84, "end": 28.0}, {"text": "you", "start": 28.0, "end": 28.12}, {"text": "the", "start": 28.12, "end": 28.36}, {"text": "steps.", "start": 28.36, "end": 28.86}];
+
+// poster.js: "poster motion" engine. Each scene is an editorial poster: grey paper or black, a greyscale cut-out,
+// one pink accent shape, thin line decor, tiny type details, a huge sliding background word and word-synced
+// two-weight kinetic type. Every element sits on a depth layer; the virtual camera pushes and pans so near layers
+// move more than far ones (2.5D parallax). Everything is a pure function of t (window.seek), so renders are exact.
+const W = 1080, H = 1920, PINK = '#ff3d8b';
+const root = document.getElementById('v');
+const CUES = window.CUES = [];
+const cue = (t, k, db = -12, r = 1, pan = 0, trim = null) => CUES.push([+t.toFixed(3), k, db, r, pan, trim]);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, u) => a + (b - a) * u;
+const eo = (u) => 1 - Math.pow(1 - clamp(u), 3);
+const eio = (u) => { u = clamp(u); return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+const back = (u) => { u = clamp(u); const c = 1.9; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
+const rnd = (s) => { const x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const h = (tag, css = '', html = '') => { const e = document.createElement(tag); e.style.cssText = css; if (html) e.innerHTML = html; return e; };
+const WT = (i) => WORDS[i].start;
+const clean = (s) => s.replace(/[,]/g, '').replace(/\.$/, '');
+
+const SCENES = [];
+function scene(t0, t1, o = {}) {
+  const el = h('div', `position:absolute;inset:0;overflow:hidden;display:none;background:${o.dark ? 'radial-gradient(ellipse 120% 80% at 50% 45%,#141414 0%,#050505 70%)' : 'radial-gradient(ellipse 95% 70% at 50% 42%,#f4f4f3 0%,#dededc 55%,#b9b9b7 100%)'}`);
+  root.appendChild(el);
+  const S = { t0, t1, el, layers: [], upd: [], dark: !!o.dark, cam: Object.assign({ s0: 1, s1: 1.07, x0: 0, x1: 0, y0: 0, y1: 0, r0: 0, r1: 0 }, o.cam || {}), out: o.out || null, inn: o.inn || null };
+  SCENES.push(S);
+  if (!o.noCut) cue(t0, o.dark ? 'thud' : 'tick2', o.dark ? -11 : -10, 1);
+  if (o.flash) S.flash = true;
+  return S;
+}
+// a depth layer: full-frame wrapper scaled/translated by the camera with strength z (0 = far wall, 1 = right at lens)
+function layer(S, z) {
+  const el = h('div', `position:absolute;left:0;top:0;width:${W}px;height:${H}px;transform-origin:${W / 2}px ${H / 2}px;will-change:transform`);
+  S.el.appendChild(el); S.layers.push({ el, z }); return el;
+}
+function add(S, z, el, upd) { layer(S, z).appendChild(el); if (upd) S.upd.push(upd); return el; }
+
+// ---------- building blocks ----------
+function img(S, z, src, x, y, w, o = {}) {   // x,y = centre-bottom anchor
+  const el = h('img', `position:absolute;left:${x - w / 2}px;width:${w}px;transform-origin:50% 100%;${o.css || ''}`);
+  el.src = IMG + src; el.onload = () => { el.style.top = (y - el.naturalHeight * w / el.naturalWidth) + 'px'; };
+  if (o.shadow !== false) el.style.filter = `drop-shadow(0 ${o.sh || 30}px ${o.blur || 40}px rgba(0,0,0,${S.dark ? .8 : .35}))${o.filter ? ' ' + o.filter : ''}`;
+  add(S, z, el, (t) => {
+    const u = o.inAt != null ? eo((t - o.inAt) / (o.inDur || .5)) : 1;
+    const drift = o.drift ? Math.sin((t - S.t0) * o.drift[2]) * o.drift[0] : 0;
+    const rise = o.rise ? (1 - u) * o.rise : 0;
+    const sc = o.pop ? lerp(o.pop, 1, back((t - (o.inAt ?? S.t0)) / .45)) : 1;
+    el.style.opacity = o.inAt != null ? clamp((t - o.inAt) / .2) : 1;
+    el.style.transform = `translate(${o.dx ? o.dx * (1 - u) : 0}px,${rise + drift}px) scale(${sc}) rotate(${(o.rot || 0) + (o.spin ? (t - S.t0) * o.spin : 0)}deg)`;
+  });
+  return el;
+}
+function circle(S, z, cx, cy, r, o = {}) {
+  const el = h('div', `position:absolute;left:${cx - r}px;top:${cy - r}px;width:${2 * r}px;height:${2 * r}px;border-radius:50%;` +
+    (o.stroke ? `border:${o.sw || 2}px ${o.dash ? 'dashed' : 'solid'} ${o.stroke};` : `background:${o.fill || PINK};`) + (o.css || ''));
+  add(S, z, el, (t) => { const a = o.at ?? S.t0; const u = o.instant ? 1 : back((t - a) / (o.dur || .55)); el.style.transform = `scale(${Math.max(0, u)})`; el.style.opacity = o.op ?? 1; });
+  if (o.sfx !== false && !o.instant) cue((o.at ?? S.t0) + .02, 'pop', -15, o.pitch || 1);
+  return el;
+}
+function rect(S, z, x, y, w, hh, o = {}) {   // pink block or thin frame; wipes in from one side
+  const el = h('div', `position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${hh}px;` +
+    (o.stroke ? `border:${o.sw || 2}px solid ${o.stroke};border-radius:${o.rad || 0}px;` : `background:${o.fill || PINK};border-radius:${o.rad || 0}px;`) + (o.css || ''));
+  add(S, z, el, (t) => { const u = o.instant ? 1 : eo((t - (o.at ?? S.t0)) / (o.dur || .45)); el.style.clipPath = o.from === 'top' ? `inset(0 0 ${100 - u * 100}% 0)` : `inset(0 ${100 - u * 100}% 0 0)`; });
+  if (o.sfx !== false && !o.instant) cue((o.at ?? S.t0) + .02, 'swipe', -18, 1.2);
+  return el;
+}
+function dottedRing(S, z, cx, cy, r, o = {}) {
+  const c = o.color || (S.dark ? '#fff' : PINK);
+  const el = h('div', `position:absolute;left:${cx - r}px;top:${cy - r}px;width:${2 * r}px;height:${2 * r}px`,
+    `<svg width="${2 * r}" height="${2 * r}" viewBox="0 0 ${2 * r} ${2 * r}"><circle cx="${r}" cy="${r}" r="${r - 3}" fill="none" stroke="${c}" stroke-width="${o.sw || 3}" stroke-dasharray="${o.dash || '1 13'}" stroke-linecap="round" opacity="${o.op || .9}"/></svg>`);
+  add(S, z, el, (t) => { el.style.transform = `rotate(${(t - S.t0) * (o.spin || 8)}deg)`; });
+  return el;
+}
+function label(S, z, x, y, txt, o = {}) {
+  const el = h('div', `position:absolute;left:${x}px;top:${y}px;font:${o.wt || 600} ${o.size || 19}px/1.25 'Inter Tight';letter-spacing:${o.ls ?? .06}em;` +
+    `color:${o.color || (S.dark ? 'rgba(255,255,255,.75)' : 'rgba(10,10,10,.8)')};text-transform:${o.upper === false ? 'none' : 'uppercase'};white-space:pre;${o.css || ''}`, txt);
+  add(S, z, el, (t) => { el.style.opacity = o.at != null ? (t >= o.at ? 1 : 0) : 1; });
+  return el;
+}
+function barcode(S, z, x, y, w, hh, seed = 1) {
+  let s = '', px = 0, i = 0; while (px < w) { const bw = 1 + Math.floor(rnd(seed + i) * 4); if (rnd(seed + i * 7) > .4) s += `<rect x="${px}" y="0" width="${bw}" height="${hh}"/>`; px += bw + 1 + Math.floor(rnd(seed * 3 + i) * 3); i++; }
+  return add(S, z, h('div', `position:absolute;left:${x}px;top:${y}px`, `<svg width="${w}" height="${hh + 16}" fill="${S.dark ? '#fff' : '#111'}">${s}<text x="0" y="${hh + 14}" font-size="11" font-family="Inter Tight" letter-spacing="2">${String(Math.floor(rnd(seed) * 1e12)).padStart(12, '0')}</text></svg>`));
+}
+function grid(S, z, x, y, n = 9, cell = 7, seed = 3) {   // QR-like dot grid (decoration only)
+  let s = ''; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (rnd(seed + i * 31 + j) > .5 || (i < 3 && j < 3) || (i < 3 && j > n - 4) || (i > n - 4 && j < 3)) s += `<rect x="${j * cell}" y="${i * cell}" width="${cell}" height="${cell}"/>`;
+  return add(S, z, h('div', `position:absolute;left:${x}px;top:${y}px`, `<svg width="${n * cell}" height="${n * cell}" fill="${S.dark ? '#fff' : '#111'}">${s}</svg>`));
+}
+function badge(S, z, x, y, n, o = {}) {
+  const c = S.dark ? '#fff' : '#111';
+  const el = h('div', `position:absolute;left:${x}px;top:${y}px;width:58px;height:58px`,
+    `<svg width="58" height="58" viewBox="0 0 58 58"><defs><path id="bp${n}" d="M29,29 m-21,0 a21,21 0 1,1 42,0 a21,21 0 1,1 -42,0"/></defs><text font-size="7.5" font-family="Inter Tight" font-weight="600" letter-spacing="1.6" fill="${c}"><textPath href="#bp${n}">${o.ring || 'WEBSITE CHECK · Z-ONE · '}</textPath></text><circle cx="29" cy="29" r="12" fill="none" stroke="${c}" stroke-width="1.2"/><text x="29" y="33" text-anchor="middle" font-size="12" font-family="Inter Tight" font-weight="800" fill="${c}">${n}</text></svg>`);
+  add(S, z, el, (t) => { el.style.transform = `rotate(${(t - S.t0) * 25}deg)`; });
+  return el;
+}
+function star(S, z, cx, cy, r, o = {}) {
+  let p = ''; const n = o.n || 12; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; p += `<line x1="${r + Math.cos(a) * r * .25}" y1="${r + Math.sin(a) * r * .25}" x2="${r + Math.cos(a) * r}" y2="${r + Math.sin(a) * r}"/>`; }
+  const el = h('div', `position:absolute;left:${cx - r}px;top:${cy - r}px`, `<svg width="${2 * r}" height="${2 * r}" stroke="${o.color || (S.dark ? '#fff' : '#111')}" stroke-width="${o.sw || 5}" stroke-linecap="round">${p}</svg>`);
+  add(S, z, el, (t) => { const a = o.at ?? S.t0; const u = back((t - a) / .4); el.style.transform = `scale(${Math.max(0, u)}) rotate(${(t - a) * 40}deg)`; });
+  return el;
+}
+function bigWord(S, z, txt, y, o = {}) {    // huge cropped background word that slides sideways
+  const el = h('div', `position:absolute;left:0;top:${y}px;white-space:nowrap;font:800 ${o.size || 520}px/0.8 'Inter Tight';letter-spacing:-.06em;color:${o.color || (S.dark ? '#2a2a2a' : '#cfcfcd')};${o.css || ''}`, txt);
+  add(S, z, el, (t) => { const u = (t - S.t0) / (S.t1 - S.t0); el.style.transform = `translateX(${lerp(o.x0 ?? 60, o.x1 ?? -340, o.ease ? eio(u) : u)}px)`; });
+  return el;
+}
+function glitch(S, z, x, y, w, hh, o = {}) {   // small jumping squares, re-placed every 3 frames during bursts
+  const n = o.n || 6, els = [];
+  for (let i = 0; i < n; i++) { const e = h('div', `position:absolute;background:${o.color || (S.dark ? '#fff' : '#fff')};${o.css || ''}`); els.push(e); add(S, z, e); }
+  S.upd.push((t) => {
+    const f = Math.floor(t * 10), on = (o.bursts || [[S.t0, S.t1]]).some(([a, b]) => t >= a && t < b);
+    els.forEach((e, i) => { const r = rnd(f * 13 + i * 7); const s = 10 + Math.floor(rnd(f + i * 3) * 3) * 12; e.style.display = on && r > .35 ? 'block' : 'none';
+      e.style.left = (x + rnd(f * 5 + i) * w) + 'px'; e.style.top = (y + rnd(f * 9 + i * 11) * hh) + 'px'; e.style.width = e.style.height = s + 'px'; });
+  });
+}
+// two-weight kinetic type. lines: [{a,b, size, wt}] word-index ranges; words sit dim, then light up on their spoken time
+function kinetic(S, z, x, y, lines, o = {}) {
+  const col = o.color || (S.dark ? '#fff' : '#0b0b0c');
+  const box = h('div', `position:absolute;left:${x}px;top:${y}px;width:${o.width || 900}px;text-align:${o.align || 'left'};color:${col};${o.shadow ? 'text-shadow:0 6px 30px rgba(0,0,0,.35)' : ''}`);
+  const words = [];
+  lines.forEach((L) => {
+    const ln = h('div', `font:${L.wt || 800} ${L.size}px/${L.lh || .92} 'Inter Tight';letter-spacing:${L.ls ?? (L.wt === 300 ? '-.03em' : '-.055em')};white-space:nowrap;margin-left:${L.indent || 0}px;margin-top:${L.mt || 0}px`);
+    const n = L.txt ? L.txt.length : L.b - L.a + 1;   // txt may hold a different number of words than a..b; each takes the time of word a+k (capped at b)
+    for (let k = 0; k < n; k++) {
+      const i = Math.min(L.a + k, L.b ?? L.a);
+      const raw = L.txt ? L.txt[k] : clean(WORDS[i].text); const tx = L.upper ? raw.toUpperCase() : (o.keep || L.keep ? raw : raw.toLowerCase());
+      const pk = L.pink && (L.pink === true || L.pink.includes(L.txt ? k : i));
+      const s = h('span', `display:inline-block;transform-origin:50% 80%;margin-right:${L.gap ?? L.size * .2}px${pk ? ';color:' + PINK : ''}`, tx);
+      ln.appendChild(s); words.push({ s, t: L.times ? L.times[k] : WT(i), dim: L.dim ?? (o.dim ?? .22) });
+    }
+    box.appendChild(ln);
+  });
+  const show = o.from ?? (words[0].t - .18), hide = o.to ?? S.t1;
+  const maxW = (o.width || 900) - 20; let fitted = false;
+  add(S, z, box, (t) => {
+    box.style.display = t >= show && t < hide ? 'block' : 'none';
+    if (!fitted && box.style.display === 'block' && document.fonts.status === 'loaded') {   // shrink any line wider than the box
+      fitted = true; box.querySelectorAll(':scope>div').forEach((ln) => { const fs = parseFloat(ln.style.fontSize || ln.style.font.match(/(\d+(\.\d+)?)px/)[1]); const sw = ln.scrollWidth; if (sw > maxW) ln.style.fontSize = (fs * maxW / sw * .98).toFixed(1) + 'px'; });
+    }
+    const cover = t < 1 / 60 && o.cover;   // frame 0 doubles as the IG cover: show the whole hook lit
+    const bu = eo((t - show) / .3);
+    box.style.transform = `translateY(${(1 - bu) * 24}px)`;
+    words.forEach(({ s, t: wt, dim }) => {
+      const u = cover ? 1 : eo((t - wt + .03) / .16);
+      s.style.opacity = cover ? 1 : lerp(dim * bu, 1, u);
+      const p = cover ? 1 : (t < wt ? .96 : 1 + .07 * Math.exp(-(t - wt) * 9) * Math.sin((t - wt) * 18 + .3) + 0);
+      s.style.transform = `scale(${p})`;
+    });
+  });
+  words.forEach(({ t }, i) => { if (t > S.t0 + .05 && !o.silent) cue(t, 'tick1', -20, 1 + (i % 3) * .06); });
+  return box;
+}
+
+// ---------- film layer: grain, vignette, flash ----------
+const grain = h('div', `position:absolute;inset:-200px;pointer-events:none;mix-blend-mode:overlay;opacity:.32;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.2 -.1'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")`);
+const vign = h('div', 'position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 85% 75% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.28) 100%)');
+const flash = h('div', 'position:absolute;inset:0;background:#fff;pointer-events:none;opacity:0');
+root.after(vign); vign.after(grain); grain.after(flash);
+
+window.VIDEO = { w: W, h: H, get duration() { return DUR; } };
+window.seek = (t) => {
+  let fl = 0;
+  for (const S of SCENES) {
+    const on = t >= S.t0 && t < S.t1; S.el.style.display = on ? 'block' : 'none'; if (!on) continue;
+    const u = (t - S.t0) / (S.t1 - S.t0), c = S.cam;
+    let sc = lerp(c.s0, c.s1, eio(u * .85 + .15 * u)), cx = lerp(c.x0, c.x1, eio(u)), cy = lerp(c.y0, c.y1, eio(u)), r = lerp(c.r0, c.r1, eio(u)), blur = 0;
+    if (S.inn) { const v = eo((t - S.t0) / S.inn.d); sc *= lerp(S.inn.s, 1, v); blur += (1 - v) * (S.inn.blur || 0); }
+    if (S.out) { const v = clamp((t - (S.t1 - S.out.d)) / S.out.d); const e = v * v * v; sc *= lerp(1, S.out.s, e); blur += e * (S.out.blur || 0); }
+    for (const L of S.layers) {
+      const k = .35 + L.z * 1.3;   // near layers move/scale more: parallax
+      L.el.style.transform = `translate(${cx * k}px,${cy * k}px) scale(${1 + (sc - 1) * k}) rotate(${r * k}deg)`;
+    }
+    S.el.style.filter = blur > .2 ? `blur(${blur.toFixed(1)}px)` : 'none';
+    S.upd.forEach((f) => f(t));
+    if (S.flash) fl = Math.max(fl, 1 - clamp((t - S.t0) / .1));
+  }
+  flash.style.opacity = fl;
+  const f = Math.floor(t * 24); grain.style.transform = `translate(${Math.floor(rnd(f) * 200 - 100)}px,${Math.floor(rnd(f + 9) * 200 - 100)}px)`;
+  vign.style.opacity = SCENES.find((S) => t >= S.t0 && t < S.t1)?.dark ? .6 : 1;
+};
+
+// phone3d.js: the 3D phone from claude-animation-skills/breakdown (MIT), rebuilt as a poster element.
+// A real three.js model (back, battery + board, titanium frame, display, cover glass) on its own transparent canvas,
+// standing upright facing the camera. Its screen is a live 2D canvas; it can turn, tilt and explode into layers.
+//   phone3D(S, z, x, y, w, h, { screen(ctx, W, H, t), pose(t) -> {ry, rx, rz, ex, s, dy}, labels: [[text, note, part, [x,y,z], at]] })
+const P3 = { PW: 3.6, PL: 7.5, PR: .62 };
+function p3rr(w, l, r, hole) {
+  const s = new THREE.Shape(), x = -w / 2, y = -l / 2;
+  s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -Math.PI / 2, 0);
+  s.lineTo(x + w, y + l - r); s.absarc(x + w - r, y + l - r, r, 0, Math.PI / 2);
+  s.lineTo(x + r, y + l); s.absarc(x + r, y + l - r, r, Math.PI / 2, Math.PI);
+  s.lineTo(x, y + r); s.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5);
+  if (hole) s.holes.push(hole); return s;
+}
+function p3path(w, l, r) {
+  const p = new THREE.Path(), x = -w / 2, y = -l / 2;
+  p.moveTo(x + r, y); p.lineTo(x + w - r, y); p.absarc(x + w - r, y + r, r, -Math.PI / 2, 0);
+  p.lineTo(x + w, y + l - r); p.absarc(x + w - r, y + l - r, r, 0, Math.PI / 2);
+  p.lineTo(x + r, y + l); p.absarc(x + r, y + l - r, r, Math.PI / 2, Math.PI);
+  p.lineTo(x, y + r); p.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5); return p;
+}
+function p3slab(w, l, r, t, mat, bevel = .025, hole) {
+  const g = new THREE.ExtrudeGeometry(p3rr(w, l, r, hole), { depth: t, bevelEnabled: bevel > 0, bevelSize: bevel, bevelThickness: bevel * .8, bevelSegments: 4, curveSegments: 24 });
+  g.rotateX(-Math.PI / 2); return new THREE.Mesh(g, mat);
+}
+function p3uv(mesh, w, l) { const g = mesh.geometry, p = g.attributes.position, uv = new Float32Array(p.count * 2); for (let i = 0; i < p.count; i++) { uv[i * 2] = p.getX(i) / w + .5; uv[i * 2 + 1] = -p.getZ(i) / l + .5; } g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); }
+function p3tex(cw, ch, draw) { const c = document.createElement('canvas'); c.width = cw; c.height = ch; if (draw) draw(c.getContext('2d'), cw, ch); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.userData.c = c; return t; }
+
+function phone3D(S, z, x, y, w, PH, o = {}) {
+  const { PW, PL, PR } = P3;
+  const cv = h('canvas', `position:absolute;left:${x - w / 2}px;top:${y - PH}px;width:${w}px;height:${PH}px`); cv.width = w; cv.height = PH;
+  const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, preserveDrawingBuffer: true });
+  R.setPixelRatio(1); R.setSize(w, PH, false); R.setClearColor(0, 0); R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
+  const sc = new THREE.Scene(), pm = new THREE.PMREMGenerator(R);
+  sc.environment = pm.fromScene(new RoomEnvironment(), .04).texture; sc.environmentIntensity = .8;
+  const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(-6, 10, 12); sc.add(key);
+  const rim = new THREE.DirectionalLight(0xffffff, 1.4); rim.position.set(8, 4, -6); sc.add(rim);
+  sc.add(new THREE.HemisphereLight(0xffffff, 0x202020, .45));
+  const cam = new THREE.PerspectiveCamera(o.fov || 20, w / PH, .5, 200); cam.position.set(0, 0, o.dist || 30); cam.lookAt(0, 0, 0);
+  const parts = [], phone = new THREE.Group(), tilt = new THREE.Group(); tilt.add(phone); sc.add(tilt);
+  phone.rotation.x = Math.PI / 2;   // model lies flat with the screen up; stand it up facing the camera
+  const part = (y1) => { const g = new THREE.Group(); g.userData.y1 = y1; phone.add(g); parts.push(g); return g; };
+  const back = part(0);
+  { const m = new THREE.MeshPhysicalMaterial({ color: o.body || 0x2b2c2f, roughness: .42, metalness: .15, clearcoat: .6, clearcoatRoughness: .5 }); back.add(p3slab(PW, PL, PR, .07, m));
+    const ringM = new THREE.MeshStandardMaterial({ color: 0xc4c8ce, metalness: 1, roughness: .35 });
+    const mag = new THREE.Mesh(new THREE.TorusGeometry(1.05, .07, 16, 96), ringM); mag.rotation.x = Math.PI / 2; mag.scale.z = .5; mag.position.set(0, .11, .35); back.add(mag);
+    const coil = new THREE.Mesh(new THREE.CylinderGeometry(.78, .78, .05, 64), new THREE.MeshStandardMaterial({ color: 0x8d8d8d, metalness: .9, roughness: .4 })); coil.position.set(0, .1, .35); back.add(coil); }
+  const inner = part(1.6);
+  { const batT = p3tex(520, 760, (c, W2, H2) => { c.fillStyle = '#202124'; c.fillRect(0, 0, W2, H2); c.strokeStyle = 'rgba(255,255,255,.08)'; c.lineWidth = 3; c.strokeRect(24, 24, W2 - 48, H2 - 48); c.fillStyle = '#ddd'; c.font = "800 46px 'Inter Tight'"; c.fillText('Li-ion', 60, 120); c.fillStyle = PINK; c.fillRect(60, H2 - 110, 70, 8); });
+    const bat = p3slab(2.7, 3.95, .28, .16, new THREE.MeshStandardMaterial({ map: batT, roughness: .55, metalness: .2 }), .02); p3uv(bat, 2.7, 3.95); bat.position.set(.18, 0, 1.25); inner.add(bat);
+    const pcbT = p3tex(600, 480, (c, W2, H2) => { c.fillStyle = '#1c1c1c'; c.fillRect(0, 0, W2, H2); c.strokeStyle = 'rgba(200,200,200,.45)'; c.lineWidth = 2; for (let i = 0; i < 26; i++) { const yy = 20 + i * 17; c.beginPath(); c.moveTo(10, yy); c.lineTo(150 + (i * 37) % 200, yy); c.lineTo(180 + (i * 37) % 200, yy + 14); c.lineTo(W2 - 20, yy + 14); c.stroke(); } });
+    const pcb = p3slab(3.05, 2.55, .3, .06, new THREE.MeshStandardMaterial({ map: pcbT, roughness: .6, metalness: .3 }), .015); p3uv(pcb, 3.05, 2.55); pcb.position.set(.05, 0, -2.25); inner.add(pcb);
+    const sh = new THREE.MeshStandardMaterial({ color: 0xb8bcc2, metalness: 1, roughness: .32 }), ch = new THREE.MeshStandardMaterial({ color: 0x16181b, metalness: .4, roughness: .35 });
+    const box = (a, b, c, m, px, py, pz) => { const bx = new THREE.Mesh(new THREE.BoxGeometry(a, b, c), m); bx.position.set(px, py, pz); inner.add(bx); };
+    box(1.05, .08, .95, sh, .55, .11, -2.35); box(.62, .05, .62, ch, .55, .165, -2.35); box(.55, .07, .4, sh, -.6, .1, -1.55); box(.7, .06, .3, sh, .6, .1, -1.35); }
+  const frame = part(3.05);
+  { const fm = new THREE.MeshStandardMaterial({ color: 0xa9adb3, metalness: 1, roughness: .3 });
+    frame.add(p3slab(PW + .06, PL + .06, PR + .03, .4, fm, .04, p3path(PW - .22, PL - .22, PR - .1)));
+    const btn = (zz, len, sx) => { const b = new THREE.Mesh(new THREE.BoxGeometry(.08, .12, len), fm); b.position.set(sx, .18, zz); frame.add(b); };
+    btn(-1.9, .45, -PW / 2 - .07); btn(-1.25, .7, -PW / 2 - .07); btn(-.45, .7, -PW / 2 - .07); btn(-1.3, 1.0, PW / 2 + .07); }
+  const disp = part(4.4);
+  const scrT = p3tex(720, 1500);
+  { disp.add(p3slab(PW - .12, PL - .12, PR - .06, .05, new THREE.MeshStandardMaterial({ color: 0x050506, roughness: .25, metalness: .2 }), .01));
+    const scr = p3slab(PW - .3, PL - .3, PR - .15, .01, new THREE.MeshBasicMaterial({ map: scrT, toneMapped: false }), 0);
+    p3uv(scr, PW - .3, PL - .3); scr.position.y = .055; disp.add(scr); }
+  const glass = part(5.65);
+  { const gm = new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: .14, roughness: .04, clearcoat: 1, clearcoatRoughness: .03, depthWrite: false });
+    glass.add(p3slab(PW - .04, PL - .04, PR - .02, .05, gm, .03));
+    glass.add(new THREE.LineSegments(new THREE.EdgesGeometry(glass.children[0].geometry, 30), new THREE.LineBasicMaterial({ color: 0xdddddd, transparent: true, opacity: .5 }))); }
+  const Y0 = [0, .07, 0, .38, .44], ORDER = [4, 3, 2, 1, 0];
+  // labels with leader lines for the exploded view
+  const lab = h('div', `position:absolute;left:${x - w / 2}px;top:${y - PH}px;width:${w}px;height:${PH}px;pointer-events:none`);
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('width', w); svg.setAttribute('height', PH); svg.style.cssText = 'position:absolute;inset:0;overflow:visible'; lab.appendChild(svg);
+  const L = (o.labels || []).map(([t1, t2, pi, an, at, lx, ly]) => {
+    const ln = document.createElementNS('http://www.w3.org/2000/svg', 'polyline'); ln.setAttribute('fill', 'none'); ln.setAttribute('stroke', S.dark ? '#fff' : '#111'); ln.setAttribute('stroke-width', 2); svg.appendChild(ln);
+    const dt = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); dt.setAttribute('r', 7); dt.setAttribute('fill', PINK); svg.appendChild(dt);
+    const d = h('div', `position:absolute;font-family:'Inter Tight';color:${S.dark ? '#fff' : '#111'};white-space:nowrap`, `<div style="font:800 30px/1 'Inter Tight';letter-spacing:-.02em">${t1}</div><div style="font:600 17px/1.5 'Inter Tight';letter-spacing:.08em;text-transform:uppercase;opacity:.7">${t2}</div>`); lab.appendChild(d);
+    return { ln, dt, d, pi, an, at, lx, ly };
+  });
+  const v3 = new THREE.Vector3();
+  const proj = (obj, p) => { v3.set(p[0], p[1], p[2]); obj.localToWorld(v3); v3.project(cam); return [(v3.x + 1) / 2 * w, (1 - v3.y) / 2 * PH]; };
+  const wrap = h('div', 'position:absolute;inset:0'); wrap.append(cv, lab);
+  add(S, z, wrap, (t) => {
+    if (o.screen) { const c = scrT.userData.c, g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height); o.screen(g, c.width, c.height, t); scrT.needsUpdate = true; }
+    const p = Object.assign({ ry: 0, rx: 0, rz: 0, ex: 0, s: 1, dy: 0 }, o.pose ? o.pose(t) : {});
+    parts.forEach((pt, i) => { const k = ORDER.indexOf(i), e = eio(clamp((p.ex * 1.35) - k * .07)); pt.position.y = Y0[i] + (pt.userData.y1 - Y0[i]) * e; });
+    tilt.rotation.set(p.rx * Math.PI / 180, p.ry * Math.PI / 180, p.rz * Math.PI / 180); tilt.scale.setScalar(p.s); tilt.position.y = p.dy;
+    sc.updateMatrixWorld(true); R.render(sc, cam);
+    L.forEach((l) => {
+      const a = eo((t - l.at) / .35), [ax, ay] = proj(parts[l.pi], l.an), ex2 = l.lx, ey = l.ly;
+      const mx = ex2 > ax ? Math.max(ax + 30, ex2 - 80) : Math.min(ax - 30, ex2 + 80);
+      const pts = [[ax, ay], [lerp(ax, mx, Math.min(1, a * 2)), lerp(ay, ey, Math.min(1, a * 2))]]; if (a > .5) pts.push([lerp(mx, ex2, (a - .5) * 2), ey]);
+      l.ln.setAttribute('points', pts.map((q) => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ')); l.ln.style.opacity = a > 0 ? .9 : 0;
+      l.dt.setAttribute('cx', ax); l.dt.setAttribute('cy', ay); l.dt.style.opacity = a > 0 ? 1 : 0;
+      l.d.style.opacity = clamp((a - .6) / .4); l.d.style.left = (ex2 > ax ? ex2 + 14 : ex2 - 14) + 'px'; l.d.style.top = (ey - 18) + 'px'; l.d.style.transform = ex2 > ax ? 'none' : 'translateX(-100%)'; l.d.style.textAlign = ex2 > ax ? 'left' : 'right';
+    });
+  });
+  return wrap;
+}
+// screen painters for the phone (720 x 1500 canvas)
+function scrBrowser(c, W2, H2, url, page, caret) {
+  c.fillStyle = page === 'dark' ? '#0b0b0c' : '#fafafa'; c.fillRect(0, 0, W2, H2);
+  c.fillStyle = '#000'; c.beginPath(); c.roundRect(W2 / 2 - 110, 36, 220, 64, 32); c.fill();
+  c.fillStyle = '#111'; c.font = "800 34px 'Inter Tight'"; c.fillText('9:41', 70, 80);
+  c.fillStyle = '#e8e8e8'; c.beginPath(); c.roundRect(40, 140, W2 - 80, 92, 46); c.fill();
+  c.fillStyle = '#111'; c.font = "700 36px 'Inter Tight'"; c.save(); c.beginPath(); c.rect(70, 140, W2 - 140, 92); c.clip(); c.fillText(url, 80, 199);
+  if (caret) { const mw = c.measureText(url).width; c.fillStyle = PINK; c.fillRect(84 + mw, 160, 5, 52); } c.restore();
+  if (page === 'err') {
+    c.fillStyle = '#111'; c.font = "800 120px 'Inter Tight'"; c.fillText(':(', 70, 560);
+    c.font = "800 70px 'Inter Tight'"; c.fillText("This site can't", 70, 720); c.fillText('be reached', 70, 800);
+    c.fillStyle = '#888'; c.font = "600 30px 'Inter Tight'"; c.fillText('DNS_PROBE_FINISHED_NXDOMAIN', 70, 880);
+  } else if (page === 'ok') {
+    c.fillStyle = '#111'; c.beginPath(); c.roundRect(40, 290, W2 - 80, 430, 26); c.fill();
+    c.font = "800 64px 'Inter Tight'"; c.fillText('Your Business', 60, 830);
+    c.fillStyle = '#ddd'; c.fillRect(60, 880, 480, 22); c.fillRect(60, 925, 380, 22);
+    c.fillStyle = PINK; c.beginPath(); c.roundRect(60, 1000, 300, 90, 45); c.fill();
+  } else if (typeof page === 'function') page(c, W2, H2);
+  else { c.fillStyle = '#e6e6e6'; c.fillRect(70, 360, 300, 26); }
+}
+
+// parts.js: shared poster parts (3D phone with browser, UI cards, leader lines)
+// 3D phone (breakdown model) with a live browser on its screen; w = phone width in px, y = where its bottom edge sits
+function phone(S, z, x, y, w, o) {
+  const ph = w * 7.5 / 3.6, PH = Math.round(ph / .71), CW = Math.round(PH * .8);
+  return phone3D(S, z, x, y + (PH - ph) / 2, CW, PH, {
+    screen: (c, W2, H2, t) => { const st = o.state(t); scrBrowser(c, W2, H2, st.url.replace('&nbsp;', ''), st.page, st.caret && Math.floor(t * 3) % 2 === 0); },
+    pose: (t) => { const u = (t - S.t0) / (S.t1 - S.t0); return { ry: lerp(o.ry0, o.ry1, eio(u)), rx: -(o.rx || 6), rz: -(o.rz || 0), ex: o.ex ? o.ex(t) : 0 }; },
+    labels: o.labels,
+  });
+}
+// small UI card with a thin leader line (for the DNS / redirect diagram)
+function card(S, z, x, y, w, title, rows, at, o = {}) {
+  const el = h('div', `position:absolute;left:${x}px;top:${y}px;width:${w}px;background:${o.bg || '#fff'};color:#0b0b0c;border-radius:18px;padding:22px 26px;font-family:'Inter Tight';box-shadow:0 30px 60px rgba(0,0,0,.35)`,
+    `<div style="font:600 17px/1 'Inter Tight';letter-spacing:.12em;color:#888;text-transform:uppercase">${title}</div>` +
+    rows.map((r) => `<div style="display:flex;gap:18px;margin-top:16px;font:800 30px/1 'Inter Tight';letter-spacing:-.02em;white-space:nowrap">${r.map((c, i) => `<span style="${i === 0 ? 'color:' + PINK : ''}">${c}</span>`).join('')}</div>`).join(''));
+  add(S, z, el, (t) => { const u = back((t - at) / .5); el.style.opacity = clamp((t - at) / .12); el.style.transform = `translateY(${(1 - Math.min(1, u)) * 60}px) scale(${.85 + .15 * u}) rotate(${o.rot || 0}deg)`; });
+  cue(at, 'pop', -13, o.pitch || 1.1);
+  return el;
+}
+function leader(S, z, x1, y1, x2, y2, at, o = {}) {   // thin line that draws itself, with a dot at the end
+  const len = Math.hypot(x2 - x1, y2 - y1), c = o.color || (S.dark ? '#fff' : '#111');
+  const el = h('div', 'position:absolute;left:0;top:0', `<svg width="1080" height="1920" style="overflow:visible"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2" stroke-dasharray="${len}" stroke-dashoffset="${len}"/><circle cx="${x2}" cy="${y2}" r="7" fill="${c}" opacity="0"/></svg>`);
+  const ln = el.querySelector('line'), dot = el.querySelector('circle');
+  add(S, z, el, (t) => { const u = eo((t - at) / .35); ln.setAttribute('stroke-dashoffset', len * (1 - u)); dot.setAttribute('opacity', u > .95 ? 1 : 0); });
+  return el;
+}
+const typed = (str, a, b, t) => str.slice(0, Math.round(clamp((t - a) / (b - a)) * str.length));
+
+
+// code / file card: monospace lines that appear and light up in pink on their times. lines: [{t, at, hl, pink, err}]
+function codeCard(S, z, x, y, w, title, lines, o = {}) {
+  const dark = o.dark ?? true, fg = dark ? '#f2f2f2' : '#111';
+  const el = h('div', `position:absolute;left:${x}px;top:${y}px;width:${w}px;background:${dark ? '#121212' : '#fff'};border-radius:22px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.45);${o.css || ''}`);
+  const bar = h('div', `height:54px;display:flex;align-items:center;gap:10px;padding:0 22px;background:${dark ? '#1d1d1d' : '#eee'};font:600 19px/1 'Inter Tight';letter-spacing:.06em;color:${dark ? '#aaa' : '#666'}`,
+    `<i style="width:13px;height:13px;border-radius:50%;background:#555"></i><i style="width:13px;height:13px;border-radius:50%;background:#555"></i><i style="width:13px;height:13px;border-radius:50%;background:#555"></i><span style="margin-left:12px">${title}</span>`);
+  const body = h('div', `padding:20px 26px 26px;font:600 ${o.fs || 28}px/1.55 JB;color:${fg};white-space:pre`);
+  const rows = lines.map((L) => { const r = h('div', `border-radius:8px;padding:0 10px;margin:0 -10px;${L.err ? 'color:#ff5a6a;background:rgba(255,60,80,.12)' : ''}`, L.t); body.appendChild(r); return r; });
+  el.append(bar, body);
+  add(S, z, el, (t) => {
+    const a = o.at ?? S.t0, u = back((t - a) / .5);
+    el.style.opacity = clamp((t - a) / .15); el.style.transform = `translateY(${(1 - Math.min(1, u)) * 80}px) rotate(${o.rot || 0}deg)`;
+    rows.forEach((r, i) => { const L = lines[i]; r.style.opacity = L.at == null || t >= L.at ? 1 : 0; const on = L.hl != null && t >= L.hl && (L.hlEnd == null || t < L.hlEnd);
+      if (!L.err) { r.style.background = on ? PINK : 'transparent'; r.style.color = on ? '#fff' : fg; } });
+  });
+  lines.forEach((L) => { if (L.at != null && L.at > S.t0) cue(L.at, 'type1', -15, 1.1); if (L.hl != null) cue(L.hl, 'tick3', -13, 1); });
+  cue(o.at ?? S.t0, 'pop', -13, 1);
+  return el;
+}
+// quick black "N seconds" poster between hook and body
+function quickSecs(t0, t1, iA, iB, big, o = {}) {
+  const S = scene(t0, t1, { dark: true, flash: true, cam: { s0: 1.05, s1: 1.18, r0: -1.5, r1: 1 }, out: { d: .18, s: 1.6, blur: 14 } });
+  bigWord(S, .05, big, 1330, { x0: -60, x1: -380, size: 640, color: '#1d1d1d' });
+  circle(S, .3, 540, 1080, 330, { fill: 'none', stroke: 'rgba(255,255,255,.3)', sw: 2, instant: true });
+  dottedRing(S, .35, 540, 1080, 410, { color: '#fff', spin: -30 });
+  circle(S, .5, 540, 1080, 150, { at: t0 + .05 });
+  if (o.img) img(S, .7, o.img, 540, 1330, o.w || 520, { pop: .8, inAt: t0, inDur: .3, rot: o.rot || 0 });
+  else star(S, .7, 540, 1080, 90, { at: t0 + .1, color: '#fff', sw: 7 });
+  label(S, .2, 70, 1800, o.l1 || 'timer', { size: 16 }); label(S, .2, 820, 1800, o.l2 || 'no tools needed', { size: 16 });
+  glitch(S, .9, 200, 500, 680, 900, { bursts: [[t0, t0 + .2], [t1 - .3, t1]] });
+  kinetic(S, .3, 70, 330, [{ a: iA, b: iA, size: 80, wt: 300 }, { a: iB, b: iB, size: 190, wt: 800, mt: -10 }], { align: 'center', width: 940 });
+  cue(t0 + .05, 'clock', -12); cue(t1 - .15, 'woosh', -14, 1.1);
+  return S;
+}
+// end card: "comment KEYWORD" over a pink disc, then the promise line, envelope flies in
+function endCard(t0, iC, iK, iA, iB, word, o = {}) {
+  const S = scene(t0, DUR, { flash: true, cam: { s0: 1.0, s1: 1.1 } });
+  circle(S, .2, 540, 1120, 420, { at: t0 });
+  dottedRing(S, .3, 540, 1120, 520, { color: '#111', spin: 12 });
+  bigWord(S, .05, 'comment', 1540, { x0: 100, x1: -700, size: 420 });
+  img(S, .65, 'envelope.png', 560, 1560, 600, { inAt: WT(iA) + .15, inDur: .45, rise: 160, rot: -6, drift: [6, 0, 2] });
+  label(S, .1, 70, 70, 'z-one.dev', { size: 22, wt: 800, upper: false }); label(S, .1, 70, 100, o.tag || 'websites that get found', { size: 15 });
+  badge(S, .15, 950, 60, o.n || '01');
+  barcode(S, .4, 70, 1760, 240, 40, 21 + word.length);
+  const sw = WT(iA) - .1;
+  kinetic(S, .3, 70, 740, [{ a: iC, b: iC, size: 90, wt: 300 }, { a: iK, b: iK, size: Math.min(300, 1500 / word.length), wt: 800, mt: -20, upper: true, txt: [word] }], { align: 'center', width: 940, color: '#fff', shadow: true, to: sw });
+  kinetic(S, .3, 70, 560, [{ a: iC, b: iK, size: 64, wt: 300, keep: true, txt: ['comment', word] }, { a: iA, b: iB, size: 96, wt: 800, mt: 0 }], { align: 'center', width: 940, from: sw });
+  cue(WT(iK), 'drama', -12); cue(WT(iA) + .15, 'woosh', -14);
+  return S;
+}
+
+// SITEMAP reel. Word indexes refer to words.js (voice-over timings).
+const DUR = 29.3;
+const SITE = 'yourbusiness.com';
+const xmlPage = (rows) => (c, W2) => {   // a sitemap.xml as the browser shows it
+  c.fillStyle = '#111'; c.font = "600 25px JB"; let y = 330;
+  c.fillStyle = '#777'; c.fillText('<urlset>', 60, y); y += 54;
+  rows.forEach((r) => { c.fillStyle = '#777'; c.fillText('<url><loc>', 80, y); c.fillStyle = '#111'; c.font = "800 30px 'Inter Tight'"; c.fillText(r, 100, y + 44); c.font = "600 25px JB"; y += 120; });
+  c.fillStyle = '#777'; c.fillText('</urlset>', 60, y);
+};
+const notFound = (c) => { c.fillStyle = '#111'; c.font = "800 220px 'Inter Tight'"; c.fillText('404', 60, 620); c.font = "800 58px 'Inter Tight'"; c.fillText('Page not found', 66, 720); };
+
+// 1. hook: the 3D phone types /sitemap.xml
+{
+  const S = scene(0, 4.4, { noCut: true, cam: { s0: 1.0, s1: 1.1, y0: 0, y1: -30 } });
+  label(S, .1, 70, 70, 'Website check\nin 5 seconds', { size: 22, wt: 800 }); label(S, .1, 70, 132, 'by z-one.dev', { size: 15 });
+  badge(S, .15, 950, 60, '02'); label(S, .1, 860, 140, 'tip / 002', { size: 15 });
+  bigWord(S, .05, 'sitemap.xml', 1480, { x0: 40, x1: -900, size: 480 });
+  circle(S, .3, 560, 1150, 360, { instant: true });
+  dottedRing(S, .35, 560, 1150, 460, { spin: 10 });
+  circle(S, .55, 900, 1560, 40, { at: 1.6 });
+  const full = SITE + '/sitemap.xml';
+  phone(S, .65, 560, 1790, 430, { ry0: -22, ry1: -8, rz: -4, state: (t) => ({ url: t < 1 / 60 ? full : SITE + typed('/sitemap.xml', 1.68, 3.9, t), caret: t > 1 / 60 && t < 4.0, page: 'blank' }) });
+  barcode(S, .45, 70, 1690, 240, 46, 6); label(S, .45, 70, 1770, 'Illustration', { size: 14, ls: .14 });
+  glitch(S, .8, 220, 700, 640, 500, { bursts: [[3.36, 3.6]] });
+  kinetic(S, .3, 70, 330, [{ a: 0, b: 2, size: 78, wt: 300 }, { a: 4, b: 7, size: 150, wt: 800, mt: -8, txt: ['/sitemap', '.xml'], times: [1.68, 3.36], pink: [1], gap: 0 }], { cover: true, from: 0 });
+  for (let i = 0; i < 12; i++) cue(1.68 + i * .18, i % 2 ? 'type1' : 'type2', -16, 1 + (i % 3) * .05);
+}
+// 2. five seconds (old Krea clock, new crop)
+quickSecs(4.4, 5.6, 8, 9, '00:05', { img: 'clock.png', w: 560, rot: -8, l1: 'T-minus 00:05' });
+// 3. see a list of your pages? NEW Krea: man unrolling an endless list
+{
+  const S = scene(5.6, 10.16, { cam: { s0: 1.0, s1: 1.12, x0: 20, x1: -20 } });
+  rect(S, .15, 300, 640, 470, 980, { at: 5.6, from: 'top' });
+  rect(S, .2, 250, 590, 570, 1080, { stroke: '#111', sw: 2, instant: true, sfx: false });
+  bigWord(S, .05, 'pages.', 1500, { x0: 80, x1: -420, size: 540 });
+  img(S, .6, 'scroll.png', 520, 1850, 720, { drift: [6, 0, 1.3] });
+  [['/', 6.24, 1250], ['/about', 6.5, 1360], ['/services', 6.75, 1470], ['/contact', 7.0, 1580]].forEach(([p, at, yy], i) => {
+    leader(S, .7, 640, yy - 40 + i * 6, 820, yy - 120, at); label(S, .7, 830, yy - 140, p, { size: 22, wt: 800, upper: false, at: at + .2, css: 'background:#fff;padding:6px 12px;border-radius:99px' });
+  });
+  label(S, .1, 70, 70, 'Fig. 1', { size: 22, wt: 800 }); label(S, .1, 70, 100, 'a sitemap is a list of your pages', { size: 15 });
+  label(S, .1, 860, 1800, 'Illustration', { size: 14, ls: .14 });
+  star(S, .7, 900, 640, 36, { at: 6.96, color: PINK });
+  kinetic(S, .3, 70, 280, [{ a: 10, b: 13, size: 78, wt: 300 }, { a: 14, b: 16, size: 150, wt: 800, mt: -6, pink: [16] }], { to: 7.6 });
+  kinetic(S, .3, 70, 280, [{ a: 17, b: 21, size: 78, wt: 300 }, { a: 22, b: 24, size: 150, wt: 800, mt: -6 }], { from: 7.6 });
+  cue(6.96, 'success', -13);
+}
+// 4. got an error? try sitemap_index.xml (3D phone, black)
+{
+  const S = scene(10.16, 14.64, { dark: true, flash: true, cam: { s0: 1.08, s1: 1.0, x0: -20, x1: 20, r0: 1, r1: -1 } });
+  bigWord(S, .05, '404 / 200', 1420, { x0: -100, x1: -700, size: 480, color: '#1f1f1f' });
+  circle(S, .2, 640, 1180, 330, { at: 11.2 });
+  dottedRing(S, .3, 640, 1180, 430, { color: '#fff', spin: -10 });
+  phone(S, .65, 540, 1760, 380, { ry0: 20, ry1: 8, rz: 3, state: (t) => t < 11.6
+    ? { url: SITE + '/sitemap.xml', page: notFound }
+    : { url: SITE + '/' + typed('sitemap_index.xml', 11.6, 13.4, t), caret: t < 13.6, page: t > 13.7 ? xmlPage(['/page-sitemap.xml', '/post-sitemap.xml']) : 'blank' } });
+  label(S, .3, 70, 1800, 'Illustration / the index file name depends on your setup', { size: 14, ls: .1 });
+  glitch(S, .9, 150, 700, 760, 700, { bursts: [[10.48, 10.8]] });
+  kinetic(S, .3, 70, 260, [{ a: 25, b: 27, size: 150, wt: 800, pink: [27] }], { to: 11.15 });
+  kinetic(S, .3, 70, 260, [{ a: 28, b: 28, size: 78, wt: 300 }, { a: 29, b: 33, size: 112, wt: 800, mt: -6, txt: ['sitemap_index', '.xml'], times: [11.6, 13.68], gap: 0 }], { from: 11.15 });
+  cue(10.48, 'error', -12);
+  for (let i = 0; i < 10; i++) cue(11.6 + i * .18, i % 2 ? 'type1' : 'type2', -16, 1 + (i % 3) * .05);
+  cue(13.7, 'success', -13);
+}
+// 5. still nothing? the 1507 world map (internet, public domain) + magnifier (old Krea)
+{
+  const S = scene(14.64, 20.64, { cam: { s0: 1.0, s1: 1.14, r0: -1, r1: 1.5 } });
+  circle(S, .15, 760, 1000, 300, { at: 14.7 });
+  bigWord(S, .05, 'on its own.', 1480, { x0: 60, x1: -1100, size: 420 });
+  const wrap = h('div', 'position:absolute;left:110px;top:820px;width:860px;height:476px;perspective:1800px');
+  const mp = h('img', 'width:100%;height:100%;object-fit:cover;box-shadow:0 40px 70px rgba(0,0,0,.45)'); mp.src = IMG + 'map.jpg'; wrap.appendChild(mp);
+  add(S, .5, wrap, (t) => { const u = (t - S.t0) / 6; mp.style.transform = `rotateY(${lerp(22, -10, eio(u))}deg) rotateX(${lerp(14, 6, u)}deg) rotateZ(${lerp(-4, 2, u)}deg)`; });
+  const mg = img(S, .8, 'magnifier.png', 0, 1500, 460, { rot: -18, drift: [10, 0, 1] });
+  S.upd.push((t) => { const u = (t - S.t0) / 6; mg.style.left = lerp(150, 560, eio(u)) - 230 + 'px'; });
+  label(S, .3, 70, 1800, 'Waldseemüller world map, 1507 / Library of Congress, public domain', { size: 14, ls: .08 });
+  label(S, .1, 70, 70, 'without a sitemap', { size: 22, wt: 800 }); label(S, .1, 70, 100, 'google explores by following links', { size: 15 });
+  kinetic(S, .3, 70, 280, [{ a: 34, b: 35, size: 150, wt: 800 }], { to: 15.6 });
+  kinetic(S, .3, 70, 260, [{ a: 36, b: 40, size: 72, wt: 300 }, { a: 41, b: 45, size: 130, wt: 800, mt: -6 }], { from: 15.6, to: 18.4 });
+  kinetic(S, .3, 70, 260, [{ a: 46, b: 49, size: 72, wt: 300 }, { a: 50, b: 52, size: 140, wt: 800, mt: -6, pink: [52] }], { from: 18.4 });
+  cue(14.7, 'page', -12); cue(18.48, 'slide', -14);
+}
+// 6a. most builders make one: the 3D phone explodes into its layers, each labelled with a builder
+{
+  const S = scene(20.64, 23.36, { dark: true, flash: true, cam: { s0: 1.0, s1: 1.08 } });
+  bigWord(S, .05, 'auto.', 1500, { x0: 40, x1: -300, size: 560, color: '#1c1c1c' });
+  circle(S, .15, 420, 1000, 260, { at: 20.7 });
+  const L = [['WordPress', '/wp-sitemap.xml', 4, [1.7, .05, -2.6], 21.3, 640, 330], ['Shopify', '/sitemap.xml', 3, [1.6, .06, -1.0], 21.5, 640, 500],
+             ['Wix', '/sitemap.xml', 2, [1.8, .3, .4], 21.7, 640, 670], ['Squarespace', '/sitemap.xml', 0, [1.7, .08, 2.2], 21.9, 640, 840]];
+  phone3D(S, .6, 400, 1720, 700, 1200, { dist: 46, labels: L.map((l) => [l[0], l[1], l[2], l[3], l[4], l[5], l[6]]),
+    screen: (c, W2, H2) => scrBrowser(c, W2, H2, SITE + '/sitemap.xml', xmlPage(['/', '/about', '/services', '/contact'])),
+    pose: (t) => ({ ry: lerp(-42, -30, eio((t - S.t0) / 2.7)), rx: 22, rz: -6, ex: eio((t - 20.9) / 1.1) }) });
+  label(S, .3, 70, 1800, 'Default sitemap paths. WordPress: without an SEO plugin', { size: 14, ls: .1 });
+  kinetic(S, .3, 70, 220, [{ a: 53, b: 55, size: 72, wt: 300 }, { a: 56, b: 61, size: 104, wt: 800, mt: -6 }]);
+  cue(20.95, 'holo', -15); cue(21.3, 'tick2', -12); cue(21.5, 'tick2', -12, 1.06); cue(21.7, 'tick2', -12, 1.12); cue(21.9, 'tick2', -12, 1.18);
+}
+// 6b. submit it once in Search Console (old Krea laptop + UI card)
+{
+  const S = scene(23.36, 26.48, { cam: { s0: 1.08, s1: 1.0, y0: -20, y1: 20 } });
+  circle(S, .15, 330, 1200, 300, { at: 23.4 });
+  bigWord(S, .05, 'submit.', 1420, { x0: -100, x1: -560, size: 560 });
+  img(S, .45, 'laptop.png', 520, 1720, 900, { pop: .9, inAt: 23.36, inDur: .3 });
+  card(S, .75, 380, 760, 620, 'Search Console / Sitemaps', [['Add a new sitemap'], ['URL', SITE + '/sitemap.xml']], 23.84, { rot: 2 });
+  card(S, .8, 120, 1040, 420, 'Status', [['✓', 'Success']], 24.4, { rot: -2, pitch: 1.2 });
+  label(S, .3, 70, 1800, 'Illustration', { size: 14, ls: .1 });
+  label(S, .1, 70, 70, 'one time', { size: 22, wt: 800 }); label(S, .1, 70, 100, 'google checks it again by itself', { size: 15 });
+  kinetic(S, .3, 70, 260, [{ a: 62, b: 66, size: 78, wt: 300 }, { a: 67, b: 70, size: 120, wt: 800, mt: -6, keep: true, txt: ['in', 'Google', 'Search', 'Console'] }]);
+  cue(24.4, 'success', -13);
+}
+endCard(26.48, 71, 72, 73, 78, 'SITEMAP', { n: '02' });
+
+window.seek(0);
+</script></body></html>
