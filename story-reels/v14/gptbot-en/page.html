@@ -475,7 +475,7 @@ quickSecs(4.4, 5.52, 8, 9, '00:10', { img: 'clock.png', w: 500, rot: 10, l1: 'T-
   bigWord(S, .05, 'allowed.', 1480, { x0: -500, x1: 60, size: 520 });
   phone(S, .6, 680, 1740, 380, { ry0: -16, ry1: -6, rz: -3, state: (t) => ({ url: SITE + '/robots.txt', page: robotsTxt([['User-agent: OAI-SearchBot', t > 26.64 ? 'Allow: /' : 'Disallow: /']]) }) });
   codeCard(S, .8, 70, 1240, 520, 'the line that matters', [{ t: 'User-agent: OAI-SearchBot', hl: 24.88 }, { t: 'Allow: /', hl: 26.64 }], { at: 24.7, dark: false, fs: 25, rot: -2 });
-  img(S, .7, 'robot.png', 200, 1200, 260, { rot: -10, inAt: 22.4, inDur: .4, rise: 80 });
+  img(S, .7, 'robot.png', 240, 1200, 260, { rot: -10, inAt: 22.4, inDur: .4, rise: 80 });
   label(S, .3, 70, 1800, 'Per OpenAI: sites that block OAI-SearchBot are not shown in ChatGPT search answers', { size: 13, ls: .05 });
   kinetic(S, .3, 70, 240, [{ a: 48, b: 50, size: 72, wt: 300 }, { a: 51, b: 56, size: 110, wt: 800, mt: -6, keep: true, txt: ['ChatGPT', 'search', 'to', 'show', 'your', 'site'] }], { to: 24.8 });
   kinetic(S, .3, 70, 240, [{ a: 57, b: 57, size: 120, wt: 800, keep: true, txt: ['OAI-SearchBot'], pink: true }, { a: 58, b: 61, size: 130, wt: 800, mt: -6 }], { from: 24.8 });
