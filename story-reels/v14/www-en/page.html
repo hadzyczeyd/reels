@@ -1,0 +1,386 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><style>
+@font-face{font-family:'Inter Tight';font-weight:300;src:url(../fonts/inter-tight-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-weight:600 900;src:url(../fonts/inter-tight-latin-800-normal.woff2) format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#050505}
+#v{position:absolute;inset:0;overflow:hidden}</style></head><body><div id="v"></div>
+<script type="module">
+const IMG = '../img/';
+const WORDS = [{"text": "Type", "start": 0, "end": 0.24}, {"text": "your", "start": 0.32, "end": 0.4}, {"text": "website", "start": 0.48, "end": 0.96}, {"text": "without", "start": 1.04, "end": 1.52}, {"text": "the", "start": 1.6, "end": 1.68}, {"text": "www.", "start": 1.84, "end": 2.8}, {"text": "Five", "start": 3.2, "end": 3.28}, {"text": "seconds.", "start": 3.44, "end": 4.08}, {"text": "Does", "start": 4.32, "end": 4.48}, {"text": "it", "start": 4.52, "end": 4.56}, {"text": "open?", "start": 4.64, "end": 4.96}, {"text": "Now", "start": 5.44, "end": 5.68}, {"text": "type", "start": 5.8, "end": 5.92}, {"text": "it", "start": 6, "end": 6.08}, {"text": "with", "start": 6.24, "end": 6.48}, {"text": "www.", "start": 6.64, "end": 7.84}, {"text": "Both", "start": 8.08, "end": 8.32}, {"text": "should", "start": 8.44, "end": 8.56}, {"text": "land", "start": 8.68, "end": 8.8}, {"text": "on", "start": 8.88, "end": 8.92}, {"text": "the", "start": 8.96, "end": 9.04}, {"text": "same", "start": 9.12, "end": 9.36}, {"text": "page.", "start": 9.44, "end": 10.04}, {"text": "If", "start": 10.24, "end": 10.4}, {"text": "one", "start": 10.48, "end": 10.56}, {"text": "of", "start": 10.6, "end": 10.64}, {"text": "them", "start": 10.68, "end": 10.72}, {"text": "shows", "start": 10.8, "end": 11.04}, {"text": "an", "start": 11.12, "end": 11.2}, {"text": "error,", "start": 11.28, "end": 11.84}, {"text": "everyone", "start": 11.92, "end": 12.24}, {"text": "who", "start": 12.32, "end": 12.4}, {"text": "types", "start": 12.48, "end": 12.72}, {"text": "it", "start": 12.76, "end": 12.8}, {"text": "that", "start": 12.88, "end": 13.04}, {"text": "way", "start": 13.12, "end": 13.2}, {"text": "finds", "start": 13.36, "end": 13.72}, {"text": "nothing.", "start": 13.84, "end": 14.56}, {"text": "And", "start": 14.64, "end": 14.72}, {"text": "people", "start": 14.8, "end": 15.04}, {"text": "type", "start": 15.16, "end": 15.28}, {"text": "it", "start": 15.36, "end": 15.52}, {"text": "both", "start": 15.64, "end": 15.76}, {"text": "ways.", "start": 15.84, "end": 16.48}, {"text": "From", "start": 16.56, "end": 16.64}, {"text": "a", "start": 16.72, "end": 16.8}, {"text": "flyer,", "start": 16.96, "end": 17.44}, {"text": "a", "start": 17.48, "end": 17.52}, {"text": "business", "start": 17.6, "end": 17.92}, {"text": "card,", "start": 18, "end": 18.48}, {"text": "from", "start": 18.56, "end": 18.64}, {"text": "memory.", "start": 18.72, "end": 19.52}, {"text": "The", "start": 19.56, "end": 19.6}, {"text": "fix", "start": 19.68, "end": 20}, {"text": "is", "start": 20.08, "end": 20.32}, {"text": "one", "start": 20.4, "end": 20.48}, {"text": "DNS", "start": 20.64, "end": 21.04}, {"text": "record", "start": 21.12, "end": 21.44}, {"text": "and", "start": 21.52, "end": 21.68}, {"text": "one", "start": 21.76, "end": 21.92}, {"text": "redirect,", "start": 22, "end": 22.8}, {"text": "at", "start": 22.92, "end": 23.04}, {"text": "your", "start": 23.12, "end": 23.2}, {"text": "host.", "start": 23.36, "end": 23.92}, {"text": "Comment", "start": 24.08, "end": 24.24}, {"text": "WWW,", "start": 24.4, "end": 25.52}, {"text": "and", "start": 25.56, "end": 25.6}, {"text": "I'll", "start": 25.68, "end": 25.76}, {"text": "send", "start": 25.84, "end": 26}, {"text": "you", "start": 26.04, "end": 26.08}, {"text": "the", "start": 26.12, "end": 26.16}, {"text": "steps.", "start": 26.24, "end": 26.8}];
+
+// poster.js: "poster motion" engine. Each scene is an editorial poster: grey paper or black, a greyscale cut-out,
+// one pink accent shape, thin line decor, tiny type details, a huge sliding background word and word-synced
+// two-weight kinetic type. Every element sits on a depth layer; the virtual camera pushes and pans so near layers
+// move more than far ones (2.5D parallax). Everything is a pure function of t (window.seek), so renders are exact.
+const W = 1080, H = 1920, PINK = '#ff3d8b';
+const root = document.getElementById('v');
+const CUES = window.CUES = [];
+const cue = (t, k, db = -12, r = 1, pan = 0, trim = null) => CUES.push([+t.toFixed(3), k, db, r, pan, trim]);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, u) => a + (b - a) * u;
+const eo = (u) => 1 - Math.pow(1 - clamp(u), 3);
+const eio = (u) => { u = clamp(u); return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+const back = (u) => { u = clamp(u); const c = 1.9; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
+const rnd = (s) => { const x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const h = (tag, css = '', html = '') => { const e = document.createElement(tag); e.style.cssText = css; if (html) e.innerHTML = html; return e; };
+const WT = (i) => WORDS[i].start;
+const clean = (s) => s.replace(/[,]/g, '').replace(/\.$/, '');
+
+const SCENES = [];
+function scene(t0, t1, o = {}) {
+  const el = h('div', `position:absolute;inset:0;overflow:hidden;display:none;background:${o.dark ? 'radial-gradient(ellipse 120% 80% at 50% 45%,#141414 0%,#050505 70%)' : 'radial-gradient(ellipse 95% 70% at 50% 42%,#f4f4f3 0%,#dededc 55%,#b9b9b7 100%)'}`);
+  root.appendChild(el);
+  const S = { t0, t1, el, layers: [], upd: [], dark: !!o.dark, cam: Object.assign({ s0: 1, s1: 1.07, x0: 0, x1: 0, y0: 0, y1: 0, r0: 0, r1: 0 }, o.cam || {}), out: o.out || null, inn: o.inn || null };
+  SCENES.push(S);
+  if (!o.noCut) cue(t0, o.dark ? 'thud' : 'tick2', o.dark ? -11 : -10, 1);
+  if (o.flash) S.flash = true;
+  return S;
+}
+// a depth layer: full-frame wrapper scaled/translated by the camera with strength z (0 = far wall, 1 = right at lens)
+function layer(S, z) {
+  const el = h('div', `position:absolute;left:0;top:0;width:${W}px;height:${H}px;transform-origin:${W / 2}px ${H / 2}px;will-change:transform`);
+  S.el.appendChild(el); S.layers.push({ el, z }); return el;
+}
+function add(S, z, el, upd) { layer(S, z).appendChild(el); if (upd) S.upd.push(upd); return el; }
+
+// ---------- building blocks ----------
+function img(S, z, src, x, y, w, o = {}) {   // x,y = centre-bottom anchor
+  const el = h('img', `position:absolute;left:${x - w / 2}px;width:${w}px;transform-origin:50% 100%;${o.css || ''}`);
+  el.src = IMG + src; el.onload = () => { el.style.top = (y - el.naturalHeight * w / el.naturalWidth) + 'px'; };
+  if (o.shadow !== false) el.style.filter = `drop-shadow(0 ${o.sh || 30}px ${o.blur || 40}px rgba(0,0,0,${S.dark ? .8 : .35}))${o.filter ? ' ' + o.filter : ''}`;
+  add(S, z, el, (t) => {
+    const u = o.inAt != null ? eo((t - o.inAt) / (o.inDur || .5)) : 1;
+    const drift = o.drift ? Math.sin((t - S.t0) * o.drift[2]) * o.drift[0] : 0;
+    const rise = o.rise ? (1 - u) * o.rise : 0;
+    const sc = o.pop ? lerp(o.pop, 1, back((t - (o.inAt ?? S.t0)) / .45)) : 1;
+    el.style.opacity = o.inAt != null ? clamp((t - o.inAt) / .2) : 1;
+    el.style.transform = `translate(${o.dx ? o.dx * (1 - u) : 0}px,${rise + drift}px) scale(${sc}) rotate(${(o.rot || 0) + (o.spin ? (t - S.t0) * o.spin : 0)}deg)`;
+  });
+  return el;
+}
+function circle(S, z, cx, cy, r, o = {}) {
+  const el = h('div', `position:absolute;left:${cx - r}px;top:${cy - r}px;width:${2 * r}px;height:${2 * r}px;border-radius:50%;` +
+    (o.stroke ? `border:${o.sw || 2}px ${o.dash ? 'dashed' : 'solid'} ${o.stroke};` : `background:${o.fill || PINK};`) + (o.css || ''));
+  add(S, z, el, (t) => { const a = o.at ?? S.t0; const u = o.instant ? 1 : back((t - a) / (o.dur || .55)); el.style.transform = `scale(${Math.max(0, u)})`; el.style.opacity = o.op ?? 1; });
+  if (o.sfx !== false && !o.instant) cue((o.at ?? S.t0) + .02, 'pop', -15, o.pitch || 1);
+  return el;
+}
+function rect(S, z, x, y, w, hh, o = {}) {   // pink block or thin frame; wipes in from one side
+  const el = h('div', `position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${hh}px;` +
+    (o.stroke ? `border:${o.sw || 2}px solid ${o.stroke};border-radius:${o.rad || 0}px;` : `background:${o.fill || PINK};border-radius:${o.rad || 0}px;`) + (o.css || ''));
+  add(S, z, el, (t) => { const u = o.instant ? 1 : eo((t - (o.at ?? S.t0)) / (o.dur || .45)); el.style.clipPath = o.from === 'top' ? `inset(0 0 ${100 - u * 100}% 0)` : `inset(0 ${100 - u * 100}% 0 0)`; });
+  if (o.sfx !== false && !o.instant) cue((o.at ?? S.t0) + .02, 'swipe', -18, 1.2);
+  return el;
+}
+function dottedRing(S, z, cx, cy, r, o = {}) {
+  const c = o.color || (S.dark ? '#fff' : PINK);
+  const el = h('div', `position:absolute;left:${cx - r}px;top:${cy - r}px;width:${2 * r}px;height:${2 * r}px`,
+    `<svg width="${2 * r}" height="${2 * r}" viewBox="0 0 ${2 * r} ${2 * r}"><circle cx="${r}" cy="${r}" r="${r - 3}" fill="none" stroke="${c}" stroke-width="${o.sw || 3}" stroke-dasharray="${o.dash || '1 13'}" stroke-linecap="round" opacity="${o.op || .9}"/></svg>`);
+  add(S, z, el, (t) => { el.style.transform = `rotate(${(t - S.t0) * (o.spin || 8)}deg)`; });
+  return el;
+}
+function label(S, z, x, y, txt, o = {}) {
+  const el = h('div', `position:absolute;left:${x}px;top:${y}px;font:${o.wt || 600} ${o.size || 19}px/1.25 'Inter Tight';letter-spacing:${o.ls ?? .06}em;` +
+    `color:${o.color || (S.dark ? 'rgba(255,255,255,.75)' : 'rgba(10,10,10,.8)')};text-transform:${o.upper === false ? 'none' : 'uppercase'};white-space:pre;${o.css || ''}`, txt);
+  add(S, z, el, (t) => { el.style.opacity = o.at != null ? (t >= o.at ? 1 : 0) : 1; });
+  return el;
+}
+function barcode(S, z, x, y, w, hh, seed = 1) {
+  let s = '', px = 0, i = 0; while (px < w) { const bw = 1 + Math.floor(rnd(seed + i) * 4); if (rnd(seed + i * 7) > .4) s += `<rect x="${px}" y="0" width="${bw}" height="${hh}"/>`; px += bw + 1 + Math.floor(rnd(seed * 3 + i) * 3); i++; }
+  return add(S, z, h('div', `position:absolute;left:${x}px;top:${y}px`, `<svg width="${w}" height="${hh + 16}" fill="${S.dark ? '#fff' : '#111'}">${s}<text x="0" y="${hh + 14}" font-size="11" font-family="Inter Tight" letter-spacing="2">${String(Math.floor(rnd(seed) * 1e12)).padStart(12, '0')}</text></svg>`));
+}
+function grid(S, z, x, y, n = 9, cell = 7, seed = 3) {   // QR-like dot grid (decoration only)
+  let s = ''; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (rnd(seed + i * 31 + j) > .5 || (i < 3 && j < 3) || (i < 3 && j > n - 4) || (i > n - 4 && j < 3)) s += `<rect x="${j * cell}" y="${i * cell}" width="${cell}" height="${cell}"/>`;
+  return add(S, z, h('div', `position:absolute;left:${x}px;top:${y}px`, `<svg width="${n * cell}" height="${n * cell}" fill="${S.dark ? '#fff' : '#111'}">${s}</svg>`));
+}
+function badge(S, z, x, y, n, o = {}) {
+  const c = S.dark ? '#fff' : '#111';
+  const el = h('div', `position:absolute;left:${x}px;top:${y}px;width:58px;height:58px`,
+    `<svg width="58" height="58" viewBox="0 0 58 58"><defs><path id="bp${n}" d="M29,29 m-21,0 a21,21 0 1,1 42,0 a21,21 0 1,1 -42,0"/></defs><text font-size="7.5" font-family="Inter Tight" font-weight="600" letter-spacing="1.6" fill="${c}"><textPath href="#bp${n}">${o.ring || 'WEBSITE CHECK · Z-ONE · '}</textPath></text><circle cx="29" cy="29" r="12" fill="none" stroke="${c}" stroke-width="1.2"/><text x="29" y="33" text-anchor="middle" font-size="12" font-family="Inter Tight" font-weight="800" fill="${c}">${n}</text></svg>`);
+  add(S, z, el, (t) => { el.style.transform = `rotate(${(t - S.t0) * 25}deg)`; });
+  return el;
+}
+function star(S, z, cx, cy, r, o = {}) {
+  let p = ''; const n = o.n || 12; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; p += `<line x1="${r + Math.cos(a) * r * .25}" y1="${r + Math.sin(a) * r * .25}" x2="${r + Math.cos(a) * r}" y2="${r + Math.sin(a) * r}"/>`; }
+  const el = h('div', `position:absolute;left:${cx - r}px;top:${cy - r}px`, `<svg width="${2 * r}" height="${2 * r}" stroke="${o.color || (S.dark ? '#fff' : '#111')}" stroke-width="${o.sw || 5}" stroke-linecap="round">${p}</svg>`);
+  add(S, z, el, (t) => { const a = o.at ?? S.t0; const u = back((t - a) / .4); el.style.transform = `scale(${Math.max(0, u)}) rotate(${(t - a) * 40}deg)`; });
+  return el;
+}
+function bigWord(S, z, txt, y, o = {}) {    // huge cropped background word that slides sideways
+  const el = h('div', `position:absolute;left:0;top:${y}px;white-space:nowrap;font:800 ${o.size || 520}px/0.8 'Inter Tight';letter-spacing:-.06em;color:${o.color || (S.dark ? '#2a2a2a' : '#cfcfcd')};${o.css || ''}`, txt);
+  add(S, z, el, (t) => { const u = (t - S.t0) / (S.t1 - S.t0); el.style.transform = `translateX(${lerp(o.x0 ?? 60, o.x1 ?? -340, o.ease ? eio(u) : u)}px)`; });
+  return el;
+}
+function glitch(S, z, x, y, w, hh, o = {}) {   // small jumping squares, re-placed every 3 frames during bursts
+  const n = o.n || 6, els = [];
+  for (let i = 0; i < n; i++) { const e = h('div', `position:absolute;background:${o.color || (S.dark ? '#fff' : '#fff')};${o.css || ''}`); els.push(e); add(S, z, e); }
+  S.upd.push((t) => {
+    const f = Math.floor(t * 10), on = (o.bursts || [[S.t0, S.t1]]).some(([a, b]) => t >= a && t < b);
+    els.forEach((e, i) => { const r = rnd(f * 13 + i * 7); const s = 10 + Math.floor(rnd(f + i * 3) * 3) * 12; e.style.display = on && r > .35 ? 'block' : 'none';
+      e.style.left = (x + rnd(f * 5 + i) * w) + 'px'; e.style.top = (y + rnd(f * 9 + i * 11) * hh) + 'px'; e.style.width = e.style.height = s + 'px'; });
+  });
+}
+// two-weight kinetic type. lines: [{a,b, size, wt}] word-index ranges; words sit dim, then light up on their spoken time
+function kinetic(S, z, x, y, lines, o = {}) {
+  const col = o.color || (S.dark ? '#fff' : '#0b0b0c');
+  const box = h('div', `position:absolute;left:${x}px;top:${y}px;width:${o.width || 900}px;text-align:${o.align || 'left'};color:${col};${o.shadow ? 'text-shadow:0 6px 30px rgba(0,0,0,.35)' : ''}`);
+  const words = [];
+  lines.forEach((L) => {
+    const ln = h('div', `font:${L.wt || 800} ${L.size}px/${L.lh || .92} 'Inter Tight';letter-spacing:${L.ls ?? (L.wt === 300 ? '-.03em' : '-.055em')};white-space:nowrap;margin-left:${L.indent || 0}px;margin-top:${L.mt || 0}px`);
+    for (let i = L.a; i <= L.b; i++) {
+      const raw = L.txt ? L.txt[i - L.a] : clean(WORDS[i].text); const tx = L.upper ? raw.toUpperCase() : (o.keep ? raw : raw.toLowerCase());
+      const s = h('span', `display:inline-block;transform-origin:50% 80%;margin-right:${L.size * .2}px${L.pink && L.pink.includes(i) ? ';color:' + PINK : ''}`, tx);
+      ln.appendChild(s); words.push({ s, t: L.times ? L.times[i - L.a] : WT(i), dim: L.dim ?? (o.dim ?? .22) });
+    }
+    box.appendChild(ln);
+  });
+  const show = o.from ?? (words[0].t - .18), hide = o.to ?? S.t1;
+  const maxW = (o.width || 900) - 20; let fitted = false;
+  add(S, z, box, (t) => {
+    box.style.display = t >= show && t < hide ? 'block' : 'none';
+    if (!fitted && box.style.display === 'block' && document.fonts.status === 'loaded') {   // shrink any line wider than the box
+      fitted = true; box.querySelectorAll(':scope>div').forEach((ln) => { const fs = parseFloat(ln.style.fontSize || ln.style.font.match(/(\d+(\.\d+)?)px/)[1]); const sw = ln.scrollWidth; if (sw > maxW) ln.style.fontSize = (fs * maxW / sw * .98).toFixed(1) + 'px'; });
+    }
+    const cover = t < 1 / 60 && o.cover;   // frame 0 doubles as the IG cover: show the whole hook lit
+    const bu = eo((t - show) / .3);
+    box.style.transform = `translateY(${(1 - bu) * 24}px)`;
+    words.forEach(({ s, t: wt, dim }) => {
+      const u = cover ? 1 : eo((t - wt + .03) / .16);
+      s.style.opacity = cover ? 1 : lerp(dim * bu, 1, u);
+      const p = cover ? 1 : (t < wt ? .96 : 1 + .07 * Math.exp(-(t - wt) * 9) * Math.sin((t - wt) * 18 + .3) + 0);
+      s.style.transform = `scale(${p})`;
+    });
+  });
+  words.forEach(({ t }, i) => { if (t > S.t0 + .05 && !o.silent) cue(t, 'tick1', -20, 1 + (i % 3) * .06); });
+  return box;
+}
+
+// ---------- film layer: grain, vignette, flash ----------
+const grain = h('div', `position:absolute;inset:-200px;pointer-events:none;mix-blend-mode:overlay;opacity:.32;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.2 -.1'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")`);
+const vign = h('div', 'position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 85% 75% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.28) 100%)');
+const flash = h('div', 'position:absolute;inset:0;background:#fff;pointer-events:none;opacity:0');
+root.after(vign); vign.after(grain); grain.after(flash);
+
+window.VIDEO = { w: W, h: H, get duration() { return DUR; } };
+window.seek = (t) => {
+  let fl = 0;
+  for (const S of SCENES) {
+    const on = t >= S.t0 && t < S.t1; S.el.style.display = on ? 'block' : 'none'; if (!on) continue;
+    const u = (t - S.t0) / (S.t1 - S.t0), c = S.cam;
+    let sc = lerp(c.s0, c.s1, eio(u * .85 + .15 * u)), cx = lerp(c.x0, c.x1, eio(u)), cy = lerp(c.y0, c.y1, eio(u)), r = lerp(c.r0, c.r1, eio(u)), blur = 0;
+    if (S.inn) { const v = eo((t - S.t0) / S.inn.d); sc *= lerp(S.inn.s, 1, v); blur += (1 - v) * (S.inn.blur || 0); }
+    if (S.out) { const v = clamp((t - (S.t1 - S.out.d)) / S.out.d); const e = v * v * v; sc *= lerp(1, S.out.s, e); blur += e * (S.out.blur || 0); }
+    for (const L of S.layers) {
+      const k = .35 + L.z * 1.3;   // near layers move/scale more: parallax
+      L.el.style.transform = `translate(${cx * k}px,${cy * k}px) scale(${1 + (sc - 1) * k}) rotate(${r * k}deg)`;
+    }
+    S.el.style.filter = blur > .2 ? `blur(${blur.toFixed(1)}px)` : 'none';
+    S.upd.forEach((f) => f(t));
+    if (S.flash) fl = Math.max(fl, 1 - clamp((t - S.t0) / .1));
+  }
+  flash.style.opacity = fl;
+  const f = Math.floor(t * 24); grain.style.transform = `translate(${Math.floor(rnd(f) * 200 - 100)}px,${Math.floor(rnd(f + 9) * 200 - 100)}px)`;
+  vign.style.opacity = SCENES.find((S) => t >= S.t0 && t < S.t1)?.dark ? .6 : 1;
+};
+
+// "www" reel in poster-motion style. Timings follow the voice-over word times in words.js.
+const DUR = 27.2;
+const URL0 = 'yourbusiness.com', URL1 = 'www.yourbusiness.com';
+
+// phone cut-out with a live screen, turned in real 3D perspective
+function phone(S, z, x, y, w, o) {
+  const hh = w * 1062 / 717;
+  const wrap = h('div', `position:absolute;left:${x - w / 2}px;top:${y - hh}px;width:${w}px;height:${hh}px;perspective:2200px`);
+  const body = h('div', `position:absolute;inset:0;transform-style:preserve-3d;filter:drop-shadow(0 40px 50px rgba(0,0,0,.45))`);
+  const im = h('div', `position:absolute;inset:0;border-radius:${w * .14}px;background:linear-gradient(135deg,#3a3a3a,#0d0d0d 40%,#262626 70%,#090909);box-shadow:inset 0 0 0 ${w * .006}px #555,inset 0 0 0 ${w * .012}px #111`);
+  const btn = h('div', `position:absolute;right:${-w * .012}px;top:22%;width:${w * .014}px;height:12%;border-radius:4px;background:#222`);
+  const isl = h('div', `position:absolute;left:37%;top:${w * .045}px;width:26%;height:${w * .055}px;border-radius:99px;background:#000;z-index:2`);
+  const scr = h('div', `position:absolute;left:${w * .035}px;top:${w * .035}px;right:${w * .035}px;bottom:${w * .035}px;border-radius:${w * .11}px;overflow:hidden;background:#fafafa;font-family:'Inter Tight'`);
+  body.append(btn); scr.appendChild(isl);
+  const bar = h('div', `position:absolute;left:6%;right:6%;top:${w * .11}px;height:${w * .085}px;border-radius:${w * .05}px;background:#e9e9e9;font:600 ${w * .038}px/${w * .085}px 'Inter Tight';padding-left:${w * .04}px;color:#111;white-space:nowrap;overflow:hidden`);
+  const body2 = h('div', `position:absolute;left:9%;right:9%;top:${w * .42}px;color:#111`);
+  scr.append(bar, body2); body.append(im, scr); wrap.appendChild(body);
+  add(S, z, wrap, (t) => {
+    const st = o.state(t);
+    bar.innerHTML = st.url + (st.caret && Math.floor(t * 3) % 2 === 0 ? '<span style="color:' + PINK + '">|</span>' : '');
+    body2.innerHTML = st.page === 'err'
+      ? `<div style="font:800 ${w * .07}px/1 'Inter Tight';letter-spacing:-.04em">:(</div><div style="font:800 ${w * .058}px/1.08 'Inter Tight';letter-spacing:-.03em;margin-top:${w * .05}px">This site can't<br>be reached</div><div style="font:600 ${w * .03}px/1.4 'Inter Tight';margin-top:${w * .04}px;color:#777">DNS_PROBE_FINISHED_NXDOMAIN</div>`
+      : st.page === 'ok'
+        ? `<div style="height:${w * .32}px;background:#111;border-radius:${w * .03}px"></div><div style="font:800 ${w * .06}px/1.05 'Inter Tight';letter-spacing:-.03em;margin-top:${w * .05}px">Your Business</div><div style="height:${w * .02}px;width:70%;background:#ddd;margin-top:${w * .04}px"></div><div style="height:${w * .02}px;width:55%;background:#ddd;margin-top:${w * .025}px"></div><div style="height:${w * .075}px;width:45%;background:${PINK};border-radius:99px;margin-top:${w * .06}px"></div>`
+        : `<div style="height:${w * .03}px;width:40%;background:#e6e6e6;margin-top:${w * .1}px"></div>`;
+    const u = (t - S.t0) / (S.t1 - S.t0);
+    body.style.transform = `rotateY(${lerp(o.ry0, o.ry1, eio(u))}deg) rotateX(${o.rx || 6}deg) rotateZ(${o.rz || 0}deg)`;
+  });
+  return wrap;
+}
+// small UI card with a thin leader line (for the DNS / redirect diagram)
+function card(S, z, x, y, w, title, rows, at, o = {}) {
+  const el = h('div', `position:absolute;left:${x}px;top:${y}px;width:${w}px;background:${o.bg || '#fff'};color:#0b0b0c;border-radius:18px;padding:22px 26px;font-family:'Inter Tight';box-shadow:0 30px 60px rgba(0,0,0,.35)`,
+    `<div style="font:600 17px/1 'Inter Tight';letter-spacing:.12em;color:#888;text-transform:uppercase">${title}</div>` +
+    rows.map((r) => `<div style="display:flex;gap:18px;margin-top:16px;font:800 30px/1 'Inter Tight';letter-spacing:-.02em;white-space:nowrap">${r.map((c, i) => `<span style="${i === 0 ? 'color:' + PINK : ''}">${c}</span>`).join('')}</div>`).join(''));
+  add(S, z, el, (t) => { const u = back((t - at) / .5); el.style.opacity = clamp((t - at) / .12); el.style.transform = `translateY(${(1 - Math.min(1, u)) * 60}px) scale(${.85 + .15 * u}) rotate(${o.rot || 0}deg)`; });
+  cue(at, 'pop', -13, o.pitch || 1.1);
+  return el;
+}
+function leader(S, z, x1, y1, x2, y2, at, o = {}) {   // thin line that draws itself, with a dot at the end
+  const len = Math.hypot(x2 - x1, y2 - y1), c = o.color || (S.dark ? '#fff' : '#111');
+  const el = h('div', 'position:absolute;left:0;top:0', `<svg width="1080" height="1920" style="overflow:visible"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2" stroke-dasharray="${len}" stroke-dashoffset="${len}"/><circle cx="${x2}" cy="${y2}" r="7" fill="${c}" opacity="0"/></svg>`);
+  const ln = el.querySelector('line'), dot = el.querySelector('circle');
+  add(S, z, el, (t) => { const u = eo((t - at) / .35); ln.setAttribute('stroke-dashoffset', len * (1 - u)); dot.setAttribute('opacity', u > .95 ? 1 : 0); });
+  return el;
+}
+const typed = (str, a, b, t) => str.slice(0, Math.round(clamp((t - a) / (b - a)) * str.length));
+
+// ---------------- 1. hook: typewriter poster (old Krea cut-out, new role) ----------------
+{
+  const S = scene(0, 3.15, { cam: { s0: 1.0, s1: 1.1, y0: 0, y1: -30 }, noCut: true });
+  label(S, .1, 70, 70, 'Website check\nin 5 seconds', { size: 22, wt: 800 });
+  label(S, .1, 70, 132, 'by z-one.dev', { size: 15 });
+  badge(S, .15, 950, 60, '01');
+  label(S, .1, 860, 140, 'tip / 001', { size: 15 });
+  bigWord(S, .05, 'www.www.', 1500, { x0: 40, x1: -620, size: 560 });
+  circle(S, .3, 470, 1020, 360, { at: 0, instant: true });
+  dottedRing(S, .35, 520, 1060, 470, { spin: 10 });
+  circle(S, .55, 860, 1460, 42, { at: .9 });
+  img(S, .6, 'typewriter.png', 560, 1420, 880, { drift: [8, 0, 1.4] });
+  barcode(S, .45, 70, 1690, 240, 46, 4);
+  grid(S, .45, 930, 1660, 11, 8, 5);
+  label(S, .45, 70, 1770, 'Illustration', { size: 14, ls: .14 });
+  star(S, .7, 880, 760, 34, { at: 1.84 });
+  glitch(S, .8, 220, 600, 640, 500, { bursts: [[1.8, 2.1], [2.9, 3.15]] });
+  kinetic(S, .45, 90, 330, [
+    { a: 0, b: 2, size: 78, wt: 300 },
+    { a: 3, b: 5, size: 156, wt: 800, mt: -8, pink: [5] },
+  ], { cover: true, from: 0 });
+  cue(1.84, 'swish', -14, 1.2);
+}
+// ---------------- 2. "five seconds" black poster with the clock ----------------
+{
+  const S = scene(3.15, 4.3, { dark: true, flash: true, cam: { s0: 1.06, s1: 1.16, r0: -1, r1: 1 }, out: { d: .2, s: 1.6, blur: 14 } });
+  bigWord(S, .05, '00:05', 1380, { x0: -40, x1: -420, size: 600, color: '#1d1d1d' });
+  circle(S, .3, 540, 1050, 300, { fill: 'none', stroke: 'rgba(255,255,255,.35)', sw: 2, instant: true });
+  circle(S, .32, 540, 1050, 380, { fill: 'none', stroke: 'rgba(255,255,255,.15)', sw: 2, instant: true });
+  circle(S, .5, 760, 820, 70, { at: 3.3 });
+  img(S, .7, 'clock.png', 540, 1380, 620, { pop: .8, inAt: 3.15, inDur: .3 });
+  label(S, .2, 70, 1800, 'T-minus 00:05', { size: 16 });
+  label(S, .2, 860, 1800, 'stopwatch', { size: 16 });
+  glitch(S, .9, 200, 500, 680, 900, { bursts: [[3.15, 3.35], [4.0, 4.3]] });
+  kinetic(S, .45, 70, 330, [{ a: 6, b: 6, size: 80, wt: 300 }, { a: 7, b: 7, size: 190, wt: 800, mt: -10 }], { align: 'center', width: 940 });
+  cue(3.2, 'clock', -12); cue(4.1, 'woosh', -14, 1.1);
+}
+// ---------------- 3a. does it open?  phone, URL without www ----------------
+{
+  const S = scene(4.3, 5.44, { inn: { d: .25, s: 1.35, blur: 10 }, cam: { s0: 1.02, s1: 1.1, x0: 20, x1: -20 } });
+  rect(S, .3, 300, 520, 520, 980, { stroke: PINK, sw: 3, at: 4.3, sfx: false });
+  rect(S, .25, 220, 600, 520, 900, { at: 4.35, dur: .4 });
+  bigWord(S, .05, 'open?', 1420, { x0: 0, x1: -260, size: 560 });
+  phone(S, .65, 560, 1600, 560, { ry0: -24, ry1: -12, rz: -3, state: (t) => ({ url: URL0, caret: false, page: t > 4.85 ? 'ok' : 'blank' }) });
+  label(S, .1, 70, 70, 'step 1', { size: 22, wt: 800 }); label(S, .1, 70, 100, 'no www', { size: 15 });
+  label(S, .5, 830, 640, 'Illustration', { size: 14, ls: .14 });
+  kinetic(S, .45, 70, 300, [{ a: 8, b: 10, size: 150, wt: 800 }]);
+  cue(4.88, 'success', -14);
+}
+// ---------------- 3b. now type it with www. (new angle) ----------------
+{
+  const S = scene(5.44, 8.0, { cam: { s0: 1.12, s1: 1.0, x0: -30, x1: 30, r0: 1.5, r1: -1 } });
+  circle(S, .2, 700, 980, 330, { at: 5.44 });
+  dottedRing(S, .3, 700, 980, 420, { color: '#111', spin: -8 });
+  bigWord(S, .05, 'www.', 1450, { x0: -500, x1: 0, size: 560 });
+  phone(S, .65, 470, 1700, 620, { ry0: 22, ry1: 10, rz: 3, state: (t) => { const s = typed(URL1, 5.8, 6.9, t); return { url: s || '&nbsp;', caret: t < 7.0, page: t > 7.15 ? 'ok' : 'blank' }; } });
+  label(S, .1, 70, 70, 'step 2', { size: 22, wt: 800 }); label(S, .1, 70, 100, 'with www', { size: 15 });
+  grid(S, .4, 920, 1760, 9, 7, 11);
+  glitch(S, .9, 120, 900, 700, 600, { bursts: [[6.6, 6.9]] });
+  kinetic(S, .45, 70, 300, [{ a: 11, b: 13, size: 78, wt: 300 }, { a: 14, b: 15, size: 156, wt: 800, mt: -6, pink: [15] }]);
+  for (let i = 0; i < 12; i++) cue(5.8 + i * .09, i % 2 ? 'type1' : 'type2', -16, 1 + (i % 3) * .05);
+  cue(7.15, 'success', -14, 1.05);
+}
+// ---------------- 4. same page: NEW Krea image, the man between two identical doors ----------------
+{
+  const S = scene(8.0, 10.2, { flash: true, cam: { s0: 1.0, s1: 1.12, y0: 20, y1: -20 } });
+  rect(S, .15, 300, 560, 480, 820, { at: 8.0, from: 'top', dur: .5 });
+  rect(S, .2, 260, 520, 560, 900, { stroke: '#111', sw: 2, instant: true, sfx: false });
+  bigWord(S, .05, 'same.', 1460, { x0: 80, x1: -400, size: 560, color: '#c9c9c7' });
+  img(S, .6, 'doors.png', 540, 1830, 900);
+  leader(S, .7, 300, 1120, 180, 905, 8.5); label(S, .5, 90, 860, URL0, { size: 20, wt: 800, upper: false, at: 8.6, css: 'background:#fff;padding:8px 14px;border-radius:99px' });
+  leader(S, .7, 790, 1120, 860, 1045, 8.7); label(S, .5, 660, 1000, URL1, { size: 20, wt: 800, upper: false, at: 8.8, css: 'background:#fff;padding:8px 14px;border-radius:99px' });
+  label(S, .1, 70, 70, 'Fig. 2', { size: 22, wt: 800 }); label(S, .1, 70, 100, 'two addresses, one page', { size: 15 });
+  label(S, .1, 860, 1800, 'Illustration', { size: 14, ls: .14 });
+  kinetic(S, .45, 70, 300, [{ a: 16, b: 19, size: 78, wt: 300 }, { a: 20, b: 22, size: 156, wt: 800, mt: -6 }]);
+  cue(9.44, 'hit', -14);
+}
+// ---------------- 5. error: black poster, NASA earth (internet image), nobody finds you ----------------
+{
+  const S = scene(10.2, 14.6, { dark: true, cam: { s0: 1.0, s1: 1.1, y0: 40, y1: -10 } });
+  img(S, .15, 'earth.png', 540, 2700, 1500, { shadow: false, spin: 1.2 });
+  circle(S, .05, 900, -260, 520, { fill: 'none', stroke: 'rgba(255,255,255,.25)', instant: true });
+  bigWord(S, .1, 'nothing.', 1240, { x0: 80, x1: -900, size: 380, color: '#232323' });
+  circle(S, .4, 830, 610, 44, { at: 11.28 });
+  phone(S, .6, 540, 1380, 380, { ry0: 14, ry1: -14, rx: 4, state: () => ({ url: URL1, caret: false, page: 'err' }) });
+  label(S, .3, 70, 1800, 'Earth, Apollo 17, 1972 / NASA', { size: 14, ls: .1 });
+  label(S, .3, 790, 70, 'error 404 of\nthe real world', { size: 15, css: 'text-align:right' });
+  glitch(S, .9, 150, 500, 760, 900, { bursts: [[11.28, 11.6], [13.84, 14.2]] });
+  kinetic(S, .45, 70, 260, [{ a: 23, b: 26, size: 72, wt: 300 }, { a: 27, b: 29, size: 140, wt: 800, mt: -6, pink: [29] }], { to: 11.9 });
+  kinetic(S, .45, 70, 260, [{ a: 30, b: 35, size: 72, wt: 300 }, { a: 36, b: 37, size: 150, wt: 800, mt: -6 }], { from: 11.9 });
+  cue(11.28, 'error', -12); cue(11.28, 'glitch', -16); cue(13.84, 'noise', -18);
+}
+// ---------------- 6. people type it both ways: Met statue (internet, CC0) on a pink disc ----------------
+{
+  const S = scene(14.6, 16.5, { flash: true, cam: { s0: 1.12, s1: 1.0, x0: 30, x1: -30 } });
+  circle(S, .2, 560, 1080, 380, { at: 14.6 });
+  dottedRing(S, .3, 560, 1080, 480, { color: '#111' });
+  bigWord(S, .05, 'both ways', 1500, { x0: -700, x1: 0, size: 440 });
+  img(S, .6, 'statue.png', 560, 1820, 700, { drift: [6, 0, 1.2] });
+  label(S, .3, 70, 1800, 'Marble statue of an old woman / The Met, CC0', { size: 14, ls: .1 });
+  label(S, .1, 70, 70, 'people', { size: 22, wt: 800 }); label(S, .1, 70, 100, 'type it however they like', { size: 15 });
+  barcode(S, .4, 800, 120, 210, 40, 9);
+  kinetic(S, .45, 70, 280, [{ a: 38, b: 41, size: 78, wt: 300 }, { a: 42, b: 43, size: 170, wt: 800, mt: -6 }]);
+  cue(15.84, 'hit', -15);
+}
+// ---------------- 7. flyer, business card, memory: 1835 trade card (Met, CC0) in 3D ----------------
+{
+  const S = scene(16.5, 19.5, { cam: { s0: 1.0, s1: 1.14, r0: -1.5, r1: 1 } });
+  rect(S, .15, 170, 820, 740, 620, { at: 16.5 });
+  bigWord(S, .05, 'flyer card memory', 1470, { x0: 60, x1: -1500, size: 400 });
+  const wrap = h('div', 'position:absolute;left:150px;top:740px;width:780px;height:494px;perspective:1800px');
+  const cd = h('img', 'width:100%;height:100%;object-fit:cover;box-shadow:0 40px 70px rgba(0,0,0,.45)'); cd.src = IMG + 'tradecard.jpg'; wrap.appendChild(cd);
+  add(S, .6, wrap, (t) => { const u = (t - S.t0) / 3; cd.style.transform = `rotateY(${lerp(-28, 14, eio(u))}deg) rotateX(${lerp(12, 4, u)}deg) rotateZ(${lerp(-6, -2, u)}deg) scale(${lerp(.86, 1, eo((t - 17.6) / .5)) })`; });
+  img(S, .75, 'envelope.png', 830, 1660, 380, { inAt: 16.96, inDur: .4, rise: 80, rot: 8 });
+  img(S, .8, 'magnifier.png', 260, 1720, 360, { inAt: 18.72, inDur: .4, rise: 80, rot: -14 });
+  label(S, .3, 70, 1800, 'Trade card, Paris, 1835 / The Met, CC0', { size: 14, ls: .1 });
+  leader(S, .7, 760, 760, 900, 640, 17.7); label(S, .7, 780, 600, 'business card', { size: 18, wt: 800, at: 17.8 });
+  kinetic(S, .45, 70, 260, [{ a: 44, b: 49, size: 78, wt: 300, txt: ['from', 'a', 'flyer', 'a', 'business', 'card'] }, { a: 50, b: 51, size: 170, wt: 800, mt: -6, pink: [51] }]);
+  cue(16.96, 'page', -12); cue(17.6, 'slide', -14); cue(18.72, 'pop', -13, .9);
+}
+// ---------------- 8. the fix: laptop + DNS / redirect cards ----------------
+{
+  const S = scene(19.5, 23.95, { dark: true, flash: true, cam: { s0: 1.08, s1: 1.0, y0: -20, y1: 20 } });
+  circle(S, .15, 330, 1200, 300, { at: 19.6 });
+  bigWord(S, .05, 'DNS', 1380, { x0: -100, x1: -500, size: 620, color: '#1c1c1c' });
+  img(S, .45, 'laptop.png', 520, 1700, 900, { pop: .9, inAt: 19.5, inDur: .3 });
+  card(S, .75, 470, 760, 540, 'DNS record', [['CNAME', 'www', '→ ' + URL0]], 20.64, { rot: 2 });
+  card(S, .8, 90, 1000, 560, 'Redirect', [['301', 'www → https://' + URL0.replace('.com', '…')]], 22.0, { rot: -2, pitch: 1.2 });
+  leader(S, .7, 740, 960, 700, 1250, 20.9, { color: '#fff' });
+  label(S, .3, 70, 1800, 'Illustration / record names differ per host', { size: 14, ls: .1 });
+  label(S, .3, 860, 70, 'at your host', { size: 18, wt: 800, at: 22.9 });
+  star(S, .6, 920, 1280, 40, { at: 23.36, color: PINK });
+  glitch(S, .9, 150, 700, 760, 700, { bursts: [[20.64, 20.9], [22.0, 22.25]] });
+  kinetic(S, .45, 70, 260, [{ a: 52, b: 54, size: 78, wt: 300, txt: ['the', 'fix', 'is'] }, { a: 55, b: 57, size: 140, wt: 800, mt: -6, upper: false, txt: ['one', 'DNS', 'record'] }], { to: 21.45, keep: true });
+  kinetic(S, .45, 70, 260, [{ a: 58, b: 59, size: 78, wt: 300 }, { a: 60, b: 60, size: 150, wt: 800, mt: -6 }, { a: 61, b: 63, size: 78, wt: 300, mt: 4 }], { from: 21.45 });
+  cue(20.64, 'type2', -12); cue(22.0, 'type2', -12, 1.1); cue(23.36, 'pop', -13, 1.2);
+}
+// ---------------- 9. end card: comment WWW ----------------
+{
+  const S = scene(23.95, DUR, { flash: true, cam: { s0: 1.0, s1: 1.1 } });
+  circle(S, .2, 540, 1120, 420, { at: 23.95 });
+  dottedRing(S, .3, 540, 1120, 520, { color: '#111', spin: 12 });
+  bigWord(S, .05, 'comment', 1540, { x0: 100, x1: -700, size: 420 });
+  img(S, .65, 'envelope.png', 560, 1560, 600, { inAt: 25.84, inDur: .45, rise: 160, rot: -6, drift: [6, 0, 2] });
+  label(S, .1, 70, 70, 'z-one.dev', { size: 22, wt: 800, upper: false }); label(S, .1, 70, 100, 'websites that get found', { size: 15 });
+  badge(S, .15, 950, 60, '01');
+  barcode(S, .4, 70, 1760, 240, 40, 21);
+  kinetic(S, .45, 70, 740, [{ a: 64, b: 64, size: 90, wt: 300 }, { a: 65, b: 65, size: 300, wt: 800, mt: -20, upper: true, txt: ['WWW'] }], { align: 'center', width: 940, color: '#fff', shadow: true, to: 25.5 });
+  kinetic(S, .45, 70, 560, [{ a: 64, b: 65, size: 64, wt: 300, upper: false, txt: ['comment', 'WWW'] }, { a: 66, b: 71, size: 96, wt: 800, mt: 0, txt: ['and', "i'll", 'send', 'you', 'the', 'steps'] }], { align: 'center', width: 940, from: 25.5, keep: true });
+  cue(24.4, 'drama', -12); cue(25.84, 'woosh', -14);
+}
+
+window.seek(0);
+</script></body></html>
