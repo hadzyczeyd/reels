@@ -1,0 +1,16 @@
+{
+  "name": "zone-demo-2",
+  "private": true,
+  "type": "module",
+  "description": "Z-One demo video v2: page.html renders any frame from a time value; render.mjs turns it into an MP4.",
+  "scripts": {
+    "shots": "node shots.mjs",
+    "stills": "node render.mjs page.html check.png --stills",
+    "draft": "node render.mjs page.html draft.mp4 30 1 6",
+    "final": "node render.mjs page.html zone-demo-v2.mp4 30 2 8"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0",
+    "playwright": "^1.50.0"
+  }
+}

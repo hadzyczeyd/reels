@@ -2,50 +2,58 @@
 
 Ovaj fajl je cijeli brief. Daj ga Claude sesiji koja radi **na Zejdovom računaru**, jer samo ona vidi novi sajt na `http://localhost:3100/` (novi deploy još nije na z-one.dev).
 
-Tekst ponude u skriptu je uzet sa z-one.dev (početna, /usluge, /platform), 20.12.2026. Novi sajt na localhostu može imati drugačije formulacije. **Prvi korak sesije je da svaku rečenicu skripta provjeri na localhostu i ispravi ono što se ne poklapa.**
+Skript ispod je usklađen s novim sajtom na localhostu (20.12.2026): ponuda 700 € i 72 sata, platforma za vođenje posla online, ugrađeni ili vlastiti AI. Voiceover je generisan na ElevenLabsu (flow "Z-One demo v2 voiceover").
 
 ---
 
-## 1. Skript (EN, oko 110 s)
+## 1. Skript (EN, oko 135 s), usklaÄ‘en s novim sajtom i platformom 2.0 (20.12.2026)
+
+Ponuda na novom sajtu: **kompletna web stranica za 72 sata, fiksno 700 â‚¬**, uz nju **Z-One platforma za voÄ‘enje cijelog posla online**, prvih 6 mjeseci besplatno; ko veÄ‡ ima stranicu, platformu moÅ¾e uzeti i samu. Platforma 2.0 dodaje: spajanje Claudea i ChatGPT-a preko MCP-a (AI agenti), dokumente kao izvor odgovora (Knowledge), automatizacije, API i webhookove, i dva plana (Built-in AI / Your own AI).
 
 ### 1a. Voiceover kao jedan paragraf (za ElevenLabs, bez tagova)
 
-Z-One builds your full website in forty-eight to seventy-two hours, once we have your texts and photos. No ready-made themes. It's designed around your brand, your customers and what you want visitors to do. In your languages, Bosnian, English and German, and fast on every screen. Every site comes with search optimisation, for Google and for AI search, to help ChatGPT, Gemini and Google AI recommend you when customers ask. Already have a site that looks dated? We redesign it without losing what works on Google. We also build web apps, and for agencies, websites under their own name. It takes four steps. We talk it through, we build it, you review it, and it goes live. After launch, the people who built it stay, for changes, upkeep and help. But the website is only the front door. Every site we build is connected to the Z-One platform, the system behind your website, free for the first six months. Here's a car service, with example data. A customer sends an inquiry from the website form, the booking page or email. It lands in one inbox, with where they came from. Open it, and the assistant drafts a reply in the customer's language and your tone. You read it, and you send it, by email or WhatsApp. The customer picks a free slot on your website. The confirmation and the reminder go out by themselves. Your team works in the same place, with tasks, deadlines, roles and team chat. Every Monday you get post ideas: the caption, what to photograph, and how. Tracked links show which post brought which customer. And the Monday briefing tells you how many inquiries came in, from where, and what turned into business, measured without cookies. Z-One. Your website in seventy-two hours, and the system behind it. Start your project at z-one.dev.
-
-(Oko 300 riječi. Lucan Rook čita približno 2,7 riječi u sekundi, što daje 105 do 115 s.)
+Be online in seventy-two hours, for seven hundred euros. A fixed price, and a fixed timeline. Z-One designs and builds your full website. No ready-made themes: it's shaped around your brand, your customers and what you want visitors to do. In Bosnian, English and German, and fast on every screen. Every website includes search optimisation for Google and for AI search, online booking, and care after launch. We also redesign dated sites, build web apps, and make websites for agencies under their own name. Four steps: we talk it through, we build it, you review it, and it goes live. Then we stay with you. And every website comes with the Z-One platform, to run your whole business online, free for the first six months. Already have a website? You can use the platform on its own. Here's a car service, with example data. Every inquiry lands in one inbox, with where it came from. The assistant drafts a reply in the customer's language and your tone. You read it, and you send it. Customers book a free slot on your website, and the confirmation and reminder go out by themselves. Your team works in the same place, with tasks, roles and team chat. Every Monday you get post ideas, and tracked links show which post brought which customer. Add your price lists, policies and FAQs, and answers come from your own documents, with the source named. Automations take care of the routine: when a lead comes in, they create a task, add a note, or move it along. And now, the new part. Connect Claude or ChatGPT to Z-One, and run your business by chatting. Ask what came in this week, book a customer for Friday at ten, or write three posts and save them as drafts. It acts with your permissions, cancellations wait for your approval, and every action is logged. Use the AI built into Z-One, or bring your own on a lower-priced plan. And an API and webhooks connect Z-One to the rest of your tools. Z-One. Be online in seventy-two hours, with a platform to run your business. Start your project at z-one.dev.
 
 ### 1b. Isti tekst po scenama, sa slikom i tekstom na ekranu
 
-Vremena su okvirna. Konačna vremena uzmi iz timinga riječi u voiceoveru.
+Vremena su okvirna; konaÄna se uzimaju iz timinga rijeÄi u voiceoveru. Screenshotovi su u `shots/` (sajt 1920Ã—1080 @2x, platforma iz demo workspacea City Auto Care, primjer podaci).
 
-| # | ~vrijeme | VO | Slika (screenshot sa localhost:3100 ili iz platforme) | Tekst na ekranu |
+| # | ~vrijeme | VO | Slika | Tekst na ekranu |
 |---|---|---|---|---|
-| **DIO A: STUDIO I PONUDA** |||||
-| 1 | 0:00 | "Z-One builds your full website in forty-eight to seventy-two hours, once we have your texts and photos." | Hero početne stranice ("Your full website, ready in 48–72 hours"). Kamera polako ulazi. | **48–72 hours** |
-| 2 | 0:07 | "No ready-made themes. It's designed around your brand, your customers and what you want visitors to do." | /usluge, kartica "Websites in 48–72 hours", kursor prelazi preko "Designed for you". Može i par primjera stranica sa portfolija, ako ih novi sajt ima. | Designed for you |
-| 3 | 0:14 | "In your languages, Bosnian, English and German, and fast on every screen." | Prebacivanje jezika bs → en → de (tri screenshota iste sekcije, brzi rez), zatim ista stranica u okviru telefona (screenshot 390×844). | BS · EN · DE |
-| 4 | 0:20 | "Every site comes with search optimisation, for Google and for AI search, to help ChatGPT, Gemini and Google AI recommend you when customers ask." | /usluge, "Included with every website", kartica "Advanced SEO, AIO and GEO". Zoom na karticu. | SEO · AIO · GEO |
-| 5 | 0:29 | "Already have a site that looks dated? We redesign it without losing what works on Google." | Kartica "Website redesign" (stavka "Nothing lost on Google"). | Redesign |
-| 6 | 0:35 | "We also build web apps, and for agencies, websites under their own name." | Kartice "Web app development" i "White label development", jedna pored druge. | Web apps · White label |
-| 7 | 0:40 | "It takes four steps. We talk it through, we build it, you review it, and it goes live." | Sekcija "Process" na početnoj: traka 0H → 72H, koraci 01–03 se pale redom. | Talk · Build · Review · Live |
-| 8 | 0:47 | "After launch, the people who built it stay, for changes, upkeep and help." | Korak 04 "Stay supported" i kartica "Care and support". | Care and support |
+| **DIO A: PONUDA I STUDIO** |||||
+| 1 | 0:00 | "Be online in seventy-two hours, for seven hundred euros. A fixed price, and a fixed timeline." | `site_hero_en`: naslov "Be online / in 72 hours / for just â‚¬700.", peÄat se okreÄ‡e. | **72 hours Â· â‚¬700** |
+| 2 | 0:07 | "Z-One designs and builds your full website. No ready-made themes: it's shaped around your brand, your customers and what you want visitors to do." | `site_service_custom`, pa `site_service_custom_included` (Designed for you). | Designed for you |
+| 3 | 0:16 | "In Bosnian, English and German, and fast on every screen." | `site_hero_bs` â†’ `site_hero_en` â†’ `site_hero_de` (brzi rez), pa `site_mobile_home` u okviru telefona. | BS Â· EN Â· DE |
+| 4 | 0:20 | "Every website includes search optimisation for Google and for AI search, online booking, and care after launch." | `site_services_included` (Äetiri Ä‡elije). | Included with every website |
+| 5 | 0:27 | "We also redesign dated sites, build web apps, and make websites for agencies under their own name." | `site_service_redesign_google`, pa `site_services_secondary`. | Redesign Â· Web apps Â· White label |
+| 6 | 0:34 | "Four steps: we talk it through, we build it, you review it, and it goes live. Then we stay with you." | `site_process` (veliki "72"), pa `site_process_steps`, koraci se pale redom. | Talk Â· Build Â· Review Â· Live |
 | **PRELAZ** |||||
-| 9 | 0:52 | "But the website is only the front door. Every site we build is connected to the Z-One platform, the system behind your website, free for the first six months." | Početna stranica se odmakne u stranu, iza nje izlazi /platform hero ("The system behind your website."). Strelica forme ide sa sajta u platformu. | **Platform free for 6 months** |
-| **DIO B: PLATFORMA (demo workspace, primjer podaci)** |||||
-| 10 | 1:02 | "Here's a car service, with example data." | Prebacivač workspacea u platformi, demo firma (City Auto Care). | Example data |
-| 11 | 1:05 | "A customer sends an inquiry from the website form, the booking page or email. It lands in one inbox, with where they came from." | Leads / Inbox. Tri izvora uleću u listu, novi red se pojavi na vrhu, oznaka izvora (Website / Instagram / Email). | One inbox |
-| 12 | 1:13 | "Open it, and the assistant drafts a reply in the customer's language and your tone. You read it, and you send it, by email or WhatsApp." | Stranica jednog leada: klik na "Draft a reply", nacrt se ispisuje, kursor bira Email/WhatsApp, Send. | The assistant drafts. You send. |
-| 13 | 1:22 | "The customer picks a free slot on your website. The confirmation and the reminder go out by themselves." | Javna booking stranica: izbor termina, potvrda. Zatim red u Bookings i kartica potvrde/podsjetnika. | Booked |
-| 14 | 1:29 | "Your team works in the same place, with tasks, deadlines, roles and team chat." | Tasks (zadatak sa rokom), ekran rola, poruka u Team chat. | Tasks · Roles · Chat |
-| 15 | 1:35 | "Every Monday you get post ideas: the caption, what to photograph, and how. Tracked links show which post brought which customer." | Content / post ideas (caption, uputa za sliku), pa Posting plan kalendar, pa Tracked links sa brojem klikova i leadova. | Post ideas every Monday |
-| 16 | 1:44 | "And the Monday briefing tells you how many inquiries came in, from where, and what turned into business, measured without cookies." | Dashboard / Reports, izvori upita, zatim Monday briefing email. | No tracking cookies |
-| 17 | 1:52 | "Z-One. Your website in seventy-two hours, and the system behind it. Start your project at z-one.dev." | Logo, ispod "Start a project", z-one.dev. | **z-one.dev** |
+| 7 | 0:42 | "And every website comes with the Z-One platform, to run your whole business online, free for the first six months." | Sajt se odmakne, iza njega `site_platform_hero`. | **Platform free for 6 months** |
+| 8 | 0:50 | "Already have a website? You can use the platform on its own." | `site_platform_pricing_cards` (With a website / Built-in AI / Your own AI). | With a website, or on its own |
+| **DIO B: PLATFORMA (City Auto Care, primjer podaci)** |||||
+| 9 | 0:54 | "Here's a car service, with example data." | `app_switcher` (City Auto Care). | Example data |
+| 10 | 0:57 | "Every inquiry lands in one inbox, with where it came from." | `app_leads`, novi red na vrhu, izvori (Instagram, Website, Email). | One inbox |
+| 11 | 1:01 | "The assistant drafts a reply in the customer's language and your tone. You read it, and you send it." | `app_lead` (Amra KariÄ‡, "Reply with the assistant"). | The assistant drafts. You send. |
+| 12 | 1:08 | "Customers book a free slot on your website, and the confirmation and reminder go out by themselves." | `app_booking_public`, pa `app_bookings`. | Booked |
+| 13 | 1:14 | "Your team works in the same place, with tasks, roles and team chat." | `app_tasks`, `app_roles`, `app_chat`. | Tasks Â· Roles Â· Chat |
+| 14 | 1:19 | "Every Monday you get post ideas, and tracked links show which post brought which customer." | `app_marketing`, pa `app_links`. | Post ideas every Monday |
+| 15 | 1:25 | "Add your price lists, policies and FAQs, and answers come from your own documents, with the source named." | `app_knowledge` (dokument "Price list and policies"). | Answers from your documents |
+| 16 | 1:32 | "Automations take care of the routine: when a lead comes in, they create a task, add a note, or move it along." | `app_automations` ("Call back every new website inquiry"). | Automations |
+| **DIO C: NOVO U 2.0 (MCP)** |||||
+| 17 | 1:39 | "And now, the new part. Connect Claude or ChatGPT to Z-One, and run your business by chatting." | `app_ai_agents` (adresa servera i tri koraka), zatim sintetiÄka scena: chat panel "Your AI app" (neutralan, bez tuÄ‘eg logotipa i izgleda). | **New: connect your AI** |
+| 18 | 1:45 | "Ask what came in this week, book a customer for Friday at ten, or write three posts and save them as drafts." | Chat panel: tri pitanja s primjerima sa sajta, ispod svakog kartica rezultata (upiti ove sedmice, termin u petak u 10:00, tri nacrta objava). | Ask Â· Book Â· Write |
+| 19 | 1:52 | "It acts with your permissions, cancellations wait for your approval, and every action is logged." | `site_platform_ai` stavke "You stay in control", zatim activity log iz `app_ai_agents`. | Your permissions. Your approval. |
+| 20 | 1:59 | "Use the AI built into Z-One, or bring your own on a lower-priced plan." | `site_platform_ai_spread` (A: Built-in AI / B: Your own AI). | Our AI, or yours |
+| 21 | 2:04 | "And an API and webhooks connect Z-One to the rest of your tools." | `app_developers` (API keys, webhooks). | API Â· Webhooks |
+| 22 | 2:08 | "Z-One. Be online in seventy-two hours, with a platform to run your business. Start your project at z-one.dev." | `site_footer` ("Start a project"), logo, z-one.dev. | **z-one.dev** |
 
 **Napomene uz skript**
-- Cijene (od 500 €, 39 €/mj) namjerno nisu u voiceoveru jer se mogu promijeniti, a video ostaje na sajtu. Ako ih Zejd želi, mogu ići samo kao tekst na ekranu u sceni 9, uz provjeru na localhostu.
-- Ne spominjati ništa što je na sajtu označeno "coming soon" (automatsko objavljivanje, Instagram i WhatsApp u inboxu).
-- Svaki brojčani podatak u platformi (posjete, rezultati objava) je primjer podatak i mora imati oznaku "Example data" na ekranu.
-- Početna stranica sada piše "Watch the 99-second demo". Novi video ima oko 110 s, pa treba ili prilagoditi taj tekst na sajtu ili skratiti skript (najlakše je izbaciti scenu 6 ili 14).
+- "72 sata" i fiksnih **700 â‚¬** su u voiceoveru jer su to glavna poruka sajta. Cijene planova platforme (USD) nisu, jer se mijenjaju u Staff adminu; spominje se samo da je plan s vlastitim AI-jem jeftiniji (tako piÅ¡e na sajtu).
+- MCP dio: primjeri pitanja su sa sajta (`/platform`, "Use our AI, or bring yours"). Chat panel je sintetiÄka scena s neutralnim izgledom: bez Claudeovog ili ChatGPT-ovog logotipa i suÄelja, jer ih nemamo pravo kopirati; imena se samo izgovaraju.
+- Ne spominjati niÅ¡ta oznaÄeno "coming soon" (automatsko objavljivanje, Instagram i WhatsApp u inboxu).
+- Svaki brojÄani podatak u platformi je primjer i ima oznaku "Example data" na ekranu.
+- Sajt sada piÅ¡e "Watch the 99-second demo". Novi video ima oko 2 min 15 s, pa taj tekst treba promijeniti (npr. "Watch the 2-minute demo").
+- Vizuelno video prati novi sajt: Archivo, Instrument Serif kurziv, Space Mono za oznake; butter `#F7D37B`, raspberry `#CF386D`, eggplant `#392238` na skoro crnoj `#0D090D`. Logo ostaje u svojoj pink boji. Dio C (novo) ima svoje polje boje (eggplant), da se vidi da je to nova cjelina.
 
 ---
 
