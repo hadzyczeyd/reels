@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Z-One demo v2</title>
+<!--
+  Z-One demo v2 (16:9, 1920x1080). One page that renders any frame from a time value (explainer-default contract):
+  window.VIDEO = {w, h, duration}; window.seek(t) is a pure function of t; window.buildAudio(ctx) schedules VO + music + SFX.
+  Scene times come from the voiceover's word timings (words.json, ElevenLabs Scribe), via at("phrase").
+  ?render  : exact stage, no preview UI.        ?captions : burn in the captions (the muted site version).
+
+  Beat sheet (VO times; +VOFF on screen)
+   A  0.00  hero "Be online in 72 hours for just €700"          | tick
+   A  6.64  service page, then "Designed for you"               | scroll
+   A 15.48  bs -> en -> de hero, then the phone                 | clicks
+   A 19.76  "Included with every website"                       | scroll
+   A 26.56  redesign "Nothing lost on Google", then web apps    | scroll
+   A 32.56  the 72, then the four steps                         | ticks per step
+   P 39.56  platform hero ("The system behind your website.")   | whoosh (act change)
+   P 46.40  pricing cards (with a website / on its own)         | scroll
+   B 49.76  workspace switcher (City Auto Care, example data)   | click
+   B 52.08  leads inbox                                         | pop
+   B 55.56  lead + reply with the assistant                     | click
+   B 61.28  public booking page, then bookings                  | confirm
+   B 66.72  tasks, roles, team chat                             | clicks
+   B 71.16  post ideas, tracked links                           | scroll
+   B 76.32  knowledge document                                  | pluck
+   B 82.61  automation                                          | tick
+   C 88.91  "The new part." (eggplant field), AI agents page     | whoosh (act change)
+   C 95.28  chat: ask / book / write (results on their words)   | pops
+   C101.60  permissions, approval, log                          | ticks
+   C107.28  built-in AI or your own (A / B spread)              | scroll
+   C111.65  API and webhooks                                    | tick
+   E115.92  end card (butter): Z-One, 72 hours, z-one.dev       | whoosh + chime
+-->
+<style>
+  @font-face { font-family: Archivo; src: url(fonts/Archivo-normal-100_900-latin.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: Archivo; src: url(fonts/Archivo-normal-100_900-latin-ext.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: 'Instrument Serif'; font-style: italic; src: url(fonts/InstrumentSerif-italic-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
+  @font-face { font-family: 'Instrument Serif'; font-style: italic; src: url(fonts/InstrumentSerif-italic-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02AF, U+1E00-1EFF; }
+  @font-face { font-family: 'Space Mono'; font-weight: 400; src: url(fonts/SpaceMono-normal-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
+  @font-face { font-family: 'Space Mono'; font-weight: 400; src: url(fonts/SpaceMono-normal-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02AF; }
+  @font-face { font-family: 'Space Mono'; font-weight: 700; src: url(fonts/SpaceMono-normal-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
+
+  :root { --ink: #0D090D; --cream: #F6EFE6; --muted: #A99BA6; --faint: #8C7D89; --line: #3F2F3D; --butter: #F7D37B; --rasp: #CF386D; --egg: #392238; --onlight: #1A0F19; }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--ink); font-family: Archivo, system-ui, sans-serif; color: var(--cream); transform-origin: 0 0; }
+  .layer { position: absolute; inset: 0; will-change: opacity, filter; }
+  canvas.full { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  .mono { font-family: 'Space Mono', monospace; text-transform: uppercase; letter-spacing: 0.14em; }
+  .serif { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+
+  /* The browser frame around a screenshot. */
+  .frame { position: absolute; left: 200px; top: 122px; width: 1520px; height: 899px; border-radius: 18px; overflow: hidden; background: #141014; box-shadow: 0 0 0 1px var(--line); }
+  .bar { position: absolute; left: 0; right: 0; top: 0; height: 44px; background: #1A131A; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 10px; padding: 0 18px; box-sizing: border-box; z-index: 2; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: #3F2F3D; }
+  .url { margin-left: 16px; height: 28px; padding: 0 16px; border-radius: 999px; background: #0D090D; display: flex; align-items: center; font: 400 15px 'Space Mono', monospace; color: var(--muted); letter-spacing: 0.02em; }
+  .tag { margin-left: auto; height: 32px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--rasp); color: var(--cream); display: flex; align-items: center; font: 700 18px 'Space Mono', monospace; letter-spacing: 0.12em; text-transform: uppercase; }
+  .view { position: absolute; left: 0; top: 44px; width: 1520px; height: 855px; overflow: hidden; }
+  .view img { position: absolute; left: 0; top: 0; width: 1520px; height: 855px; transform-origin: 0 0; }
+
+  /* The on-screen line of a scene: a card low on the left, over the frame's edge. */
+  .say { position: absolute; left: 140px; bottom: 74px; padding: 22px 32px 24px; background: var(--egg); border-radius: 14px; box-shadow: 0 0 0 1px #523650; white-space: nowrap; }
+  .say .k { display: block; font: 400 20px 'Space Mono', monospace; letter-spacing: 0.16em; text-transform: uppercase; color: #CBBAC7; margin-bottom: 8px; }
+  .say .v { font-size: 52px; line-height: 1; font-weight: 650; font-stretch: 88%; letter-spacing: -0.035em; color: var(--cream); }
+  .say .v em { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: var(--butter); font-stretch: normal; letter-spacing: -0.01em; }
+
+  /* Phone */
+  .phone { position: absolute; width: 430px; height: 733px; border-radius: 64px; background: #050305; box-shadow: 0 0 0 2px #3F2F3D, 0 0 0 12px #1A131A, 0 0 0 13px #3F2F3D; overflow: hidden; }
+  .phone img { position: absolute; left: 0; top: 0; width: 430px; }
+
+  /* Title cards */
+  .title { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; white-space: nowrap; }
+  .big { font-size: 150px; line-height: 0.9; font-weight: 760; font-stretch: 78%; letter-spacing: -0.045em; }
+
+  /* Chat panel (a neutral AI app, not any vendor's UI) */
+  .chat { position: absolute; left: 330px; top: 60px; width: 1260px; height: 830px; border-radius: 22px; background: #0F0B0F; box-shadow: 0 0 0 1px #523650; overflow: hidden; }
+  .chat .head { height: 76px; display: flex; align-items: center; gap: 16px; padding: 0 30px; border-bottom: 1px solid #3F2F3D; }
+  .chat .head b { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; }
+  .chat .head .conn { margin-left: auto; display: flex; align-items: center; gap: 12px; font: 400 17px 'Space Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .bubble { position: absolute; right: 36px; max-width: 760px; padding: 18px 24px; border-radius: 20px 20px 6px 20px; background: #2A1F29; font-size: 27px; line-height: 1.3; color: var(--cream); }
+  .result { position: absolute; left: 36px; width: 900px; padding: 18px 22px; border-radius: 16px; box-shadow: 0 0 0 1px #3F2F3D; background: #150F15; }
+  .result .tool { font: 700 16px 'Space Mono', monospace; letter-spacing: 0.1em; text-transform: uppercase; color: var(--butter); }
+  .result .row { margin-top: 10px; font-size: 24px; color: var(--cream); display: flex; gap: 14px; align-items: baseline; }
+  .result .row small { font: 400 17px 'Space Mono', monospace; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+
+  /* Control list */
+  .list { position: absolute; left: 360px; top: 230px; width: 1200px; }
+  .item { display: flex; gap: 28px; align-items: center; padding: 28px 0; border-top: 1px solid #523650; font-size: 40px; font-weight: 520; letter-spacing: -0.02em; }
+  .check { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--butter); display: flex; align-items: center; justify-content: center; color: var(--butter); font-size: 26px; flex: none; }
+
+  /* With burned-in captions the scene's line sits above them. */
+  .captions .say { bottom: 170px; }
+  .captions .chat { top: 36px; height: 728px; }
+  .captions #q1 { top: 96px !important; } .captions #r1 { top: 176px !important; }
+  .captions #q2 { top: 328px !important; } .captions #r2 { top: 406px !important; }
+  .captions #q3 { top: 498px !important; } .captions #r3 { top: 612px !important; }
+  /* Captions (burned in for the muted version) */
+  #caps { position: absolute; left: 0; right: 0; bottom: 34px; text-align: center; pointer-events: none; z-index: 50; }
+  #caps span { display: inline-block; max-width: 1500px; padding: 12px 24px 14px; border-radius: 10px; background: rgba(13, 9, 13, 0.86); font-size: 40px; line-height: 1.22; font-weight: 520; letter-spacing: -0.01em; color: var(--cream); white-space: pre-line; }
+
+  /* Preview UI */
+  #ui { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px; display: flex; gap: 10px; align-items: center; background: #111; color: #ccc; font: 13px system-ui; z-index: 99; }
+  #ui input { flex: 1; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="ground" class="full" width="1920" height="1080"></canvas>
+  <div id="scenes"></div>
+  <canvas id="grain" class="full" width="960" height="540" style="opacity:.07;mix-blend-mode:screen"></canvas>
+  <div id="caps"></div>
+</div>
+<div id="ui"><button id="pp">play</button><input id="scrub" type="range" min="0" max="1000" value="0" /><span id="tc">0.0</span></div>
+<script>
+// ---------------------------------------------------------------------------------------------------------
+// Helpers (explainer-default)
+function spring(t, w = 14, z = 0.82) { if (t <= 0) return 0; if (z >= 1) return 1 - Math.exp(-w * t) * (1 + w * t); const wd = w * Math.sqrt(1 - z * z); return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t)); }
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => (x = clamp(x), x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const easeOut = x => 1 - Math.pow(1 - clamp(x), 3);
+const lerp = (a, b, k) => a + (b - a) * k;
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const rng = s => () => (s = (s + 0x6D2B79F5) | 0, s = Math.imul(s ^ (s >>> 15), 1 | s), s ^= s + Math.imul(s ^ (s >>> 7), 61 | s), ((s ^ (s >>> 14)) >>> 0) / 4294967296);
+const RENDER = location.search.includes('render');
+const CAPTIONS = location.search.includes('captions');
+
+function loadSync(url, type = 'text') {
+  const x = new XMLHttpRequest(); x.open('GET', url, false);
+  if (type === 'json') { x.overrideMimeType('application/json'); x.send(); return JSON.parse(x.responseText); }
+  x.send(); return x.responseText;
+}
+function loadBuffer(url) {
+  return new Promise((res, rej) => { const x = new XMLHttpRequest(); x.open('GET', url); x.responseType = 'arraybuffer'; x.onload = () => res(x.response); x.onerror = rej; x.send(); });
+}
+
+// ---------------------------------------------------------------------------------------------------------
+// Timing from the voiceover
+const VOFF = 0.4;                         // the voice starts 0.4 s in
+const WJ = loadSync('words.json', 'json');
+const WORDS = (Array.isArray(WJ) ? WJ : WJ.words).filter(w => w.type === 'word');
+const norm = s => s.toLowerCase().replace(/[^a-z0-9-]/g, '');
+/** Start time (video time) of the first occurrence of `phrase` at or after word `from`. */
+function at(phrase, from = 0, end = false) {
+  const p = phrase.split(/\s+/).map(norm);
+  for (let i = from; i <= WORDS.length - p.length; i++) {
+    if (p.every((w, k) => norm(WORDS[i + k].text) === w)) return (end ? WORDS[i + p.length - 1].end : WORDS[i].start) + VOFF;
+  }
+  throw new Error('phrase not in the voiceover: ' + phrase);
+}
+const VO_END = WORDS[WORDS.length - 1].end + VOFF;
+const DUR = Math.ceil((VO_END + 3.6) * 10) / 10;
+window.VIDEO = { w: 1920, h: 1080, duration: DUR };
+
+// ---------------------------------------------------------------------------------------------------------
+// Scenes. kind: shot (browser frame), phone, title, chat, list, end.
+// Each shot: img, url, tag (Example data), say {k, v}, cam: [[t-rel, scale, fx, fy], ...] (fx,fy = focus point 0..1 in the image)
+const T = {
+  hero: 0, service: at('Z-One designs'), designed: at('No ready-made'), langs: at('In Bosnian'), en: at('English and German'), de: at('German'), phone: at('and fast on every'),
+  included: at('Every website includes'), redesign: at('We also redesign'), webapps: at('build web apps'), steps: at('Four steps'), stepsList: at('we talk it through'),
+  platform: at('And every website comes'), own: at('Already have a website'), demo: at('Here\'s a car service'), inbox: at('Every inquiry lands'), reply: at('The assistant drafts'),
+  book: at('Customers book a free'), bookings: at('and the confirmation and reminder'), team: at('Your team works'), roles: at('roles and team chat'), chat: at('team chat'),
+  ideas: at('Every Monday you get'), links: at('and tracked links'), knowledge: at('Add your price lists'), automations: at('Automations take care'),
+  newPart: at('And now, the new part'), agents: at('Connect Claude'), ask: at('Ask what came in'), askBook: at('book a customer for Friday'), askWrite: at('or write three posts'),
+  perms: at('It acts with your permissions'), cancel: at('cancellations wait'), logged: at('every action is logged'), plans: at('Use the AI built into'),
+  api: at('And an API and webhooks'), end: at('Z-One. Be online'), cta: at('Start your project'),
+};
+
+const shot = (img, url, o = {}) => ({ kind: 'shot', img: 'shots/' + img + '.png', url, ...o });
+const S = [
+  // Act A: the offer and the studio (ink field)
+  { a: T.hero, b: T.service, field: 'ink', ...shot('site_hero_en', 'z-one.dev', { say: { k: 'Fixed price · fixed timeline', v: '72 hours <em>· €700</em>' }, cam: [[0, 1.0, .35, .45], [6, 1.06, .32, .48]] }) },
+  { a: T.service, b: T.designed, field: 'ink', ...shot('site_service_custom', 'z-one.dev/usluge/web-stranice-po-mjeri', { cam: [[0, 1.0, .4, .4], [4.5, 1.05, .35, .42]] }) },
+  { a: T.designed, b: T.langs, field: 'ink', ...shot('site_service_custom_included', 'z-one.dev/usluge/web-stranice-po-mjeri', { say: { k: 'No ready-made themes', v: 'Designed <em>for you</em>' }, cam: [[0, 1.0, .5, .45], [4.4, 1.08, .45, .4]] }) },
+  { a: T.langs, b: T.en, field: 'ink', ...shot('site_hero_bs', 'z-one.dev/bs', { say: { k: 'Three languages', v: 'BS <em>·</em> EN <em>·</em> DE' }, cam: [[0, 1.04, .35, .45], [1, 1.05, .35, .45]] }) },
+  { a: T.en, b: T.de, field: 'ink', ...shot('site_hero_en', 'z-one.dev', { say: { k: 'Three languages', v: 'BS <em>·</em> EN <em>·</em> DE' }, cam: [[0, 1.05, .35, .45], [1, 1.06, .35, .45]] }) },
+  { a: T.de, b: T.phone, field: 'ink', ...shot('site_hero_de', 'z-one.dev/de', { say: { k: 'Three languages', v: 'BS <em>·</em> EN <em>·</em> DE' }, cam: [[0, 1.06, .35, .45], [1, 1.07, .35, .45]] }) },
+  { a: T.phone, b: T.included, field: 'ink', kind: 'phone', img: 'shots/site_mobile_home.png', say: { k: 'Fast on every screen', v: 'On your <em>phone</em> too' } },
+  { a: T.included, b: T.redesign, field: 'ink', ...shot('site_services_included', 'z-one.dev/usluge', { say: { k: 'Search · AI search · booking · care', v: 'Included with <em>every website</em>' }, cam: [[0, 1.0, .5, .5], [6.6, 1.06, .5, .45]] }) },
+  { a: T.redesign, b: T.webapps, field: 'ink', ...shot('site_service_redesign_google', 'z-one.dev/usluge/redizajn', { say: { k: 'Dated site?', v: 'Redesign, <em>nothing lost</em>' }, cam: [[0, 1.0, .5, .4], [2.2, 1.05, .45, .4]] }) },
+  { a: T.webapps, b: T.steps, field: 'ink', ...shot('site_services_secondary', 'z-one.dev/usluge', { say: { k: 'Also', v: 'Web apps <em>·</em> White label' }, cam: [[0, 1.18, .3, .25], [3.8, 1.26, .28, .25]] }) },
+  { a: T.steps, b: T.stepsList, field: 'ink', ...shot('site_process', 'z-one.dev/#process', { cam: [[0, 1.0, .3, .45], [2.4, 1.08, .25, .45]] }) },
+  { a: T.stepsList, b: T.platform, field: 'ink', ...shot('site_process_steps', 'z-one.dev/#process', { say: { k: 'Then we stay with you', v: 'Talk <em>·</em> Build <em>·</em> Review <em>·</em> Live' }, cam: [[0, 1.0, .5, .6], [4.8, 1.05, .5, .65]] }) },
+  // The platform (ink field)
+  { a: T.platform, b: T.own, field: 'ink', ...shot('site_platform_hero', 'z-one.dev/platform', { say: { k: 'With every website', v: 'Platform <em>free for 6 months</em>' }, cam: [[0, 1.0, .5, .45], [6.6, 1.06, .62, .45]] }) },
+  { a: T.own, b: T.demo, field: 'ink', ...shot('site_platform_pricing_cards', 'z-one.dev/platform#pricing', { say: { k: 'Already have a website?', v: 'Or on <em>its own</em>' }, cam: [[0, 1.0, .5, .5], [3.4, 1.06, .7, .5]] }) },
+  { a: T.demo, b: T.inbox, field: 'ink', ...shot('app_switcher', 'z-one.dev/app/demo-studio', { tag: true, say: { k: 'City Auto Care · a car service', v: 'Example <em>data</em>' }, cam: [[0, 1.0, .2, .2], [2.4, 1.12, .1, .12]] }) },
+  { a: T.inbox, b: T.reply, field: 'ink', ...shot('app_leads', 'z-one.dev/app/demo-studio/leads', { tag: true, say: { k: 'With where it came from', v: 'One <em>inbox</em>' }, cam: [[0, 1.12, .55, .22], [3.5, 1.3, .55, .2]] }) },
+  { a: T.reply, b: T.book, field: 'ink', ...shot('app_lead', 'z-one.dev/app/demo-studio/leads/amra', { tag: true, say: { k: 'In their language, your tone', v: 'The assistant drafts. <em>You send.</em>' }, cam: [[0, 1.2, .36, .3], [5.6, 1.42, .34, .3]] }) },
+  { a: T.book, b: T.bookings, field: 'ink', ...shot('app_booking_public', 'z-one.dev/b/city-auto-care', { tag: true, say: { k: 'Day and night', v: 'Booked <em>online</em>' }, cam: [[0, 1.0, .5, .3], [2.4, 1.12, .5, .25]] }) },
+  { a: T.bookings, b: T.team, field: 'ink', ...shot('app_bookings', 'z-one.dev/app/demo-studio/bookings', { tag: true, say: { k: 'Confirmation and reminder', v: 'Sent <em>by themselves</em>' }, cam: [[0, 1.12, .5, .22], [3, 1.28, .5, .2]] }) },
+  { a: T.team, b: T.roles, field: 'ink', ...shot('app_tasks', 'z-one.dev/app/demo-studio/tasks', { tag: true, say: { k: 'Your team, same place', v: 'Tasks <em>·</em> Roles <em>·</em> Chat' }, cam: [[0, 1.15, .55, .25], [2.9, 1.32, .55, .22]] }) },
+  { a: T.roles, b: T.chat, field: 'ink', ...shot('app_roles', 'z-one.dev/app/demo-studio/team/roles', { tag: true, say: { k: 'Your team, same place', v: 'Tasks <em>·</em> Roles <em>·</em> Chat' }, cam: [[0, 1.04, .5, .35], [0.6, 1.06, .5, .35]] }) },
+  { a: T.chat, b: T.ideas, field: 'ink', ...shot('app_chat', 'z-one.dev/app/demo-studio/team/chat', { tag: true, say: { k: 'Your team, same place', v: 'Tasks <em>·</em> Roles <em>·</em> Chat' }, cam: [[0, 1.2, .52, .4], [0.9, 1.26, .52, .4]] }) },
+  { a: T.ideas, b: T.links, field: 'ink', ...shot('app_marketing', 'z-one.dev/app/demo-studio/marketing', { tag: true, say: { k: 'Every Monday', v: 'Post <em>ideas</em>' }, cam: [[0, 1.12, .4, .35], [2.2, 1.24, .38, .38]] }) },
+  { a: T.links, b: T.knowledge, field: 'ink', ...shot('app_links', 'z-one.dev/app/demo-studio/marketing/links', { tag: true, say: { k: 'Which post brought which customer', v: 'Tracked <em>links</em>' }, cam: [[0, 1.15, .5, .3], [3, 1.3, .5, .28]] }) },
+  { a: T.knowledge, b: T.automations, field: 'ink', ...shot('app_knowledge', 'z-one.dev/app/demo-studio/settings/knowledge', { tag: true, say: { k: 'Price lists · policies · FAQs', v: 'Answers from <em>your documents</em>' }, cam: [[0, 1.15, .45, .15], [6.2, 1.4, .45, .12]] }) },
+  { a: T.automations, b: T.newPart, field: 'ink', ...shot('app_automations', 'z-one.dev/app/demo-studio/settings/automations', { tag: true, say: { k: 'When a lead comes in', v: 'Automations <em>do the routine</em>' }, cam: [[0, 1.2, .3, .25], [6.3, 1.55, .3, .22]] }) },
+  // Act C: what's new (eggplant field)
+  { a: T.newPart, b: T.agents, field: 'egg', kind: 'title', html: '<div class="mono" style="font-size:22px;color:#CBBAC7;margin-bottom:34px">Z-One 2.0</div><div class="big">The <span class="serif" style="color:var(--butter);font-stretch:normal">new</span> part.</div>' },
+  { a: T.agents, b: T.ask, field: 'egg', ...shot('app_ai_agents', 'z-one.dev/app/demo-studio/settings/ai-agents', { say: { k: 'Claude · ChatGPT · any MCP app', v: 'Connect <em>your AI</em>' }, cam: [[0, 1.15, .3, .22], [4.6, 1.38, .28, .2]] }) },
+  { a: T.ask, b: T.perms, field: 'egg', kind: 'chat' },
+  { a: T.perms, b: T.plans, field: 'egg', kind: 'list' },
+  { a: T.plans, b: T.api, field: 'egg', ...shot('site_platform_ai_spread', 'z-one.dev/platform#ai', { say: { k: 'Your own AI costs less', v: 'Our AI, <em>or yours</em>' }, cam: [[0, 1.0, .5, .45], [4.3, 1.06, .5, .45]] }) },
+  { a: T.api, b: T.end, field: 'egg', ...shot('app_developers', 'z-one.dev/app/demo-studio/settings/developers', { say: { k: 'The rest of your tools', v: 'API <em>·</em> Webhooks' }, cam: [[0, 1.15, .4, .2], [4.2, 1.35, .42, .22]] }) },
+  // End
+  { a: T.end, b: DUR + 1, field: 'butter', kind: 'end' },
+];
+
+window.SCENES = S.map(s => [s.a, Math.min(s.b, DUR)]);
+
+// ---------------------------------------------------------------------------------------------------------
+// Build the DOM once
+const LOGO = '<svg viewBox="175 188 649 622" style="height:100%;width:auto"><g fill="#ff4fa3"><polygon points="192,188 824,188 824,445 700,578 483,578 735,326 432,326"/><polygon points="298,421 516,421 264,673 567,673 808,810 175,810 175,553"/></g></svg>';
+const root = document.getElementById('scenes');
+for (const s of S) {
+  const el = document.createElement('div'); el.className = 'layer'; s.el = el; root.appendChild(el);
+  if (s.kind === 'shot') {
+    el.innerHTML = `<div class="frame"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">${s.url}</span>${s.tag ? '<span class="tag">Example data</span>' : ''}</div><div class="view"><img src="${s.img}" />${s.mask ? '<div class="apimask" style="position:absolute;left:0;top:0;transform-origin:0 0"></div>' : ''}</div></div>` + (s.say ? `<div class="say"><span class="k">${s.say.k}</span><span class="v">${s.say.v}</span></div>` : '');
+    s.img$ = el.querySelector('img'); s.frame$ = el.querySelector('.frame'); s.say$ = el.querySelector('.say');
+  } else if (s.kind === 'phone') {
+    el.innerHTML = `<div class="phone" style="left:745px;top:150px"><img src="${s.img}" /></div><div class="say"><span class="k">${s.say.k}</span><span class="v">${s.say.v}</span></div>`;
+    s.img$ = el.querySelector('img'); s.frame$ = el.querySelector('.phone'); s.say$ = el.querySelector('.say');
+  } else if (s.kind === 'title') {
+    el.innerHTML = `<div class="title">${s.html}</div>`; s.frame$ = el.firstChild;
+  } else if (s.kind === 'chat') {
+    el.innerHTML = `<div class="chat"><div class="head"><span style="width:14px;height:14px;border-radius:50%;background:var(--butter)"></span><b>Your AI app</b><span class="conn"><span style="height:22px;display:inline-flex">${LOGO}</span>Connected to Z-One · City Auto Care</span></div>
+      <div class="bubble" id="q1" style="top:110px">What came in this week, and what's still open?</div>
+      <div class="result" id="r1" style="top:200px"><div class="tool">Z-One · list leads</div><div class="row">Amra Karić · Winter tyres this Saturday <small>new</small></div><div class="row">Jonas Weber · Service quote, Golf 7 diesel <small>new</small></div><div class="row">Sara Mujić · Check engine light is on <small>new</small></div></div>
+      <div class="bubble" id="q2" style="top:420px">Book Ana for a check-up on Friday at 10.</div>
+      <div class="result" id="r2" style="top:505px"><div class="tool">Z-One · book appointment</div><div class="row">Ana · Brake check · Friday 10:00 <small>booked</small></div></div>
+      <div class="bubble" id="q3" style="top:600px">Write three Instagram posts about our new service and save them as drafts.</div>
+      <div class="result" id="r3" style="top:715px"><div class="tool">Z-One · save post drafts</div><div class="row">3 drafts saved for review <small>drafts</small></div></div>
+      <div class="tag" style="position:absolute;right:30px;bottom:24px">Example data</div></div>
+      <div class="say"><span class="k">Run your business by chatting</span><span class="v">Ask <em>·</em> Book <em>·</em> Write</span></div>`;
+    s.frame$ = el.querySelector('.chat'); s.say$ = el.querySelector('.say');
+    s.parts = ['q1', 'r1', 'q2', 'r2', 'q3', 'r3'].map(id => el.querySelector('#' + id));
+  } else if (s.kind === 'list') {
+    const items = ['It acts as you, never with more than your role allows.', 'Cancelling an appointment waits for approval.', 'Everything it does is in your activity log.', 'Disconnect it with one click, any time.'];
+    el.innerHTML = `<div class="mono" style="position:absolute;left:360px;top:150px;font-size:20px;color:#CBBAC7">You stay in control</div><div class="list">${items.map(i => `<div class="item"><span class="check">✓</span><span>${i}</span></div>`).join('')}</div>`;
+    s.parts = [...el.querySelectorAll('.item')]; s.frame$ = el.querySelector('.list');
+  } else if (s.kind === 'end') {
+    el.innerHTML = `<div class="title" style="color:var(--onlight)"><div style="height:120px;display:flex;justify-content:center;margin-bottom:46px">${LOGO}</div><div class="big" style="font-size:132px">Be online in <span class="serif" style="font-stretch:normal">72 hours.</span></div><div style="margin-top:38px;font-size:40px;font-weight:520;letter-spacing:-0.02em">With a platform to run your business.</div><div class="mono" style="margin-top:64px;font-size:26px;letter-spacing:0.2em;font-weight:700">Start a project · z-one.dev</div></div>`;
+    s.frame$ = el.firstChild;
+  }
+}
+// The developers page shows the local API address; cover it with the real one.
+for (const s of S) if (s.mask) {
+  const m = s.el.querySelector('.apimask');
+  m.innerHTML = '<div style="position:absolute;left:510px;top:249px;width:500px;height:30px;background:#0E0B0E;border-radius:4px;font:400 13px \'Space Mono\',monospace;color:#E4DAD0;display:flex;align-items:center;padding-left:10px">https://z-one.dev/api/v2</div>';
+}
+
+// Ground: the drafting grid, drawn once (the subject's own structure: a page grid), plus a vignette.
+(function drawGround() {
+  const c = document.getElementById('ground').getContext('2d');
+  c.fillStyle = '#0D090D'; c.fillRect(0, 0, 1920, 1080);
+})();
+const FIELD = { ink: '#0D090D', egg: '#392238', butter: '#F7D37B' };
+function paintGround(field) {
+  const c = document.getElementById('ground').getContext('2d');
+  c.fillStyle = FIELD[field]; c.fillRect(0, 0, 1920, 1080);
+  c.strokeStyle = field === 'butter' ? 'rgba(26,15,25,.10)' : field === 'egg' ? 'rgba(246,239,230,.06)' : 'rgba(246,239,230,.05)';
+  c.lineWidth = 1;
+  for (let x = 0; x <= 1920; x += 80) { c.beginPath(); c.moveTo(x + .5, 0); c.lineTo(x + .5, 1080); c.stroke(); }
+  for (let y = 0; y <= 1080; y += 80) { c.beginPath(); c.moveTo(0, y + .5); c.lineTo(1920, y + .5); c.stroke(); }
+}
+let lastField = null;
+
+// Grain: four seeded frames, cycled.
+const GRAIN = (() => { const r = rng(7), frames = []; for (let f = 0; f < 4; f++) { const id = new ImageData(960, 540); for (let i = 0; i < id.data.length; i += 4) { const v = r() * 255; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } frames.push(id); } return frames; })();
+const gctx = document.getElementById('grain').getContext('2d');
+let lastGrain = -1;
+
+// Captions: cues of up to two lines (about 40 characters each), broken at punctuation.
+const CUES = (() => {
+  const out = []; let cur = [], len = 0;
+  const flush = () => { if (!cur.length) return; const text = cur.map(w => w.text).join(' '); out.push({ a: cur[0].start + VOFF, b: cur[cur.length - 1].end + VOFF, text }); cur = []; len = 0; };
+  for (const w of WORDS) {
+    if (len + w.text.length + 1 > 78) flush();
+    cur.push(w); len += w.text.length + 1;
+    if (/[.?!:]$/.test(w.text) && len > 24) flush();
+    else if (/,$/.test(w.text) && len > 52) flush();
+  }
+  flush();
+  // Read as figures on screen (the voice says them in words).
+  for (const c of out) c.text = c.text.replace(/seventy-two/gi, '72').replace(/seven hundred euros/gi, '€700').replace(/six months/gi, '6 months');
+  for (const c of out) { // two balanced lines
+    if (c.text.length > 40) { const ws = c.text.split(' '); let best = 1, bestD = 1e9; for (let i = 1; i < ws.length; i++) { const d = Math.abs(ws.slice(0, i).join(' ').length - ws.slice(i).join(' ').length); if (d < bestD) { bestD = d; best = i; } } c.lines = ws.slice(0, best).join(' ') + '\n' + ws.slice(best).join(' '); } else c.lines = c.text;
+  }
+  for (let i = 0; i < out.length - 1; i++) out[i].b = Math.min(Math.max(out[i].b + 0.25, out[i].a + 1.2), out[i + 1].a - 0.02);
+  return out;
+})();
+window.CUES = CUES;
+const caps = document.getElementById('caps');
+
+// ---------------------------------------------------------------------------------------------------------
+// seek(t): pure function of time
+const XF = 0.35; // cross-dissolve
+function camAt(cam, u) {
+  let i = 0; while (i < cam.length - 1 && u > cam[i + 1][0]) i++;
+  const A = cam[i], B = cam[Math.min(i + 1, cam.length - 1)];
+  const k = B === A ? 0 : ease(seg(u, A[0], B[0]));
+  return [lerp(A[1], B[1], k), lerp(A[2], B[2], k), lerp(A[3], B[3], k)];
+}
+window.seek = function seek(t) {
+  t = clamp(t, 0, DUR - 1e-6);
+  // field: the scene in front decides
+  let front = S[0];
+  for (const s of S) if (t >= s.a) front = s;
+  if (front.field !== lastField) { paintGround(front.field); lastField = front.field; }
+  for (const s of S) {
+    const inA = seg(t, s.a - XF / 2, s.a + XF / 2), outB = 1 - seg(t, s.b - XF / 2, s.b + XF / 2);
+    const vis = Math.min(inA, outB);
+    if (vis <= 0) { s.el.style.display = 'none'; continue; }
+    s.el.style.display = '';
+    const sameField = (n) => n && n.field === s.field;
+    s.el.style.opacity = vis.toFixed(3);
+    s.el.style.filter = vis < 1 ? `blur(${((1 - vis) * 8).toFixed(1)}px)` : 'none';
+    const u = t - s.a;
+    if (s.kind === 'shot') {
+      const [sc, fx, fy] = camAt(s.cam, u);
+      const W = 1520, H = 855, x = -(fx * W) * (sc - 1), y = -(fy * H) * (sc - 1);
+      s.img$.style.transform = `translate(${x.toFixed(2)}px,${y.toFixed(2)}px) scale(${sc.toFixed(4)})`;
+      const m = s.el.querySelector('.apimask'); if (m) m.style.transform = s.img$.style.transform;
+      const lift = 1 - easeOut(seg(u, 0, 0.7));
+      s.frame$.style.transform = `translateY(${(lift * 26).toFixed(1)}px)`;
+    }
+    if (s.kind === 'phone') {
+      const scroll = 0; const pz = lerp(1, 1.04, ease(seg(u, 0, s.b - s.a)));
+      s.img$.style.transform = `translateY(${-scroll}px) scale(${pz.toFixed(4)})`; s.img$.style.transformOrigin = '50% 30%';
+      s.frame$.style.transform = `translateY(${((1 - easeOut(seg(u, 0, .8))) * 60).toFixed(1)}px)`;
+    }
+    if (s.kind === 'title') {
+      const k = easeOut(seg(u, 0, .9));
+      s.frame$.style.transform = `translateY(-50%) scale(${lerp(0.94, 1.0, k).toFixed(4)})`;
+    }
+    if (s.kind === 'chat') {
+      const times = [T.ask, T.ask + 0.9, T.askBook, T.askBook + 0.9, T.askWrite, T.askWrite + 1.0];
+      s.parts.forEach((p, i) => { const k = easeOut(seg(t, times[i], times[i] + .45)); p.style.opacity = k.toFixed(3); p.style.transform = `translateY(${((1 - k) * 18).toFixed(1)}px)`; });
+    }
+    if (s.kind === 'list') {
+      const times = [T.perms, T.cancel, T.logged, T.logged + 1.4];
+      s.parts.forEach((p, i) => { const k = easeOut(seg(t, times[i] - .1, times[i] + .4)); p.style.opacity = lerp(0.18, 1, k).toFixed(3); p.querySelector('.check').style.background = k > .5 ? 'var(--butter)' : 'transparent'; p.querySelector('.check').style.color = k > .5 ? 'var(--onlight)' : 'var(--butter)'; });
+    }
+    if (s.kind === 'end') {
+      const k = easeOut(seg(u, 0, 1.0));
+      s.frame$.style.transform = `translateY(-50%) scale(${lerp(0.96, 1, k).toFixed(4)})`;
+    }
+    if (s.say$) {
+      const k = easeOut(seg(u, 0.15, 0.75));
+      s.say$.style.opacity = k.toFixed(3);
+      s.say$.style.transform = `translateX(${((1 - k) * -30).toFixed(1)}px)`;
+    }
+  }
+  const gf = Math.floor(t * 12) % 4; if (gf !== lastGrain) { gctx.putImageData(GRAIN[gf], 0, 0); lastGrain = gf; }
+  if (CAPTIONS) { const c = CUES.find(c => t >= c.a && t < c.b); caps.innerHTML = c ? `<span>${c.lines}</span>` : ''; }
+};
+
+// ---------------------------------------------------------------------------------------------------------
+// Sound: the voice, a quiet synthesised pad bed (about 13 dB under it), and a few CC0 effects.
+const SFX_DIR = '../.claude/skills/sound-effects/sfx/';
+const SFX = {
+  whoosh: 'transition/fs-816262-broomstick-whoosh-3-quiet-okm1.ogg', scroll: 'transition/kenney-interface-scroll-001.ogg', click: 'kit/click.ogg',
+  pop: 'kit/pop.ogg', tick: 'kit/tick.ogg', confirm: 'ding/kenney-interface-confirmation-001.ogg', chime: 'ding/fs-349504-triangle-open-04.ogg', pluck: 'pop/kenney-interface-pluck-001.ogg',
+};
+window.buildAudio = async function buildAudio(ctx) {
+  const dec = async url => ctx.decodeAudioData(await loadBuffer(url));
+  const vo = await dec('vo.mp3');
+  const fx = {}; for (const [k, f] of Object.entries(SFX)) fx[k] = await dec(SFX_DIR + f);
+  const master = ctx.createGain(); master.gain.value = 1; master.connect(ctx.destination);
+  const play = (buf, when, db = 0, rate = 1) => { const s = ctx.createBufferSource(); s.buffer = buf; s.playbackRate.value = rate; const g = ctx.createGain(); g.gain.value = Math.pow(10, db / 20); s.connect(g); g.connect(master); s.start(Math.max(0, when)); };
+  play(vo, VOFF, 0);
+  // Effects on visual contacts.
+  const cues = [
+    [0.15, 'tick', -20], [T.service, 'scroll', -24], [T.designed, 'scroll', -26], [T.langs, 'click', -20], [T.en, 'click', -20, 1.06], [T.de, 'click', -20, 1.12], [T.phone, 'pluck', -22],
+    [T.included, 'scroll', -24], [T.redesign, 'scroll', -25], [T.webapps, 'scroll', -25], [T.steps, 'tick', -20], [T.stepsList, 'tick', -21], [T.stepsList + 1.1, 'tick', -21, 1.08], [T.stepsList + 2.1, 'tick', -21, 1.16], [T.stepsList + 3.3, 'tick', -21, 1.24],
+    [T.platform - 0.2, 'whoosh', -20], [T.own, 'scroll', -24], [T.demo, 'click', -18], [T.inbox, 'pop', -22], [T.reply, 'click', -18], [T.book, 'click', -19], [T.bookings, 'confirm', -21],
+    [T.team, 'click', -20], [T.roles, 'click', -20, 1.05], [T.chat, 'pop', -22], [T.ideas, 'scroll', -24], [T.links, 'scroll', -24], [T.knowledge, 'pluck', -21], [T.automations, 'tick', -20],
+    [T.newPart - 0.25, 'whoosh', -19], [T.agents, 'click', -19], [T.ask + 0.9, 'pop', -21], [T.askBook + 0.9, 'pop', -21, 1.08], [T.askWrite + 1.0, 'pop', -21, 1.16],
+    [T.perms, 'tick', -20], [T.cancel, 'tick', -20, 1.08], [T.logged, 'tick', -20, 1.16], [T.plans, 'scroll', -24], [T.api, 'tick', -20],
+    [T.end - 0.25, 'whoosh', -19], [T.end + 0.35, 'chime', -18],
+  ];
+  for (const [w, k, db, r] of cues) play(fx[k], w, db, r ?? 1);
+  // Music bed: soft detuned pads through Dmaj9 - Bm9 - Gmaj9 - A6sus, 6 s each, a lift into the end card.
+  const bus = ctx.createGain(); bus.gain.value = 0; bus.connect(master);
+  const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1400; lp.connect(bus);
+  const midi = m => 440 * Math.pow(2, (m - 69) / 12);
+  const CH = [[50, 57, 61, 64, 66], [47, 54, 57, 61, 64], [43, 50, 54, 57, 62], [45, 52, 54, 57, 62]];
+  const LEN = 6, r = rng(11);
+  for (let k = 0; k * LEN < DUR; k++) {
+    const t0 = k * LEN, ch = CH[k % 4];
+    for (const n of ch) for (const det of [-4, 4]) {
+      const o = ctx.createOscillator(); o.type = 'triangle'; o.frequency.value = midi(n); o.detune.value = det;
+      const g = ctx.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.022, t0 + 1.6); g.gain.setValueAtTime(0.022, t0 + LEN - 0.4); g.gain.linearRampToValueAtTime(0, t0 + LEN + 1.2);
+      o.connect(g); g.connect(lp); o.start(t0); o.stop(t0 + LEN + 1.3);
+    }
+    for (let b = 0; b < 3; b++) { // sparse bell plucks on chord tones
+      const when = t0 + 0.8 + b * 1.9 + r() * 0.3, f = midi(ch[(b * 2 + k) % ch.length] + 24);
+      const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+      const g = ctx.createGain(); g.gain.setValueAtTime(0, when); g.gain.linearRampToValueAtTime(0.03, when + 0.01); g.gain.exponentialRampToValueAtTime(0.0005, when + 2.2);
+      o.connect(g); g.connect(bus); o.start(when); o.stop(when + 2.3);
+    }
+  }
+  // Bed level: about 13 dB under the voice while it speaks, up a little for the end card.
+  bus.gain.setValueAtTime(0, 0); bus.gain.linearRampToValueAtTime(0.9, 1.5); bus.gain.setValueAtTime(0.9, T.end); bus.gain.linearRampToValueAtTime(1.6, T.end + 0.8); bus.gain.setValueAtTime(1.6, DUR - 1.6); bus.gain.linearRampToValueAtTime(0, DUR);
+};
+
+// ---------------------------------------------------------------------------------------------------------
+// Preview / render setup
+if (CAPTIONS) document.getElementById('stage').classList.add('captions');
+if (RENDER) { document.getElementById('ui').remove(); }
+else {
+  const st = document.getElementById('stage'); const fit = () => { const k = Math.min(innerWidth / 1920, (innerHeight - 50) / 1080); st.style.transform = `scale(${k})`; }; fit(); addEventListener('resize', fit);
+  let buf, ac, src, startAt = 0, offset = 0, playing = false;
+  async function play() { ac ??= new AudioContext(); if (!buf) { const off = new OfflineAudioContext(2, Math.ceil(48000 * DUR), 48000); await buildAudio(off); buf = await off.startRendering(); } src = ac.createBufferSource(); src.buffer = buf; src.connect(ac.destination); src.start(0, offset % DUR); startAt = ac.currentTime; playing = true; }
+  function pause() { if (!playing) return; offset += ac.currentTime - startAt; src.stop(); playing = false; }
+  const now = () => playing ? (offset + ac.currentTime - startAt) % DUR : offset;
+  document.getElementById('pp').onclick = () => playing ? pause() : play();
+  const sc = document.getElementById('scrub'); sc.oninput = () => { const was = playing; pause(); offset = sc.value / 1000 * DUR; if (was) play(); };
+  (function loop() { const t = now(); seek(t); sc.value = String(Math.round(t / DUR * 1000)); document.getElementById('tc').textContent = t.toFixed(1); requestAnimationFrame(loop); })();
+}
+seek(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+Z-One demo video v2 (zone-demo-v2.mp4): sources and licences
+
+Voiceover: ElevenLabs, voice "Lucan Rook" (15CVCzDByBinCIoCblXo), model eleven_v4, one generation, 20.12.2026.
+  Word timings: ElevenLabs Scribe (scribe_v1), words.json.
+Music: original pad and bell bed synthesised in code for this video (page.html, buildAudio), no third-party music,
+  mixed about 13 dB under the voice.
+Sound effects: CC0 1.0 (Freesound / Kenney), from .claude/skills/sound-effects/sfx (see its LICENSES.md):
+  transition/fs-816262-broomstick-whoosh-3-quiet-okm1.ogg, transition/kenney-interface-scroll-001.ogg, kit/click.ogg,
+  kit/pop.ogg, kit/tick.ogg, ding/kenney-interface-confirmation-001.ogg, ding/fs-349504-triangle-open-04.ogg,
+  pop/kenney-interface-pluck-001.ogg.
+Fonts: Archivo, Instrument Serif, Space Mono (SIL Open Font License 1.1, Google Fonts), the new site's faces.
+Screens: real screenshots of the new z-one.dev (local build, 20.12.2026) and of the Z-One demo workspace
+  "City Auto Care" (example data, seeded by scripts/seed-demo.ts in the SaaS repo). Every platform screen is
+  labelled "Example data". The local addresses on the AI agents and developers pages were shown as z-one.dev.
+The "Your AI app" chat panel is a neutral mock-up (no vendor's interface or logo); its questions are the examples
+  on the z-one.dev platform page, its results example data.
