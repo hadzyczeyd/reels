@@ -1,0 +1,20 @@
+v15 reels (CARD, STAGING, SPEED, READ, LOST, VISIBLE): sources and licences
+
+Voice: ElevenLabs, voice "Lucan Rook", model eleven_v4 (generated for Z-One).
+Sound effects: CC0 (Freesound / Kenney / OpenGameArt), see silent-reels/mix.py.
+3D phone: claude-animation-skills/breakdown model (MIT, Artem Novitckii), see v14/lib/LICENSE-claude-animation-skills.txt.
+Fonts: Inter Tight, JetBrains Mono (SIL OFL), fonts/.
+
+New Krea images (generated for Z-One, img/): postcard.png, scaffold.png, stopwatch.png, glasses.png, signpost.png, binoculars.png.
+Older Krea images reused (v14/img/): magnifier, clock, camera, leaving, doors, envelope, robot, laptop.
+
+Internet images (The Metropolitan Museum of Art, Open Access, CC0), img/web/:
+- cdv.jpg: Prince Lobkowitz, carte de visite, 1858 (object 267168)
+- construction.jpg: [Construction Site], 1880s (object 289043)
+- footrace.jpg: Foot Race, Games and Sports series (N165), 1889 (object 400655)
+- reading.jpg: Woman Reading, Rembrandt, 1606-69 (object 347891)
+- loseway.jpg: Henry William Bunbury, Four Scenes ... How to Loose Your Way, 1787 or later (object 774523)
+- telescope.jpg: Le telescope de la place de la Bastille, ca. 1900 (object 941604)
+
+Phone screens, chat answers, search results, the speed report and the 404 pages are illustrations made in code.
+Business names in VISIBLE (Studio Nord Kitchens, Kitchen Lab, Mira Interiors) are invented examples.

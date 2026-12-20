@@ -190,6 +190,7 @@ function kinetic(S, z, x, y, lines, o = {}) {
     words.forEach(({ s, t: wt, dim }) => {
       const u = cover ? 1 : esm((t - wt + .04) / .28);
       s.style.opacity = cover ? 1 : lerp(dim * bu, 1, u);
+      if (o.slam && !cover) { const v = clamp((t - wt + .02) / .2); s.style.transform = t < wt - .02 ? 'scale(1)' : `scale(${lerp(1.6, 1, eo(v))}) rotate(${lerp(-6, 0, eo(v))}deg)`; } else
       s.style.transform = cover ? 'none' : `translateY(${(1 - u) * 14}px)`;
     });
   });
@@ -241,7 +242,8 @@ function camera(S, t) {
   const sc = lerp(c.s0, c.s1, e), tz = PERSP * (1 - 1 / sc);
   const x = lerp(c.x0, c.x1, e), y = lerp(c.y0, c.y1, e);
   const fl = Math.sin(t * .7) * 3, fl2 = Math.cos(t * .53) * 2.4;   // handheld-slow float, so nothing is ever static
-  S.world.style.transform = `translate3d(${x + fl}px,${y + fl2}px,${tz}px) rotateZ(${lerp(c.r0, c.r1, e)}deg) rotateX(${lerp(c.rx0, c.rx1, e)}deg) rotateY(${lerp(c.ry0, c.ry1, e)}deg)`;
+  let shx = 0, shy = 0, shr = 0; (S.shakes || []).forEach(([tt, st]) => { if (t >= tt && t < tt + .6) { const d = Math.exp(-(t - tt) * 7) * st, f = Math.floor(t * 60); shx += (rnd(f) - .5) * 2 * d; shy += (rnd(f + 5) - .5) * 2 * d; shr += (rnd(f + 11) - .5) * d * .08; } });
+  S.world.style.transform = `translate3d(${x + fl + shx}px,${y + fl2 + shy}px,${tz}px) rotateZ(${lerp(c.r0, c.r1, e) + shr}deg) rotateX(${lerp(c.rx0, c.rx1, e)}deg) rotateY(${lerp(c.ry0, c.ry1, e)}deg)`;
   S.world.style.transformOrigin = '540px 960px';
 }
 window.seek = (t) => {

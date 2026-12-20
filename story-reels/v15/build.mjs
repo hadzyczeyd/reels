@@ -13,11 +13,13 @@ writeFileSync(D + '/page.html', `<!doctype html><html lang="en"><head><meta char
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 await document.fonts.load("800 40px 'Inter Tight'"); await document.fonts.load("300 40px 'Inter Tight'"); await document.fonts.load("600 40px JB");
-const IMG = '../../v14/img/';
+const IMG = '../../v14/img/', IMG15 = '../img/';
 ${words}
 ${rd(L + '/poster.js')}
 ${rd(L + '/phone3d.js')}
 ${rd(L + '/parts.js')}
+${rd(L + '/motion.js')}
+${rd(L + '/screens.js')}
 ${rd(D + '/scene.js')}
 window.seek(0);
 </script></body></html>`); console.log('->', D + '/page.html');
