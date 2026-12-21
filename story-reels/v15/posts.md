@@ -161,7 +161,7 @@ Want me to check the rest of your site? Send me the link.
 
 ---
 
-## 7. LINKS (out/v15/links-en.mp4) – 28.12. (answer to a comment)
+## 7. LINKS (out/v15/links-en.mp4) – 22.12. at 09:00 (answer to a comment, calmer motion)
 
 Fact: Google's spam policies list buying or selling links for ranking purposes as link spam (developers.google.com/search/docs/essentials/spam-policies). Partner names and sites in the video are invented examples.
 
