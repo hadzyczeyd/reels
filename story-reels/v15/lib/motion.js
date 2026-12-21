@@ -9,7 +9,8 @@ function keys(t, K) {
   }
   return Object.assign({}, K[K.length - 1][1]);
 }
-const punchAt = (t, ts, amt = .12, w = 10) => ts.reduce((s, p) => s + (t >= p ? amt * Math.exp(-(t - p) * w) * Math.cos((t - p) * 16) : 0), 0);
+const MO = () => window.MOTION ?? 1;
+const punchAt = (t, ts, amt = .12, w = 10) => ts.reduce((s, p) => s + (t >= p ? amt * MO() * Math.exp(-(t - p) * w) * Math.cos((t - p) * 16) : 0), 0);
 // picture with keyframed motion. k: keyframes of {x,y,s,r,ry,o(pacity)} offsets; plus swing/bob/spin/punch
 function pic(S, z, src, x, y, w, m = {}) {
   const wrap = h('div', `position:absolute;left:${x - w / 2}px;top:0;width:${w}px;transform-origin:50% 100%;will-change:transform`);
@@ -20,10 +21,10 @@ function pic(S, z, src, x, y, w, m = {}) {
   if (m.frame) el.style.cssText += `;border:${m.frame}px solid ${CREAM};box-shadow:0 30px 60px rgba(26,15,25,.35)`;
   add(S, z, wrap, (t) => {
     const K = m.k ? keys(t, m.k) : {}; const lt = t - S.t0;
-    const sw = m.swing ? Math.sin(lt * m.swing[1] * 6.283) * m.swing[0] : 0;
-    const bob = m.bob ? Math.sin(lt * m.bob[1] * 6.283) * m.bob[0] : 0;
+    const sw = m.swing ? Math.sin(lt * m.swing[1] * 6.283) * m.swing[0] * MO() : 0;
+    const bob = m.bob ? Math.sin(lt * m.bob[1] * 6.283) * m.bob[0] * MO() : 0;
     const p = m.punch ? punchAt(t, m.punch, m.pamt || .12) : 0;
-    const ry = (K.ry || 0) + (m.tilt ? Math.sin(lt * m.tilt[1] * 6.283) * m.tilt[0] : 0);
+    const ry = (K.ry || 0) + (m.tilt ? Math.sin(lt * m.tilt[1] * 6.283) * m.tilt[0] * MO() : 0);
     wrap.style.opacity = K.op ?? 1;
     wrap.style.transform = `translate(${K.x || 0}px,${(K.y || 0) + bob}px) perspective(1200px) rotateY(${ry}deg) rotate(${(K.r || 0) + sw + (m.spin ? lt * m.spin : 0)}deg) scale(${(K.s ?? 1) * (1 + p)})`;
   });
@@ -31,10 +32,10 @@ function pic(S, z, src, x, y, w, m = {}) {
   return wrap;
 }
 // presets for keyframes (relative to an entry time a and an exit time b)
-const THROW = (a, dx = -900, r = -40, b) => [[a, { x: dx, y: -200, r, s: .7, op: 1 }], [a + .55, { x: 0, y: 0, r: 0, s: 1, o: 1 }], ...(b ? [[b - .35, { x: 0, y: 0, r: 0, s: 1 }], [b, { x: -dx * .9, y: -300, r: -r, s: .8 }]] : [])];
-const DROP = (a, b) => [[a, { y: -1500, r: 14, s: 1 }], [a + .5, { y: 0, r: 0, s: 1, o: 1 }], ...(b ? [[b - .3, { y: 0 }], [b, { y: 1600, r: -10 }]] : [])];
+const THROW = (a, dx = -900, r = -40, b) => [[a, { x: dx * (.5 + .5 * MO()), y: -200 * MO(), r: r * MO(), s: 1 - .3 * MO(), op: 1 }], [a + .55, { x: 0, y: 0, r: 0, s: 1, o: 1 }], ...(b ? [[b - .35, { x: 0, y: 0, r: 0, s: 1 }], [b, { x: -dx * .9, y: -300, r: -r, s: .8 }]] : [])];
+const DROP = (a, b) => [[a, { y: -1500, r: 14 * MO(), s: 1 }], [a + .5, { y: 0, r: 0, s: 1, o: 1 }], ...(b ? [[b - .3, { y: 0 }], [b, { y: 1600, r: -10 }]] : [])];
 const SLAM = (a) => [[a, { s: 2.4, op: 0 }], [a + .12, { s: 2.2, op: 1 }], [a + .42, { s: 1, o: 1 }]];
-const SPININ = (a) => [[a, { s: 0, r: -200, ry: 80 }], [a + .7, { s: 1, r: 0, ry: 0, o: 1 }]];
+const SPININ = (a) => [[a, { s: 0, r: -200 * MO(), ry: 80 * MO() }], [a + .7, { s: 1, r: 0, ry: 0, o: 1 }]];
 // 3D phone with keyframed pose {ry,rx,rz,s,dy,ex} and keyframed screen offset {x,y}; punches scale on times
 function phoneK(S, z, x, y, w, o) {
   const ph = w * 7.5 / 3.6, PH = Math.round(ph / .71), CW = Math.round(PH * .8);
@@ -47,12 +48,12 @@ function phoneK(S, z, x, y, w, o) {
   return wrap;
 }
 // camera shake impulses: shake(S, [[t, strength], ...])
-function shake(S, list) { S.shakes = (S.shakes || []).concat(list); list.forEach(([tt, st]) => cue(tt, st > 14 ? 'hit' : 'thud', st > 14 ? -12 : -15, 1)); }
+function shake(S, list) { list = list.map(([a, b]) => [a, b * MO()]); S.shakes = (S.shakes || []).concat(list); list.forEach(([tt, st]) => cue(tt, st > 14 ? 'hit' : 'thud', st > 14 ? -12 : -15, 1)); }
 // stamp: a slammed rotated label box (Japanese hanko feel, Latin text)
 function stamp(S, z, x, y, txt, at, o = {}) {
   const col = o.color || accent(S);
   const el = h('div', `position:absolute;left:${x}px;top:${y}px;padding:14px 22px;border:5px solid ${col};color:${col};font:800 ${o.size || 46}px/1 'Inter Tight';letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;border-radius:${o.round ? 999 : 6}px;mix-blend-mode:${S.dark ? 'normal' : 'multiply'}`, txt);
-  add(S, z, el, (t) => { const u = clamp((t - at) / .22); el.style.opacity = t < at ? 0 : 1; el.style.transform = `rotate(${o.rot ?? -8}deg) scale(${lerp(2.6, 1, eo(u))})`; });
+  add(S, z, el, (t) => { const u = clamp((t - at) / .22); el.style.opacity = t < at ? 0 : 1; el.style.transform = `rotate(${o.rot ?? -8}deg) scale(${lerp(1 + 1.6 * MO(), 1, eo(u))})`; });
   cue(at + .18, 'punch', -14, 1.1);
   return el;
 }

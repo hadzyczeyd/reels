@@ -158,3 +158,37 @@ Five checks:
 None of this guarantees a spot in AI answers. It makes sure AI search can find and read you.
 
 Want me to check the rest of your site? Send me the link.
+
+---
+
+## 7. LINKS (out/v15/links-en.mp4) – 28.12. (answer to a comment)
+
+Fact: Google's spam policies list buying or selling links for ranking purposes as link spam (developers.google.com/search/docs/essentials/spam-policies). Partner names and sites in the video are invented examples.
+
+**Caption**
+
+Someone asked: how do I get backlinks for my website?
+
+Not by buying them. Google's spam policies call that link spam.
+
+1. Ask the businesses you already work with (suppliers, partners, your local association) to link to you from their site.
+2. Search Google for your business name. Find pages that mention you without a link and ask them to add one.
+3. Make one useful page, like a price guide, that people want to share.
+
+Comment LINKS and I'll send you the email to send.
+
+#backlinks #seo #localseo #websitetips
+
+**DM (keyword LINKS)**
+
+Here's the email. Send it to a supplier, partner or association you already work with:
+
+Subject: A link to us on your site?
+
+Hi [name], we've worked together on [project or product] for a while. Would you add us to your partners or where-to-buy page, with a link to [yourdomain.com]? Here's a one-line description you can use: [Your Business: what you do, where].
+
+For mentions without a link: search Google for "your business" -site:yourdomain.com, then send a short thank-you with the exact page and ask them to add the link.
+
+Don't pay for links. Google's spam policies treat buying links for ranking as link spam.
+
+Want me to check the rest of your site? Send me the link.

@@ -190,7 +190,7 @@ function kinetic(S, z, x, y, lines, o = {}) {
     words.forEach(({ s, t: wt, dim }) => {
       const u = cover ? 1 : esm((t - wt + .04) / .28);
       s.style.opacity = cover ? 1 : lerp(dim * bu, 1, u);
-      if (o.slam && !cover) { const v = clamp((t - wt + .02) / .2); s.style.transform = t < wt - .02 ? 'scale(1)' : `scale(${lerp(1.6, 1, eo(v))}) rotate(${lerp(-6, 0, eo(v))}deg)`; } else
+      if (o.slam && !cover) { const v = clamp((t - wt + .02) / .2); const M = window.MOTION ?? 1; s.style.transform = t < wt - .02 ? 'scale(1)' : `scale(${lerp(1 + .6 * M, 1, eo(v))}) rotate(${lerp(-6 * M, 0, eo(v))}deg)`; } else
       s.style.transform = cover ? 'none' : `translateY(${(1 - u) * 14}px)`;
     });
   });

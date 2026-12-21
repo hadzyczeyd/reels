@@ -5,7 +5,7 @@ Sound effects: CC0 (Freesound / Kenney / OpenGameArt), see silent-reels/mix.py.
 3D phone: claude-animation-skills/breakdown model (MIT, Artem Novitckii), see v14/lib/LICENSE-claude-animation-skills.txt.
 Fonts: Inter Tight, JetBrains Mono (SIL OFL), fonts/.
 
-New Krea images (generated for Z-One, img/): postcard.png, scaffold.png, stopwatch.png, glasses.png, signpost.png, binoculars.png.
+New Krea images (generated for Z-One, img/): chain.png (LINKS), postcard.png, scaffold.png, stopwatch.png, glasses.png, signpost.png, binoculars.png.
 Older Krea images reused (v14/img/): magnifier, clock, camera, leaving, doors, envelope, robot, laptop.
 
 Internet images (The Metropolitan Museum of Art, Open Access, CC0), img/web/:
@@ -18,3 +18,6 @@ Internet images (The Metropolitan Museum of Art, Open Access, CC0), img/web/:
 
 Phone screens, chat answers, search results, the speed report and the 404 pages are illustrations made in code.
 Business names in VISIBLE (Studio Nord Kitchens, Kitchen Lab, Mira Interiors) are invented examples.
+
+LINKS also reuses v14/img/tradecard.jpg (trade card, Paris, 1835, The Met, object 345220, CC0) and v14/img/map.jpg (Waldseemüller, Universalis Cosmographia, 1507, Library of Congress, public domain).
+Partner names, blog and news sites in LINKS are invented examples.
