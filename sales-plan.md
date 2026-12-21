@@ -37,7 +37,7 @@ Izvor brojeva je PostZen analitika za @tryzone.dev, 40 reelova od 8.11. do 15.12
 - **Trajanje:** 25 do 30 sekundi, s titlovima riječ po riječ.
 - **CTA:** "Comment [RIJEČ]" i stvaran resurs u DM-u. **Na svakom videu druga riječ** (WWW, SITEMAP, SPEED, FORM...). Ni jedna se ne ponavlja dok ne prođe cijela lista.
 - **Hashtagovi:** bez #smallbusiness. Koristiti teme: #websitetips #webdesign #seo #vibecoding #aitools #webdeveloper (najviše 3 do 5).
-- **Stil (od 20.12.2026, test čeka odobrenje):** v15: isti poster motion, nova Z-One paleta (butter #F7D37B, raspberry #CF386D, eggplant #392238; pomoćne #B02A5B, cream #F6EFE6, ink #1A0F19; logo roza #FF4FA3 samo za logo), japansko-švicarski jezik (hairline grid, vertikalne etikete, ravno sunce s riso pomakom, halftone, registracijski znakovi), prava 3D dubina slojeva, glatki prelazi (push, iris, slide, zoom), jači grain i tekstura papira. Alat: `story-reels/v15/` (`bash v15/make.sh <dir>`).
+- **Stil (od 20.12.2026, odobren):** v15, uz agresivniju animaciju (bacanja, padovi, njihanje, 3D telefon po ključnim kadrovima, udarni zoom na riječi, trešnja kamere): isti poster motion, nova Z-One paleta (butter #F7D37B, raspberry #CF386D, eggplant #392238; pomoćne #B02A5B, cream #F6EFE6, ink #1A0F19; logo roza #FF4FA3 samo za logo), japansko-švicarski jezik (hairline grid, vertikalne etikete, ravno sunce s riso pomakom, halftone, registracijski znakovi), prava 3D dubina slojeva, glatki prelazi (push, iris, slide, zoom), jači grain i tekstura papira. Alat: `story-reels/v15/` (`bash v15/make.sh <dir>`).
 - **Prethodni stil (od 17.12.2026):** v14 "poster motion": siva izrezana figura, pink akcent, parallax slojevi, kinetički tekst u dvije debljine, ogromna riječ u pozadini, 3D telefon iz breakdown skilla (može se i rastaviti s etiketama). Bez stola i bez loptice. U svakom videu su nove Krea slike, stare Krea slike obrađene na nov način, animacija i slike s interneta (Met, Wikimedia, CC0 / public domain). Alat: `story-reels/v14/` (`bash v14/make.sh <dir>`).
 - **Cover:** ni PostZen ni Buffer ne mogu postaviti Instagram cover preko API-ja (PostZen ga podržava samo za TikTok, YouTube i Pinterest). Zato je prvi kadar svakog videa ujedno i cover: hook kartica je vidljiva od 0. sekunde. Objavljujemo i dalje preko Buffera.
 
@@ -71,15 +71,16 @@ Ponedjeljkom: povučem analitiku, upišem je u `reel-playbook.md` i biram sljede
 |---|---|---|---|
 | 1 | Type your website with and without www. 5 seconds. *(urađen, v14)* | WWW | web |
 | 2 | Type yourwebsite.com/sitemap.xml. 5 seconds. *(urađen, v14)* | SITEMAP | web/SEO |
-| 3 | Paste your site into PageSpeed Insights. Look at one number. | SPEED | web |
+| 3 | Paste your site into PageSpeed Insights. Look at one number. *(urađen, v15)* | SPEED | web |
 | 4 | Fill in your own contact form. Did the email arrive? | FORM | web |
-| 5 | Type yourwebsite.com/anything. What does your 404 say? | LOST | web |
+| 5 | Type yourwebsite.com/anything. What does your 404 say? *(urađen, v15)* | LOST | web |
 | 6 | Built with Lovable or Bolt? View source, find the title tag. | TITLE | AI |
 | 7 | Vibe-coded app? Open the console. Red lines? *(urađen, v14)* | CONSOLE | AI |
 | 8 | Does your robots.txt block ChatGPT's crawler? *(urađen, v14)* | GPTBOT | AI/SEO |
-| 9 | Paste your link into LinkedIn. What does the card show? | CARD | web |
+| 9 | Paste your link into LinkedIn. What does the card show? *(urađen, v15)* | CARD | web |
 | 10 | Right-click your hero image. How heavy is it? | HEAVY | web |
-| 11 | Ask Claude to read your homepage like a customer. | READ | AI |
-| 12 | Your staging site is on Google? site: + vercel.app | STAGING | AI |
+| 11 | Ask Claude to read your homepage like a customer. *(urađen, v15)* | READ | AI |
+| 12 | Your staging site is on Google? site: + vercel.app *(urađen, v15)* | STAGING | AI |
+| 13 | Ask ChatGPT for the best place for your service in your city. *(urađen, v15)* | VISIBLE | AI |
 
 **Prva bosanska kopija:** WhatsApp preview (5.525 pregleda), ključna riječ PREGLED. **Druga:** robots.txt.
