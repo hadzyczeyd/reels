@@ -77,3 +77,21 @@ function endCard15(t0, iC, iK, iA, iB, word, o = {}) {
   cue(WT(iK), 'drama', -13);
   return S;
 }
+// browser window with a real screenshot inside; srcs: [[t, '@path'], ...] swaps the picture on time (crossfade)
+function winShot(S, z, x, y, w, o) {
+  const dark = o.dark ?? false;
+  const el = h('div', `position:absolute;left:${x}px;top:${y}px;width:${w}px;border-radius:18px;overflow:hidden;background:${dark ? '#1b1218' : '#fff'};box-shadow:20px 26px 0 ${S.dark ? 'rgba(20,10,20,.5)' : 'rgba(57,34,56,.2)'}`);
+  const bar = h('div', `height:46px;display:flex;align-items:center;gap:9px;padding:0 18px;background:${dark ? '#2a1d27' : '#ece6de'};font:600 17px/1 'Inter Tight';color:${dark ? '#bba' : '#6b6268'}`,
+    `<i style="width:11px;height:11px;border-radius:50%;background:#c9bfb5"></i><i style="width:11px;height:11px;border-radius:50%;background:#c9bfb5"></i><i style="width:11px;height:11px;border-radius:50%;background:#c9bfb5"></i><span style="margin-left:14px;padding:6px 14px;border-radius:14px;background:${dark ? '#1b1218' : '#fff'}">${o.url || ''}</span>`);
+  const body = h('div', 'position:relative');
+  const imgs = (o.srcs || [[0, o.src]]).map(([t, src], i) => { const im = h('img', `display:block;width:100%;${i ? 'position:absolute;left:0;top:0;' : ''}`); im.src = src[0] === '@' ? IMG15 + src.slice(1) : IMG + src; body.appendChild(im); return [t, im]; });
+  el.append(bar, body);
+  add(S, z, el, (t) => {
+    imgs.forEach(([ts, im], i) => { if (i) im.style.opacity = clamp((t - ts) / .25); });
+    const K = o.k ? keys(t, o.k) : {};
+    el.style.opacity = K.op ?? 1;
+    el.style.transform = `translate(${K.x || 0}px,${K.y || 0}px) perspective(1400px) rotateY(${(K.ry || 0) + (o.tilt ? Math.sin((t - S.t0) * o.tilt[1] * 6.283) * o.tilt[0] * MO() : 0)}deg) rotate(${K.r || 0}deg) scale(${(K.s ?? 1) * (1 + (o.punch ? punchAt(t, o.punch, .05) : 0))})`;
+  });
+  imgs.slice(1).forEach(([ts]) => cue(ts, 'tap', -16, 1));
+  return el;
+}

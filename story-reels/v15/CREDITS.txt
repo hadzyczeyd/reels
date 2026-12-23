@@ -21,3 +21,10 @@ Business names in VISIBLE (Studio Nord Kitchens, Kitchen Lab, Mira Interiors) ar
 
 LINKS also reuses v14/img/tradecard.jpg (trade card, Paris, 1835, The Met, object 345220, CC0) and v14/img/map.jpg (Waldseemüller, Universalis Cosmographia, 1507, Library of Congress, public domain).
 Partner names, blog and news sites in LINKS are invented examples.
+
+CODE and BRIEF ("I built" series):
+- New Krea images: img/filmreel.png, img/clipboard.png. Older Krea images reused: typewriter, envelope.
+- img/web/muybridge.gif and muybridge-strip.png: Eadweard Muybridge, The Horse in Motion, 1878, public domain (Wikimedia Commons, Muybridge_race_horse_animated.gif).
+- img/web/switchboard.jpg: Telephone operators, Seattle, 1952. Courtesy of the Seattle Municipal Archives, item 24092. CC BY 2.0 (Wikimedia Commons, via Flickr).
+- img/zone/cfg-*.png, home-mobile.png: screenshots of the z-one.dev site (hadzyczeyd/z-one, local build), project form with example answers.
+- img/zone/reel-card*.jpg: frames of our own CARD reel.

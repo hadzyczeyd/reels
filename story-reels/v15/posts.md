@@ -192,3 +192,61 @@ For mentions without a link: search Google for "your business" -site:yourdomain.
 Don't pay for links. Google's spam policies treat buying links for ranking as link spam.
 
 Want me to check the rest of your site? Send me the link.
+
+---
+
+## 8. CODE (out/v15/code-en.mp4) – "I built" series
+
+Facts: our reels are HTML pages with one seek(t) function, rendered frame by frame with Playwright (headless Chromium) and joined with FFmpeg; voice from ElevenLabs with word timestamps; Claude writes the scene code. Code lines shown are from lib/poster.js, card-en/words.js and a real render log.
+
+**Caption**
+
+I built my Instagram reels in code. No video editor.
+
+Every frame is a web page. One function sets everything for a moment in time, a headless browser takes a picture of every frame, and FFmpeg turns them into a video. The voice comes from a script, and each word lights up on its timestamp.
+
+I describe the scene to Claude. It writes the code.
+
+Comment CODE and I'll send you the prompt for your first scene.
+
+#claudecode #vibecoding #aitools #webdeveloper
+
+**DM (keyword CODE)**
+
+Here's the prompt. Paste it into Claude:
+
+"Build one HTML file, 1080 x 1920, that is a single animated scene for an Instagram reel. Put all animation in one function window.seek(t) that sets the whole page for time t in seconds. No CSS animations and no timers, so every frame renders exactly. The scene: [background, the text, what moves and when]. Add a slider to preview it. Then write a Node script that uses Playwright to call seek(t) for every frame at 30 fps, take a screenshot of each, and join them into an MP4 with FFmpeg."
+
+Start with one 5-second scene. Add the voice after.
+
+Want me to check your website too? Send me the link.
+
+---
+
+## 9. BRIEF (out/v15/brief-en.mp4) – "I built" series
+
+Facts: the z-one.dev project form asks three questions (What do you need? What should the website bring? When?) and builds a project brief on the side; the brief is put into the message of the contact step (site repo, src/components/site/project-configurator.tsx). Screens are real screenshots of a local build, with example answers.
+
+**Caption**
+
+I built a contact form that writes the project brief for me.
+
+No empty message box. Three questions instead: what do you need, what should the website bring, and when. Every answer drops into a brief on the side, so the first message I get already says what the job is.
+
+Copy the idea for your own form: ask what, why and when.
+
+Comment BRIEF and I'll send you the three questions for your business.
+
+#webdesign #contactform #ux #websitetips
+
+**DM (keyword BRIEF)**
+
+Three questions to put in your form instead of an empty message box:
+
+1. What do you need? 4 to 6 buttons with your main services, plus "Something else".
+2. What matters most? Let people pick several: price, speed, quality, a specific feature.
+3. When? As soon as possible, in 1 to 2 months, later, flexible.
+
+Then ask for name and email or phone, and put their answers into the message field, so every inquiry arrives as a ready brief. Tapping a button is easier than typing on a phone.
+
+Want me to check your form? Send me the link.
