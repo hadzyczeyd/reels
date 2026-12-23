@@ -195,7 +195,7 @@ Want me to check the rest of your site? Send me the link.
 
 ---
 
-## 8. CODE (out/v15/code-en.mp4) – "I built" series
+## 8. CODE (out/v15/code-en.mp4) – 28.12. at 16:00, "I built" series
 
 Facts: our reels are HTML pages with one seek(t) function, rendered frame by frame with Playwright (headless Chromium) and joined with FFmpeg; voice from ElevenLabs with word timestamps; Claude writes the scene code. Code lines shown are from lib/poster.js, card-en/words.js and a real render log.
 
@@ -223,7 +223,7 @@ Want me to check your website too? Send me the link.
 
 ---
 
-## 9. BRIEF (out/v15/brief-en.mp4) – "I built" series
+## 9. BRIEF (out/v15/brief-en.mp4) – 29.12. at 16:00, "I built" series
 
 Facts: the z-one.dev project form asks three questions (What do you need? What should the website bring? When?) and builds a project brief on the side; the brief is put into the message of the contact step (site repo, src/components/site/project-configurator.tsx). Screens are real screenshots of a local build, with example answers.
 
